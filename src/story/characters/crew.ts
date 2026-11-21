@@ -26,8 +26,8 @@ export const deckLines: Step = {
   ],
 };
 
-/** Stranded, or anchored: supper, and the lantern lit. */
-export const stuckNight: Step[] = [{ type: 'caption', lines: [{ text: 'Supper on deck, and the lantern lit.' }] }, deckLines];
+/** Stranded, or anchored: the deck game (its entry in the log says the evening). */
+export const stuckNight: Step[] = [deckLines];
 
 /** What Gus has been saying all along, and Willie's apologies. */
 export const NAGS = [

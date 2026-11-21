@@ -28,10 +28,10 @@ const sweptBack: Step[] = [
   {
     type: 'caption',
     lines: [
-      { text: 'The bunker’s empty. The river takes the Best Intentions, and hands her back at Davenport.' },
       { who: 'ellie', text: 'Nobody gets it every time, Captain. Same time tomorrow.' },
       { who: 'gus', text: 'We’ll do better next time, Captain.' },
     ],
+    log: [{ text: 'Bunker empty. The river took us back down to Davenport.', kind: 'record' }],
   },
   { type: 'nightfall' },
 ];
@@ -107,7 +107,7 @@ export const tournament: Step[] = [
   },
   stage('molineChain', STAGE_STRENGTH.molineChain, [TROUBLE.bustedBoiler]),
   stage('campbellsChain', STAGE_STRENGTH.campbellsChain, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
-  { type: 'caption', lines: [{ text: 'Hampton. Deep water close in to the shore, and the only breath you’ll get.' }, { who: 'ellie', text: 'St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you.' }] },
+  { type: 'caption', lines: [{ who: 'ellie', text: 'St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you.' }], log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
   stage('longReach', STAGE_STRENGTH.longReach, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },

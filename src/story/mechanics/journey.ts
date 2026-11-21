@@ -469,8 +469,9 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
     return advance(state, story);
   }
   if (step.type === 'caption' && step.log) {
-    // Willie writes as the page comes up (each once: a reload doesn't write them again).
-    for (const e of step.log) if (!state.log?.some((x) => x.text === e.text)) state.log = writeLog(state, e.text, e.kind ?? 'musing').log;
+    // Willie writes as the page comes up, each time it does (another breakfast, another evening aboard); not
+    // twice running, though (the page come up again, by a reload or a jump).
+    for (const e of step.log) if (state.log?.at(-1)?.text !== e.text) state.log = writeLog(state, e.text, e.kind ?? 'musing').log;
     return state;
   }
   if (step.type === 'shot') {

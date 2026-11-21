@@ -927,7 +927,8 @@
       </div>
     {/if}
 
-    <div class="panel intertitle">
+    <!-- (A page with nothing to say but Willie's entries: no empty box, just the boat and his typing.) -->
+    <div class="panel intertitle" class:empty={step.type === 'caption' && !step.title && !step.lines.length && !stuckNote}>
       {#if step.type === 'hub'}
         <ul class="trader">
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
@@ -1219,6 +1220,9 @@
   }
   .panel h2 {
     text-align: center;
+  }
+  .panel.empty {
+    visibility: hidden;
   }
   .panel p {
     margin: 0 0 0.7rem;

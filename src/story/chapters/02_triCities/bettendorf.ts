@@ -29,13 +29,13 @@ export const saloon: Step[] = [
     },
     solved: [],
   },
-  { type: 'caption', lines: [{ text: 'The crew stay aboard, playing Snag for buttons while Lars sings.' }] },
+  { type: 'caption', lines: [], log: [{ text: 'The crew stayed aboard, playing Snag for buttons. Lars sang.', kind: 'record' }] },
   { type: 'dawn' },
 ];
 
 /** Treating the crew at the saloon. And look, there's Gaylord, what a coincidence. He only brings up what he'd offer you. */
 export const breakfast: Step[] = [
-  { type: 'caption', lines: [{ text: 'You treat the crew to breakfast at the Bettendorf saloon. Lars has two.' }], effects: { tomorrow: BREAKFAST_STRENGTH } },
+  { type: 'caption', lines: [], log: [{ text: 'Captain treated the crew to breakfast at the Bettendorf saloon.', kind: 'record' }], effects: { tomorrow: BREAKFAST_STRENGTH } },
   {
     type: 'encounter',
     // Only talk (RIVER_TALK.breakfast): what he brings up depends on who you are to him.

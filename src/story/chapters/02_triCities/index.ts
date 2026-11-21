@@ -33,10 +33,8 @@ const job = (id: string, text: string, pays: number, flag?: string): HubOption =
 const salvageCamp = (state: JourneyState): Step[] => [
   {
     type: 'caption',
-    lines: [
-      { text: 'You tie up below the Moline chain, where the river hands back what the rapids took off the boats that tried them.' },
-      { who: 'gus', text: 'Not a shovel of coal, Captain. Just patience and a boat hook.' },
-    ],
+    lines: [{ who: 'gus', text: 'Not a shovel of coal, Captain. Just patience and a boat hook.' }],
+    log: [{ text: 'Tied up below the Moline chain, to fish out what the rapids took off the boats that tried them.', kind: 'record' }],
   },
   ...Array.from({ length: SALVAGE_CRATES }, (_, i): Step => debrisStep(debrisAt(state.seed, `camp:${state.mornings}:${state.time}:${i}`), SALVAGE_ANTE)),
   { type: 'slot' },
@@ -58,7 +56,7 @@ export const triCities: Hub = {
       id: 'anchor',
       times: ['evening'],
       steps: [
-        { type: 'caption', lines: [{ text: 'You anchor downstream of the dock, where it’s free. Willie wades ashore, looking for work and gossip.' }], effects: { flag: FLAG.jobFound } },
+        { type: 'caption', lines: [], log: [{ text: 'Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip.', kind: 'record' }], effects: { flag: FLAG.jobFound } },
         { ...deckLines, encounter: { ...deckGame, id: 'deckIntel' } } as Step,
         { type: 'dawn' },
       ],

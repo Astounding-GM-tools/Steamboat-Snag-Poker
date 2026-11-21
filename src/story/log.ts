@@ -9,7 +9,6 @@ export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: strin
   // (Stuck there: written on a moment on the map before the night, AGROUND_NIGHT.)
   sandbar: { solved: 'Off The Sandbar at last. All hands sore.' },
   deck: { solved: 'Cards on deck by lantern light. Repairs seen to.' },
-  deckIntel: { solved: 'Anchored downstream of the dock. Went ashore for news.' },
   depot: { solved: 'Cards with the strikers at the coal depot.' },
   triCities: { solved: 'An evening at the Bettendorf saloon.' },
 };

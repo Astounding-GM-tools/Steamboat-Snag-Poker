@@ -173,87 +173,86 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - Off The Sandbar at last. All hands sore. <sub>sandbar.solved · log.ts:10</sub>
 - Cards on deck by lantern light. Repairs seen to. <sub>deck.solved · log.ts:11</sub>
-- Anchored downstream of the dock. Went ashore for news. <sub>deckIntel.solved · log.ts:12</sub>
-- Cards with the strikers at the coal depot. <sub>depot.solved · log.ts:13</sub>
-- An evening at the Bettendorf saloon. <sub>triCities.solved · log.ts:14</sub>
+- Cards with the strikers at the coal depot. <sub>depot.solved · log.ts:12</sub>
+- An evening at the Bettendorf saloon. <sub>triCities.solved · log.ts:13</sub>
 
 **AT_LECLAIRE**
 
-- Made it up the rapids, docked at LeClaire. Should be smooth sailing up to Dubuque from here, although it’s still a hundred miles to go before we can even pick up the cargo. <sub>arrived · log.ts:19</sub>
-- I am getting the hang of this First Mate business, and the Captain is doing very well. I think the worst is behind us, and that we will have a smooth run. <sub>musing[1] · log.ts:20</sub>
-- What could possibly go wrong? <sub>musing[2] · log.ts:20</sub>
+- Made it up the rapids, docked at LeClaire. Should be smooth sailing up to Dubuque from here, although it’s still a hundred miles to go before we can even pick up the cargo. <sub>arrived · log.ts:18</sub>
+- I am getting the hang of this First Mate business, and the Captain is doing very well. I think the worst is behind us, and that we will have a smooth run. <sub>musing[1] · log.ts:19</sub>
+- What could possibly go wrong? <sub>musing[2] · log.ts:19</sub>
 
 **castOffRecord**
 
-- Cast off from {place}, {bound}. <sub> · log.ts:24</sub>
+- Cast off from {place}, {bound}. <sub> · log.ts:23</sub>
 
 **UNDER_WAY_AGAIN**
 
-- Under way again. <sub> · log.ts:25</sub>
+- Under way again. <sub> · log.ts:24</sub>
 
 **LEAVING_MUSCATINE**
 
-- The first day of spring is what some folks call the day the ice lets go of the river. <sub>opening · log.ts:39</sub>
+- The first day of spring is what some folks call the day the ice lets go of the river. <sub>opening · log.ts:38</sub>
 
 **FIRST_CRATE**
 
-- Fished a crate of clothes-pegs out of the river. <sub>found[1] · log.ts:58</sub>
-- A gross of corncob pipes. Gus grabbed a handful. <sub>found[2] · log.ts:59</sub>
-- Two dozen horseshoes. I hope they bring luck. <sub>found[3] · log.ts:60</sub>
-- A crate of bicycle bells. <sub>found[4] · log.ts:61</sub>
-- Seed packets, dry in their tins. Labels sloughed off. <sub>found[5] · log.ts:62</sub>
-- Fished out a crate of doorknobs. Now all we need is some doors. <sub>found[6] · log.ts:63</sub>
-- A crate of horehound candy, a little stuck together. Taste still sweet. <sub>found[7] · log.ts:64</sub>
-- Peg salvage <sub>marks[1] · log.ts:67</sub>
-- Pipe salvage <sub>marks[2] · log.ts:67</sub>
-- Horseshoe salvage <sub>marks[3] · log.ts:67</sub>
-- Bell salvage <sub>marks[4] · log.ts:67</sub>
-- Seed salvage <sub>marks[5] · log.ts:67</sub>
-- Doorknob salvage <sub>marks[6] · log.ts:67</sub>
-- Candy salvage <sub>marks[7] · log.ts:67</sub>
-- Lost the first salvage crate. We’ll never know what’s in it. <sub>lost[1] · log.ts:69</sub>
-- Had to let go of the first salvage. River wouldn’t let go. <sub>lost[2] · log.ts:70</sub>
-- The river kept our first salvage. I hope it is not a sign. <sub>lost[3] · log.ts:71</sub>
+- Fished a crate of clothes-pegs out of the river. <sub>found[1] · log.ts:57</sub>
+- A gross of corncob pipes. Gus grabbed a handful. <sub>found[2] · log.ts:58</sub>
+- Two dozen horseshoes. I hope they bring luck. <sub>found[3] · log.ts:59</sub>
+- A crate of bicycle bells. <sub>found[4] · log.ts:60</sub>
+- Seed packets, dry in their tins. Labels sloughed off. <sub>found[5] · log.ts:61</sub>
+- Fished out a crate of doorknobs. Now all we need is some doors. <sub>found[6] · log.ts:62</sub>
+- A crate of horehound candy, a little stuck together. Taste still sweet. <sub>found[7] · log.ts:63</sub>
+- Peg salvage <sub>marks[1] · log.ts:66</sub>
+- Pipe salvage <sub>marks[2] · log.ts:66</sub>
+- Horseshoe salvage <sub>marks[3] · log.ts:66</sub>
+- Bell salvage <sub>marks[4] · log.ts:66</sub>
+- Seed salvage <sub>marks[5] · log.ts:66</sub>
+- Doorknob salvage <sub>marks[6] · log.ts:66</sub>
+- Candy salvage <sub>marks[7] · log.ts:66</sub>
+- Lost the first salvage crate. We’ll never know what’s in it. <sub>lost[1] · log.ts:68</sub>
+- Had to let go of the first salvage. River wouldn’t let go. <sub>lost[2] · log.ts:69</sub>
+- The river kept our first salvage. I hope it is not a sign. <sub>lost[3] · log.ts:70</sub>
 
 **SMOOTH_RUN**
 
-- Cargo run on Dubuque, {MUSCATINE_TO_DUBUQUE} miles up. <sub>[1] · log.ts:76</sub>
-- I hope this will be a smooth run. <sub>[2] · log.ts:76</sub>
-- Pick up some prime salvage <sub>[3] · log.ts:76</sub>
-- Make good money on the haul <sub>[4] · log.ts:76</sub>
-- And not leave it all at tables along the way <sub>[5] · log.ts:76</sub>
+- Cargo run on Dubuque, {MUSCATINE_TO_DUBUQUE} miles up. <sub>[1] · log.ts:75</sub>
+- I hope this will be a smooth run. <sub>[2] · log.ts:75</sub>
+- Pick up some prime salvage <sub>[3] · log.ts:75</sub>
+- Make good money on the haul <sub>[4] · log.ts:75</sub>
+- And not leave it all at tables along the way <sub>[5] · log.ts:75</sub>
 
 **firstCrateRecord**
 
 - {line}  
-> Worth ${worth} at the Mercantile. <sub> · log.ts:82</sub>
+> Worth ${worth} at the Mercantile. <sub> · log.ts:81</sub>
 
 **CHART_MARKS**
 
-- Salvage <sub>salvage · log.ts:90</sub>
-- Soggy cotton <sub>soggy · log.ts:91</sub>
-- Lost a crate <sub>lostFirst · log.ts:92</sub>
-- Aground <sub>aground · log.ts:93</sub>
-- Hit a sawyer <sub>hazard.sawyer.struck · log.ts:95</sub>
-- Hit a deadhead <sub>hazard.deadhead.struck · log.ts:96</sub>
-- Hit a drift pile <sub>hazard.driftPile.struck · log.ts:97</sub>
+- Salvage <sub>salvage · log.ts:89</sub>
+- Soggy cotton <sub>soggy · log.ts:90</sub>
+- Lost a crate <sub>lostFirst · log.ts:91</sub>
+- Aground <sub>aground · log.ts:92</sub>
+- Hit a sawyer <sub>hazard.sawyer.struck · log.ts:94</sub>
+- Hit a deadhead <sub>hazard.deadhead.struck · log.ts:95</sub>
+- Hit a drift pile <sub>hazard.driftPile.struck · log.ts:96</sub>
 
 **STRUCK_SANDBAR**
 
-- Stuck on a sandbar a few miles west of Tri-Cities. <sub> · log.ts:118</sub>
+- Stuck on a sandbar a few miles west of Tri-Cities. <sub> · log.ts:117</sub>
 
 **AGROUND_NIGHT**
 
-- Aground. We stay the night on the river. <sub> · log.ts:120</sub>
+- Aground. We stay the night on the river. <sub> · log.ts:119</sub>
 
 **islandRecord**
 
-- Kept to {way} of {island}. <sub> · log.ts:123</sub>
+- Kept to {way} of {island}. <sub> · log.ts:122</sub>
 
 **tradeRecord**
 
-- Sold {name}, ${price}. <sub> · log.ts:126</sub>
-- Bought {name}, ${price}. <sub> · log.ts:126</sub>
+- Sold {name}, ${price}. <sub> · log.ts:125</sub>
+- Bought {name}, ${price}. <sub> · log.ts:125</sub>
 
 ## The Tri-Cities
 
@@ -262,23 +261,23 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **salvageCamp**
 
-- You tie up below the Moline chain, where the river hands back what the rapids took off the boats that tried them. <sub>[1].lines[1].text · index.ts:37</sub>
-- **Gus:** Not a shovel of coal, Captain. Just patience and a boat hook. <sub>[1].lines[2].text · index.ts:38</sub>
-- camp:{mornings}:{time}:{i} <sub>[2] · index.ts:41</sub>
+- **Gus:** Not a shovel of coal, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:36</sub>
+- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried them. <sub>[1].log[1].text · index.ts:37</sub>
+- camp:{mornings}:{time}:{i} <sub>[2] · index.ts:39</sub>
 
 **triCities**
 
-- **Willie:** At these coal prices the mail runs don’t pay, Captain. <sub>advice.text · index.ts:47</sub>
-- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:50</sub>
-- **Willie:** We’re near broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:51</sub>
-- **Gus:** She’ll want a full bunker for the rapids, Captain. <sub>advice.text · index.ts:52</sub>
-- **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:53</sub>
-- You anchor downstream of the dock, where it’s free. Willie wades ashore, looking for work and gossip. <sub>options[1].steps[1].lines[1].text · index.ts:61</sub>
-- **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:74</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:77</sub>
-- You herd a timber raft off the bridge piers all day. The raft is bigger than the boat. <sub>options[8].menu[1] · index.ts:92</sub>
-- You ferry a herd of cattle across the river, and spend the rest of the day swabbing the deck. <sub>options[8].menu[2] · index.ts:93</sub>
-- You run the mail to Moline and back, and Gus counts every shovel. <sub>options[8].menu[3] · index.ts:94</sub>
+- **Willie:** At these coal prices the mail runs don’t pay, Captain. <sub>advice.text · index.ts:45</sub>
+- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:48</sub>
+- **Willie:** We’re near broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:49</sub>
+- **Gus:** She’ll want a full bunker for the rapids, Captain. <sub>advice.text · index.ts:50</sub>
+- **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:51</sub>
+- Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
+- **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:75</sub>
+- You herd a timber raft off the bridge piers all day. The raft is bigger than the boat. <sub>options[8].menu[1] · index.ts:90</sub>
+- You ferry a herd of cattle across the river, and spend the rest of the day swabbing the deck. <sub>options[8].menu[2] · index.ts:91</sub>
+- You run the mail to Moline and back, and Gus counts every shovel. <sub>options[8].menu[3] · index.ts:92</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -337,11 +336,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **saloon**
 
-- The crew stay aboard, playing Snag for buttons while Lars sings. <sub>[2].lines[1].text · bettendorf.ts:32</sub>
+- The crew stayed aboard, playing Snag for buttons. Lars sang. <sub>[2].log[1].text · bettendorf.ts:32</sub>
 
 **breakfast**
 
-- You treat the crew to breakfast at the Bettendorf saloon. Lars has two. <sub>[1].lines[1].text · bettendorf.ts:38</sub>
+- Captain treated the crew to breakfast at the Bettendorf saloon. <sub>[1].log[1].text · bettendorf.ts:38</sub>
 
 **ODDS**
 
@@ -447,10 +446,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 - The lantern goes out. You hear a frog complaining about the weather. <sub>closers[5][1].text · crew.ts:24</sub>
 - It’s a rainy night, and the roof has a leak. Should fix that in the morning. <sub>closers[6][1].text · crew.ts:25</sub>
 
-**stuckNight**
-
-- Supper on deck, and the lantern lit. <sub>[1].lines[1].text · crew.ts:30</sub>
-
 **NAGS**
 
 - **Gus:** A boiler overhaul would get us the steam for the rapids, Captain. <sub>[1].text · crew.ts:34</sub>
@@ -522,9 +517,9 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **sweptBack**
 
-- The bunker’s empty. The river takes the Best Intentions, and hands her back at Davenport. <sub>[1].lines[1].text · index.ts:31</sub>
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[2].text · index.ts:32</sub>
-- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[3].text · index.ts:33</sub>
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[1].text · index.ts:31</sub>
+- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[2].text · index.ts:32</sub>
+- Bunker empty. The river took us back down to Davenport. <sub>[1].log[1].text · index.ts:34</sub>
 
 **turnedBack**
 
@@ -535,8 +530,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:104</sub>
 - **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:105</sub>
-- Hampton. Deep water close in to the shore, and the only breath you’ll get. <sub>[6].lines[1].text · index.ts:110</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[2].text · index.ts:110</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:110</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:110</sub>
 
 **morningTalk**
 
@@ -1348,7 +1343,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 ### river
 
-- `river.handOf`: Round {n} of {of}
+- `river.handOf`: {n} of {of}
 - `river.heading`: Day {day}: {place}, {bound}
 - `river.upbound`: upbound
 - `river.moored`: {place}
