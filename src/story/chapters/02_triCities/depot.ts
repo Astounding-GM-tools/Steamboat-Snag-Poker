@@ -28,6 +28,8 @@ export const depot: Step[] = [
       ],
       goal: { type: 'lose', min: DEPOT_LOSS, max: 25 },
       hands: DEPOT_HANDS,
+      // (Counted: enough has to go to the strike chest before the last hand.)
+      counted: true,
     },
     solved: [],
     failed: [],

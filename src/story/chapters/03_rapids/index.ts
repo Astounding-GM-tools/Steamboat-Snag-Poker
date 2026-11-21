@@ -161,11 +161,12 @@ function climbTalk(id: string) {
         ? [{ ...say('gus', 'She hasn’t the strength for this, Captain.'), replies: [{ label: 'Full steam' }] }, you('Just give me all she’s got, Mr. Klemm.'), say('gus', 'It does not work like that, Captain.')]
         : [];
     const { first, marks, cleared } = climbLines()[id];
-    const mark = new Rng(seed + attempt).shuffle(marks)[hand % marks.length];
+    // Each mark once a push, in the order she passes them going up (every other hand); then quiet.
+    const mark = hand % 2 === 0 ? marks[hand / 2 - 1] : undefined;
     const spent = coal > 0 ? `That’s a load gone, Captain. ${coal} left.` : 'That’s the last of the coal, Captain.';
     return {
       ...(hand === 1 && attempt === 1 ? { deal: [...warned, ...first] } : {}),
-      ...(hand % 2 === 0 ? { flop: [{ size: 'aside' as const, who: 'ellie', text: mark }] } : {}),
+      ...(mark ? { flop: [{ size: 'aside' as const, who: 'ellie', text: mark }] } : {}),
       verdict: [
         { ...say('ellie', cleared), when: 'wonAll' },
         { ...say('gus', spent), when: 'lostAll' },

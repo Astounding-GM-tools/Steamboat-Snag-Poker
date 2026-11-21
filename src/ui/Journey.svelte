@@ -182,6 +182,8 @@
   // (The river doesn't wait for him: he types through anything, debris included. docs/playtest-2026-11-17.md.)
   /** How far into the entry he'd typed (lines): away at a table, he picks up there, not from the top. */
   let typedLines = $state(0);
+  /** He's typed what's waiting, to the last letter (the time to read it's the reader's own). */
+  const willieTyped = $derived(!freshEntry || (seenLog >= ticker.length - 1 && !!lastEntry && typedLines >= lastEntry.split('\n').filter((l) => l.trim()).length));
   /** The log open over the river (the header opens it). */
   let logOpen = $state(false);
   /**
@@ -213,6 +215,8 @@
   const aground = $derived([step, ...journey.pending].some((x) => x?.type === 'encounter' && !!x.stuck && (x.attempt ?? 1) > 1));
   /** Anchored downstream of the dock for the night (it's free), the evening's deck game ahead: not docked. */
   const anchored = $derived([step, ...journey.pending].some((x) => x?.type === 'encounter' && x.encounter.id === 'deckIntel'));
+  /** Partway up the rapids: between pushes (go again, or back?), or at Hampton before the last of them. */
+  const climbing = $derived(step?.type === 'fork' || (step?.type === 'caption' && journey.pending[1]?.type === 'encounter' && !!journey.pending[1].encounter.push));
   const boundFor = $derived.by(() => {
     const day = RIVER.days.find((d) => d.day === journey.day);
     const rest = [...journey.pending, ...(day?.steps.slice(journey.step) ?? [])];
@@ -224,6 +228,7 @@
     const day = journey.mornings;
     if (dock) return t('river.moored', { day, place: t(`place.${journey.place}`) });
     if (aground) return t('river.heading', { day, place: t('place.sandbar'), bound: t('river.aground') });
+    if (climbing) return t('river.heading', { day, place: t('place.rapids'), bound: t('river.upbound') });
     if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t(anchored ? 'river.anchored' : 'river.docked') });
     const inbound = bound === 'upbound' && boundFor && boatT > boundFor.to / 2;
     return inbound
@@ -907,7 +912,7 @@
     {#if shipOpen}<ShipPage {journey} onrehire={(id, on) => (journey = setRehire(journey, id, on))} onstation={(id, station) => (journey = setStation(journey, id, station))} onclose={() => (shipOpen = false)} />{/if}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="status opens" class:unseen={!journey.mornings} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => journey.log?.length && (logOpen = !logOpen)}>
-      <span class="day">{heading}{#if step.type === 'hub'} · {t(`river.slot.${journey.time}`)}{/if}</span>
+      <span class="day">{heading}{#if step.type === 'hub'}&nbsp;· {t(`river.slot.${journey.time}`)}{/if}</span>
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
       <span>{t('river.purse')} ${journey.purse}</span>
       <span>{t('river.strength')} {journey.strength}</span>
@@ -992,7 +997,7 @@
       {/if}
       {#if step.type !== 'hub' && step.type !== 'fork'}
         <!-- (A page with Willie's entries on it waits till he's typed them: his last word isn't skipped.) -->
-        <button disabled={(step.type === 'council' && !canCastOff(journey, RIVER)) || (step.type === 'caption' && !!step.log && freshEntry)} onclick={onwards}>
+        <button disabled={(step.type === 'council' && !canCastOff(journey, RIVER)) || (step.type === 'caption' && !!step.log && !willieTyped)} onclick={onwards}>
           {step.type === 'council' ? (step.leave ?? t('river.castOff')) : t('river.continue')}
         </button>
       {/if}

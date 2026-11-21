@@ -284,52 +284,52 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **CHEST_UP**
 
-- More for the strike chest! That should last us another day or two. <sub>[1] · depot.ts:40</sub>
-- That’s the week’s bread and beans. Much obliged, Captain. <sub>[2] · depot.ts:40</sub>
-- The union thanks you, Captain. <sub>[3] · depot.ts:40</sub>
+- More for the strike chest! That should last us another day or two. <sub>[1] · depot.ts:42</sub>
+- That’s the week’s bread and beans. Much obliged, Captain. <sub>[2] · depot.ts:42</sub>
+- The union thanks you, Captain. <sub>[3] · depot.ts:42</sub>
 
 **CHEST_DOWN**
 
-- Plenty more where that came from. Union sends it up by the sack. <sub>[1] · depot.ts:41</sub>
-- Take it, take it. It’s only the strike chest. <sub>[2] · depot.ts:41</sub>
-- Easy come, Captain. Tuesday’s post brings more. <sub>[3] · depot.ts:41</sub>
+- Plenty more where that came from. Union sends it up by the sack. <sub>[1] · depot.ts:43</sub>
+- Take it, take it. It’s only the strike chest. <sub>[2] · depot.ts:43</sub>
+- Easy come, Captain. Tuesday’s post brings more. <sub>[3] · depot.ts:43</sub>
 
 **RIVER_LIFE**
 
-- **The foreman:** You load sixteen tons, and what do you get? <sub>[1].text · depot.ts:43</sub>
-- **Rourke:** How do I look, Captain? <sub>[2].text · depot.ts:45</sub>
-- *button* Good <sub>[2].replies[1].label · depot.ts:45</sub>
-- *button* Striking <sub>[2].replies[2].label · depot.ts:45</sub>
-- **The foreman:** Bill still cheat at patience? <sub>[3].text · depot.ts:46</sub>
-- **Rourke:** Coal’s dear upriver, I hear. <sub>[4].text · depot.ts:47</sub>
+- **Mick:** You load sixteen tons, and what do you get? <sub>[1].text · depot.ts:45</sub>
+- **Tommy:** How do I look, Captain? <sub>[2].text · depot.ts:47</sub>
+- *button* Good <sub>[2].replies[1].label · depot.ts:47</sub>
+- *button* Striking <sub>[2].replies[2].label · depot.ts:47</sub>
+- **Mick:** Bill still cheat at patience? <sub>[3].text · depot.ts:48</sub>
+- **Tommy:** Coal’s dear upriver, I hear. <sub>[4].text · depot.ts:49</sub>
 
 **FOLDED**
 
-- Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub> · depot.ts:49</sub>
+- Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub> · depot.ts:51</sub>
 
 **sorted**
 
-- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:55</sub>
+- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:57</sub>
 
 **depotTalk**
 
-- **The foreman:** Funny thing, Captain. Some sacks have fallen off the heap, down by your boat. Nobody’s counted those. <sub>verdict[1] · depot.ts:61</sub>
-- **The foreman:** Good game, Captain. Any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:63</sub>
-- **The foreman:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:63</sub>
+- **Mick:** Funny thing, Captain. Some sacks have fallen off the heap, down by your boat. Nobody’s counted those. <sub>verdict[1] · depot.ts:63</sub>
+- **Mick:** Good game, Captain. Any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:65</sub>
+- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:65</sub>
 
 **depotTalks**
 
-- **The foreman:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depotTalk.deal[1] · depot.ts:79</sub>
-- *button* Leave <sub>depotTalk.deal[1].replies[1].label · depot.ts:81</sub>
-- *button* Snag? <sub>depotTalk.deal[1].replies[2].label · depot.ts:82</sub>
-- **The foreman:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depotTalk.deal[1] · depot.ts:87</sub>
-- *button* Family <sub>depotTalk.deal[1].replies[1].label · depot.ts:87</sub>
-- **You:** Family business. <sub>depotTalk.deal[2] · depot.ts:88</sub>
-- **The foreman:** Left you in charge, did he? Wise man. Alas, ain’t got no coal to sell you. Strike’s on, see. <sub>depotTalk.deal[3] · depot.ts:90</sub>
-- *button* Leave <sub>depotTalk.deal[3].replies[1].label · depot.ts:92</sub>
-- *button* Snag? <sub>depotTalk.deal[3].replies[2].label · depot.ts:93</sub>
-- **The foreman:** Can’t say no to a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depotTalk.deal[4] · depot.ts:97</sub>
-- *button* Deal <sub>depotTalk.deal[4].replies[1].label · depot.ts:100</sub>
+- **Mick:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depotTalk.deal[1] · depot.ts:81</sub>
+- *button* Leave <sub>depotTalk.deal[1].replies[1].label · depot.ts:83</sub>
+- *button* Snag? <sub>depotTalk.deal[1].replies[2].label · depot.ts:84</sub>
+- **Mick:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depotTalk.deal[1] · depot.ts:89</sub>
+- *button* Family <sub>depotTalk.deal[1].replies[1].label · depot.ts:89</sub>
+- **You:** Family business. <sub>depotTalk.deal[2] · depot.ts:90</sub>
+- **Mick:** Left you in charge, did he? Wise man. Alas, ain’t got no coal to sell you. Strike’s on, see. <sub>depotTalk.deal[3] · depot.ts:92</sub>
+- *button* Leave <sub>depotTalk.deal[3].replies[1].label · depot.ts:94</sub>
+- *button* Snag? <sub>depotTalk.deal[3].replies[2].label · depot.ts:95</sub>
+- **Mick:** Can’t say no to a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depotTalk.deal[4] · depot.ts:99</sub>
+- *button* Deal <sub>depotTalk.deal[4].replies[1].label · depot.ts:102</sub>
 
 ### src/story/chapters/02_triCities/bettendorf.ts
 
@@ -528,10 +528,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:104</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:105</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:110</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:110</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:103</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:104</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:109</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:109</sub>
 
 **morningTalk**
 
@@ -539,55 +539,55 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:132</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:132</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:132</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:132</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:133</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:133</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:133</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:133</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:139</sub>
-- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:139</sub>
-- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:140</sub>
-- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:140</sub>
-- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:140</sub>
-- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:140</sub>
-- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:141</sub>
-- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:144</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:145</sub>
-- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:145</sub>
-- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:145</sub>
-- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:145</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:146</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:149</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:150</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:150</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:150</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:150</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:151</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:140</sub>
+- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:140</sub>
+- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:141</sub>
+- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:141</sub>
+- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:141</sub>
+- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:141</sub>
+- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:142</sub>
+- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:145</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:146</sub>
+- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:146</sub>
+- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:146</sub>
+- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:146</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:147</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:150</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:151</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:151</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:151</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:151</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:152</sub>
 
 **warned**
 
-- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:160</sub>
-- *button* Full steam <sub>[1].replies[1].label · index.ts:160</sub>
-- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:160</sub>
-- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:160</sub>
+- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:161</sub>
+- *button* Full steam <sub>[1].replies[1].label · index.ts:161</sub>
+- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:161</sub>
+- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:161</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:164</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:164</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:166</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:166</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:182</sub>
-- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:184</sub>
-- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:186</sub>
-- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:187</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:184</sub>
+- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:186</sub>
+- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:188</sub>
+- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:189</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:204</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:206</sub>
 
 ## The tutorial (League mode)
 
@@ -1302,12 +1302,12 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `character.odds.boat`: Bookmaker, of Bettendorf
 - `character.odds.blurb`: Will lay you odds on anything: the cards, the weather, which way the cat jumps.
 - `character.rourke.name`: Tommy Rourke
-- `character.rourke.called`: Rourke
+- `character.rourke.called`: Tommy
 - `character.rourke.nick`: Picket
 - `character.rourke.boat`: On strike, Rock Island
 - `character.rourke.blurb`: Has never been so busy doing nothing.
 - `character.foreman.name`: Mick Doolan
-- `character.foreman.called`: The foreman
+- `character.foreman.called`: Mick
 - `character.foreman.nick`: Foreman
 - `character.foreman.boat`: The coal yard, Rock Island
 - `character.foreman.blurb`: On strike, and enjoying the card games more than he lets on.
@@ -1527,6 +1527,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - `place.muscatine`: Muscatine
 - `place.sandbar`: The Sandbar
+- `place.rapids`: The Rock Island Rapids
 - `place.triCities`: the Tri-Cities
 - `place.leClaire`: LeClaire
 - `place.davenport`: Davenport
