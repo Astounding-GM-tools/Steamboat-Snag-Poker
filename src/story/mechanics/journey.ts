@@ -1063,10 +1063,15 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
     const rival = step.encounter.rivals === 'crew' ? null : step.encounter.rivals.find((r) => r.obstacle);
     const left = enc.session.seats.find((p) => p.id === rival?.id)?.money ?? 0;
     const taken = rival ? 1 - left / rival.money : 0;
+    // What's left of the river is what the next push faces: this one's work stays done (and it keeps its snags).
+    const rivals = step.encounter.rivals === 'crew' ? 'crew' : step.encounter.rivals.map((r) => {
+      const seat = enc.session.seats.find((p) => p.id === r.id);
+      return r.obstacle && seat ? { ...r, money: seat.money, jokers: seat.jokers.map((j) => j.index) } : r;
+    });
     const fork: Step = {
       type: 'fork',
       lines: story.pushReading ? [story.pushReading(taken)] : [],
-      stage: { ...step, attempt: attempt + 1 },
+      stage: { ...step, attempt: attempt + 1, encounter: { ...step.encounter, rivals } },
       turnedBack: step.turnedBack ?? step.sweptBack,
     };
     state.pending = [fork, ...state.pending.slice(1)];

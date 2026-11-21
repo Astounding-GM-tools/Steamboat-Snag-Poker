@@ -605,7 +605,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       }
       return;
     }
-    if (step.choices) {
+    // (Choices before play only at a talk-only table: the depot's come after it, at the tipple.)
+    if (step.choices && step.encounter.rules?.pot === false) {
       const pick = (): string => {
         const keys = Object.keys(step.choices!);
         if (id === 'harbourTalk') return persona.dockFee;

@@ -57,7 +57,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
     rivals: [{ id, ai: 'stubborn', money: strength, jokers, obstacle: true, steady: true }],
     goal: { type: 'clear' },
     hands: CLIMB_HANDS,
-    // (Not counted on the board: its hands are a ceiling, not a count that matters; the coal is, a load a push.)
+    // (Not counted on the board: a push goes on till the river or the crew is spent; its hands are only a ceiling.)
     push: true,
     rules: { jokerForfeit: 0, drainPerJoker: 0 },
   },
