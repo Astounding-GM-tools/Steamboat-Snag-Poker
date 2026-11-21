@@ -57,8 +57,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
     rivals: [{ id, ai: 'stubborn', money: strength, jokers, obstacle: true, steady: true }],
     goal: { type: 'clear' },
     hands: CLIMB_HANDS,
-    // (Counted: a stage's pushes, while the coal lasts.)
-    counted: true,
+    // (Not counted on the board: its hands are a ceiling, not a count that matters; the coal is, a load a push.)
     push: true,
     rules: { jokerForfeit: 0, drainPerJoker: 0 },
   },
@@ -124,11 +123,13 @@ export const gaylordPlaysYourSeat: Step[] = [
 ];
 
 /** The queue at Davenport. */
-function morningTalk({ met }: TalkContext): RoundScript {
-  return met ? {} : { deal: [say('willie', 'Five dollars in, Captain. Last one with money sits down with Ellie at noon.')] };
+// (Each said before the first hand only: the deal comes every hand, and so would they.)
+function morningTalk({ met, hand }: TalkContext): RoundScript {
+  return met || hand > 1 ? {} : { deal: [say('willie', 'Five dollars in, Captain. Last one with money sits down with Ellie at noon.')] };
 }
 
-function noonTalk({ met, day }: TalkContext): RoundScript {
+function noonTalk({ met, day, hand }: TalkContext): RoundScript {
+  if (hand > 1) return {};
   const intro = [say('ellie', ['Ellie Sawyer, out of Cordova. I take one boat up the rapids today.', 'Whoever wins this table. Or if I win it myself, the runner-up.']), say('willie', 'They say you’re crazy, taking boats up on the thaw.'), say('ellie', 'Crazy is going up without me.')];
   return { deal: [...(met ? [] : intro), ...quarrel(day)] };
 }
