@@ -1,5 +1,4 @@
 <script lang="ts">
-  import RestartStory from './RestartStory.svelte';
   import { t } from '../i18n';
   import BoatScene from './BoatScene.svelte';
   import HowTo from './HowTo.svelte';
@@ -29,7 +28,6 @@
   const tagline = Math.floor(Math.random() * TAGLINES);
 
   let confirmAbandon = $state(false);
-  let confirmRestart = $state(false);
 
   function newVoyage() {
     if (savedMonth) confirmAbandon = true;
@@ -78,8 +76,9 @@
               {#each scenes as label, i}<option value={i}>{label}</option>{/each}
             </select>
           {/if}
-          <!-- A voyage saved: start it again from Muscatine (it asks first, and the button's held). -->
-          {#if storySaved}<button class="ghost" onclick={() => (confirmRestart = true)}>{t('restart.button')}</button>{/if}
+          <!-- (No Start again here: it's on the credits, at the end. A voyage gone wrong is sailed on.) -->
+          <!-- In development only: throw the story in progress away (the dev server, your phone on it too). -->
+          {#if import.meta.env.DEV && storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
           <button class="ghost" onclick={() => onstory()}>{storySaved ? t('title.storyContinue') : t('title.story')}</button>
           {#if savedMonth}
             <button class="ghost" onclick={newVoyage}>{t('title.league')}</button>
@@ -92,7 +91,6 @@
     </div>
   </div>
 
-  {#if confirmRestart}<RestartStory onrestart={() => ((confirmRestart = false), onstory(true))} onkeep={() => (confirmRestart = false)} />{/if}
   {#if confirmAbandon}
     <div class="overlay">
       <div class="intertitle">
