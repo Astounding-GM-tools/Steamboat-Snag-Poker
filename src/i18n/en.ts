@@ -428,6 +428,7 @@ export const en = {
   'river.unstuck': 'Something went wrong, and the game skipped ahead. (If you can, send a screenshot: {what})',
   'river.aground': 'aground',
   'river.docked': 'docked',
+  'river.anchored': 'anchored',
   'hub.anchor.name': 'Anchor downstream',
   'hub.anchor.desc': 'Free. Willie wades ashore.',
   'hub.bettendorf.name': 'Bettendorf Saloon',

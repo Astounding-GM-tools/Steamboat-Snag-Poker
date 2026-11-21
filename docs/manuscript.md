@@ -1365,6 +1365,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.unstuck`: Something went wrong, and the game skipped ahead. (If you can, send a screenshot: {what})
 - `river.aground`: aground
 - `river.docked`: docked
+- `river.anchored`: anchored
 
 ### hub
 

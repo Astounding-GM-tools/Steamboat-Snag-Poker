@@ -211,6 +211,8 @@
   // (Aground: stuck, a night on the obstacle and at it again in the morning. Under way: the nearer end of
   // the stretch, where she left or where she's bound ("inbound" past halfway). At a landing: docked.)
   const aground = $derived([step, ...journey.pending].some((x) => x?.type === 'encounter' && !!x.stuck && (x.attempt ?? 1) > 1));
+  /** Anchored downstream of the dock for the night (it's free), the evening's deck game ahead: not docked. */
+  const anchored = $derived([step, ...journey.pending].some((x) => x?.type === 'encounter' && x.encounter.id === 'deckIntel'));
   const boundFor = $derived.by(() => {
     const day = RIVER.days.find((d) => d.day === journey.day);
     const rest = [...journey.pending, ...(day?.steps.slice(journey.step) ?? [])];
@@ -222,7 +224,7 @@
     const day = journey.mornings;
     if (dock) return t('river.moored', { day, place: t(`place.${journey.place}`) });
     if (aground) return t('river.heading', { day, place: t('place.sandbar'), bound: t('river.aground') });
-    if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t('river.docked') });
+    if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t(anchored ? 'river.anchored' : 'river.docked') });
     const inbound = bound === 'upbound' && boundFor && boatT > boundFor.to / 2;
     return inbound
       ? t('river.heading', { day, place: capital(t(`place.${boundFor.place}`)), bound: t('river.inbound') })
