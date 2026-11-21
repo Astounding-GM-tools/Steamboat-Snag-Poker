@@ -138,3 +138,10 @@ export function stations(built: Built): Record<string, Station | undefined> {
     band: built.bandstand ? { x: 44, y: LEVEL.hurricane } : undefined,
   };
 }
+
+/**
+ * The people aboard (the crew at work, passengers strolling, the night's card game): off for chapter one.
+ * Each is outlined and animated, a cost on every screen with the boat on it, for something few notice.
+ * Back for chapter two, perhaps.
+ */
+export const PEOPLE_ABOARD = false;

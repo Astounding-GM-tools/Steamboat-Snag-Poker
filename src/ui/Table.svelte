@@ -1337,9 +1337,9 @@
   }
 
   /* The river: the street, the pot, the board. */
+  /* (Plain: its faint ruled lines read as a mistake, not a choice. Something with a reason to be there, for chapter two, perhaps.) */
   .felt {
     text-align: center;
-    background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255, 255, 255, 0.03) 18px 20px);
   }
   .street {
     margin: 0;

@@ -11,6 +11,7 @@
     LEVEL,
     RISE,
     MODULES,
+    PEOPLE_ABOARD,
     STAGE_MAST,
     bayX,
     span,
@@ -26,7 +27,7 @@
    * a scene places and scales it. `fold` lowers the chimneys (0 up, 1 down, for the Eads
    * Bridge); `night` lights the windows and brings out the card table.
    */
-  let { built = {}, night = false, fold = 0, wobble = false }: { built?: Built; night?: boolean; fold?: number; wobble?: boolean } = $props();
+  let { built = {}, night = false, fold = 0, wobble = false, people = PEOPLE_ABOARD }: { built?: Built; night?: boolean; fold?: number; wobble?: boolean; people?: boolean } = $props();
 
   const w = $derived(wheel(built));
   const at = $derived(stations(built));
@@ -89,7 +90,7 @@
   <clipPath id="boat-pilot-window"><rect x="111" y="-57" width="10" height="6" /></clipPath>
 </defs>
 
-<g class="side" class:night filter={wobble ? 'url(#boat-wobble)' : undefined}>
+<g class="side" class:night class:nobody={!people} filter={wobble ? 'url(#boat-wobble)' : undefined}>
   <!-- The stern wheel, behind the hull, and the timbers that carry it -->
   <line class="spar" x1="2" y1={w.cy} x2={w.cx} y2={w.cy} />
   <line class="spar" x1="22" y1="-15" x2={w.cx} y2={w.cy} />
@@ -531,5 +532,9 @@
     .side * {
       animation: none !important;
     }
+  }
+  /* Nobody aboard (PEOPLE_ABOARD): the figures aren't drawn, nor animated. */
+  .nobody :global(.figure) {
+    display: none;
   }
 </style>
