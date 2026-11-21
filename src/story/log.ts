@@ -14,6 +14,12 @@ export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: strin
   triCities: { solved: 'An evening at the Bettendorf saloon.' },
 };
 
+/** Up the rapids, at LeClaire: the end of chapter one. Two entries, a pause between. */
+export const AT_LECLAIRE = {
+  arrived: 'Made it up the rapids, docked at LeClaire. Should be smooth sailing up to Dubuque from here, although it’s still a hundred miles to go before we can even pick up the cargo.',
+  musing: ['I am getting the hang of this First Mate business, and the Captain is doing very well. I think the worst is behind us, and that we will have a smooth run.', 'What could possibly go wrong?'].join('\n'),
+};
+
 /** Getting under way: from a landing, and again after a stop on the river. */
 export const castOffRecord = (place: string, bound: string) => `Cast off from ${place}, ${bound}.`;
 export const UNDER_WAY_AGAIN = 'Under way again.';

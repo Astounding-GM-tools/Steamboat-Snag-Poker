@@ -1,6 +1,6 @@
 # Manuscript: every word the player sees
 
-Generated from the source by `node scripts/manuscript.mjs` (2026-11-19): don't edit it here, edit the
+Generated from the source by `node scripts/manuscript.mjs` (2026-11-21): don't edit it here, edit the
 source (each line says where: the declaration, and file:line), then run it again.
 
 How to read it: **Speaker:** the line; **You** is the player (the Captain, or Bill's First Mate before
@@ -177,77 +177,83 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Cards with the strikers at the coal depot. <sub>depot.solved · log.ts:13</sub>
 - An evening at the Bettendorf saloon. <sub>triCities.solved · log.ts:14</sub>
 
+**AT_LECLAIRE**
+
+- Made it up the rapids, docked at LeClaire. Should be smooth sailing up to Dubuque from here, although it’s still a hundred miles to go before we can even pick up the cargo. <sub>arrived · log.ts:19</sub>
+- I am getting the hang of this First Mate business, and the Captain is doing very well. I think the worst is behind us, and that we will have a smooth run. <sub>musing[1] · log.ts:20</sub>
+- What could possibly go wrong? <sub>musing[2] · log.ts:20</sub>
+
 **castOffRecord**
 
-- Cast off from {place}, {bound}. <sub> · log.ts:18</sub>
+- Cast off from {place}, {bound}. <sub> · log.ts:24</sub>
 
 **UNDER_WAY_AGAIN**
 
-- Under way again. <sub> · log.ts:19</sub>
+- Under way again. <sub> · log.ts:25</sub>
 
 **LEAVING_MUSCATINE**
 
-- The first day of spring is what some folks call the day the ice lets go of the river. <sub>opening · log.ts:33</sub>
+- The first day of spring is what some folks call the day the ice lets go of the river. <sub>opening · log.ts:39</sub>
 
 **FIRST_CRATE**
 
-- Fished a crate of clothes-pegs out of the river. <sub>found[1] · log.ts:52</sub>
-- A gross of corncob pipes. Gus grabbed a handful. <sub>found[2] · log.ts:53</sub>
-- Two dozen horseshoes. I hope they bring luck. <sub>found[3] · log.ts:54</sub>
-- A crate of bicycle bells. <sub>found[4] · log.ts:55</sub>
-- Seed packets, dry in their tins. Labels sloughed off. <sub>found[5] · log.ts:56</sub>
-- Fished out a crate of doorknobs. Now all we need is some doors. <sub>found[6] · log.ts:57</sub>
-- A crate of horehound candy, a little stuck together. Taste still sweet. <sub>found[7] · log.ts:58</sub>
-- Peg salvage <sub>marks[1] · log.ts:61</sub>
-- Pipe salvage <sub>marks[2] · log.ts:61</sub>
-- Horseshoe salvage <sub>marks[3] · log.ts:61</sub>
-- Bell salvage <sub>marks[4] · log.ts:61</sub>
-- Seed salvage <sub>marks[5] · log.ts:61</sub>
-- Doorknob salvage <sub>marks[6] · log.ts:61</sub>
-- Candy salvage <sub>marks[7] · log.ts:61</sub>
-- Lost the first salvage crate. We’ll never know what’s in it. <sub>lost[1] · log.ts:63</sub>
-- Had to let go of the first salvage. River wouldn’t let go. <sub>lost[2] · log.ts:64</sub>
-- The river kept our first salvage. I hope it is not a sign. <sub>lost[3] · log.ts:65</sub>
+- Fished a crate of clothes-pegs out of the river. <sub>found[1] · log.ts:58</sub>
+- A gross of corncob pipes. Gus grabbed a handful. <sub>found[2] · log.ts:59</sub>
+- Two dozen horseshoes. I hope they bring luck. <sub>found[3] · log.ts:60</sub>
+- A crate of bicycle bells. <sub>found[4] · log.ts:61</sub>
+- Seed packets, dry in their tins. Labels sloughed off. <sub>found[5] · log.ts:62</sub>
+- Fished out a crate of doorknobs. Now all we need is some doors. <sub>found[6] · log.ts:63</sub>
+- A crate of horehound candy, a little stuck together. Taste still sweet. <sub>found[7] · log.ts:64</sub>
+- Peg salvage <sub>marks[1] · log.ts:67</sub>
+- Pipe salvage <sub>marks[2] · log.ts:67</sub>
+- Horseshoe salvage <sub>marks[3] · log.ts:67</sub>
+- Bell salvage <sub>marks[4] · log.ts:67</sub>
+- Seed salvage <sub>marks[5] · log.ts:67</sub>
+- Doorknob salvage <sub>marks[6] · log.ts:67</sub>
+- Candy salvage <sub>marks[7] · log.ts:67</sub>
+- Lost the first salvage crate. We’ll never know what’s in it. <sub>lost[1] · log.ts:69</sub>
+- Had to let go of the first salvage. River wouldn’t let go. <sub>lost[2] · log.ts:70</sub>
+- The river kept our first salvage. I hope it is not a sign. <sub>lost[3] · log.ts:71</sub>
 
 **SMOOTH_RUN**
 
-- Cargo run on Dubuque, {MUSCATINE_TO_DUBUQUE} miles up. <sub>[1] · log.ts:70</sub>
-- I hope this will be a smooth run. <sub>[2] · log.ts:70</sub>
-- Pick up some prime salvage <sub>[3] · log.ts:70</sub>
-- Make good money on the haul <sub>[4] · log.ts:70</sub>
-- And not leave it all at tables along the way <sub>[5] · log.ts:70</sub>
+- Cargo run on Dubuque, {MUSCATINE_TO_DUBUQUE} miles up. <sub>[1] · log.ts:76</sub>
+- I hope this will be a smooth run. <sub>[2] · log.ts:76</sub>
+- Pick up some prime salvage <sub>[3] · log.ts:76</sub>
+- Make good money on the haul <sub>[4] · log.ts:76</sub>
+- And not leave it all at tables along the way <sub>[5] · log.ts:76</sub>
 
 **firstCrateRecord**
 
 - {line}  
-> Worth ${worth} at the Mercantile. <sub> · log.ts:76</sub>
+> Worth ${worth} at the Mercantile. <sub> · log.ts:82</sub>
 
 **CHART_MARKS**
 
-- Salvage <sub>salvage · log.ts:84</sub>
-- Soggy cotton <sub>soggy · log.ts:85</sub>
-- Lost a crate <sub>lostFirst · log.ts:86</sub>
-- Aground <sub>aground · log.ts:87</sub>
-- Hit a sawyer <sub>hazard.sawyer.struck · log.ts:89</sub>
-- Hit a deadhead <sub>hazard.deadhead.struck · log.ts:90</sub>
-- Hit a drift pile <sub>hazard.driftPile.struck · log.ts:91</sub>
+- Salvage <sub>salvage · log.ts:90</sub>
+- Soggy cotton <sub>soggy · log.ts:91</sub>
+- Lost a crate <sub>lostFirst · log.ts:92</sub>
+- Aground <sub>aground · log.ts:93</sub>
+- Hit a sawyer <sub>hazard.sawyer.struck · log.ts:95</sub>
+- Hit a deadhead <sub>hazard.deadhead.struck · log.ts:96</sub>
+- Hit a drift pile <sub>hazard.driftPile.struck · log.ts:97</sub>
 
 **STRUCK_SANDBAR**
 
-- Stuck on a sandbar a few miles west of Tri-Cities. <sub> · log.ts:112</sub>
+- Stuck on a sandbar a few miles west of Tri-Cities. <sub> · log.ts:118</sub>
 
 **AGROUND_NIGHT**
 
-- Aground. We stay the night on the river. <sub> · log.ts:114</sub>
+- Aground. We stay the night on the river. <sub> · log.ts:120</sub>
 
 **islandRecord**
 
-- Kept to {way} of {island}. <sub> · log.ts:117</sub>
+- Kept to {way} of {island}. <sub> · log.ts:123</sub>
 
 **tradeRecord**
 
-- Sold {name}, ${price}. <sub> · log.ts:120</sub>
-- Bought {name}, ${price}. <sub> · log.ts:120</sub>
+- Sold {name}, ${price}. <sub> · log.ts:126</sub>
+- Bought {name}, ${price}. <sub> · log.ts:126</sub>
 
 ## The Tri-Cities
 
@@ -516,77 +522,77 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **sweptBack**
 
-- The bunker’s empty. The river takes the Best Intentions, and hands her back at Davenport. <sub>[1].lines[1].text · index.ts:30</sub>
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[2].text · index.ts:31</sub>
-- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[3].text · index.ts:32</sub>
+- The bunker’s empty. The river takes the Best Intentions, and hands her back at Davenport. <sub>[1].lines[1].text · index.ts:31</sub>
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[2].text · index.ts:32</sub>
+- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[3].text · index.ts:33</sub>
 
 **turnedBack**
 
-- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[1].lines[1].text · index.ts:43</sub>
-- **Gus:** We kept the coal, Captain. That counts. <sub>[1].lines[2].text · index.ts:44</sub>
+- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[1].lines[1].text · index.ts:44</sub>
+- **Gus:** We kept the coal, Captain. That counts. <sub>[1].lines[2].text · index.ts:45</sub>
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:103</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:104</sub>
-- Hampton. Deep water close in to the shore, and the only breath you’ll get. <sub>[6].lines[1].text · index.ts:109</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[2].text · index.ts:109</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:104</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:105</sub>
+- Hampton. Deep water close in to the shore, and the only breath you’ll get. <sub>[6].lines[1].text · index.ts:110</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[2].text · index.ts:110</sub>
 
 **morningTalk**
 
-- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:127</sub>
+- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:128</sub>
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:131</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:131</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:131</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:131</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:132</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:132</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:132</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:132</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:138</sub>
-- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:138</sub>
-- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:139</sub>
-- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:139</sub>
-- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:139</sub>
-- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:139</sub>
-- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:140</sub>
-- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:143</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:144</sub>
-- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:144</sub>
-- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:144</sub>
-- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:144</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:145</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:148</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:149</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:149</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:149</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:149</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:150</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:139</sub>
+- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:139</sub>
+- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:140</sub>
+- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:140</sub>
+- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:140</sub>
+- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:140</sub>
+- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:141</sub>
+- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:144</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:145</sub>
+- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:145</sub>
+- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:145</sub>
+- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:145</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:146</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:149</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:150</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:150</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:150</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:150</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:151</sub>
 
 **warned**
 
-- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:159</sub>
-- *button* Full steam <sub>[1].replies[1].label · index.ts:159</sub>
-- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:159</sub>
-- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:159</sub>
+- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:160</sub>
+- *button* Full steam <sub>[1].replies[1].label · index.ts:160</sub>
+- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:160</sub>
+- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:160</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:163</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:163</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:164</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:164</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:181</sub>
-- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:183</sub>
-- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:185</sub>
-- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:186</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:182</sub>
+- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:184</sub>
+- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:186</sub>
+- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:187</sub>
 
 **leClaire**
 
-- *caption title* To be continued <sub>[1].title · index.ts:200</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:204</sub>
 
 ## The tutorial (League mode)
 
@@ -1361,6 +1367,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - `river.downbound`: downbound
 - `river.inbound`: inbound
+- `river.unstuck`: Something went wrong, and the game skipped ahead. (If you can, send a screenshot: {what})
 - `river.aground`: aground
 - `river.docked`: docked
 
@@ -1489,8 +1496,28 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.oddJob`: Nearly broke: Willie finds an odd job unloading barrels. ${n}.
 - `river.troublesTaken`: Taken on: {list}.
 - `river.absorbed`: Fixed: {list}.
-- `river.done`: That’s as far as the river goes, for now.
-- `river.backToTitle`: To the title
+
+### credits
+
+- `credits.next`: Chapter Two is planned for early 2027.
+- `credits.title`: Credits
+- `credits.madeBy`: Made by
+- `credits.madeBy.who`: Ole Martin Kristiansen
+- `credits.with`: With
+- `credits.with.who`: Claude, by Anthropic
+- `credits.music`: Music
+- `credits.music.who`: Bennie Moten’s Kansas City Orchestra: Tulsa Blues and Vine Street Blues (OKeh, 1924)
+- `credits.map`: Map
+- `credits.map.who`: The Mississippi River Commission’s survey charts, 1890s
+- `credits.type`: Typefaces
+- `credits.type.who`: Limelight and Special Elite
+- `credits.built`: Built with
+- `credits.built.who`: Svelte
+- `credits.hosted`: Hosted on
+- `credits.hosted.who`: Cloudflare
+- `credits.inspired`: Inspired by
+- `credits.inspired.who`: Steamboat Willie (1928), Buster Keaton’s Steamboat Bill, Jr. (1928), and the song “Steamboat Bill” (1910)
+- `credits.menu`: Menu
 
 ### place
 

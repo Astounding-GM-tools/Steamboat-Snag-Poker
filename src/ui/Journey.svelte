@@ -124,7 +124,11 @@
     untrack(() => {
       const at = currentStep(journey, RIVER);
       const typing = at?.type === 'shot' && at.log && ticker.at(-1)?.text === at.log.text;
-      return typing ? ticker.length - 1 : ticker.length;
+      if (typing) return ticker.length - 1;
+      // (A page with Willie's entries on it, the last thing written: he types them again, from the first.)
+      const own = at?.type === 'caption' && at.log ? at.log.map((e) => e.text) : [];
+      const first = own.length ? ticker.findIndex((e) => e.text === own[0]) : -1;
+      return first >= 0 && ticker.slice(first).every((e) => own.includes(e.text)) ? first : ticker.length;
     }),
   );
   const lastEntry = $derived(ticker.length ? ticker[Math.min(seenLog, ticker.length - 1)].text : null);
@@ -829,9 +833,17 @@
 {#if journey.done || !step}
   <div class="page">
     <div class="panel intertitle">
-      <h2>{t('river.done')}</h2>
+      <!-- The end of the story so far: what's next, and who made it. -->
+      <p class="next">{t('credits.next')}</p>
+      <h2>{t('credits.title')}</h2>
+      <dl class="credits">
+        {#each ['madeBy', 'with', 'music', 'map', 'type', 'built', 'hosted', 'inspired'] as k (k)}
+          <dt>{t(`credits.${k}`)}</dt>
+          <dd>{t(`credits.${k}.who`)}</dd>
+        {/each}
+      </dl>
     </div>
-    <div class="dock"><button onclick={onmenu}>{t('river.backToTitle')}</button></div>
+    <div class="dock"><button onclick={onmenu}>{t('credits.menu')}</button></div>
   </div>
 {:else if (playing && view) || lifting}
   <!-- Encounters may follow one another with nothing between: each sits down at a table of its own. -->
@@ -969,7 +981,8 @@
         <button class="ghost" onclick={onmenu}>{t('river.menu')}</button>
       {/if}
       {#if step.type !== 'hub' && step.type !== 'fork'}
-        <button disabled={step.type === 'council' && !canCastOff(journey, RIVER)} onclick={onwards}>
+        <!-- (A page with Willie's entries on it waits till he's typed them: his last word isn't skipped.) -->
+        <button disabled={(step.type === 'council' && !canCastOff(journey, RIVER)) || (step.type === 'caption' && !!step.log && freshEntry)} onclick={onwards}>
           {step.type === 'council' ? (step.leave ?? t('river.castOff')) : t('river.continue')}
         </button>
       {/if}
@@ -1250,6 +1263,24 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
+  }
+  .next {
+    margin-bottom: 1.6rem !important;
+  }
+  .credits {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+    text-align: center;
+  }
+  .credits dt {
+    margin-top: 0.8rem;
+    color: var(--grey);
+    font-size: 0.85rem;
+  }
+  .credits dd {
+    margin: 0;
+    line-height: 1.35;
   }
   .dock > :only-child {
     grid-column: 1 / -1;

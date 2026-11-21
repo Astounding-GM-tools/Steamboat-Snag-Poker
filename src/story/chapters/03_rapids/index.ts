@@ -3,6 +3,7 @@
  * climb to LeClaire. See docs/story.md, "The Pilot's Tournament".
  */
 import { Rng, TROUBLE, morningStrength, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
+import { AT_LECLAIRE } from '../../log';
 import { hiredTalk, quarrel } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { say, you } from '../../lines';
@@ -196,5 +197,12 @@ export const rapidsTalk: Record<string, Talk> = {
   longReach: climbTalk('longReach'),
 };
 
-/** Above the rapids, so far. */
-export const leClaire: Step[] = [{ type: 'caption', title: 'To be continued', lines: [] }];
+/** Above the rapids, at LeClaire: the end of chapter one. Willie's last word, then the caption; on from it, the credits. */
+export const leClaire: Step[] = [
+  {
+    type: 'caption',
+    title: 'The Best Intentions will return',
+    lines: [],
+    log: [{ text: AT_LECLAIRE.arrived, kind: 'record' }, { text: AT_LECLAIRE.musing }],
+  },
+];

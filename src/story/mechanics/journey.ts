@@ -108,7 +108,11 @@ export interface Choice {
 }
 
 export type Step =
-  | { type: 'caption'; title?: string; lines: StoryLine[]; effects?: Effects }
+  /**
+   * Words on the page. `log`: Willie's entries, written as it comes up (each once), and the page's
+   * Continue waits till he's typed them.
+   */
+  | { type: 'caption'; title?: string; lines: StoryLine[]; effects?: Effects; log?: { text: string; kind?: 'record' | 'musing' }[] }
   /**
    * A moment on the map, at a landing, before she casts off: the view on her (or on `look`, a spot on
    * the chart: the harbour master's office), Willie typing `log` in the header (written as it comes up).
@@ -463,6 +467,11 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   if (step.type === 'slot') {
     state.time = state.time === 'morning' ? 'afternoon' : 'evening';
     return advance(state, story);
+  }
+  if (step.type === 'caption' && step.log) {
+    // Willie writes as the page comes up (each once: a reload doesn't write them again).
+    for (const e of step.log) if (!state.log?.some((x) => x.text === e.text)) state.log = writeLog(state, e.text, e.kind ?? 'musing').log;
+    return state;
   }
   if (step.type === 'shot') {
     // Willie writes as the shot comes up (once: a reload doesn't write it again).
