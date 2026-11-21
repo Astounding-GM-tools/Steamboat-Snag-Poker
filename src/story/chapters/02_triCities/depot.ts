@@ -35,7 +35,7 @@ export const depot: Step[] = [
     failed: [],
     // Paid enough into the chest, the spill at the tipple: take it (the coal), or leave it.
     choices: {
-      take: { effects: { coal: DEPOT_COAL }, then: [{ type: 'caption', lines: [{ text: 'You clean up the mess down by the tipple. The coal bunker is full.' }] }] },
+      take: { effects: { coal: DEPOT_COAL }, then: [{ type: 'caption', lines: [], log: [{ text: 'Helped the depot crew clean up a coal spill. Bunker full.', kind: 'record' }] }] },
       leave: {},
     },
   },

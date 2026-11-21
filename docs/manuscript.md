@@ -293,7 +293,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **depot**
 
-- You clean up the mess down by the tipple. The coal bunker is full. <sub>[2].choices.take.then[1].lines[1].text · depot.ts:38</sub>
+- Helped the depot crew clean up a coal spill. Bunker full. <sub>[2].choices.take.then[1].log[1].text · depot.ts:38</sub>
 
 **CHEST_UP**
 
