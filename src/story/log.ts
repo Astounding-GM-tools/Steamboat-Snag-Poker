@@ -1,13 +1,22 @@
+import { MORNING_ENTRY, NOON_ENTRY } from './numbers';
+
 /**
  * The First Mate's Log: the records Willie types as things happen (docs/log.md). Terse, a
  * line each, in his voice: a first mate who takes the job very seriously. Musings, the
  * longer entries, come later.
  */
 
+/** Struck out at the Pilot Games (the morning heat, or the final table): the entry, spelled, and the day with it. */
+const SPELLED: Record<number, string> = { 5: 'Five', 10: 'Ten' };
+export const outOfTheGames = (entry: number) => `Out of the Pilot Games. ${SPELLED[entry] ?? `$${entry}`} dollars gone, and the day gone with it.`;
+
 /** What's written when an encounter is over, by its id and how it went. (Not Bill's: Willie tells that himself, on the walk to the harbour master's. Nor the dock fee: he tells it as she leaves Muscatine.) */
 export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: string }> = {
   // (Stuck there: written on a moment on the map before the night, AGROUND_NIGHT.)
   sandbar: { solved: 'Off The Sandbar at last. All hands sore.' },
+  // (Gaylord's seat at noon, 'hired', none: the entry came out of his fee.)
+  morning: { failed: outOfTheGames(MORNING_ENTRY) },
+  noon: { failed: outOfTheGames(NOON_ENTRY) },
   deck: { solved: 'Cards on deck by lantern light. Repairs seen to.' },
   depot: { solved: 'Cards with the strikers at the coal depot.' },
   triCities: { solved: 'An evening at the Bettendorf saloon.' },
