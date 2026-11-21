@@ -15,14 +15,14 @@ export const deckLines: Step = {
   type: 'encounter',
   encounter: deckGame,
   solved: [],
-  // How an evening ends: one a day, in turn.
-  closers: [
-    [{ text: 'The wick burns low and gutters.' }],
-    [{ text: 'Kerosene is in short supply.' }],
-    [{ text: 'The moon is out and very pretty. After cards, you watch it for a while as Lars sings.' }],
-    [{ text: 'The river speaks to you, of faraway places it has visited and soon will visit again.' }],
-    [{ text: 'The lantern goes out. You hear a frog complaining about the weather.' }],
-    [{ text: 'It’s a rainy night, and the roof has a leak. Should fix that in the morning.' }],
+  // How an evening ends, in Willie's log: one a day, in turn, and some days nothing worth the ink.
+  log: [
+    null,
+    'Kerosene running short.',
+    'A fine moon tonight. After cards, Lars sang songs from his homeland.',
+    null,
+    'Frogs along the bank complain about the weather.',
+    'Light rain. Pilot house roof has a leak.',
   ],
 };
 

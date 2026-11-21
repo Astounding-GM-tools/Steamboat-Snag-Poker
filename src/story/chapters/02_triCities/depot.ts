@@ -33,7 +33,11 @@ export const depot: Step[] = [
     },
     solved: [],
     failed: [],
-    effects: { coal: DEPOT_COAL },
+    // Paid enough into the chest, the spill at the tipple: take it (the coal), or leave it.
+    choices: {
+      take: { effects: { coal: DEPOT_COAL }, then: [{ type: 'caption', lines: [{ text: 'You clean up the mess down by the tipple. The coal bunker is full.' }] }] },
+      leave: {},
+    },
   },
   { type: 'slot' },
 ];
@@ -60,7 +64,10 @@ function depotTalk({ hand, lost, foldedOut, fixed, met, seed }: TalkContext): Ro
     verdict: [
       ...sorted,
       ...(paid
-        ? [say('foreman', 'Funny thing, Captain. Some sacks have fallen off the heap, down by your boat. Nobody’s counted those.')]
+        ? [
+            say('foreman', 'What do you know. Coal’s spilling over down by the tipple. Big mess.'),
+            { ...say('rourke', 'Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it.'), replies: [{ label: 'Leave', effect: 'leave' }, { label: 'Take', effect: 'take' }] },
+          ]
         : hand === DEPOT_HANDS
           ? [say('foreman', met ? 'Good game, Captain. Any time. We’re not going anywhere.' : 'Good game, Captain. Come by any time. We’re not going anywhere.')]
           : foldedOut

@@ -275,61 +275,68 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
 - **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
 - Done <sub>options[2].steps[1].leave · index.ts:75</sub>
-- You herd a timber raft off the bridge piers all day. The raft is bigger than the boat. <sub>options[8].menu[1] · index.ts:90</sub>
-- You ferry a herd of cattle across the river, and spend the rest of the day swabbing the deck. <sub>options[8].menu[2] · index.ts:91</sub>
-- You run the mail to Moline and back, and Gus counts every shovel. <sub>options[8].menu[3] · index.ts:92</sub>
+- Herded timber rafts off the bridge piers. <sub>options[8].menu[1] · index.ts:90</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[8].menu[2] · index.ts:91</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[8].menu[3] · index.ts:92</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
 
+**depot**
+
+- You clean up the mess down by the tipple. The coal bunker is full. <sub>[2].choices.take.then[1].lines[1].text · depot.ts:38</sub>
+
 **CHEST_UP**
 
-- More for the strike chest! That should last us another day or two. <sub>[1] · depot.ts:42</sub>
-- That’s the week’s bread and beans. Much obliged, Captain. <sub>[2] · depot.ts:42</sub>
-- The union thanks you, Captain. <sub>[3] · depot.ts:42</sub>
+- More for the strike chest! That should last us another day or two. <sub>[1] · depot.ts:46</sub>
+- That’s the week’s bread and beans. Much obliged, Captain. <sub>[2] · depot.ts:46</sub>
+- The union thanks you, Captain. <sub>[3] · depot.ts:46</sub>
 
 **CHEST_DOWN**
 
-- Plenty more where that came from. Union sends it up by the sack. <sub>[1] · depot.ts:43</sub>
-- Take it, take it. It’s only the strike chest. <sub>[2] · depot.ts:43</sub>
-- Easy come, Captain. Tuesday’s post brings more. <sub>[3] · depot.ts:43</sub>
+- Plenty more where that came from. Union sends it up by the sack. <sub>[1] · depot.ts:47</sub>
+- Take it, take it. It’s only the strike chest. <sub>[2] · depot.ts:47</sub>
+- Easy come, Captain. Tuesday’s post brings more. <sub>[3] · depot.ts:47</sub>
 
 **RIVER_LIFE**
 
-- **Mick:** You load sixteen tons, and what do you get? <sub>[1].text · depot.ts:45</sub>
-- **Tommy:** How do I look, Captain? <sub>[2].text · depot.ts:47</sub>
-- *button* Good <sub>[2].replies[1].label · depot.ts:47</sub>
-- *button* Striking <sub>[2].replies[2].label · depot.ts:47</sub>
-- **Mick:** Bill still cheat at patience? <sub>[3].text · depot.ts:48</sub>
-- **Tommy:** Coal’s dear upriver, I hear. <sub>[4].text · depot.ts:49</sub>
+- **Mick:** You load sixteen tons, and what do you get? <sub>[1].text · depot.ts:49</sub>
+- **Tommy:** How do I look, Captain? <sub>[2].text · depot.ts:51</sub>
+- *button* Good <sub>[2].replies[1].label · depot.ts:51</sub>
+- *button* Striking <sub>[2].replies[2].label · depot.ts:51</sub>
+- **Mick:** Bill still cheat at patience? <sub>[3].text · depot.ts:52</sub>
+- **Tommy:** Coal’s dear upriver, I hear. <sub>[4].text · depot.ts:53</sub>
 
 **FOLDED**
 
-- Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub> · depot.ts:51</sub>
+- Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub> · depot.ts:55</sub>
 
 **sorted**
 
-- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:57</sub>
+- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:61</sub>
 
 **depotTalk**
 
-- **Mick:** Funny thing, Captain. Some sacks have fallen off the heap, down by your boat. Nobody’s counted those. <sub>verdict[1] · depot.ts:63</sub>
-- **Mick:** Good game, Captain. Any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:65</sub>
-- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:65</sub>
+- **Mick:** What do you know. Coal’s spilling over down by the tipple. Big mess. <sub>verdict[1] · depot.ts:68</sub>
+- **Tommy:** Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it. <sub>verdict[2][2] · depot.ts:69</sub>
+- *button* Leave <sub>verdict[2][2].replies[1].label · depot.ts:69</sub>
+- *button* Take <sub>verdict[2][2].replies[2].label · depot.ts:69</sub>
+- **Mick:** Good game, Captain. Any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:72</sub>
+- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:72</sub>
 
 **depotTalks**
 
-- **Mick:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depotTalk.deal[1] · depot.ts:81</sub>
-- *button* Leave <sub>depotTalk.deal[1].replies[1].label · depot.ts:83</sub>
-- *button* Snag? <sub>depotTalk.deal[1].replies[2].label · depot.ts:84</sub>
-- **Mick:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depotTalk.deal[1] · depot.ts:89</sub>
-- *button* Family <sub>depotTalk.deal[1].replies[1].label · depot.ts:89</sub>
-- **You:** Family business. <sub>depotTalk.deal[2] · depot.ts:90</sub>
-- **Mick:** Left you in charge, did he? Wise man. Alas, ain’t got no coal to sell you. Strike’s on, see. <sub>depotTalk.deal[3] · depot.ts:92</sub>
-- *button* Leave <sub>depotTalk.deal[3].replies[1].label · depot.ts:94</sub>
-- *button* Snag? <sub>depotTalk.deal[3].replies[2].label · depot.ts:95</sub>
-- **Mick:** Can’t say no to a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depotTalk.deal[4] · depot.ts:99</sub>
-- *button* Deal <sub>depotTalk.deal[4].replies[1].label · depot.ts:102</sub>
+- **Mick:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depotTalk.deal[1] · depot.ts:88</sub>
+- *button* Leave <sub>depotTalk.deal[1].replies[1].label · depot.ts:90</sub>
+- *button* Snag? <sub>depotTalk.deal[1].replies[2].label · depot.ts:91</sub>
+- **Mick:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depotTalk.deal[1] · depot.ts:96</sub>
+- *button* Family <sub>depotTalk.deal[1].replies[1].label · depot.ts:96</sub>
+- **You:** Family business. <sub>depotTalk.deal[2] · depot.ts:97</sub>
+- **Mick:** Left you in charge, did he? Wise man. Alas, ain’t got no coal to sell you. Strike’s on, see. <sub>depotTalk.deal[3] · depot.ts:99</sub>
+- *button* Leave <sub>depotTalk.deal[3].replies[1].label · depot.ts:101</sub>
+- *button* Snag? <sub>depotTalk.deal[3].replies[2].label · depot.ts:102</sub>
+- **Mick:** Can’t say no to a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depotTalk.deal[4] · depot.ts:106</sub>
+- *button* Deal <sub>depotTalk.deal[4].replies[1].label · depot.ts:109</sub>
 
 ### src/story/chapters/02_triCities/bettendorf.ts
 
@@ -439,12 +446,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **deckLines**
 
-- The wick burns low and gutters. <sub>closers[1][1].text · crew.ts:20</sub>
-- Kerosene is in short supply. <sub>closers[1].text · crew.ts:21</sub>
-- The moon is out and very pretty. After cards, you watch it for a while as Lars sings. <sub>closers[3][1].text · crew.ts:22</sub>
-- The river speaks to you, of faraway places it has visited and soon will visit again. <sub>closers[4][1].text · crew.ts:23</sub>
-- The lantern goes out. You hear a frog complaining about the weather. <sub>closers[5][1].text · crew.ts:24</sub>
-- It’s a rainy night, and the roof has a leak. Should fix that in the morning. <sub>closers[6][1].text · crew.ts:25</sub>
+- Kerosene running short. <sub>log[2] · crew.ts:21</sub>
+- A fine moon tonight. After cards, Lars sang songs from his homeland. <sub>log[3] · crew.ts:22</sub>
+- Frogs along the bank complain about the weather. <sub>log[5] · crew.ts:24</sub>
+- Light rain. Pilot house roof has a leak. <sub>log[6] · crew.ts:25</sub>
 
 **NAGS**
 

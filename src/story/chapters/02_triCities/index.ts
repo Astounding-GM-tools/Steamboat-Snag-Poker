@@ -21,7 +21,7 @@ const job = (id: string, text: string, pays: number, flag?: string): HubOption =
   times: DAYTIME,
   coal: JOB_COAL,
   ...(flag ? { flag } : {}),
-  steps: [{ type: 'caption', lines: [{ text }], effects: { purse: pays, coal: -JOB_COAL, ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
+  steps: [{ type: 'caption', lines: [], log: [{ text, kind: 'record' }], effects: { purse: pays, coal: -JOB_COAL, ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
 });
 
 /**
@@ -87,9 +87,9 @@ export const triCities: Hub = {
       times: DAYTIME,
       steps: [],
       menu: [
-        job('timber', 'You herd a timber raft off the bridge piers all day. The raft is bigger than the boat.', JOB_PAY.timber, FLAG.jobFound),
-        job('cattle', 'You ferry a herd of cattle across the river, and spend the rest of the day swabbing the deck.', JOB_PAY.cattle, FLAG.jobFound),
-        job('mail', 'You run the mail to Moline and back, and Gus counts every shovel.', JOB_PAY.mail),
+        job('timber', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
+        job('cattle', 'Ferried cattle across. Cleanup took a while, but we have manure to sell.', JOB_PAY.cattle, FLAG.jobFound),
+        job('mail', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs.', JOB_PAY.mail),
         { id: 'job:salvage', times: DAYTIME, steps: salvageCamp },
       ],
     },

@@ -66,8 +66,9 @@ function autopilot(seed: number, guard = 40000): JourneyState[] {
       s = goTo(s, RIVER, s.time === 'evening' ? 'anchor' : can('tournament') ? 'tournament' : 'depot');
     } else if (step.type === 'encounter') {
       const e = s.encounter!;
-      if (e.outcome) s = leaveEncounter(s, RIVER);
-      else if (step.choices) s = choose(s, RIVER, Object.keys(step.choices).at(-1)!);
+      // (Paid into the strike chest, the spill at the tipple: taken. Choices at a talk-only table: the last one.)
+      if (e.outcome) s = e.outcome === 'solved' && step.choices?.take ? choose(s, RIVER, 'take') : leaveEncounter(s, RIVER);
+      else if (step.choices && e.def.rules?.pot === false) s = choose(s, RIVER, Object.keys(step.choices).at(-1)!);
       else if (e.session.phase === 'hand') {
         const me = mySeatAt(e);
         s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
@@ -412,8 +413,8 @@ describe('table talk', () => {
   it('has the foreman never say what he wants, until he has it', () => {
     const depot = RIVER_TALK.depot as unknown as (c: typeof context) => RoundScript;
     const said = (c: Partial<typeof context>) => depot({ ...context, hand: 3, ...c }).verdict!.map((l) => String(l.text)).join(' ');
-    expect(said({ lost: 4 })).not.toContain('sacks have fallen');
-    expect(said({ lost: 13 })).toContain('sacks have fallen');
+    expect(said({ lost: 4 })).not.toContain('tipple');
+    expect(said({ lost: 13 })).toContain('tipple');
     expect(said({ foldedOut: true })).toContain('Folding');
     expect(said({ fixed: [{ id: 'rourke', snag: DOCK_FEE }] })).toContain('nothing better to do');
   });
@@ -827,12 +828,19 @@ describe('stations', () => {
 });
 
 describe('evenings', () => {
-  it('end differently from one day to the next', () => {
+  it('end differently from one day to the next, in Willie\'s log (some days not at all)', () => {
     const step = RIVER.stuckNight.find((x) => x.type === 'encounter');
-    if (step?.type !== 'encounter') throw new Error('No deck game');
-    const on = (mornings: number) => closingLines({ ...newJourney(1, RIVER, RIVER_START), mornings }, step, 'solved')[0].text;
-    expect(on(1)).not.toBe(on(2));
-    expect(on(1)).toBe(on(1 + step.closers!.length));
+    if (step?.type !== 'encounter' || !step.log) throw new Error('No deck game, or no entries for it');
+    const days = step.log.length;
+    const written = (mornings: number) => {
+      const s = { ...newJourney(1, RIVER, RIVER_START), mornings, pending: [step], encounter: null };
+      const seated = jumpTo(s, RIVER, [step]);
+      const done = { ...seated, encounter: { ...seated.encounter!, outcome: 'solved' as const } };
+      return leaveEncounter(done, RIVER).log?.at(-1)?.text;
+    };
+    const entries = Array.from({ length: days }, (_, d) => written(d + 1));
+    expect(new Set(entries).size).toBeGreaterThan(2);
+    expect(written(1)).toBe(written(1 + days));
   });
 });
 

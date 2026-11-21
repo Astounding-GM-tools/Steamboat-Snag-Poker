@@ -16,7 +16,7 @@ export const SANDBAR_MORNING_HANDS = 8;
 /** The Tri-Cities. */
 export const TRI_CITIES_HANDS = 6;
 export const TRI_CITIES_PURSE = 30;
-export const DEPOT_HANDS = 8;
+export const DEPOT_HANDS = 6;
 /** Lost at showdowns: what the strike chest wants before the coal turns up. */
 export const DEPOT_LOSS = 12;
 export const DEPOT_PURSE = 30;

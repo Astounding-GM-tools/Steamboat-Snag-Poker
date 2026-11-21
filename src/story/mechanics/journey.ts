@@ -105,6 +105,8 @@ export interface Effects {
 export interface Choice {
   effects?: Effects;
   end?: boolean;
+  /** Steps of its own, before the rest goes on (Take: the clean-up at the tipple). */
+  then?: Step[];
 }
 
 export type Step =
@@ -217,6 +219,8 @@ export type Step =
       attempt?: number;
       /** What a reply in the talk can decide, by its effect (see `choose`): the encounter ends there. */
       choices?: Record<string, Choice>;
+      /** Willie's entry when it's over, one a day in turn (null: none that day). */
+      log?: (string | null)[];
     };
 
 /** The day's three slots: everything at a landing fills one. */
@@ -1030,6 +1034,12 @@ export function choose(prev: JourneyState, story: StoryDef, key: string): Journe
     state.pending = [];
     return arrive(state, story);
   }
+  if (choice.then) {
+    if (state.pending.length) state.pending.shift();
+    else state.step++;
+    state.pending = [...clone(choice.then), ...state.pending];
+    return arrive(state, story);
+  }
   return advance(state, story);
 }
 
@@ -1043,6 +1053,8 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
   // The table, and everyone at it, met: next time they say so (`met:<id>`).
   for (const id of [enc.def.id, ...enc.session.seats.map((p) => p.id)]) if (!state.flags.includes(`met:${id}`)) state.flags.push(`met:${id}`);
   const attempt = step.attempt ?? 1;
+  const entry = step.log?.[state.mornings % step.log.length];
+  if (entry) state.log = writeLog(state, entry, 'record').log;
   if (enc.outcome === 'failed' && step.sweptBack) {
     if (state.coal <= 0) {
       state.pending = clone(step.sweptBack);

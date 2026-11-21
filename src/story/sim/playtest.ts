@@ -594,7 +594,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       }
       // The dock fee played for: whoever holds the bill when the hands are done settles it (the UI marks which).
       if (id === 'harbourMaster') s = { ...s, flags: [...s.flags, s.snags.some((j) => j.index === DOCK_FEE) ? DOCK_FEE_FLAG.snagged : DOCK_FEE_FLAG.dodged] };
-      s = leaveEncounter(s, story);
+      // (At the depot, paid into the chest, the spill at the tipple: taken.)
+      s = id === 'depot' && e.outcome === 'solved' ? choose(s, story, 'take') : leaveEncounter(s, story);
       // Troubles new since it began (each new copy counted once).
       const left = before.slice();
       for (const snag of troubles(s)) {
