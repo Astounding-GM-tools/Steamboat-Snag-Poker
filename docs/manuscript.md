@@ -1519,6 +1519,14 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `credits.inspired.who`: Steamboat Willie (1928), Buster Keaton’s Steamboat Bill, Jr. (1928), and the song “Steamboat Bill” (1910)
 - `credits.menu`: Menu
 
+### restart
+
+- `restart.button`: Start again
+- `restart.title`: Start again from Muscatine?
+- `restart.body`: This deletes your saved voyage. Chapter One plays as before; there’s nothing new to find.
+- `restart.yes`: Start again
+- `restart.keep`: Keep my voyage
+
 ### place
 
 - `place.muscatine`: Muscatine

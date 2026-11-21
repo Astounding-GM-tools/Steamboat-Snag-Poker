@@ -177,7 +177,7 @@
 
 <div class="film">
   {#if river}
-    {#key river}<Journey fresh={river.fresh} onmenu={leaveRiver} />{/key}
+    {#key river}<Journey fresh={river.fresh} onmenu={leaveRiver} onrestart={() => (river = { fresh: true })} />{/key}
   {:else if passPlay}
     <PassAndPlay players={passPlay} onmenu={() => (passPlay = null)} />
   {:else if highRollers}

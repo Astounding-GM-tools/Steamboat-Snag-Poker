@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RestartStory from './RestartStory.svelte';
   import { untrack } from 'svelte';
   import {
     BOAT,
@@ -76,7 +77,9 @@
    * advice and the landing's trader; an encounter is played at the table, and
    * what came of it is read after. The voyage is saved at every step.
    */
-  let { onmenu, fresh = false }: { onmenu: () => void; fresh?: boolean } = $props();
+  let { onmenu, onrestart, fresh = false }: { onmenu: () => void; onrestart?: () => void; fresh?: boolean } = $props();
+  /** The credits' Start again: asking first. */
+  let confirmRestart = $state(false);
 
   let journey = $state.raw<JourneyState>(untrack(() => (!fresh && loadJourney()) || newJourney(Date.now() >>> 0, RIVER, RIVER_START)));
   $effect(() => {
@@ -843,7 +846,11 @@
         {/each}
       </dl>
     </div>
-    <div class="dock"><button onclick={onmenu}>{t('credits.menu')}</button></div>
+    <div class="dock">
+      <button class="ghost" onclick={() => (confirmRestart = true)}>{t('restart.button')}</button>
+      <button onclick={onmenu}>{t('credits.menu')}</button>
+    </div>
+    {#if confirmRestart}<RestartStory onrestart={() => ((confirmRestart = false), onrestart?.())} onkeep={() => (confirmRestart = false)} />{/if}
   </div>
 {:else if (playing && view) || lifting}
   <!-- Encounters may follow one another with nothing between: each sits down at a table of its own. -->
