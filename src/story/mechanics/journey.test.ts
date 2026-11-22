@@ -918,6 +918,10 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     expect(canBuy(done, RIVER, 'engineOverhaul')).toBe(false);
   });
 
+  it('hires no one over the counter: hands come aboard by the story', () => {
+    expect(canBuy(goTo(at([], 70), RIVER, 'mercantile'), RIVER, 'fireman')).toBe(false);
+  });
+
   it('lets Willie spend an afternoon handing out the strikers\' pamphlets, while you have them', () => {
     const ids = (st: JourneyState) => hubOptions(st, RIVER).map((o) => o.option.id);
     expect(ids(at([]))).not.toContain('pamphlets');

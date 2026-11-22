@@ -256,8 +256,24 @@ class Typewriter {
   }
 }
 
+/** Does any trader on this river sell it (a council's wares, wherever it's reached)? */
+function sells(story: StoryDef, id: string): boolean {
+  const seen = new Set<unknown>();
+  const walk = (o: unknown): boolean => {
+    if (!o || typeof o !== 'object' || seen.has(o)) return false;
+    seen.add(o);
+    const trader = (o as { trader?: unknown }).trader;
+    if (Array.isArray(trader) && trader.includes(id)) return true;
+    return Object.values(o).some(walk);
+  };
+  return walk(story);
+}
+
 export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {}): RunRecord {
   const story = opts.story ?? RIVER;
+  /** A fireman to be hired at some trader on this river (none in chapter one: hires come by the story). */
+  const hiring = sells(story, 'fireman');
+  const firemanPrice = hiring ? ITEMS.fireman.price : 0;
   const maxDays = opts.maxDays ?? 40;
   const legSeconds = opts.legSeconds ?? LEG_SECONDS;
   const rng = new Rng(seed * 7919 + 17);
@@ -467,10 +483,10 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     }
     const ready = strength >= persona.ready;
     // What she'd make with what this captain buys the day before (a fireman, food): worth filling the bunker for.
-    const fireman = persona.upgrades && s.upgrades.includes('boilerOverhaul') && !s.crew.includes('fireman');
+    const fireman = persona.upgrades && hiring && s.upgrades.includes('boilerOverhaul') && !s.crew.includes('fireman');
     const could = shipStrength([...s.crew, ...(fireman ? ['fireman'] : [])], { ...s.stations, fireman: 'furnace' }, s.parts) + s.comfort + (persona.upgrades ? 4 : 0);
     // Enough to lose a dozen at the depot and still shop for tomorrow and pay the entry.
-    const budget = (persona.depot === 'learn' ? 12 : 0) + (persona.upgrades ? 3 + ITEMS.fireman.price + ITEMS.food.price : 0) + MORNING_ENTRY;
+    const budget = (persona.depot === 'learn' ? 12 : 0) + (persona.upgrades ? 3 + firemanPrice + ITEMS.food.price : 0) + MORNING_ENTRY;
     const nearly = ready || (persona.upgrades && s.upgrades.includes('boilerOverhaul') && could >= persona.ready);
     if (s.time === 'morning') {
       if (open('seat')) return go('seat');
@@ -501,16 +517,16 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
 
   /** Still saving: no boiler yet, or not the price of the day before the climb (fireman, food, the door, the entry). */
   function saving(): boolean {
-    return !s.upgrades.includes('boilerOverhaul') || s.purse < 3 + ITEMS.fireman.price + ITEMS.food.price + MORNING_ENTRY + 12;
+    return !s.upgrades.includes('boilerOverhaul') || s.purse < 3 + firemanPrice + ITEMS.food.price + MORNING_ENTRY + 12;
   }
 
   /** The careful captain's shopping list: the boiler, then (ready for tomorrow) a fireman and food. */
   function wantsMercantile(): boolean {
     const boiler = s.upgrades.includes('boilerOverhaul');
     if (!boiler) return s.purse >= ITEMS.boilerOverhaul.price + 3 + MORNING_ENTRY;
-    const fireman = s.crew.includes('fireman');
+    const fireman = !hiring || s.crew.includes('fireman');
     const tomorrow = s.time === 'afternoon' && s.coal >= CLIMB_COAL;
-    return tomorrow && s.purse >= 3 + (fireman ? 0 : ITEMS.fireman.price) + ITEMS.food.price + MORNING_ENTRY && (!fireman || s.tomorrow === 0);
+    return tomorrow && s.purse >= 3 + (fireman ? 0 : firemanPrice) + ITEMS.food.price + MORNING_ENTRY && (!s.crew.includes('fireman') || s.tomorrow === 0);
   }
 
   /** At a council (the mercantile, or the morning's): buy what's wanted, sell what's spare, and on. */

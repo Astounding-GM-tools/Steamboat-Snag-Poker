@@ -70,7 +70,7 @@ export const triCities: Hub = {
           type: 'council',
           title: 'hub.mercantile.name',
           advice: [{ who: 'gus', text: 'An overhaul gets twice the work from the same coal, Captain.' }],
-          trader: ['coal', 'sellCoal', 'sellSalvage', 'repair', 'food', 'fireman', 'boilerOverhaul', 'engineOverhaul'],
+          trader: ['coal', 'sellCoal', 'sellSalvage', 'repair', 'food', 'boilerOverhaul', 'engineOverhaul'],
           coal: 0,
           leave: 'Done',
         },
