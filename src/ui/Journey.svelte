@@ -250,9 +250,8 @@
     if (aground) return t('river.heading', { day, place: t('place.sandbar'), bound: t('river.aground') });
     if (climbing) return t('river.heading', { day, place: t('place.rapids'), bound: t('river.upbound') });
     if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t(anchored ? 'river.anchored' : 'river.docked') });
-    // Coming in to a landing here (to the Pilot Games at Davenport), or tied up at it.
-    if (step?.type === 'steam' && step.moor) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t('river.inbound') });
-    if (journey.moored && !departing) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t('river.docked') });
+    // Coming in to a landing here (to the Pilot Games at Davenport), or tied up at it: the place, plain.
+    if ((step?.type === 'steam' && step.moor) || (journey.moored && !departing)) return t('river.moored', { day, place: capital(t(`place.${journey.place}`)) });
     const inbound = bound === 'upbound' && boundFor && boatT > boundFor.to / 2;
     return inbound
       ? t('river.heading', { day, place: capital(t(`place.${boundFor.place}`)), bound: t('river.inbound') })

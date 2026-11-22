@@ -132,8 +132,17 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 });
 
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
+/** Made fast at Davenport: a moment on the map before the tables (she glides into her berth meanwhile), Willie writing. */
+const atDavenport: Step = {
+  type: 'shot',
+  log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
+  seconds: 6,
+  wait: true,
+};
+
 export const tournament: Step[] = [
   toDavenport,
+  atDavenport,
   { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
   {
     type: 'encounter',
@@ -188,6 +197,7 @@ const noon = tournament.find((s) => s.type === 'encounter' && s.encounter.id ===
 const climb = tournament.slice(tournament.indexOf(noon) + 1);
 export const gaylordPlaysYourSeat: Step[] = [
   toDavenport,
+  atDavenport,
   { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2 },
   { ...noon, encounter: { ...noon.encounter, id: 'hired', proxy: 'gambler' } },
   ...climb,

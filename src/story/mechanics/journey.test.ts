@@ -60,7 +60,7 @@ import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
-import { GOSSIP, gossip } from '../characters/crew';
+import { GOSSIP, gossip, nagsFor } from '../characters/crew';
 import { levee } from '../chapters/02_triCities/gazette';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
@@ -636,6 +636,11 @@ describe('the Tri-Cities', () => {
     expect(ids(3)).toEqual(ids(3));
   });
 
+  it('has Gus nag only about what isn\'t done yet: no more boiler, once it\'s overhauled', () => {
+    expect(nagsFor([]).some((n) => /boiler/i.test(n.text))).toBe(true);
+    expect(nagsFor(['boilerOverhaul']).some((n) => /boiler/i.test(n.text))).toBe(false);
+  });
+
   it('has Willie bring back gossip that’s true just now, a different line each night', () => {
     const ctx = (journey: JourneyState, day: number) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey });
     const broke = { ...at('evening', ['met:triCities', 'met:morning']), purse: 3, coal: 0, mornings: 6 };
@@ -850,7 +855,7 @@ describe('Gaylord\'s week', () => {
     expect(signed.time).toBe('afternoon');
     expect(ids({ ...signed, time: 'morning', mornings: 7 })).not.toContain('seat');
     // Up to the Davenport landing, and he sits down in your seat.
-    let s = proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER);
+    let s = proceed(proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER), RIVER);
     expect(s.encounter?.def.proxy).toBe('gambler');
     expect(s.encounter?.session.seats.map((p) => p.id)).not.toContain('gaylord');
     for (let k = 0; k < 400 && !s.encounter?.outcome; k++) {
@@ -867,8 +872,10 @@ describe('Gaylord\'s week', () => {
     expect(s.river?.t).toBe(0.61);
     s = proceed(s, RIVER);
     expect(s.river?.t).toBe(0.6429);
-    // Made fast at the Davenport landing for the day's tables.
+    // Made fast at the Davenport landing for the day's tables: a moment on the map first, Willie writing.
     expect(s.moored?.landing).toBeDefined();
+    expect(currentStep(s, RIVER)?.type).toBe('shot');
+    s = proceed(s, RIVER);
     expect(s.encounter?.def.id).toBe('morning');
     // You and three at the morning table; the other heats (three each) send their two to noon.
     expect(s.mates).toHaveLength(3);

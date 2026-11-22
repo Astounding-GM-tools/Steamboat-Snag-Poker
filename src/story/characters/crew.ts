@@ -29,13 +29,15 @@ export const deckLines: Step = {
 /** Stranded, or anchored: the deck game (its entry in the log says the evening). */
 export const stuckNight: Step[] = [deckLines];
 
-/** What Gus has been saying all along, and Willie's apologies. */
-export const NAGS = [
-  { who: 'gus', text: 'A boiler overhaul would get us the steam for the rapids, Captain.' },
-  { who: 'willie', text: 'Beans again, Captain. I’m sorry. I’m no real cook, and there’s no stove.' },
-  { who: 'gus', text: 'A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans.' },
-  { who: 'gus', text: 'We should upgrade the boiler before even thinking about those rapids, Captain.' },
+/** What Gus has been saying all along, and Willie's apologies: each till what it's about is aboard (`unless`, an upgrade). */
+export const NAGS: { who: string; text: string; unless?: string }[] = [
+  { who: 'gus', text: 'A boiler overhaul would get us the steam for the rapids, Captain.', unless: 'boilerOverhaul' },
+  { who: 'willie', text: 'Beans again, Captain. I’m sorry. I’m no real cook, and there’s no stove.', unless: 'stove' },
+  { who: 'gus', text: 'A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans.', unless: 'stove' },
+  { who: 'gus', text: 'We should upgrade the boiler before even thinking about those rapids, Captain.', unless: 'boilerOverhaul' },
 ];
+/** What's still worth nagging about, as things stand. */
+export const nagsFor = (upgrades: string[]) => NAGS.filter((n) => !n.unless || !upgrades.includes(n.unless));
 
 /**
  * Lars sings: the language is beyond him, and his own is half a tune anyway,
