@@ -6,11 +6,10 @@
     DOCK_FEE,
     ITEMS,
     HOLD,
-    buyGood,
-    canBuyGood,
-    canSellCargo,
-    cargoPrice,
-    sellCargo,
+    canDeal,
+    closeDeal,
+    dealBalance,
+    type Deal,
     type GoodId,
     controlToday,
     chooseLane,
@@ -858,22 +857,17 @@
   }
   /** What a few crates are called in the log: "a crate of bourbon", or "3 crates". */
   const crates = (goods: GoodId[]) => (goods.length === 1 ? t('shop.exchange.crate', { good: t(`good.${goods[0]}`).toLowerCase() }) : t('shop.exchange.crates', { n: goods.length }));
-  /** Crates picked from the hold, sold at the Exchange: one entry in the log. */
-  function sellCrates(picks: number[]) {
-    if (!canSellCargo(journey, RIVER, picks)) return;
-    const goods = picks.map((k) => journey.cargo![k].good);
-    journey = writeLog(sellCargo(journey, RIVER, picks), tradeRecord(crates(goods), -cargoPrice(journey, RIVER, picks)));
-  }
-  /** Goods bought at the Exchange, a crate each: one entry in the log. */
-  function buyCrates(goods: GoodId[]) {
-    let j = journey;
-    const bought: GoodId[] = [];
-    for (const g of goods) {
-      if (!canBuyGood(j, RIVER, g)) continue;
-      j = buyGood(j, RIVER, g);
-      bought.push(g);
-    }
-    if (bought.length) journey = writeLog(j, tradeRecord(crates(bought), journey.purse - j.purse));
+  const loads = (n: number) => (n === 1 ? t('shop.exchange.load') : t('shop.exchange.loads', { n }));
+  const and = (parts: string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]);
+  /** A deal closed at the Exchange: one entry in the log, what went each way and the balance. */
+  function dealDone(deal: Deal) {
+    if (!canDeal(journey, RIVER, deal)) return;
+    const balance = dealBalance(journey, RIVER, deal);
+    const sold = [...(deal.sell.length ? [crates(deal.sell.map((k) => journey.cargo![k].good))] : []), ...(deal.sellCoal ? [loads(deal.sellCoal)] : [])];
+    const bought = [...(deal.buy.length ? [crates(deal.buy)] : []), ...(deal.buyCoal ? [loads(deal.buyCoal)] : [])];
+    const what = [...(sold.length ? [t('shop.exchange.sold', { what: and(sold) })] : []), ...(bought.length ? [t('shop.exchange.bought', { what: and(bought) })] : [])].join(', ');
+    const money = balance > 0 ? t('shop.exchange.in', { n: balance }) : balance < 0 ? t('shop.exchange.out', { n: -balance }) : t('shop.exchange.even');
+    journey = writeLog(closeDeal(journey, RIVER, deal), `${capital(what)}: ${money}.`);
   }
   /** Upgrades bought together: one entry in the log, the prices added up. */
   function buyUpgrades(ids: string[]) {
@@ -1025,12 +1019,12 @@
         <Exchange
           market={step.market ?? ''}
           cargo={journey.cargo ?? []}
+          coal={journey.coal}
+          bunker={BOAT.bunker}
           purse={journey.purse}
-          can={(id) => canBuy(journey, RIVER, id)}
-          price={(id) => itemPrice(journey, id)}
-          onbuy={purchase}
-          onsell={sellCrates}
-          ongoods={buyCrates}
+          coalPrice={shopOpen.items.includes('coal') ? ITEMS.coal.price : null}
+          coalFetches={shopOpen.items.includes('sellCoal') ? -ITEMS.sellCoal.price : null}
+          ondeal={dealDone}
           onback={() => (shop = null)}
         />
       {/if}

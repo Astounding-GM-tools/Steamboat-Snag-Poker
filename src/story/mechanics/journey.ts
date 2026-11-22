@@ -768,6 +768,47 @@ export function sellCargo(prev: JourneyState, story: StoryDef, picks: number[]):
   return state;
 }
 
+/**
+ * A deal at the Exchange, closed in one go: loads of coal bought and sold, crates from the hold sold
+ * (by their place in it), goods bought by the crate. What's sold pays for what's bought.
+ */
+export interface Deal {
+  buyCoal: number;
+  sellCoal: number;
+  sell: number[];
+  buy: GoodId[];
+}
+
+/** What the deal does to the purse (positive: money in). */
+export function dealBalance(state: JourneyState, story: StoryDef, d: Deal): number {
+  const market = marketHere(state, story);
+  const goods = market ? d.buy.reduce((n, g) => n + (buyPrice(market, g) ?? 0), 0) : 0;
+  return -ITEMS.coal.price * d.buyCoal - ITEMS.sellCoal.price * d.sellCoal + cargoPrice(state, story, d.sell) - goods;
+}
+
+/** Can it be closed: all of it sold here, the bunker and the hold able to take it, the purse able to pay it? */
+export function canDeal(state: JourneyState, story: StoryDef, d: Deal): boolean {
+  const step = currentStep(state, story);
+  const market = marketHere(state, story);
+  if (step?.type !== 'council' || !market) return false;
+  if ((d.buyCoal && !step.trader.includes('coal')) || (d.sellCoal && !step.trader.includes('sellCoal'))) return false;
+  if (d.buy.some((g) => buyPrice(market, g) === undefined)) return false;
+  if (d.sell.length && !canSellCargo(state, story, d.sell)) return false;
+  const coal = state.coal + d.buyCoal - d.sellCoal;
+  const crates = (state.cargo ?? []).length - d.sell.length + d.buy.length;
+  return d.buyCoal >= 0 && d.sellCoal >= 0 && coal >= 0 && coal <= BOAT.bunker && crates <= HOLD && state.purse + dealBalance(state, story, d) >= 0;
+}
+
+/** The deal closed: coal in and out of the bunker, crates out of and into the hold, the balance to the purse. */
+export function closeDeal(prev: JourneyState, story: StoryDef, d: Deal): JourneyState {
+  if (!canDeal(prev, story, d)) throw new Error('No deal');
+  const state = clone(prev);
+  state.purse += dealBalance(prev, story, d);
+  state.coal += d.buyCoal - d.sellCoal;
+  state.cargo = [...(state.cargo ?? []).filter((_, k) => !d.sell.includes(k)), ...d.buy.map((good) => ({ good }))];
+  return state;
+}
+
 /** Can a crate of it be bought here (sold here, affordable, room in the hold)? */
 export function canBuyGood(state: JourneyState, story: StoryDef, good: GoodId): boolean {
   const market = marketHere(state, story);

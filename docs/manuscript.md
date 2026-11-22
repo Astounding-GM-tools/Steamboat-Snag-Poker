@@ -1613,21 +1613,26 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.strongbox`: In the strongbox:
 - `shop.exchange.name`: The Mercantile Exchange
 - `shop.exchange.dateline`: Rock Island, Ill. · On the Levee · Cash Paid
-- `shop.exchange.sub`: Bought and Sold by the Load
-- `shop.exchange.sell`: Sell
-- `shop.exchange.buy`: Buy
-- `shop.exchange.sellFor`: Sell ${n}
-- `shop.exchange.hold`: Your Hold, Captain: {n} of {max} Crates
+- `shop.exchange.sellSalvage`: Sell Salvage
+- `shop.exchange.sellSalvageDesc`: The Salvage Exchange asks no questions
+- `shop.exchange.buyGoods`: Buy Goods
+- `shop.exchange.buyGoodsDesc`: Fresh from the farms; dearer upriver
 - `shop.exchange.empty`: Nothing in the hold.
-- `shop.exchange.salvaged`: Salvage
-- `shop.exchange.goods`: Fresh from the Farms, by the Crate
-- `shop.exchange.holdRoom`: Room in the hold for {n} more.
+- `shop.exchange.bunkerFull`: The bunker’s full.
+- `shop.exchange.noCoal`: No coal aboard.
 - `shop.exchange.full`: Hold Full
-- `shop.exchange.pickSell`: Pick the crates to sell; keep the rest for upriver
-- `shop.exchange.pickBuy`: Farm goods fetch more upriver; sold back here, less
-- `shop.exchange.upriver`: Into the hold: dearer upriver, less sold back here
+- `shop.exchange.after`: After the deal: hold {hold} of {holdMax}, bunker {coal} of {bunker}
+- `shop.exchange.close`: Close
+- `shop.exchange.closeDeal`: Close deal ({sign}${n})
 - `shop.exchange.crate`: a crate of {good}
 - `shop.exchange.crates`: {n} crates
+- `shop.exchange.load`: a load of coal
+- `shop.exchange.loads`: {n} loads of coal
+- `shop.exchange.sold`: sold {what}
+- `shop.exchange.bought`: bought {what}
+- `shop.exchange.in`: ${n} in
+- `shop.exchange.out`: ${n} out
+- `shop.exchange.even`: even
 
 ### good
 

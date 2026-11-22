@@ -9,6 +9,9 @@ import {
   buyGood,
   canBuy,
   canBuyGood,
+  canDeal,
+  closeDeal,
+  dealBalance,
   canSellCargo,
   cargoPrice,
   sellCargo,
@@ -52,7 +55,7 @@ import {
   STORY_CONFIG,
 } from './journey';
 import { BOAT, shipControl, shipStrength } from './boat';
-import { HOLD, buyPrice, forSale, holdWorth, sellPrice, type Crate } from './cargo';
+import { HOLD, buyPrice, forSale, holdWorth, sellPrice, stockOf, type Crate } from './cargo';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
@@ -568,6 +571,22 @@ describe('the Tri-Cities', () => {
     expect(sold.purse).toBe(s.purse + 23);
     expect(sold.cargo).toEqual([{ good: 'corn', salvaged: true }]);
     expect(canSellCargo(sold, RIVER, [1])).toBe(false);
+  });
+
+  it('closes a deal at the Exchange in one go: what\'s sold pays for what\'s bought, the bunker and the hold kept to their size', () => {
+    const cargo: Crate[] = [{ good: 'pearlButtons', salvaged: true }, { good: 'corn', salvaged: true }];
+    const s = goTo({ ...at('morning'), cargo, coal: 3, purse: 5 }, RIVER, 'mercantile');
+    const deal = { buyCoal: 2, sellCoal: 0, sell: [0], buy: ['bourbon' as const] };
+    // Coal 2 × $10, bourbon $14, against the buttons' $12: $22 out, more than the $2 left after the dock fee.
+    expect(dealBalance(s, RIVER, deal)).toBe(-22);
+    expect(canDeal(s, RIVER, deal)).toBe(false);
+    const rich = { ...s, purse: 30 };
+    const done = closeDeal(rich, RIVER, deal);
+    expect(done.purse).toBe(8);
+    expect(done.coal).toBe(5);
+    expect(done.cargo).toEqual([{ good: 'corn', salvaged: true }, { good: 'bourbon' }]);
+    expect(canDeal(rich, RIVER, { ...deal, buyCoal: 4 })).toBe(false);
+    expect(stockOf('triCities').filter((g) => g === 'cotton')).toHaveLength(3);
   });
 
   it('sells farm goods by the crate at the Exchange, dearer than it buys them back, into a hold of ten', () => {

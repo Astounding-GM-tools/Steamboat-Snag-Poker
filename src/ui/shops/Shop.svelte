@@ -72,4 +72,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
   }
+  /* One line each, however long the deal's balance. */
+  .dock button {
+    white-space: nowrap;
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+  }
 </style>
