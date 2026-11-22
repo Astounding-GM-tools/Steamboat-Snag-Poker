@@ -20,7 +20,11 @@ const ENTRANTS = [
   { id: 'nemo', ai: 'dreamer' as const },
   { id: 'walrus', ai: 'shark' as const },
   { id: 'lenny', ai: 'defeatist' as const },
-  { id: 'eliza', ai: 'predator' as const },
+  // Plain captains off the packet lines: dour, careful with their money, no gamblers. (No Eliza: a high
+  // roller from the grand steamers has no business at a pilots' match.)
+  { id: 'pruitt', ai: 'stubborn' as const },
+  { id: 'lund', ai: 'defeatist' as const },
+  { id: 'crabb', ai: 'stubborn' as const },
 ];
 
 /** Out of coal on the rapids: back where you started, and the queue again. */

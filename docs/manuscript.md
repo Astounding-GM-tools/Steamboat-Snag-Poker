@@ -535,77 +535,77 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **sweptBack**
 
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[1].text · index.ts:31</sub>
-- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[2].text · index.ts:32</sub>
-- Bunker empty. The river took us back down to Davenport. <sub>[1].log[1].text · index.ts:34</sub>
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[1].lines[1].text · index.ts:35</sub>
+- **Gus:** We’ll do better next time, Captain. <sub>[1].lines[2].text · index.ts:36</sub>
+- Bunker empty. The river took us back down to Davenport. <sub>[1].log[1].text · index.ts:38</sub>
 
 **turnedBack**
 
-- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[1].lines[1].text · index.ts:44</sub>
-- **Gus:** We kept the coal, Captain. That counts. <sub>[1].lines[2].text · index.ts:45</sub>
+- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[1].lines[1].text · index.ts:48</sub>
+- **Gus:** We kept the coal, Captain. That counts. <sub>[1].lines[2].text · index.ts:49</sub>
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:104</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:105</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:110</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:110</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:108</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:109</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:114</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:114</sub>
 
 **morningTalk**
 
-- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:129</sub>
+- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:133</sub>
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:134</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:134</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:134</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:134</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:138</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:138</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:138</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:138</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:141</sub>
-- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:141</sub>
-- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:142</sub>
-- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:142</sub>
-- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:142</sub>
-- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:142</sub>
-- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:143</sub>
-- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:146</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:147</sub>
-- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:147</sub>
-- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:147</sub>
-- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:147</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:148</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:151</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:152</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:152</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:152</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:152</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:153</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:145</sub>
+- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:145</sub>
+- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:146</sub>
+- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:146</sub>
+- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:146</sub>
+- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:146</sub>
+- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:147</sub>
+- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:150</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:151</sub>
+- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:151</sub>
+- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:151</sub>
+- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:151</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:152</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:155</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:156</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:156</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:156</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:156</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:157</sub>
 
 **warned**
 
-- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:162</sub>
-- *button* Full steam <sub>[1].replies[1].label · index.ts:162</sub>
-- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:162</sub>
-- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:162</sub>
+- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:166</sub>
+- *button* Full steam <sub>[1].replies[1].label · index.ts:166</sub>
+- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:166</sub>
+- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:166</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:167</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:167</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:171</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:171</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:185</sub>
-- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:187</sub>
-- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:189</sub>
-- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:190</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:189</sub>
+- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:191</sub>
+- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:193</sub>
+- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:194</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:207</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:211</sub>
 
 ## The tutorial (League mode)
 
@@ -1262,6 +1262,18 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `character.walrus.name`: The Walrus
 - `character.walrus.boat`: Captain of the Cacophony
 - `character.walrus.blurb`: An old sea dog with a mighty moustache, forever at cards with his friend the Carpenter.
+- `character.pruitt.name`: Amos Pruitt
+- `character.pruitt.nick`: Old Packet
+- `character.pruitt.boat`: Captain of the Prudence
+- `character.pruitt.blurb`: Thirty years on the same packet line, and he sees no reason to change anything now, least of all his cards.
+- `character.lund.name`: Ezra Lund
+- `character.lund.nick`: Deacon
+- `character.lund.boat`: Captain of the Linnea
+- `character.lund.blurb`: A Moline Swede who reads scripture on the foredeck and folds when the Lord tells him to. The Lord tells him often.
+- `character.crabb.name`: Josiah Crabb
+- `character.crabb.nick`: Lumberman
+- `character.crabb.boat`: Captain of the Mary Ellen
+- `character.crabb.blurb`: Hauls lumber, and plays like it: slow, heavy, and never once in a hurry.
 - `character.gaylord.name`: Gaylord Montague
 - `character.gaylord.nick`: Esquire
 - `character.gaylord.boat`: Travelling card-sharp
@@ -1612,7 +1624,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.ad.boiler.sig`: Moline Chandlery
 - `shop.back`: Back
 - `shop.done`: Done
-- `shop.strongbox`: In the strongbox:
 - `shop.exchange.name`: The Mercantile Exchange
 - `shop.exchange.dateline`: Rock Island, Ill. · On the Levee · Cash Paid
 - `shop.exchange.sellSalvage`: Sell Salvage

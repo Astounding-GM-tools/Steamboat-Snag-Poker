@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  A sketch: faces side by side (the Pilot Games' plain captains, and the faces they're made from).
+  Open on the dev server: http://localhost:5174/docs/sketches/faces.html  (?ids=pruitt,lund to choose)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Faces sketch</title>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+  figure { margin: 0; display: grid; justify-items: center; gap: 0.5rem; }
+  .face { width: 130px; height: 130px; }
+  figcaption { font-size: 0.85rem; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app" class="grid"></div>
+<script type="module">
+  import '/src/ui/app.css';
+  import { mount } from 'svelte';
+  import Portrait from '/src/ui/portrait/Portrait.svelte';
+  const ids = (new URLSearchParams(location.search).get('ids') ?? 'pruitt,harbourMaster,lund,tripp,crabb,foreman').split(',');
+  const app = document.getElementById('app');
+  for (const id of ids) {
+    const fig = document.createElement('figure');
+    const box = document.createElement('div');
+    box.className = 'face';
+    const cap = document.createElement('figcaption');
+    cap.textContent = id;
+    fig.append(box, cap);
+    app.append(fig);
+    mount(Portrait, { target: box, props: { id } });
+  }
+</script>
+</body>
+</html>

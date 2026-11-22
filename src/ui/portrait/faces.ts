@@ -777,8 +777,52 @@ const driftPile: Face = {
   tic: { effect: 'twitch', every: 6 },
 };
 
+/*
+ * The Pilot Games' plain captains: dour men off the packet lines, no gamblers among them, drawn from
+ * faces we have (the harbour master's, Tripp's, the foreman's) with whiskers of their own.
+ */
+
+/** Amos Pruitt, "Old Packet", of the Prudence: the harbour master's bulldog jowls under a captain's cap, and a moustache like a yard broom. */
+const pruitt: Face = {
+  ...harbourMaster,
+  mouth: { ...harbourMaster.mouth, hidden: true },
+  parts: [
+    ...(harbourMaster.parts ?? []),
+    // The moustache, a yard broom, over the mouth.
+    { layer: 'mouth', d: 'M50 67 C41 62 27 64 24 75 C30 80 39 78 45 75 C47 74 49 73 50 73 C51 73 53 74 55 75 C61 78 70 80 76 75 C73 64 59 62 50 67 Z', fill: 'grey', stroke: 'ink', width: 2 },
+  ],
+  rest: { eyeOpen: 0.7, mouthCurve: -0.3, browTilt: 0.6 },
+};
+
+/** Ezra Lund, "Deacon", of the Linnea: Tripp's bald head and stern brow, no monocle, and a chin-curtain beard with no moustache to it. */
+const lund: Face = {
+  ...tripp,
+  parts: [
+    // Tripp's ears, fringe and shine; not his monocle (the last of his parts).
+    ...(tripp.parts ?? []).filter((p) => p.layer !== 'front'),
+    // A chin curtain: a beard along the jaw and under the chin, the lip shaved.
+    { layer: 'face', spill: true, d: 'M22 56 C20 76 30 98 50 100 C70 98 80 76 78 56 C76 72 70 84 60 86 C56 82 44 82 40 86 C30 84 24 72 22 56 Z', fill: 'grey', stroke: 'ink', width: 2.2 },
+  ],
+  rest: { mouthCurve: -0.4, browTilt: 0.5 },
+};
+
+/** Josiah Crabb, "Lumberman", of the Mary Ellen: the foreman's broad face and bowler, but mutton chops and a drooping moustache, and no grin at all. */
+const crabb: Face = {
+  ...foreman,
+  mouth: { ...foreman.mouth, hidden: true },
+  parts: [
+    ...(foreman.parts ?? []),
+    // Mutton chops.
+    { layer: 'face', spill: true, d: 'M21 52 C18 66 21 80 30 86 C33 78 33 70 32 63 C29 59 25 57 21 52 Z M79 52 C82 66 79 80 70 86 C67 78 67 70 68 63 C71 59 75 57 79 52 Z', fill: 'ink', stroke: 'ink', width: 2 },
+    // A drooping moustache.
+    { layer: 'mouth', d: 'M50 68 C43 65 35 67 33 74 C34 80 37 82 38 82 C39 76 44 72 50 72 C56 72 61 76 62 82 C63 82 66 80 67 74 C65 67 57 65 50 68 Z', fill: 'ink', stroke: 'ink', width: 1.6 },
+  ],
+  rest: { mouthCurve: -0.35 },
+  moods: undefined,
+};
+
 /** By the id they go by at the table and in the story. */
-export const FACES = { gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, finlay, crate, sawyer, deadhead, driftPile };
+export const FACES = { gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, finlay, crate, sawyer, deadhead, driftPile };
 export type FaceId = keyof typeof FACES;
 
 export const hasFace = (id: string): id is FaceId => id in FACES;
