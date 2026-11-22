@@ -5,6 +5,13 @@
     BOAT,
     DOCK_FEE,
     ITEMS,
+    HOLD,
+    buyGood,
+    canBuyGood,
+    canSellCargo,
+    cargoPrice,
+    sellCargo,
+    type GoodId,
     controlToday,
     chooseLane,
     meetDebris,
@@ -849,6 +856,25 @@
   function repairSnag(snag: number) {
     if (canBuy(journey, RIVER, 'repair')) journey = writeLog(buy(journey, RIVER, 'repair', { snag }), t('shop.chandlery.log', { snag: snagTitle(snag).toLowerCase(), n: itemPrice(journey, 'repair') }));
   }
+  /** What a few crates are called in the log: "a crate of bourbon", or "3 crates". */
+  const crates = (goods: GoodId[]) => (goods.length === 1 ? t('shop.exchange.crate', { good: t(`good.${goods[0]}`).toLowerCase() }) : t('shop.exchange.crates', { n: goods.length }));
+  /** Crates picked from the hold, sold at the Exchange: one entry in the log. */
+  function sellCrates(picks: number[]) {
+    if (!canSellCargo(journey, RIVER, picks)) return;
+    const goods = picks.map((k) => journey.cargo![k].good);
+    journey = writeLog(sellCargo(journey, RIVER, picks), tradeRecord(crates(goods), -cargoPrice(journey, RIVER, picks)));
+  }
+  /** Goods bought at the Exchange, a crate each: one entry in the log. */
+  function buyCrates(goods: GoodId[]) {
+    let j = journey;
+    const bought: GoodId[] = [];
+    for (const g of goods) {
+      if (!canBuyGood(j, RIVER, g)) continue;
+      j = buyGood(j, RIVER, g);
+      bought.push(g);
+    }
+    if (bought.length) journey = writeLog(j, tradeRecord(crates(bought), journey.purse - j.purse));
+  }
   /** Upgrades bought together: one entry in the log, the prices added up. */
   function buyUpgrades(ids: string[]) {
     let j = journey;
@@ -913,7 +939,7 @@
     <div class="status opens" class:opening={step.type === 'shot' && !!step.opening} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => (logOpen = !logOpen)}>
       <span class="day">{heading}</span>
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} promptly={step.type === 'shot' || departing} />{/if}
-      {#if journey.salvage}<span>{t('river.salvage', { n: journey.salvage })}</span>{/if}
+      {#if journey.cargo?.length}<span>{t('river.hold', { n: journey.cargo.length, max: HOLD })}</span>{/if}
     </div>
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
     {#if forkLine && !logOpen}
@@ -957,6 +983,7 @@
       <span>{t('river.strength')} {journey.strength}</span>
       <span>{t('river.control')} {controlToday(journey)}</span>
       <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
+      {#if journey.cargo?.length}<span>{t('river.hold', { n: journey.cargo.length, max: HOLD })}</span>{/if}
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -995,7 +1022,17 @@
           onback={() => (shop = null)}
         />
       {:else}
-        <Exchange items={shopOpen.items} purse={journey.purse} can={(id) => canBuy(journey, RIVER, id)} price={(id) => itemPrice(journey, id)} {owned} onbuy={purchase} onback={() => (shop = null)} />
+        <Exchange
+          market={step.market ?? ''}
+          cargo={journey.cargo ?? []}
+          purse={journey.purse}
+          can={(id) => canBuy(journey, RIVER, id)}
+          price={(id) => itemPrice(journey, id)}
+          onbuy={purchase}
+          onsell={sellCrates}
+          ongoods={buyCrates}
+          onback={() => (shop = null)}
+        />
       {/if}
       </div>
     {:else}

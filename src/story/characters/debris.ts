@@ -7,16 +7,18 @@
  *
  * Every piece is drawn from the voyage's seed and where it lies, so a reload finds the same thing there.
  */
-import { DEBRIS_TROUBLES, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../mechanics';
+import { DEBRIS_TROUBLES, SALVAGE_GOODS, sellPrice, type EncounterDef, type GoodId, type JourneyState, type RoundScript, type Step, type TalkContext } from '../mechanics';
 import { say } from '../lines';
 import { Rng } from '../../engine/rng';
 import { t } from '../../i18n';
 
 /** What's in the water: salvage, or trouble with a snag to give. */
-export type Debris = { kind: 'crate'; worth?: number } | { kind: 'obstacle'; id: Hazard; snag: number };
+export type Debris = { kind: 'crate'; good?: GoodId; worth?: number } | { kind: 'obstacle'; id: Hazard; snag: number };
 
-/** What a crate's salvage fetches at the Mercantile: $8 to $12, whatever its ante (the price of playing for it). */
-export const CRATE_WORTH = { from: 8, to: 12 };
+/** Where a crate's worth is reckoned: the Tri-Cities' Exchange ($8 to $12, whatever the good; its ante is only the price of playing for it). */
+const RECKONED_AT = 'triCities';
+/** A crate whose good isn't known (an old test's): about what the average one fetches. */
+const CRATE_AVERAGE = 10;
 
 /** The river's hazards, as the pilots called them. */
 export const HAZARDS = ['sawyer', 'deadhead', 'driftPile'] as const;
@@ -40,10 +42,11 @@ const hash = (seed: number, key: string) => {
   return h;
 };
 
-/** A crate at `key`, on this voyage: what it's worth (the same for a reload). */
+/** A crate at `key`, on this voyage: what's in it, and what it's worth at the Exchange (the same for a reload). */
 export function crateAt(seed: number, key: string): Debris {
   const rng = new Rng(hash(seed, `${key}:worth`));
-  return { kind: 'crate', worth: CRATE_WORTH.from + rng.int(CRATE_WORTH.to - CRATE_WORTH.from + 1) };
+  const good = SALVAGE_GOODS[rng.int(SALVAGE_GOODS.length)];
+  return { kind: 'crate', good, worth: sellPrice(RECKONED_AT, good) };
 }
 
 /** What lies at `key` (a spot on the river, or a passage round an island), on this voyage: a coin flip. */
@@ -63,7 +66,7 @@ const oneHand = (ante: number) => ({ antePast: 1 - 3 * ante, attrition: true });
 export const crateAnte = (def: EncounterDef) => Math.ceil((1 - (def.rules?.antePast ?? 0)) / 3);
 
 /** What a crate's salvage is worth, read back from its table. */
-export const crateWorth = (def: EncounterDef) => def.worth ?? Math.round((CRATE_WORTH.from + CRATE_WORTH.to) / 2);
+export const crateWorth = (def: EncounterDef) => def.worth ?? CRATE_AVERAGE;
 
 /**
  * The encounter for a piece of debris: one hand for the crew's strength against something that can only
@@ -72,7 +75,8 @@ export const crateWorth = (def: EncounterDef) => def.worth ?? Math.round((CRATE_
  */
 export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 'encounter' }> {
   const id = debris.kind === 'crate' ? 'crate' : debris.id;
-  const worth = debris.kind === 'crate' ? (debris.worth ?? Math.round((CRATE_WORTH.from + CRATE_WORTH.to) / 2)) : 0;
+  const good = debris.kind === 'crate' ? (debris.good ?? 'cotton') : null;
+  const worth = debris.kind === 'crate' ? (debris.worth ?? sellPrice(RECKONED_AT, good!)) : 0;
   return {
     type: 'encounter',
     encounter: {
@@ -87,7 +91,7 @@ export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 
     },
     solved: [],
     failed: [],
-    ...(debris.kind === 'crate' ? { effects: { salvage: worth } } : {}),
+    ...(good ? { effects: { crate: good } } : {}),
   };
 }
 
@@ -98,7 +102,7 @@ const gus = (text: string | string[]) => say('gus', text);
 /** What's said over a crate: Willie spots it; won, what it's worth; lost, what it was. */
 function crateTalk({ journey }: TalkContext): RoundScript {
   const def = journey.encounter?.def;
-  const worth = def ? crateWorth(def) : CRATE_WORTH.from;
+  const worth = def ? crateWorth(def) : CRATE_AVERAGE;
   return {
     deal: [willie('Crate in the water, Captain! Let’s fish it out.')],
     verdict: [

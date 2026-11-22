@@ -105,8 +105,6 @@ export function shipStrength(crew: string[], stations: Stations, parts: BoatPart
 export interface ItemEffect {
   /** Loads of coal (not more than the bunker holds). */
   coal?: number;
-  /** Salvage (fished out of the river), in dollars: sold off a dollar's worth at a time. */
-  salvage?: number;
   /** Strength every morning from now on. */
   comfort?: number;
   /** Strength tomorrow morning only. */
@@ -129,15 +127,12 @@ export interface ItemDef {
   effect: ItemEffect;
   /** Bought once and kept (an upgrade); otherwise supplies, bought as often as you like. */
   once?: boolean;
-  /** Sold as a lot: all of it that's aboard at once (price and effect are for one of it). */
-  lot?: 'salvage';
 }
 
 export const ITEMS: Record<string, ItemDef> = {
   /** Black-market prices, while the strike's on. */
   coal: { id: 'coal', price: 10, effect: { coal: 1 } },
   sellCoal: { id: 'sellCoal', price: -8, effect: { coal: -1 } },
-  sellSalvage: { id: 'sellSalvage', price: -1, effect: { salvage: -1 }, lot: 'salvage' },
   /** The yard mends a trouble: about what a crate of salvage fetches. */
   repair: { id: 'repair', price: 10, effect: { repair: true } },
   food: { id: 'food', price: 4, effect: { tomorrow: 4 } },

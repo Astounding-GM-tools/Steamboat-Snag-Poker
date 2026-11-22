@@ -144,31 +144,31 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **rng**
 
-- {key}:worth <sub> · debris.ts:45</sub>
+- {key}:worth <sub> · debris.ts:47</sub>
 
 **crateTalk**
 
-- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:103</sub>
-- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:105</sub>
-- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:106</sub>
+- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:107</sub>
+- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:109</sub>
+- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:110</sub>
 
 **SIGHTED**
 
-- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:113</sub>
-- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:114</sub>
-- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:115</sub>
+- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:117</sub>
+- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:118</sub>
+- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:119</sub>
 
 **hazardTalk**
 
-- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:125</sub>
-- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:125</sub>
+- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:129</sub>
+- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:129</sub>
 
 **debrisRecord**
 
-- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:137</sub>
-- Fished out a crate. Soggy cotton. <sub> · debris.ts:137</sub>
-- Struck a {what}: {snag}. <sub> · debris.ts:139</sub>
-- Steered clear of a {what}. <sub> · debris.ts:139</sub>
+- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:141</sub>
+- Fished out a crate. Soggy cotton. <sub> · debris.ts:141</sub>
+- Struck a {what}: {snag}. <sub> · debris.ts:143</sub>
+- Steered clear of a {what}. <sub> · debris.ts:143</sub>
 
 ### src/story/log.ts
 
@@ -287,11 +287,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:51</sub>
 - Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
 - **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:81</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:93</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:106</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:107</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:108</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:83</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:95</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:108</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:109</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:110</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -1503,7 +1503,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.aye`: Aye
 - `river.port`: Port
 - `river.starboard`: Starboard
-- `river.salvage`: Salvage aboard: ${n}
+- `river.hold`: Hold {n} of {max}
 - `river.islandAhead`: Island ahead, Captain! Port or starboard?
 - `river.namedAhead`: {name} ahead, Captain! Port or starboard?
 - `river.castOff`: Cast off
@@ -1570,9 +1570,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.sellCoal.name`: Sell Coal
 - `item.sellCoal.desc`: Surplus coal bought for premium price
 - `item.sellCoal.log`: a load of coal
-- `item.sellSalvage.name`: Sell Salvage
-- `item.sellSalvage.desc`: The Salvage Exchange asks no questions
-- `item.sellSalvage.log`: salvage
 - `item.repair.name`: Buy: Repairs
 - `item.repair.desc`: Fix mechanical and structural snags
 - `item.repair.log`: repairs
@@ -1593,18 +1590,60 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 ### shop
 
-- `shop.open`: Go
-- `shop.along`: Along the Levee
+- `shop.classifieds`: Classifieds
+- `shop.inquire`: ☞ Inquire within
+- `shop.ad.exchange.kicker`: We buy and sell
+- `shop.ad.exchange.big`: Salvage & Coal
+- `shop.ad.exchange.line`: Premium prices, no questions
+- `shop.ad.exchange.sig`: The Mercantile Exchange
+- `shop.ad.diner.big`: Treat Your Crew!
+- `shop.ad.diner.line`: Boost work morale with a grand supper
+- `shop.ad.diner.line2`: All you can eat, one flat fee per diner
+- `shop.ad.diner.sig`: Davenport Lunch Room
+- `shop.ad.chandlery.big`: Repairs and Upgrades
+- `shop.ad.chandlery.line`: Got a snag? We’ll fix it.
+- `shop.ad.chandlery.small`: Improve your boat at
+- `shop.ad.chandlery.sig`: Moline Chandlery
+- `shop.ad.boiler.kicker`: Special Offer
+- `shop.ad.boiler.big`: Boiler Upgrade
+- `shop.ad.boiler.line`: Twice the work from the same coal
+- `shop.ad.boiler.sig`: Moline Chandlery
 - `shop.back`: Back
 - `shop.done`: Done
 - `shop.strongbox`: In the strongbox:
-- `shop.exchange.name`: Coal & Salvage Exchange
-- `shop.exchange.desc`: Coal bought and sold; salvage, no questions
-- `shop.exchange.dateline`: Moline, Ill. · On the Levee · Cash Paid
+- `shop.exchange.name`: The Mercantile Exchange
+- `shop.exchange.dateline`: Rock Island, Ill. · On the Levee · Cash Paid
 - `shop.exchange.sub`: Bought and Sold by the Load
-- `shop.diner.name`: The Levee Lunch Room
-- `shop.diner.desc`: Rivermen’s suppers a specialty
-- `shop.diner.dateline`: Moline, Ill. · On the Levee · Open Day and Night
+- `shop.exchange.sell`: Sell
+- `shop.exchange.buy`: Buy
+- `shop.exchange.sellFor`: Sell ${n}
+- `shop.exchange.hold`: Your Hold, Captain: {n} of {max} Crates
+- `shop.exchange.empty`: Nothing in the hold.
+- `shop.exchange.salvaged`: Salvage
+- `shop.exchange.goods`: Fresh from the Farms, by the Crate
+- `shop.exchange.holdRoom`: Room in the hold for {n} more.
+- `shop.exchange.full`: Hold Full
+- `shop.exchange.pickSell`: Pick the crates to sell; keep the rest for upriver
+- `shop.exchange.pickBuy`: Farm goods fetch more upriver; sold back here, less
+- `shop.exchange.upriver`: Into the hold: dearer upriver, less sold back here
+- `shop.exchange.crate`: a crate of {good}
+- `shop.exchange.crates`: {n} crates
+
+### good
+
+- `good.bourbon`: Bourbon
+- `good.corn`: Corn
+- `good.cotton`: Cotton
+- `good.tobacco`: Tobacco
+- `good.hides`: Hides
+- `good.cloth`: Woven Cloth
+- `good.sewingMachines`: Sewing Machines
+- `good.pearlButtons`: Pearl Buttons
+
+### shop
+
+- `shop.diner.name`: Davenport Lunch Room
+- `shop.diner.dateline`: Davenport, Iowa · Open Day and Night
 - `shop.diner.sub`: Rivermen’s Suppers a Specialty
 - `shop.diner.puff`: Steamboat crews fed at all hours, at one price, whatever they choose from the bill. Our cooks are Swedes, and our apple pie is talked of in three cities.
 - `shop.diner.puffHead`: Hot, Wholesome, and Plenty of It.
@@ -1629,7 +1668,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.diner.ordered`: Supper ordered for tomorrow
 - `shop.diner.log`: Supper at the lunch room: {dish}. ${n}.
 - `shop.chandlery.name`: Moline Chandlery
-- `shop.chandlery.desc`: Repairs, upgrades & extensions
 - `shop.chandlery.dateline`: Moline, Ill. · Foot of the Levee · Telephone 212
 - `shop.chandlery.repairs`: Repairs
 - `shop.chandlery.upgrades`: Upgrades & Extensions

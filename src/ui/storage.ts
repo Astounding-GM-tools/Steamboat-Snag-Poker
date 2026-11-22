@@ -80,7 +80,7 @@ export function saveGame(game: GameState | null) {
  * it's done too: the story then opens on the credits, Start again has something to start again from, and
  * chapter two can carry on from it.
  */
-const JOURNEY_KEY = 'wwr.river.v1';
+const JOURNEY_KEY = 'wwr.river.v2';
 
 export function loadJourney(): JourneyState | null {
   try {

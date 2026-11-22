@@ -6,7 +6,13 @@ import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
 import {
   buy,
+  buyGood,
   canBuy,
+  canBuyGood,
+  canSellCargo,
+  cargoPrice,
+  sellCargo,
+  stow,
   itemPrice,
   canCastOff,
   castOff,
@@ -46,6 +52,7 @@ import {
   STORY_CONFIG,
 } from './journey';
 import { BOAT, shipControl, shipStrength } from './boat';
+import { HOLD, buyPrice, forSale, holdWorth, sellPrice, type Crate } from './cargo';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
@@ -298,7 +305,7 @@ describe('debris on the river', () => {
     const worth = after.encounter!.def.worth!;
     expect(worth).toBeGreaterThanOrEqual(8);
     expect(worth).toBeLessThanOrEqual(12);
-    expect(on.salvage ?? 0).toBe(after.encounter!.outcome === 'solved' ? worth : 0);
+    expect(holdWorth(on.cargo)).toBe(after.encounter!.outcome === 'solved' ? worth : 0);
   });
   it('starts the rest of the stretch where she crept to during the hand, its main event where it was', () => {
     const j = underWay();
@@ -553,13 +560,26 @@ describe('the Tri-Cities', () => {
     expect(closeMenu(s).submenu).toBeNull();
   });
 
-  it('sells all the salvage aboard in one go at the Mercantile, a dollar a dollar’s worth', () => {
-    const s = goTo({ ...at('morning'), salvage: 7, purse: 20 }, RIVER, 'mercantile');
-    expect(itemPrice(s, 'sellSalvage')).toBe(-7);
-    const sold = buy(s, RIVER, 'sellSalvage');
-    expect(sold.purse).toBe(s.purse + 7);
-    expect(sold.salvage).toBe(0);
-    expect(canBuy(sold, RIVER, 'sellSalvage')).toBe(false);
+  it('sells the crates you pick from the hold at the Exchange, each for what its good fetches, and keeps the rest', () => {
+    const cargo: Crate[] = [{ good: 'bourbon', salvaged: true }, { good: 'corn', salvaged: true }, { good: 'pearlButtons', salvaged: true }];
+    const s = goTo({ ...at('morning'), cargo, purse: 20 }, RIVER, 'mercantile');
+    expect(cargoPrice(s, RIVER, [0, 2])).toBe(sellPrice('triCities', 'bourbon') + sellPrice('triCities', 'pearlButtons'));
+    const sold = sellCargo(s, RIVER, [0, 2]);
+    expect(sold.purse).toBe(s.purse + 23);
+    expect(sold.cargo).toEqual([{ good: 'corn', salvaged: true }]);
+    expect(canSellCargo(sold, RIVER, [1])).toBe(false);
+  });
+
+  it('sells farm goods by the crate at the Exchange, dearer than it buys them back, into a hold of ten', () => {
+    const s = goTo({ ...at('morning'), purse: 200 }, RIVER, 'mercantile');
+    expect(forSale('triCities')).toEqual(['bourbon', 'corn', 'cotton', 'tobacco', 'hides']);
+    for (const g of forSale('triCities')) expect(buyPrice('triCities', g)!).toBeGreaterThan(sellPrice('triCities', g));
+    let h = s;
+    for (let k = 0; k < HOLD; k++) h = buyGood(h, RIVER, 'bourbon');
+    expect(h.purse).toBe(s.purse - HOLD * buyPrice('triCities', 'bourbon')!);
+    expect(canBuyGood(h, RIVER, 'corn')).toBe(false);
+    // Salvage too waits for room: a crate the hold can't take stays in the river.
+    expect(stow(h, 'cotton')).toHaveLength(HOLD);
   });
 
   it('camps below the rapids for salvage: whatever comes down a hand a piece, for the crew’s strength, no coal, and the slot’s gone', () => {
@@ -578,7 +598,7 @@ describe('the Tri-Cities', () => {
       else s = handDone(s, RIVER);
     }
     expect(pieces).toBe(SALVAGE_CRATES);
-    expect(s.salvage ?? 0).toBe(won);
+    expect(holdWorth(s.cargo)).toBe(won);
     expect(s.coal).toBe(0);
     expect(s.time).toBe('afternoon');
     expect(currentStep(s, RIVER)?.type).toBe('hub');

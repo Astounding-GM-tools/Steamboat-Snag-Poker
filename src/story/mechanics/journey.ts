@@ -14,6 +14,7 @@ import { type JokerCard, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
+import { HOLD, buyPrice, sellPrice, type Crate, type GoodId } from './cargo';
 import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipControl, shipStrength, type BoatParts, type Station, type Stations } from './boat';
 import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
@@ -98,8 +99,8 @@ export interface Effects {
   clear?: string;
   /** A bill settled: if you hold this snag, you pay (as far as the purse goes) and it's gone. */
   settle?: { snag: number; amount: number };
-  /** Salvage aboard, worth this many dollars more at a mercantile. */
-  salvage?: number;
+  /** A crate fished out of the river: into the hold (if there's room). */
+  crate?: GoodId;
 }
 
 /** An answer in the talk at the table that decides what happens: these effects, and `end` ends the scene there. */
@@ -138,6 +139,8 @@ export type Step =
       leave?: string;
       /** The trader's wares by shop (the Mercantile's Exchange, Lunch Room and Chandlery), each a page of its own. */
       shops?: Shop[];
+      /** Goods bought and sold here, at this market's prices (MARKETS). */
+      market?: string;
     }
   /** A push failed, with coal left: go again, or call it off. */
   | { type: 'fork'; lines: StoryLine[]; stage: Step; turnedBack: Step[] }
@@ -349,8 +352,8 @@ export interface JourneyState {
   lanes?: Record<string, 'left' | 'right'>;
   /** Islands passed (by key): what was in the water there has been picked up, or missed. */
   passed?: string[];
-  /** Salvage picked up on the river: what it'll fetch at a mercantile, in dollars. */
-  salvage?: number;
+  /** The hold: crates salvaged or bought (HOLD at most). */
+  cargo?: Crate[];
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
   /** Pieces of debris met on this leg so far, of any kind (what Willie writes goes by it). */
@@ -523,6 +526,12 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   return state;
 }
 
+/** The hold with a salvaged crate of it stowed, if there's room (if not, it stays in the river). */
+export function stow(state: JourneyState, good: GoodId): Crate[] {
+  const cargo = state.cargo ?? [];
+  return cargo.length < HOLD ? [...cargo, { good, salvaged: true }] : cargo;
+}
+
 function applyEffects(state: JourneyState, effects: Effects | undefined) {
   if (!effects) return;
   if (effects.coal) state.coal = Math.max(0, Math.min(BOAT.bunker, state.coal + effects.coal));
@@ -531,7 +540,7 @@ function applyEffects(state: JourneyState, effects: Effects | undefined) {
   if (effects.tomorrow) state.tomorrow += effects.tomorrow;
   if (effects.clear) state.flags = state.flags.filter((f) => f !== effects.clear);
   if (effects.snag !== undefined) state.snags.push(jokerCard(effects.snag));
-  if (effects.salvage) state.salvage = (state.salvage ?? 0) + effects.salvage;
+  if (effects.crate) state.cargo = stow(state, effects.crate);
   if (effects.settle) {
     const { snag, amount } = effects.settle;
     const k = state.snags.findIndex((j) => j.index === snag);
@@ -725,25 +734,63 @@ export function deckCrew(state: JourneyState): string[] {
   return state.crew.filter((id) => !out.includes(id));
 }
 
-/** How many of it go in one sale: one, or all that's aboard (a lot: the salvage). */
-function lotSize(state: JourneyState, itemId: string): number {
-  const lot = ITEMS[itemId]?.lot;
-  return lot ? (state[lot] ?? 0) : 1;
+/** What it costs now (negative: what it fetches). */
+export function itemPrice(_state: JourneyState, itemId: string): number {
+  return ITEMS[itemId].price;
 }
 
-/** What it costs now (negative: what it fetches): a lot's price is for all that's aboard. */
-export function itemPrice(state: JourneyState, itemId: string): number {
-  return ITEMS[itemId].price * lotSize(state, itemId);
+/** The market at this council (the Tri-Cities' Exchange), if it has one. */
+function marketHere(state: JourneyState, story: StoryDef): string | null {
+  const step = currentStep(state, story);
+  return step?.type === 'council' ? (step.market ?? null) : null;
+}
+
+/** Can these crates in the hold (by their place in it) be sold here? */
+export function canSellCargo(state: JourneyState, story: StoryDef, picks: number[]): boolean {
+  const cargo = state.cargo ?? [];
+  const market = marketHere(state, story);
+  return !!market && picks.length > 0 && new Set(picks).size === picks.length && picks.every((k) => k >= 0 && k < cargo.length && sellPrice(market, cargo[k].good) > 0);
+}
+
+/** What these crates fetch here. */
+export function cargoPrice(state: JourneyState, story: StoryDef, picks: number[]): number {
+  const cargo = state.cargo ?? [];
+  const market = marketHere(state, story);
+  return market ? picks.reduce((n, k) => n + (cargo[k] ? sellPrice(market, cargo[k].good) : 0), 0) : 0;
+}
+
+/** Sold: the crates picked, out of the hold, for what they fetch here. */
+export function sellCargo(prev: JourneyState, story: StoryDef, picks: number[]): JourneyState {
+  if (!canSellCargo(prev, story, picks)) throw new Error('Can’t sell those');
+  const state = clone(prev);
+  state.purse += cargoPrice(prev, story, picks);
+  state.cargo = (state.cargo ?? []).filter((_, k) => !picks.includes(k));
+  return state;
+}
+
+/** Can a crate of it be bought here (sold here, affordable, room in the hold)? */
+export function canBuyGood(state: JourneyState, story: StoryDef, good: GoodId): boolean {
+  const market = marketHere(state, story);
+  const price = market ? buyPrice(market, good) : undefined;
+  return price !== undefined && state.purse >= price && (state.cargo ?? []).length < HOLD;
+}
+
+/** A crate of it, into the hold. */
+export function buyGood(prev: JourneyState, story: StoryDef, good: GoodId): JourneyState {
+  if (!canBuyGood(prev, story, good)) throw new Error(`Can’t buy ${good}`);
+  const state = clone(prev);
+  state.purse -= buyPrice(marketHere(prev, story)!, good)!;
+  state.cargo = [...(state.cargo ?? []), { good }];
+  return state;
 }
 
 /** Can this be bought now (at this council, affordable, room for it, not already had)? */
 export function canBuy(state: JourneyState, story: StoryDef, itemId: string): boolean {
   const step = currentStep(state, story);
   const item = ITEMS[itemId];
-  if (step?.type !== 'council' || !item || !step.trader.includes(itemId) || lotSize(state, itemId) < 1 || state.purse < itemPrice(state, itemId)) return false;
+  if (step?.type !== 'council' || !item || !step.trader.includes(itemId) || state.purse < itemPrice(state, itemId)) return false;
   if (item.once && state.upgrades.includes(itemId)) return false;
   if (item.effect.coal && (state.coal + item.effect.coal > BOAT.bunker || state.coal + item.effect.coal < 0)) return false;
-  if (item.effect.salvage && (state.salvage ?? 0) + item.effect.salvage < 0) return false;
   if (item.effect.repair && !state.snags.some((j) => REPAIRABLE.includes(j.index))) return false;
   if (item.effect.hire && state.crew.includes(item.effect.hire)) return false;
   if (item.effect.needs && state.parts[item.effect.needs.name] < item.effect.needs.tier) return false;
@@ -766,11 +813,9 @@ export function buy(prev: JourneyState, story: StoryDef, itemId: string, choice:
   const state = clone(prev);
   const item = ITEMS[itemId];
   const e = item.effect;
-  const n = lotSize(prev, itemId);
-  state.purse -= item.price * n;
+  state.purse -= item.price;
   if (item.once) state.upgrades.push(itemId);
   if (e.coal) state.coal += e.coal;
-  if (e.salvage) state.salvage = (state.salvage ?? 0) + e.salvage * n;
   if (e.repair) {
     const chosen = choice.snag !== undefined && REPAIRABLE.includes(choice.snag) ? state.snags.findIndex((j) => j.index === choice.snag) : -1;
     const k = chosen >= 0 ? chosen : state.snags.findIndex((j) => REPAIRABLE.includes(j.index));

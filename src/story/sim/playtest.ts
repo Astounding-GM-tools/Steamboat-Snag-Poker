@@ -51,8 +51,7 @@ import {
   type JourneyState,
   type HubOption,
   type Step,
-  type StoryDef,
-} from '../mechanics';
+  type StoryDef, canSellCargo, holdWorth, sellCargo } from '../mechanics';
 import { nextOnRiver, creepRoom, type Fork } from '../mechanics/stream';
 import { DEBRIS_FLOOR, crateAnteFor, debrisAt, debrisStep, type Debris } from '../characters/debris';
 import { FLAG } from '../flags';
@@ -337,7 +336,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
   const dawned = () => {
     if (s.mornings === lastMornings) return;
     lastMornings = s.mornings;
-    rec.dawns.push({ day: s.mornings, purse: s.purse, strength: s.strength, coal: s.coal, salvage: s.salvage ?? 0, snags: s.snags.length });
+    rec.dawns.push({ day: s.mornings, purse: s.purse, strength: s.strength, coal: s.coal, salvage: holdWorth(s.cargo), snags: s.snags.length });
   };
   const troubles = (st: JourneyState) => st.snags.filter((j) => snagDef(j.index).kind === 'trouble').map((j) => j.index);
   const tally = (id: string, k: 'played' | 'solved' | 'failed') => ((rec.encounters[id] ??= { played: 0, solved: 0, failed: 0 })[k] += 1);
@@ -507,7 +506,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     if (persona.upgrades && open('mercantile') && wantsMercantile()) return go('mercantile');
     // Running coal while saving up: the depot's, sold at the Mercantile.
     if (persona.sellsCoal && saving() && s.coal >= 3 && open('mercantile')) return go('mercantile');
-    if ((s.salvage ?? 0) >= 4 && open('mercantile')) return go('mercantile');
+    if ((s.cargo?.length ?? 0) >= 4 && open('mercantile')) return go('mercantile');
     // A job, if it doesn't leave her short of coal for the climb (the depot fills her up again).
     if (open('jobs')) {
       go('jobs');
@@ -537,14 +536,19 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
   /** At a council (the mercantile, or the morning's): buy what's wanted, sell what's spare, and on. */
   function council() {
     const purchase = (id: string) => {
-      const before = s.purse, held = s.salvage ?? 0;
+      const before = s.purse;
       s = buy(s, story, id);
       rec.bought[id] = (rec.bought[id] ?? 0) + 1;
       if (id === 'boilerOverhaul') rec.milestones.boiler = s.mornings;
       if (ITEMS[id].price > 0) rec.spent += before - s.purse;
-      if (id === 'sellSalvage') rec.salvageSold += held - (s.salvage ?? 0);
     };
-    while (canBuy(s, story, 'sellSalvage') && (s.salvage ?? 0) > 0) purchase('sellSalvage');
+    // The hold sold off, all of it (this captain doesn't trade).
+    const hold = (s.cargo ?? []).map((_, k) => k);
+    if (hold.length && canSellCargo(s, story, hold)) {
+      const before = s.purse;
+      s = sellCargo(s, story, hold);
+      rec.salvageSold += s.purse - before;
+    }
     // A trouble mended, with money to spare for tomorrow's entry.
     while (canBuy(s, story, 'repair') && s.purse >= ITEMS.repair.price + MORNING_ENTRY) purchase('repair');
     // Coal, sold while saving up (a load kept back for a job).
@@ -588,12 +592,12 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
           strengthBefore: debrisNow.strength,
           strengthAfter: e.session.seats[0].money,
           ...(struck !== undefined && d.kind === 'obstacle' && !won ? { struck } : {}),
-          ...(d.kind === 'crate' && won ? { salvage: step.effects?.salvage ?? 0 } : {}),
+          ...(d.kind === 'crate' && won ? { salvage: step.encounter.worth ?? 0 } : {}),
         });
-        if (d.kind === 'crate' && won) rec.salvageEarned += step.effects?.salvage ?? 0;
+        if (d.kind === 'crate' && won) rec.salvageEarned += step.encounter.worth ?? 0;
         // As the UI writes it: out of Muscatine the first is the set-piece crate; after the second, the dock fee.
         const n = s.place === 'muscatine' && s.fillsMet?.leg === s.river?.leg ? (s.fillsMet?.n ?? 0) : 0;
-        const r = n === 1 && d.kind === 'crate' ? firstCrateRecord(s.seed, won, step.effects?.salvage ?? 0) : d.kind === 'crate' ? `Salvaged goods, worth $${step.effects?.salvage ?? 0} at the Mercantile.` : 'Steered clear of a snag.';
+        const r = n === 1 && d.kind === 'crate' ? firstCrateRecord(s.seed, won, step.encounter.worth ?? 0) : d.kind === 'crate' ? `Salvaged goods, worth $${step.encounter.worth ?? 0} at the Mercantile.` : 'Steered clear of a snag.';
         if (!s.log?.some((x) => x.text === r)) log(r);
         if (n === 1 && d.kind === 'crate') log(SMOOTH_RUN);
         // (The dock fee's written as she casts off now.)
@@ -604,7 +608,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         // A crate at salvage camp, below the rapids.
         if (id === 'crate') {
           rec.campCrates++;
-          if (e.outcome === 'solved') rec.salvageEarned += step.effects?.salvage ?? 0;
+          if (e.outcome === 'solved') rec.salvageEarned += e.def.worth ?? 0;
         }
       }
       if (id === 'sandbar') {
@@ -705,7 +709,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         creep = null;
       }
       if (!step) throw new Error('no step');
-      if (s.place === 'triCities' && !rec.atTriCities) rec.atTriCities = { purse: s.purse, strength: s.strength, coal: s.coal, salvage: s.salvage ?? 0, troubles: troubles(s).length, day: s.mornings };
+      if (s.place === 'triCities' && !rec.atTriCities) rec.atTriCities = { purse: s.purse, strength: s.strength, coal: s.coal, salvage: holdWorth(s.cargo), troubles: troubles(s).length, day: s.mornings };
       switch (step.type) {
         case 'caption':
           clock += 5;
