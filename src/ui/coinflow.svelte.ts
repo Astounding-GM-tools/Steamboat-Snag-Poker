@@ -139,7 +139,17 @@ export class CoinFlow {
       moves.push([c, spot]);
     });
     // Down the river: the losers' coins drift off, a few at a time.
-    if (gone.length) this.later(async () => gone.forEach((c, i) => setTimeout(() => c.classList.add('washed'), Math.floor(i / 3) * 45)));
+    // (Kept in sight while they go, as a flying coin is: a paid pot's coins are otherwise hidden.)
+    gone.forEach((c) => c.classList.add('waiting'));
+    if (gone.length)
+      this.later(async () =>
+        gone.forEach((c, i) =>
+          setTimeout(() => {
+            c.addEventListener('animationend', () => c.classList.remove('waiting'), { once: true });
+            c.classList.add('washed');
+          }, Math.floor(i / 3) * 45),
+        ),
+      );
     // A pot is heavy too, but paid out in handfuls: big pots still look big, without the wait.
     if (moves.length) this.later(() => this.pour(moves, { handful: 3, gap: 45 }).then(() => moves.forEach(([c]) => c.classList.remove('waiting'))));
   }

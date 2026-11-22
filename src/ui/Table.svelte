@@ -651,6 +651,8 @@
   let dealtHand = $state(-1);
   /** Lines before the deal are being said (the preamble), or the table's only just up: on the river, the board waits off the screen till the round begins. */
   let preamble = $state(true);
+  /** How long the felt takes to slide back in after the lines before a deal (its transition: 0.8s). */
+  const FELT_BACK_MS = 800;
   // A street's lines once its cards are on the table and the moves before them have played out.
   $effect(() => {
     if (table.phase !== 'hand' || round.result || view !== 'choose' || busy || dealtHand !== part || round.street > 2) return;
@@ -881,19 +883,30 @@
         if (round.stakes > 1) coins.later(announce);
       }
       // In seat order from the first, so the pile fills the way the table played: a purse at a time.
-      for (let j = 0; j < bets.length; j++) {
-        const s = (round.first + j) % bets.length;
-        if (bets[s] > flown[s]) coins.payIn(s, flown[s], bets[s]);
-      }
+      const from = [...flown];
+      const to = [...bets];
+      const payIn = () => {
+        for (let j = 0; j < to.length; j++) {
+          const s = (round.first + j) % to.length;
+          if (to[s] > from[s]) coins.payIn(s, from[s], to[s]);
+        }
+      };
       flown = [...bets];
-      // A new hand: the antes in, any lines before the deal, then the deal.
+      // A new hand: any lines before the deal (the felt slid away while they're said), the antes in, then the deal.
+      // (The antes wait for the felt: poured while it's away, they'd fly off the table, pot and all.)
       if (fresh) {
+        const away = preamble;
         const said = fire('deal');
         preamble = said;
-        const go = () => ((preamble = false), coins.later(() => deal().then(() => void (dealtHand = hand))));
+        const go = () => {
+          preamble = false;
+          if (said || away) coins.later(() => new Promise((r) => setTimeout(r, FELT_BACK_MS)));
+          payIn();
+          coins.later(() => deal().then(() => void (dealtHand = hand)));
+        };
         if (said) void quiet().then(go);
         else go();
-      }
+      } else payIn();
       if (winners && paidHand !== hand) {
         paidHand = hand;
         coins.payOut(winners, !!table.config.attrition);

@@ -336,7 +336,7 @@ button.ghost {
 }
 @keyframes washed {
   to {
-    transform: translate(-1.6rem, 2.2rem) rotate(50deg);
+    transform: translate(calc(-50% - 1.6rem), 2.2rem) rotate(50deg);
     opacity: 0;
   }
 }
