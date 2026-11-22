@@ -2,7 +2,7 @@
   /*
    * A sketch, not the game: the Mercantile's boat yard as a newspaper ad, in two pages.
    * Repairs: the snags aboard, the game's own cards; tap a trouble to mend it.
-   * The catalogue: upgrades and extensions, Sears style; the bandstand a promise for later.
+   * The catalogue: upgrades and extensions, picked the same way; the bandstand a promise for later.
    * All the copy is a draft for the author to rewrite.
    */
   import CardView from '../../src/ui/CardView.svelte';
@@ -20,28 +20,26 @@
   let chosenSnag = $state<number | null>(null);
 
   interface Offer {
-    id: string;
+    id: 'boiler' | 'engine' | 'stove' | 'bandstand';
     name: string;
     puff: string;
     effect: string;
     price: number | null;
-    /** Already aboard. */
-    had?: boolean;
   }
   const offers: Offer[] = [
     { id: 'boiler', name: 'Boiler Overhaul', puff: 'Our Special Offer. Twice the work from the same coal, or your money cheerfully refunded.', effect: 'Boiler 2: twice the work from the furnace', price: 40 },
     { id: 'engine', name: 'Engine Overhaul', puff: 'New bearings, a true shaft. She’ll run like a watch.', effect: 'Engine 2', price: 60 },
     { id: 'stove', name: 'A Proper Galley Stove', puff: 'Six lids and a warming oven. Feed your crew like a hotel.', effect: 'A galley a cook can work in', price: 15 },
-    { id: 'hammocks', name: 'Hammocks, All Hands', puff: 'Best duck canvas. A rested crew is a strong crew.', effect: 'Comfort +3', price: 12 },
-    { id: 'pole', name: 'A Spare Pole', puff: 'Seasoned ash. Snap one, there’s another.', effect: 'No Broken Pole', price: 6 },
-    { id: 'bandstand', name: 'A Bandstand for the Texas Deck', puff: 'Room for a seven-piece orchestra. Built to order. Inquire within.', effect: 'Not this season', price: null },
+    { id: 'bandstand', name: 'A Bandstand', puff: 'For the Texas deck. Room for a ten-piece orchestra. Built to order. Inquire within.', effect: 'Not this season', price: null },
   ];
-  let chosenOffer = $state<string | null>(null);
+  let chosenOffer = $state<Offer['id'] | null>(null);
   const offer = $derived(offers.find((o) => o.id === chosenOffer) ?? null);
+  /** Why it can't be had: not sold yet, or more than the strongbox holds. */
+  const blocked = (o: Offer) => (o.price === null ? 'To Order' : o.price > purse ? 'Can’t Afford' : null);
 
   const REPAIR = 10;
   const canRepair = $derived(chosenSnag !== null && purse >= REPAIR);
-  const canBuy = $derived(!!offer && offer.price !== null && purse >= offer.price);
+  const canBuy = $derived(!!offer && !blocked(offer));
 
   function go(p: Page) {
     page = p;
@@ -49,7 +47,7 @@
     chosenOffer = null;
   }
   function tapSnag(index: number) {
-    if (!REPAIRABLE.includes(index)) return;
+    if (!REPAIRABLE.includes(index) || purse < REPAIR) return;
     chosenSnag = chosenSnag === index ? null : index;
   }
   function act() {
@@ -93,33 +91,43 @@
         {#each aboard as card (card.id)}
           {@const ours = REPAIRABLE.includes(card.index)}
           <figure>
-            <CardView {card} selected={chosenSnag === card.index} faded={!ours} onclick={ours ? () => tapSnag(card.index) : undefined} />
-            <figcaption>{ours ? `$${REPAIR}` : 'Not our line'}</figcaption>
+            <CardView {card} selected={chosenSnag === card.index} faded={!ours || purse < REPAIR} onclick={ours && purse >= REPAIR ? () => tapSnag(card.index) : undefined} />
+            <figcaption>{ours ? (purse < REPAIR ? 'Can’t afford' : `$${REPAIR}`) : 'Not our line'}</figcaption>
           </figure>
         {/each}
       </div>
       {#if !aboard.some((c) => REPAIRABLE.includes(c.index))}<p class="fine">Nothing aboard for us to mend. Come again.</p>{/if}
     {:else}
-      <p class="sub">From Our Catalogue</p>
-      <!-- A stand-in for a period engraving: a boiler. -->
-      <svg class="cut" viewBox="0 0 140 60" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.2">
-        <rect x="18" y="14" width="96" height="34" rx="17" />
-        <ellipse cx="114" cy="31" rx="8" ry="17" />
-        <path d="M34 14v34M54 14v34M74 14v34M94 14v34" stroke-width="0.7" stroke-dasharray="1 3" />
-        <path d="M40 14V4h8v10M70 14V8h6v6" />
-        <path d="M24 48l-4 8M108 48l4 8M2 57h136" stroke-width="0.8" />
-      </svg>
-      <ul class="catalogue">
+      <p class="sub">Upgrades &amp; Extensions</p>
+      <hr class="rule" />
+      <p class="head">Pick from the Catalogue</p>
+      <div class="tiles">
         {#each offers as o (o.id)}
-          <li>
-            <button class:on={chosenOffer === o.id} class:none={o.price === null} onclick={() => (chosenOffer = chosenOffer === o.id ? null : o.id)}>
-              <span class="name">{o.name}</span>
-              <span class="price">{o.price === null ? 'To Order' : `$${o.price}`}</span>
-              <span class="puffline">{o.puff}</span>
-            </button>
-          </li>
+          {@const why = blocked(o)}
+          <button class="tile" class:on={chosenOffer === o.id} class:out={!!why} onclick={() => (chosenOffer = chosenOffer === o.id ? null : o.id)}>
+            <!-- Stand-ins for period engravings. -->
+            <svg class="cut" viewBox="0 0 60 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
+              {#if o.id === 'boiler'}
+                <rect x="8" y="12" width="40" height="18" rx="9" /><ellipse cx="48" cy="21" rx="4" ry="9" />
+                <path d="M18 12v18M28 12v18M38 12v18" stroke-width="0.6" stroke-dasharray="1 2" /><path d="M20 12V5h5v7" /><path d="M4 36h52" stroke-width="0.7" />
+              {:else if o.id === 'engine'}
+                <circle cx="20" cy="20" r="13" /><circle cx="20" cy="20" r="3" /><path d="M20 7v26M7 20h26M11 11l18 18M29 11 11 29" stroke-width="0.6" />
+                <path d="M23 20h22M40 15h12v10H40z" /><path d="M4 36h52" stroke-width="0.7" />
+              {:else if o.id === 'stove'}
+                <rect x="10" y="14" width="40" height="18" /><path d="M10 14l4-4h32l4 4" /><ellipse cx="22" cy="12" rx="5" ry="1.4" /><ellipse cx="38" cy="12" rx="5" ry="1.4" />
+                <rect x="16" y="19" width="12" height="9" stroke-width="0.7" /><path d="M42 10V2" /><path d="M12 32v4M48 32v4" />
+              {:else}
+                <path d="M8 18 30 6l22 12" /><path d="M10 18h40M12 18v16M48 18v16M30 18v16" /><path d="M8 34h44" />
+                <path d="M19 26v-5l3 1v5M38 27a2 2 0 1 1 0-.1V22h3" stroke-width="0.8" />
+              {/if}
+            </svg>
+            <span class="name">{o.name}</span>
+            <span class="price">{o.price === null ? '' : `$${o.price}`}</span>
+            {#if why}<span class="stamp">{why}</span>{/if}
+          </button>
         {/each}
-      </ul>
+      </div>
+      {#if offer}<p class="puff picked">{offer.puff}</p>{/if}
     {/if}
   </article>
 
@@ -127,13 +135,14 @@
     {#if page === 'repairs'}{chosenSnag !== null ? `Mends the ${snagTitle(chosenSnag)}: gone from your snags` : 'Pick a trouble to mend'}
     {:else}{offer ? offer.effect : 'Pick from the catalogue'}{/if}
   </p>
+  <p class="strongbox">In the strongbox: <strong>${purse}</strong></p>
   <p class="log">{log}</p>
   <div class="dock">
     <button class="ghost" onclick={() => (log = '')}>Back</button>
     {#if page === 'repairs'}
       <button disabled={!canRepair} onclick={act}>Repair ${REPAIR}</button>
     {:else}
-      <button disabled={!canBuy} onclick={act}>{offer?.price === null ? 'Not This Season' : `Buy${offer ? ` $${offer.price}` : ''}`}</button>
+      <button disabled={!canBuy} onclick={act}>{offer ? (blocked(offer) === 'To Order' ? 'Not This Season' : `Buy $${offer.price}`) : 'Buy'}</button>
     {/if}
   </div>
 </div>
@@ -177,33 +186,52 @@
   .sub { font-style: italic; margin: 0 0 0.4rem; }
   .puff { font-size: 0.86rem; line-height: 1.35; margin: 0.3rem 0; }
   .puff strong, .head { font-variant: small-caps; letter-spacing: 0.06em; }
-  .head { font-size: 0.85rem; margin: 0.3rem 0 0.5rem; }
+  .head { font-size: 0.85rem; margin: 0.3rem 0 0.6rem; }
   .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
   figure { margin: 0; display: grid; justify-items: center; gap: 0.25rem; }
   figcaption { font-size: 0.75rem; font-style: italic; }
   .fine { font-size: 0.75rem; font-style: italic; }
-  .cut { width: 150px; display: block; margin: 0.1rem auto 0.3rem; }
 
-  .catalogue { list-style: none; margin: 0; padding: 0; text-align: left; }
-  .catalogue button {
+  /* The catalogue: tiles picked like the snag cards (lifted when chosen), stamped when out of reach. */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .tile {
     all: unset;
     box-sizing: border-box;
-    width: 100%;
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0 0.5rem;
-    padding: 0.3rem 0.3rem;
-    border-top: 1px dotted rgba(17, 17, 17, 0.4);
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.4rem 0.45rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
     cursor: pointer;
+    transition: transform 0.15s;
   }
-  .catalogue button.on { background: rgba(17, 17, 17, 0.09); }
-  .catalogue button.on .name::before { content: '☞ '; }
-  .catalogue .name { font-weight: bold; font-size: 0.9rem; }
-  .catalogue .price { font-family: var(--title-font); }
-  .catalogue .puffline { grid-column: 1 / -1; font-size: 0.78rem; font-style: italic; line-height: 1.3; }
-  .catalogue .none .price { font-family: inherit; font-style: italic; font-size: 0.8rem; }
+  .tile .cut { width: 70px; }
+  .tile .name { font-weight: bold; font-size: 0.8rem; line-height: 1.15; }
+  .tile .price { font-family: var(--title-font); font-size: 0.95rem; min-height: 1.1em; }
+  .tile.on { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 6px 0 rgba(17, 17, 17, 0.25); }
+  .tile.out { color: rgba(17, 17, 17, 0.45); border-color: rgba(17, 17, 17, 0.45); }
+  .stamp {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    border: 2px solid #111;
+    color: #111;
+    background: rgba(233, 227, 210, 0.85);
+    padding: 0.05rem 0.35rem;
+    font-family: var(--title-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .picked { font-style: italic; margin-top: 0.7rem; }
 
   .effect { text-align: center; font-size: 0.8rem; color: var(--grey); margin: 0; }
+  .strongbox { text-align: center; font-size: 0.85rem; margin: 0; }
+  .strongbox strong { font-family: var(--title-font); font-weight: 400; }
   .log { min-height: 1.2em; font-size: 0.8rem; margin: 0; text-align: center; }
   .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .dock button { padding: 0.6em 0.4em; outline-offset: -2px; }
