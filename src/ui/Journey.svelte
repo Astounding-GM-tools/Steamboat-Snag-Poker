@@ -201,7 +201,8 @@
    * Setting out from a landing (the stretch has one, and she hasn't left it yet): she lies there till
    * the map's done with her backing out and swinging round (`departed`), and only then gets under way.
    */
-  const departedFlag = $derived(`departed:${journey.place}`);
+  // (A landing left once a day: the Davenport landing again on another day's climb.)
+  const departedFlag = $derived(`departed:${journey.place}:${journey.mornings}`);
   const departing = $derived(step?.type === 'steam' && !!step.landing && !journey.flags.includes(departedFlag));
   function departed() {
     if (!journey.flags.includes(departedFlag)) journey = { ...journey, flags: [...journey.flags, departedFlag] };
@@ -636,7 +637,7 @@
       const at = from + m.at * (to - from);
       return (to >= from ? t >= at : t <= at) && !untrack(() => journey.log?.some((e) => e.text === m.text));
     });
-    if (due) untrack(() => (journey = writeLog(journey, due.text, due.thought ? 'thought' : 'musing')));
+    if (due) untrack(() => (journey = writeLog(journey, due.text, due.record ? 'record' : due.thought ? 'thought' : 'musing')));
   });
 
   /** Leaving a table for the river: the table's things slide off every which way as the felt lifts. */
@@ -902,7 +903,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? null} look={lookHeld} cast={departing} ondeparted={departed} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : null)} look={lookHeld} cast={departing} ondeparted={departed} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

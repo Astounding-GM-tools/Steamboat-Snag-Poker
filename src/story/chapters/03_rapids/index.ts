@@ -34,6 +34,36 @@ const ENTRANTS = [
  * Hampton, then the Long Reach up to LeClaire.
  */
 const RAPIDS_AT = { molineChain: 0.7, campbellsChain: 0.82, hampton: 0.88, leClaire: 1 };
+/** Where she lies at anchor below Davenport (the free anchorage, downstream of the landings). */
+const ANCHORAGE_AT = 0.625;
+/**
+ * The Davenport landing on the Commission’s chart (global pixels): the ferry landing on the Iowa bank, north of the channel off
+ * the town, where the Pilot Games are and the climb sets out from.
+ */
+const DAVENPORT_LANDING: [number, number] = [46218, 70410];
+
+/** Off to the Pilot Games: up from the anchorage to the Davenport landing, the tables played with the town behind. */
+const toDavenport: Step = { type: 'steam', leg: CHAPTER_1, from: ANCHORAGE_AT, to: TRI_CITIES_AT, calm: true };
+
+/** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
+const UNDER_STEAM = [
+  'Captain won out the Pilot Games.',
+  'Pilot boarded and took the helm.',
+  'We are under steam, headed up.',
+  'Mr. Klemm says this will be a hard day.',
+  'The hardest day yet.',
+  'And that I should prepare myself.',
+  'But I do not know how, or for what.',
+].join('\n');
+const awayFromDavenport: Step = {
+  type: 'steam',
+  leg: CHAPTER_1,
+  from: TRI_CITIES_AT,
+  to: RAPIDS_AT.molineChain,
+  calm: true,
+  landing: DAVENPORT_LANDING,
+  musings: [{ at: 0, text: UNDER_STEAM, record: true }],
+};
 /** A stretch of the climb on the map: from where the last left her, up to the next; calm (the chains are the trouble). */
 const upTo = (from: number, to: number): Step => ({ type: 'steam', leg: CHAPTER_1, from, to, calm: true });
 
@@ -92,6 +122,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
 export const tournament: Step[] = [
+  toDavenport,
   { type: 'draw', entrants: ENTRANTS, tableSize: 3, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
   {
     type: 'encounter',
@@ -126,7 +157,7 @@ export const tournament: Step[] = [
   },
   // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
   // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.
-  upTo(TRI_CITIES_AT, RAPIDS_AT.molineChain),
+  awayFromDavenport,
   stage('molineChain', STAGE_STRENGTH.molineChain, [TROUBLE.bustedBoiler]),
   upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
   stage('campbellsChain', STAGE_STRENGTH.campbellsChain, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
@@ -136,13 +167,16 @@ export const tournament: Step[] = [
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },
-  { type: 'nightfall', label: DAY_OVER },
+  // Lost at either table: back off the map to the anchorage, and the day's done.
+  { ...backAtDavenport, label: DAY_OVER } as Step,
+  { type: 'nightfall' },
 ];
 
 /** Lost at noon, the day's over; won, the climb. In your seat, Gaylord. */
 const noon = tournament.find((s) => s.type === 'encounter' && s.encounter.id === 'noon') as Extract<Step, { type: 'encounter' }>;
 const climb = tournament.slice(tournament.indexOf(noon) + 1);
 export const gaylordPlaysYourSeat: Step[] = [
+  toDavenport,
   { type: 'draw', entrants: ENTRANTS, tableSize: 3, finalists: 2 },
   { ...noon, encounter: { ...noon.encounter, id: 'hired', proxy: 'gambler' } },
   ...climb,

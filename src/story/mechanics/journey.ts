@@ -164,15 +164,15 @@ export type Step =
       regular?: { id: string; ai: AiId; until: number; engaged?: string };
     }
   /** Under way: it burns the coal, and you arrive. */
-  | { type: 'travel'; coal: number; to: string }
+  | { type: 'travel'; coal: number; to: string; label?: string }
   /** Steaming up a leg of the river on the map (`leg`), to `to` (0 the leg's start, 1 its end): the felt lifts and the boat goes on until she gets there, or something stops her. The crew's `chatter` comes up along the way, evenly spaced, each line closing a little before the next. */
   | {
       type: 'steam';
       leg: string;
       to: number;
       chatter?: StoryLine[];
-      /** Willie's musings on the way, written into the log as she gets `at` that far along the stretch (0 to 1). */
-      musings?: { at: number; text: string; thought?: boolean }[];
+      /** Willie's musings on the way, written into the log as she gets `at` that far along the stretch (0 to 1); `record`: an entry, not a musing. */
+      musings?: { at: number; text: string; thought?: boolean; record?: boolean }[];
       /**
        * She sets out from a landing, made fast bow-first at this spot on the map (px): the stretch opens
        * with her backing out, swinging round and getting up steam before she's under way.
@@ -1246,7 +1246,7 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
   }
   if (enc.outcome === 'solved') applyEffects(state, step.effects);
   else if (step.onFail) {
-    const on = state.pending.findIndex((p) => p.type === 'nightfall' && p.label === step.onFail);
+    const on = state.pending.findIndex((p) => (p.type === 'nightfall' || p.type === 'travel') && p.label === step.onFail);
     if (on > 1) state.pending.splice(1, on - 1);
   }
   return advance(state, story);

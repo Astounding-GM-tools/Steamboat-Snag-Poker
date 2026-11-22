@@ -799,7 +799,9 @@ describe('Gaylord\'s week', () => {
 
   it('sits at the final on his own calendar, then doesn\'t', () => {
     const noon = (day: number) => {
-      const [draw, , ...rest] = hubOptions(at(day), RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[];
+      const steps = hubOptions(at(day), RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[];
+      // (From the draw: the stretch up to the Davenport landing comes before it.)
+      const [draw, , ...rest] = steps.slice(steps.findIndex((x) => x.type === 'draw'));
       return jumpTo(at(day), RIVER, [draw, ...rest]).encounter!.session.seats.map((p) => p.id);
     };
     expect(noon(4)).toContain('gaylord');
@@ -847,7 +849,8 @@ describe('Gaylord\'s week', () => {
     expect(signed.flags).toContain('hiredGaylord');
     expect(signed.time).toBe('afternoon');
     expect(ids({ ...signed, time: 'morning', mornings: 7 })).not.toContain('seat');
-    let s = goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat');
+    // Up to the Davenport landing, and he sits down in your seat.
+    let s = proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER);
     expect(s.encounter?.def.proxy).toBe('gambler');
     expect(s.encounter?.session.seats.map((p) => p.id)).not.toContain('gaylord');
     for (let k = 0; k < 400 && !s.encounter?.outcome; k++) {
@@ -856,6 +859,24 @@ describe('Gaylord\'s week', () => {
       else s = handDone(s, RIVER);
     }
     expect(s.purse).toBe(46);
+  });
+
+  it('steams from the anchorage up to the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
+    let s = goTo(at(4), RIVER, 'tournament');
+    expect(currentStep(s, RIVER)?.type).toBe('steam');
+    expect(s.river?.t).toBe(0.625);
+    s = proceed(s, RIVER);
+    expect(s.river?.t).toBe(0.6429);
+    expect(s.encounter?.def.id).toBe('morning');
+    for (let k = 0; k < 600 && !s.encounter?.outcome; k++) {
+      const e = s.encounter!;
+      if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? { type: 'fold' } : null);
+      else s = handDone(s, RIVER);
+    }
+    expect(s.encounter?.outcome).toBe('failed');
+    s = leaveEncounter(s, RIVER);
+    expect(s.river).toBeUndefined();
+    expect(s.place).toBe('triCities');
   });
 
   it('leaves the morning spent if you only had breakfast', () => {

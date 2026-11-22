@@ -30,8 +30,12 @@ const hub = (time: Slot, flags: string[] = [], coal = 2): JourneyState => ({ ...
 const option = (id: string): HubOption & { steps: Step[] } => RIVER.hubs!.triCities.options.find((o) => o.id === id)! as HubOption & { steps: Step[] };
 /** The Tournament from a later table (the steps before it passed by, the draw kept). */
 const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneyState = (s) => s): JourneyState => {
-  const [draw, ...rest] = option('tournament').steps;
-  return jumpTo(boat({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day }), RIVER, [draw, ...rest.slice(skip)]);
+  const steps = option('tournament').steps;
+  const at = steps.findIndex((s) => s.type === 'draw');
+  const [draw, ...rest] = steps.slice(at);
+  // Tied up at the Davenport landing, on the map.
+  const davenport = { ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day, river: { leg: 'chapter-1-upbound', t: 0.6429 } };
+  return jumpTo(boat(davenport), RIVER, [draw, ...rest.slice(skip)]);
 };
 
 /** The boat as a careful captain brings her to the rapids: both overhauls bought, supper the night before. */
