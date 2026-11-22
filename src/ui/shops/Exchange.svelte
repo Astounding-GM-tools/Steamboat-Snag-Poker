@@ -78,7 +78,7 @@
   <Ad dateline={t('shop.exchange.dateline')} name={t('shop.exchange.name')}>
     {#if coalPrice !== null}
       <hr class="rule" />
-      <p class="head">{t('item.coal.name')} <small>{t('item.coal.desc')}</small></p>
+      <p class="hand-head">{t('item.coal.name')} <small>{t('item.coal.desc')}</small></p>
       {#if bunker - coal > 0}
         <div class="hand">
           {#each range(bunker - coal) as k}
@@ -93,7 +93,7 @@
     {/if}
     {#if coalFetches !== null}
       <hr class="rule" />
-      <p class="head">{t('item.sellCoal.name')} <small>{t('item.sellCoal.desc')}</small></p>
+      <p class="hand-head">{t('item.sellCoal.name')} <small>{t('item.sellCoal.desc')}</small></p>
       {#if coal > 0}
         <div class="hand">
           {#each range(coal) as k}
@@ -105,7 +105,7 @@
       {/if}
     {/if}
     <hr class="rule" />
-    <p class="head">{t('shop.exchange.sellSalvage')} <small>{t('shop.exchange.sellSalvageDesc')}</small></p>
+    <p class="hand-head">{t('shop.exchange.sellSalvage')} <small>{t('shop.exchange.sellSalvageDesc')}</small></p>
     {#if cargo.length}
       <div class="hand">
         {#each cargo as crate, k}
@@ -120,7 +120,7 @@
       <p class="fine">{t('shop.exchange.empty')}</p>
     {/if}
     <hr class="rule" />
-    <p class="head">{t('shop.exchange.buyGoods')} <small>{t('shop.exchange.buyGoodsDesc')}</small></p>
+    <p class="hand-head">{t('shop.exchange.buyGoods')} <small>{t('shop.exchange.buyGoodsDesc')}</small></p>
     <div class="hand">
       {#each stock as g, k}
         {@const on = buy.includes(k)}
@@ -149,16 +149,24 @@
 {/snippet}
 
 <style>
-  .head {
+  /* A hand's heading: its name in the display face, its line in the typewriter's, set apart. */
+  .hand-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
     text-align: left;
     margin: 0.1rem 0 0.35rem;
-  }
-  .head small {
+    font-family: var(--title-font);
     font-variant: normal;
+    letter-spacing: 0.03em;
+    font-size: 0.9rem;
+  }
+  .hand-head small {
+    font-family: var(--body-font);
     letter-spacing: 0;
-    font-style: italic;
-    font-size: 0.72rem;
-    margin-left: 0.3rem;
+    font-size: 0.68rem;
+    text-align: right;
   }
   /* A hand: small tiles, as many to a row as fit. */
   .hand {

@@ -591,7 +591,7 @@ describe('the Tri-Cities', () => {
 
   it('sells farm goods by the crate at the Exchange, dearer than it buys them back, into a hold of ten', () => {
     const s = goTo({ ...at('morning'), purse: 200 }, RIVER, 'mercantile');
-    expect(forSale('triCities')).toEqual(['bourbon', 'corn', 'cotton', 'tobacco', 'hides']);
+    expect(forSale('triCities')).toEqual(['bourbon', 'corn', 'cotton', 'tobacco']);
     for (const g of forSale('triCities')) expect(buyPrice('triCities', g)!).toBeGreaterThan(sellPrice('triCities', g));
     let h = s;
     for (let k = 0; k < HOLD; k++) h = buyGood(h, RIVER, 'bourbon');

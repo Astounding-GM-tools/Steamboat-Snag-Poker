@@ -1,6 +1,6 @@
 /**
  * The hold: crates of goods, salvaged from the river or bought, carried to where they fetch most.
- * South of the rapids it's farm goods (bourbon, corn, cotton, tobacco, hides), cheap here and dear
+ * South of the rapids it's farm goods (bourbon, corn, cotton, tobacco), cheap here and dear
  * upriver; north of them, mills and works (woven cloth, sewing machines), dear here; and Muscatine's
  * pearl buttons sell well both ways. Chapter one has one market, the Tri-Cities' Exchange: what's
  * bought there sells higher only in chapter two's markets, upriver.
@@ -28,11 +28,11 @@ export type Market = Partial<Record<GoodId, { buy?: number; stock?: number; sell
  */
 export const MARKETS: Record<string, Market> = {
   triCities: {
-    bourbon: { buy: 14, stock: 2, sell: 11 },
-    tobacco: { buy: 13, stock: 2, sell: 10 },
+    bourbon: { buy: 14, stock: 3, sell: 11 },
+    tobacco: { buy: 13, stock: 3, sell: 10 },
     cotton: { buy: 12, stock: 3, sell: 9 },
     corn: { buy: 11, stock: 3, sell: 8 },
-    hides: { buy: 11, stock: 2, sell: 8 },
+    hides: { sell: 8 },
     cloth: { sell: 10 },
     sewingMachines: { sell: 12 },
     pearlButtons: { sell: 12 },
