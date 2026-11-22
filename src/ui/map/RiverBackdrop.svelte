@@ -55,12 +55,14 @@
     /** Moored, and now she casts off: the view comes back to her, then she backs out, and `ondeparted` when she's under way. */
     cast?: boolean;
     ondeparted?: () => void;
+    /** Moored when the map comes up: the voyage's opening shot, panning in to her (Muscatine), or just there (Davenport). */
+    opening?: boolean;
     /** Departing, the wheel turns ahead: she's about to get under way. */
     onturn?: () => void;
     /** Departing, the opening shot over: the view has come to rest on her at the landing. */
     onopened?: () => void;
   }
-  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, onturn, onopened }: Props = $props();
+  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, onturn, onopened }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -603,7 +605,7 @@
   /** How far her stern lies swung downstream at the landing, off square to the river (radians): she lies at 70° to the bank. */
   const MOORED_ANGLE = (20 * Math.PI) / 180;
   /** Set out from a landing: the opening shot (the felt lifts slowly). */
-  const opening = untrack(() => !!departure);
+  const opening = untrack(() => !!departure && openingShot);
   /** Coming in to a landing: how long she takes to glide into her berth, bow to the bank. */
   const BERTH_MS = 3200;
   let berthRaf = 0;

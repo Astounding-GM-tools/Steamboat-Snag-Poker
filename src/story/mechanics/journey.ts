@@ -65,6 +65,8 @@ export interface EncounterDef {
   worth?: number;
   /** Debris: the helm counts here (HELM_STEADY more strength to the table for an overhauled rudder, the table's only). */
   helm?: boolean;
+  /** A formal table: the money laid out in neat stacks, however little (the Pilot Games). */
+  neat?: boolean;
   /**
    * The count of hands matters here (who holds the bill at the end, the daylight left, the pushes the coal
    * allows): the table shows which hand it is, of how many. (Where it doesn't, Bill's say, nothing.)
@@ -488,6 +490,12 @@ function advance(state: JourneyState, story: StoryDef): JourneyState {
 function arrive(state: JourneyState, story: StoryDef): JourneyState {
   const step = currentStep(state, story);
   if (!step || state.done) return state;
+  // Already made fast at a landing (off screen: the map fades in on her there), and on.
+  if (step.type === 'steam' && step.moor && step.from === step.to) {
+    state.river = { leg: step.leg, t: step.to };
+    state.moored = step.moor;
+    return advance(state, story);
+  }
   // Setting out from where the stretch says, unless she's on it already.
   if (step.type === 'steam' && step.from !== undefined) {
     const r = state.river;

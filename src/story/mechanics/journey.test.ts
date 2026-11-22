@@ -855,7 +855,7 @@ describe('Gaylord\'s week', () => {
     expect(signed.time).toBe('afternoon');
     expect(ids({ ...signed, time: 'morning', mornings: 7 })).not.toContain('seat');
     // Up to the Davenport landing, and he sits down in your seat.
-    let s = proceed(proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER), RIVER);
+    let s = proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER);
     expect(s.encounter?.def.proxy).toBe('gambler');
     expect(s.encounter?.session.seats.map((p) => p.id)).not.toContain('gaylord');
     for (let k = 0; k < 400 && !s.encounter?.outcome; k++) {
@@ -866,13 +866,14 @@ describe('Gaylord\'s week', () => {
     expect(s.purse).toBe(46);
   });
 
-  it('steams from the anchorage up to the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
+  it('has her made fast at the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
     let s = goTo(at(4), RIVER, 'tournament');
-    expect(currentStep(s, RIVER)?.type).toBe('steam');
-    expect(s.river?.t).toBe(0.61);
-    s = proceed(s, RIVER);
+    // At noon everyone sits down with what the morning won: four entries, $20 (Ellie too).
+    const noon = (hubOptions(at(4), RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[]).find((x) => x.type === 'encounter' && x.encounter.id === 'noon');
+    expect(noon?.type === 'encounter' && noon.encounter.entry).toBe(20);
+    expect(noon?.type === 'encounter' && noon.encounter.rivals !== 'crew' && noon.encounter.rivals[0].money).toBe(20);
+    // Moored there already (off screen): a moment on the map first, Willie writing, then the tables.
     expect(s.river?.t).toBe(0.6429);
-    // Made fast at the Davenport landing for the day's tables: a moment on the map first, Willie writing.
     expect(s.moored?.landing).toBeDefined();
     expect(currentStep(s, RIVER)?.type).toBe('shot');
     s = proceed(s, RIVER);

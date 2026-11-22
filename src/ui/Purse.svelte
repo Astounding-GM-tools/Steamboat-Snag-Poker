@@ -35,6 +35,7 @@
     paid = 0,
     won = 0,
     tidy = false,
+    neat = false,
   }: {
     amount: number;
     /** The purse at the start of the round, which sets the picture. */
@@ -52,6 +53,8 @@
     won?: number;
     /** Kept stacks: a tap tidies them into neat stacks of ten (your own purse; not while money is moving). */
     tidy?: boolean;
+    /** Neat stacks however little there is, and no moths (a formal table: the Pilot Games). */
+    neat?: boolean;
   } = $props();
 
   const DEPLETED = 10;
@@ -62,7 +65,7 @@
 
   const n = $derived(Math.max(0, Math.min(start, ROW * MAX_ROWS)));
   type Mood = 'depleted' | 'low' | 'rich';
-  const moodOf = (count: number): Mood => (count < DEPLETED ? 'depleted' : count < NEAT ? 'low' : 'rich');
+  const moodOf = (count: number): Mood => (neat ? 'rich' : count < DEPLETED ? 'depleted' : count < NEAT ? 'low' : 'rich');
   const mood = $derived(moodOf(start));
   /** Dollars gone into the pot this round: coins with a lower `d` than this are spent. */
   const spent = $derived(Math.max(0, n - Math.max(0, amount)));
@@ -276,7 +279,7 @@
 
   /** Back rows first, then each stack from the bottom up. */
   const drawn = $derived([...(keptCoins ?? coins)].sort((a, b) => (a.z ?? 0) - (b.z ?? 0) || a.y - b.y));
-  const moths = $derived(keptCoins ? keptTotal < DEPLETED : mood === 'depleted');
+  const moths = $derived(!neat && (keptCoins ? keptTotal < DEPLETED : mood === 'depleted'));
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->

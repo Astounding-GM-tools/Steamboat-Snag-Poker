@@ -705,6 +705,7 @@
       money: s.seated.map((i) => s.seats[i].money),
       phase: s.phase,
       currency: enc.def.stake === 'strength' ? 'buttons' : undefined,
+      ...(enc.def.neat ? { neat: true } : {}),
       // Which hand of how many, where it matters (the day's in Willie's log now, not on the board).
       label: enc.def.counted ? t('river.handOf', { n: s.hand, of: enc.def.hands }) : undefined,
       ...(s.seats.some((p) => p.obstacle) ? { winLine: winLine(enc.def.id, s.hand) } : {}),
@@ -919,7 +920,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

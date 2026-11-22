@@ -177,6 +177,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - Five <sub>5 · log.ts:10</sub>
 - Ten <sub>10 · log.ts:10</sub>
+- Twenty <sub>20 · log.ts:10</sub>
 
 **outOfTheGames**
 
@@ -281,17 +282,17 @@ descriptions, the river's calls and the log's labels) is at the end.
 **triCities**
 
 - **Willie:** At these coal prices the mail runs don’t pay, Captain. <sub>advice.text · index.ts:45</sub>
-- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:48</sub>
-- **Willie:** We’re near broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:49</sub>
-- **Gus:** She’ll want a full bunker for the rapids, Captain. <sub>advice.text · index.ts:50</sub>
-- **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:51</sub>
-- Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
-- **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:83</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:95</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:108</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:109</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:110</sub>
+- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:49</sub>
+- **Willie:** We’re near broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:50</sub>
+- **Gus:** She’ll want a full bunker for the rapids, Captain. <sub>advice.text · index.ts:51</sub>
+- **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:52</sub>
+- Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:60</sub>
+- **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:73</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:84</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:96</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:109</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:110</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:111</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -474,59 +475,59 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **deckQuips**
 
-- **Gus:** The engine does not care much for sand, Captain. Needs an overhaul. <sub>[1] · crew.ts:48</sub>
-- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>[2] · crew.ts:49</sub>
-- **Lars:** Sjekk. <sub>[3] · crew.ts:50</sub>
-- **Gus:** She’s a good boat, the Best Intentions. <sub>[4] · crew.ts:51</sub>
-- **Willie:** I think he liked us, Captain. That Sandy. <sub>[5] · crew.ts:52</sub>
-- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[6] · crew.ts:53</sub>
-- **Willie:** They say the Thierry Belle is queued up at Davenport. <sub>[7] · crew.ts:54</sub>
-- **Gus:** Too early on the thaw to go up. Current’s too strong for our boiler. <sub>[8] · crew.ts:55</sub>
-- **Lars:** Fåld. <sub>[9] · crew.ts:56</sub>
+- **Gus:** The engine does not care much for sand, Captain. Needs an overhaul. <sub>[1] · crew.ts:50</sub>
+- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>[2] · crew.ts:51</sub>
+- **Lars:** Sjekk. <sub>[3] · crew.ts:52</sub>
+- **Gus:** She’s a good boat, the Best Intentions. <sub>[4] · crew.ts:53</sub>
+- **Willie:** I think he liked us, Captain. That Sandy. <sub>[5] · crew.ts:54</sub>
+- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[6] · crew.ts:55</sub>
+- **Willie:** They say the Thierry Belle is queued up at Davenport. <sub>[7] · crew.ts:56</sub>
+- **Gus:** Too early on the thaw to go up. Current’s too strong for our boiler. <sub>[8] · crew.ts:57</sub>
+- **Lars:** Fåld. <sub>[9] · crew.ts:58</sub>
 
 **FIXING**
 
-- I think I can fix {snag}, Captain. <sub>gus · crew.ts:61</sub>
-- Ja. Fiks. <sub>lars · crew.ts:62</sub>
-- Leave that one with me, Captain! <sub>willie · crew.ts:63</sub>
+- I think I can fix {snag}, Captain. <sub>gus · crew.ts:63</sub>
+- Ja. Fiks. <sub>lars · crew.ts:64</sub>
+- Leave that one with me, Captain! <sub>willie · crew.ts:65</sub>
 
 **PASSING**
 
-- {snag}? Not my trade. {fixer}? <sub>gus · crew.ts:68</sub>
-- Nei. <sub>lars · crew.ts:69</sub>
-- {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:70</sub>
-- Union says that’s {fixer}’s job. <sub>fireman · crew.ts:71</sub>
+- {snag}? Not my trade. {fixer}? <sub>gus · crew.ts:70</sub>
+- Nei. <sub>lars · crew.ts:71</sub>
+- {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:72</sub>
+- Union says that’s {fixer}’s job. <sub>fireman · crew.ts:73</sub>
 
 **deckTalk**
 
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[1].text · crew.ts:78</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[1].text · crew.ts:80</sub>
 
 **fixing**
 
-- Leave it with me, Captain. <sub>text · crew.ts:83</sub>
+- Leave it with me, Captain. <sub>text · crew.ts:85</sub>
 
 **deckTalk**
 
-- Not mine, Captain. <sub>verdict[1].text · crew.ts:85</sub>
+- Not mine, Captain. <sub>verdict[1].text · crew.ts:87</sub>
 
 **GOSSIP**
 
-- Coal’s fetching eight dollars a load at the Mercantile, Captain, and they’re still buying. Funny, how the strikers’ heap keeps losing sacks. <sub>[1].text · crew.ts:99</sub>
-- Rourke says the strike chest is running low. Any captain who loses a dozen dollars at their table is a friend of the union, he says. He winked, Captain. Twice. <sub>[2].text · crew.ts:104</sub>
-- They say the house always wins in Bettendorf, Captain. I think they mean Odds. <sub>[3].text · crew.ts:108</sub>
-- The captains who win at Davenport hardly swap a card when the table’s full, Captain. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:113</sub>
-- Every boat that tries the rapids and doesn’t make it comes down lighter, Captain. Folks camp below the Moline chain and fish out whatever floats by. <sub>[5].text · crew.ts:117</sub>
-- The Mercantile has a boiler overhaul for forty dollars, Captain. Gus has been to look at it three times. He thinks I didn’t notice. <sub>[6].text · crew.ts:121</sub>
+- Coal’s fetching eight dollars a load at the Mercantile, Captain, and they’re still buying. Funny, how the strikers’ heap keeps losing sacks. <sub>[1].text · crew.ts:101</sub>
+- Rourke says the strike chest is running low. Any captain who loses a dozen dollars at their table is a friend of the union, he says. He winked, Captain. Twice. <sub>[2].text · crew.ts:106</sub>
+- They say the house always wins in Bettendorf, Captain. I think they mean Odds. <sub>[3].text · crew.ts:110</sub>
+- The captains who win at Davenport hardly swap a card when the table’s full, Captain. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:115</sub>
+- Every boat that tries the rapids and doesn’t make it comes down lighter, Captain. Folks camp below the Moline chain and fish out whatever floats by. <sub>[5].text · crew.ts:119</sub>
+- The Mercantile has a boiler overhaul for forty dollars, Captain. Gus has been to look at it three times. He thinks I didn’t notice. <sub>[6].text · crew.ts:123</sub>
 
 **deckIntelTalk**
 
-- **Willie:** There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, the mail to Moline, and salvage below the rapids, for anyone with a boat hook. <sub>deal[2] · crew.ts:139</sub>
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[3] · crew.ts:140</sub>
-- **Willie:** I asked around, Captain. There’s one pilot for the rapids this early: Ellie Sawyer, out of Cordova. One boat a day. <sub>deal[1] · crew.ts:147</sub>
-- *button* One? <sub>deal[1].replies[1].label · crew.ts:147</sub>
-- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:148</sub>
-- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. <sub>deal[3] · crew.ts:149</sub>
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[4] · crew.ts:150</sub>
+- **Willie:** There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, the mail to Moline, and salvage below the rapids, for anyone with a boat hook. <sub>deal[2] · crew.ts:141</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[3] · crew.ts:142</sub>
+- **Willie:** I asked around, Captain. There’s one pilot for the rapids this early: Ellie Sawyer, out of Cordova. One boat a day. <sub>deal[1] · crew.ts:149</sub>
+- *button* One? <sub>deal[1].replies[1].label · crew.ts:149</sub>
+- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:150</sub>
+- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. <sub>deal[3] · crew.ts:151</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[4] · crew.ts:152</sub>
 
 ## Davenport, the rapids, LeClaire
 
@@ -535,87 +536,92 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **UNDER_STEAM**
 
-- Captain won out the Pilot Games. <sub>[1] · index.ts:50</sub>
-- Pilot boarded and took the helm. <sub>[2] · index.ts:51</sub>
-- We are under steam, headed up. <sub>[3] · index.ts:52</sub>
-- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:53</sub>
-- The hardest day yet. <sub>[5] · index.ts:54</sub>
-- And that I should prepare myself. <sub>[6] · index.ts:55</sub>
-- But I do not know how, or for what. <sub>[7] · index.ts:56</sub>
+- Captain won out the Pilot Games. <sub>[1] · index.ts:56</sub>
+- Pilot boarded and took the helm. <sub>[2] · index.ts:57</sub>
+- We are under steam, headed up. <sub>[3] · index.ts:58</sub>
+- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:59</sub>
+- The hardest day yet. <sub>[5] · index.ts:60</sub>
+- And that I should prepare myself. <sub>[6] · index.ts:61</sub>
+- But I do not know how, or for what. <sub>[7] · index.ts:62</sub>
 
 **sweptBack**
 
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[2].lines[1].text · index.ts:79</sub>
-- **Gus:** We’ll do better next time, Captain. <sub>[2].lines[2].text · index.ts:80</sub>
-- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:82</sub>
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[2].lines[1].text · index.ts:86</sub>
+- **Gus:** We’ll do better next time, Captain. <sub>[2].lines[2].text · index.ts:87</sub>
+- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:89</sub>
 
 **turnedBack**
 
-- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[2].lines[1].text · index.ts:93</sub>
-- **Gus:** We kept the coal, Captain. That counts. <sub>[2].lines[2].text · index.ts:94</sub>
+- **Ellie:** Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain. <sub>[2].lines[1].text · index.ts:100</sub>
+- **Gus:** We kept the coal, Captain. That counts. <sub>[2].lines[2].text · index.ts:101</sub>
+
+**atDavenport**
+
+- Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:134</sub>
+- Winner gets to take the pilot up the rapids. <sub>log.text[2] · index.ts:134</sub>
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[4].solved[1].text · index.ts:154</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[4].failed[1].text · index.ts:155</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[10].lines[1].text · index.ts:165</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[10].log[1].text · index.ts:165</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:172</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:173</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:183</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:183</sub>
 
 **morningTalk**
 
-- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:188</sub>
+- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:207</sub>
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:193</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:193</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:193</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:193</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:212</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:212</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:212</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:212</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:200</sub>
-- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:200</sub>
-- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:201</sub>
-- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:201</sub>
-- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:201</sub>
-- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:201</sub>
-- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:202</sub>
-- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:205</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:206</sub>
-- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:206</sub>
-- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:206</sub>
-- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:206</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:207</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:210</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:211</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:211</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:211</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:211</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:212</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:219</sub>
+- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:219</sub>
+- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:220</sub>
+- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:220</sub>
+- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:220</sub>
+- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:220</sub>
+- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:221</sub>
+- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:224</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:225</sub>
+- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:225</sub>
+- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:225</sub>
+- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:225</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:226</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:229</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:230</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:230</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:230</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:230</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:231</sub>
 
 **warned**
 
-- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:221</sub>
-- *button* Full steam <sub>[1].replies[1].label · index.ts:221</sub>
-- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:221</sub>
-- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:221</sub>
+- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:240</sub>
+- *button* Full steam <sub>[1].replies[1].label · index.ts:240</sub>
+- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:240</sub>
+- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:240</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:226</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:226</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:245</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:245</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:244</sub>
-- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:246</sub>
-- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:248</sub>
-- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:249</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:263</sub>
+- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:265</sub>
+- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:267</sub>
+- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:268</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:266</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:285</sub>
 
 ## The tutorial (League mode)
 

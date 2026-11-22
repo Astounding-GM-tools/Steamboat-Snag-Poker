@@ -33,7 +33,7 @@ export const SALVAGE_ANTE = 3;
 
 /** The Pilot Games. */
 export const MORNING_ENTRY = 5;
-export const NOON_ENTRY = 10;
+export const NOON_ENTRY = 20;
 /** A table goes on till one has it all; this is only so it can't go on for ever. */
 export const TOURNAMENT_HANDS = 40;
 

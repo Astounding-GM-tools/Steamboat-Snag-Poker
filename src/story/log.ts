@@ -7,7 +7,7 @@ import { MORNING_ENTRY, NOON_ENTRY } from './numbers';
  */
 
 /** Struck out at the Pilot Games (the morning heat, or the final table): the entry, spelled, and the day with it. */
-const SPELLED: Record<number, string> = { 5: 'Five', 10: 'Ten' };
+const SPELLED: Record<number, string> = { 5: 'Five', 10: 'Ten', 20: 'Twenty' };
 export const outOfTheGames = (entry: number) => `Out of the Pilot Games. ${SPELLED[entry] ?? `$${entry}`} dollars gone, and the day gone with it.`;
 
 /** What's written when an encounter is over, by its id and how it went. (Not Bill's: Willie tells that himself, on the walk to the harbour master's. Nor the dock fee: he tells it as she leaves Muscatine.) */

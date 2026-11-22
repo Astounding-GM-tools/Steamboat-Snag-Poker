@@ -34,8 +34,6 @@ const ENTRANTS = [
  * Hampton, then the Long Reach up to LeClaire.
  */
 const RAPIDS_AT = { molineChain: 0.7, campbellsChain: 0.82, hampton: 0.88, leClaire: 1 };
-/** Where she lies at anchor below Davenport (the free anchorage, well downstream of the landings). */
-const ANCHORAGE_AT = 0.61;
 /**
  * The Davenport landing on the Commission’s chart (global pixels): the ferry landing on the Iowa bank, north of the channel off
  * the town, where the Pilot Games are and the climb sets out from.
@@ -44,17 +42,13 @@ const DAVENPORT_LANDING: [number, number] = [46218, 70410];
 /** What the view rests on while the Pilot Games are played: a house on the Davenport waterfront, up from the landing. */
 const DAVENPORT_WATERFRONT: [number, number] = [46200, 70290];
 
-/** Off to the Pilot Games: pottering up from the anchorage to the Davenport landing, made fast there, the tables played with the town behind. */
+/** Off to the Pilot Games: made fast at the Davenport landing already (off screen), the tables played with the town behind. */
 const toDavenport: Step = {
   type: 'steam',
   leg: CHAPTER_1,
-  from: ANCHORAGE_AT,
+  from: TRI_CITIES_AT,
   to: TRI_CITIES_AT,
-  calm: true,
-  gentle: true,
   moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT },
-  // Willie at his log as she sets off.
-  musings: [{ at: 0, text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), record: true }],
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
@@ -134,8 +128,13 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 });
 
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
-/** Made fast at Davenport: a moment on the map before the tables, as she glides into her berth. */
-const atDavenport: Step = { type: 'shot', seconds: 4 };
+/** Made fast at Davenport: the map fades in on her at the landing, Willie writing, and then the tables. */
+const atDavenport: Step = {
+  type: 'shot',
+  log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
+  seconds: 5,
+  wait: true,
+};
 
 export const tournament: Step[] = [
   toDavenport,
@@ -149,6 +148,7 @@ export const tournament: Step[] = [
       rivals: [],
       joined: 'mates',
       entry: MORNING_ENTRY,
+      neat: true,
       goal: { type: 'lastStanding' },
       hands: TOURNAMENT_HANDS,
     },
@@ -164,6 +164,7 @@ export const tournament: Step[] = [
       rivals: [{ id: 'ellie', ai: 'swashbuckler', money: NOON_ENTRY }],
       joined: 'finalists',
       entry: NOON_ENTRY,
+      neat: true,
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'lastStanding', host: 'ellie' },
       hands: TOURNAMENT_HANDS,

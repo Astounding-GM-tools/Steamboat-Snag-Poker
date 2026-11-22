@@ -37,6 +37,8 @@
     keep?: number;
     paid?: number;
     won?: number;
+    /** Neat stacks, however little (the Pilot Games). */
+    neat?: boolean;
   }
   interface Props {
     /** The captain (their character id). */
@@ -128,7 +130,7 @@
   {/if}
 {/snippet}
 {#snippet coins(size: 'big' | 'small' | 'tiny')}
-  {#if purse}<Purse amount={purse.amount} start={purse.start} {size} showAmount={false} focus={size === 'big' ? 18 : 30} label={name(id)} keep={purse.keep} paid={purse.paid} won={purse.won} />{/if}
+  {#if purse}<Purse amount={purse.amount} start={purse.start} {size} showAmount={false} focus={size === 'big' ? 18 : 30} label={name(id)} keep={purse.keep} paid={purse.paid} won={purse.won} neat={purse.neat} />{/if}
 {/snippet}
 
 <div class="seat {mode}" class:focus class:folded class:broke style:grid-column={mode === 'full' ? '1 / -1' : `span ${span}`} bind:clientWidth={width}>

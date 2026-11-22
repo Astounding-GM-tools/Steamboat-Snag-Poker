@@ -76,6 +76,8 @@
     proxy?: string;
     /** What the money is: dollars, or in Morag's lessons, buttons. */
     currency?: Currency;
+    /** Money laid out in neat stacks, however little (the Pilot Games). */
+    neat?: boolean;
     /** Beside the street's name: which crossing this is. */
     label?: string;
     /** In place of the street's name (what covers the board: the standings). */
@@ -1108,7 +1110,7 @@
           snagLook={(card) => ({ lifted: turnedUp(seat) && s.played.some((c) => c.id === card.id) })}
           discarded={s.discarded}
           flopDiscards={s.flopDiscards}
-          purse={round.potMode ? { amount: purse(seat), start: table.start[seat], keep: table.hand, paid: paidOut(seat), won: wonIn(seat) } : null}
+          purse={round.potMode ? { amount: purse(seat), start: table.start[seat], keep: table.hand, paid: paidOut(seat), won: wonIn(seat), neat: table.neat } : null}
           line={rivalLine(seat)}
           lineCategory={turnedUp(seat) ? (round.result?.hands[seat]?.category ?? null) : null}
           dealer={dealer === seat}
@@ -1158,7 +1160,7 @@
   <div class="mine">
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
-        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy />{/if}
+        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy neat={table.neat} />{/if}
         {#if dealer === me}<span class="button own" title={t('hr.dealer')}></span>{/if}
         {#if shownTo(me) && myCall}
           <!-- At the showdown your hand's name, one line above your coins (the pot may fly to them). -->
