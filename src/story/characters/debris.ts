@@ -81,6 +81,7 @@ export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 
       rivals: [{ id, ai: debris.kind === 'crate' ? 'loose' : 'stubborn', money: DEBRIS_PILE, jokers: debris.kind === 'obstacle' ? [debris.snag] : [], obstacle: true }],
       goal: { type: 'winPot' },
       hands: 1,
+      helm: true,
       rules: oneHand(debris.kind === 'crate' ? ante : CRATE_ANTE),
       ...(debris.kind === 'crate' ? { worth } : {}),
     },

@@ -134,6 +134,9 @@
               {:else if o.id === 'engineOverhaul'}
                 <circle cx="20" cy="20" r="13" /><circle cx="20" cy="20" r="3" /><path d="M20 7v26M7 20h26M11 11l18 18M29 11 11 29" stroke-width="0.6" />
                 <path d="M23 20h22M40 15h12v10H40z" /><path d="M4 36h52" stroke-width="0.7" />
+              {:else if o.id === 'helmOverhaul'}
+                <circle cx="30" cy="20" r="11" /><circle cx="30" cy="20" r="3" />
+                <path d="M30 4v32M14 20h32M19 9l22 22M41 9 19 31" stroke-width="0.9" /><circle cx="30" cy="20" r="14" stroke-width="0.5" />
               {:else}
                 <path d="M8 18 30 6l22 12" /><path d="M10 18h40M12 18v16M48 18v16M30 18v16" /><path d="M8 34h44" />
                 <path d="M19 26v-5l3 1v5M38 27a2 2 0 1 1 0-.1V22h3" stroke-width="0.8" />

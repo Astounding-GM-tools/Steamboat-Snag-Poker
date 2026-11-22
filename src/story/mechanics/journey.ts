@@ -14,7 +14,7 @@ import { type JokerCard, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
-import { BOAT, CREW, GIVE_UP_CHAIR, HIRE_DAYS, ITEMS, STARTING_CREW, shipStrength, type BoatParts, type Station, type Stations } from './boat';
+import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipStrength, type BoatParts, type Station, type Stations } from './boat';
 import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
@@ -62,6 +62,8 @@ export interface EncounterDef {
   hands: number;
   /** A crate's: what its salvage fetches at the Mercantile, won (its ante is only the price of playing for it). */
   worth?: number;
+  /** Debris: the helm counts here (HELM_STEADY more strength to the table for an overhauled rudder, the table's only). */
+  helm?: boolean;
   /**
    * The count of hands matters here (who holds the bill at the end, the daylight left, the pushes the coal
    * allows): the table shows which hand it is, of how many. (Where it doesn't, Bill's say, nothing.)
@@ -291,6 +293,8 @@ export interface Encounter {
   /** You came to it nearly broke, and Willie found an odd job (this much) to stake you. */
   /** "I'm good for it": what the house lent you to be dealt in, repaid from your purse when the table's done. */
   iou?: number;
+  /** The helm's steadiness brought to a debris table: given back when it's done (only the crew's strength goes home). */
+  helm?: number;
   /** Troubles fixed along the way (snag indices): bestowed on whoever fixes them. */
   fixed: number[];
 }
@@ -870,7 +874,8 @@ function seat(state: JourneyState, def: EncounterDef) {
   state.purse += iou - (def.proxy ? 0 : (def.entry ?? 0));
   const seed = rng.int(2 ** 31);
   // At the deck game everyone finds a button or two, however hard the day.
-  const money = def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? Math.max(state.strength, DECK_GAME_LEAST) : state.strength;
+  const helm = def.helm ? HELM_STEADY * Math.max(0, state.parts.rudder - 1) : 0;
+  const money = (def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? Math.max(state.strength, DECK_GAME_LEAST) : state.strength) + helm;
   // What the crew can see to: brought to the deck game (the rest stays aside there).
   const fixable = state.snags.filter((j) => FIXABLE.includes(j.index));
   // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
@@ -908,6 +913,7 @@ function seat(state: JourneyState, def: EncounterDef) {
     busted: [],
     start: session.seated.map((i) => session.seats[i].money),
     ...(iou ? { iou } : {}),
+    ...(helm ? { helm } : {}),
   };
 }
 
@@ -1017,7 +1023,7 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   if (marked && mine.money > marked.money && !state.flags.includes(e.def.marks!.flag)) state.flags.push(e.def.marks!.flag);
   if (e.def.entry) state.purse += mine.money;
   else if (e.def.stake === 'purse') state.purse = mine.money;
-  else state.strength = mine.money;
+  else state.strength = Math.max(0, mine.money - (e.helm ?? 0));
   // The house's loan, repaid as far as the purse goes; the rest is settled off-screen.
   if (e.iou) state.purse -= Math.min(e.iou, Math.max(0, state.purse));
   const obstacle = e.def.rivals !== 'crew' && e.def.rivals.some((r) => r.obstacle);

@@ -70,12 +70,12 @@ export const triCities: Hub = {
           type: 'council',
           title: 'hub.mercantile.name',
           advice: [{ who: 'gus', text: 'An overhaul gets twice the work from the same coal, Captain.' }],
-          trader: ['coal', 'sellCoal', 'sellSalvage', 'repair', 'food', 'boilerOverhaul', 'engineOverhaul'],
+          trader: ['coal', 'sellCoal', 'sellSalvage', 'repair', 'food', 'boilerOverhaul', 'engineOverhaul', 'helmOverhaul'],
           // Three shops along the levee, each its own page (a newspaper ad).
           shops: [
             { id: 'exchange', items: ['coal', 'sellCoal', 'sellSalvage'] },
             { id: 'diner', items: ['food'] },
-            { id: 'chandlery', items: ['repair', 'boilerOverhaul', 'engineOverhaul'] },
+            { id: 'chandlery', items: ['repair', 'boilerOverhaul', 'engineOverhaul', 'helmOverhaul'] },
           ],
           coal: 0,
           leave: 'Done',

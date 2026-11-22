@@ -259,6 +259,18 @@ describe('debris on the river', () => {
     expect(crates).toBeLessThan(130);
     expect(debrisAt(7, 'spot:3')).toEqual(debrisAt(7, 'spot:3'));
   });
+  it('brings the helm\'s steadiness to a debris table, and only the crew\'s strength home', () => {
+    const j = underWay();
+    const helmed = { ...j, parts: { ...j.parts, rudder: 2 as const } };
+    const step = debrisStep({ kind: 'crate' }, crateAnteFor(j, 'chapter-1-upbound'));
+    const met = meetDebris(helmed, RIVER, 0.1, step, true);
+    expect(met.encounter!.session.seats[0].money).toBe(j.strength + 6);
+    const after = playHand(met);
+    const mine = after.encounter!.session.seats[0].money;
+    expect(leaveEncounter(after, RIVER).strength).toBe(Math.max(0, mine - 6));
+    // Without it, the crew's strength as it is.
+    expect(meetDebris(j, RIVER, 0.1, step, true).encounter!.session.seats[0].money).toBe(j.strength);
+  });
   it('stops her for one hand, and the stretch (and its main event) goes on after', () => {
     const j = underWay();
     const met = meetDebris(j, RIVER, 0.1, debrisStep({ kind: 'crate' }, crateAnteFor(j, 'chapter-1-upbound')), true);

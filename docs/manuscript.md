@@ -148,27 +148,27 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **crateTalk**
 
-- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:102</sub>
-- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:104</sub>
-- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:105</sub>
+- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:103</sub>
+- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:105</sub>
+- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:106</sub>
 
 **SIGHTED**
 
-- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:112</sub>
-- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:113</sub>
-- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:114</sub>
+- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:113</sub>
+- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:114</sub>
+- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:115</sub>
 
 **hazardTalk**
 
-- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:124</sub>
-- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:124</sub>
+- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:125</sub>
+- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:125</sub>
 
 **debrisRecord**
 
-- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:136</sub>
-- Fished out a crate. Soggy cotton. <sub> · debris.ts:136</sub>
-- Struck a {what}: {snag}. <sub> · debris.ts:138</sub>
-- Steered clear of a {what}. <sub> · debris.ts:138</sub>
+- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:137</sub>
+- Fished out a crate. Soggy cotton. <sub> · debris.ts:137</sub>
+- Struck a {what}: {snag}. <sub> · debris.ts:139</sub>
+- Steered clear of a {what}. <sub> · debris.ts:139</sub>
 
 ### src/story/log.ts
 
@@ -1582,6 +1582,9 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.engineOverhaul.name`: Buy: Engine Overhaul
 - `item.engineOverhaul.desc`: New bearings, a true shaft: twice the work from your engine room
 - `item.engineOverhaul.log`: an engine overhaul
+- `item.helmOverhaul.name`: Buy: Helm Overhaul
+- `item.helmOverhaul.desc`: New steering gear: steadier among the snags
+- `item.helmOverhaul.log`: a helm overhaul
 - `item.stove.name`: A proper stove
 - `item.stove.desc`: Kitchen 1. Whoever’s in the galley can cook at last.
 
@@ -1649,6 +1652,9 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.chandlery.engineOverhaul.name`: Engine Overhaul
 - `shop.chandlery.engineOverhaul.puff`: New bearings, a true shaft. She’ll run like a watch.
 - `shop.chandlery.engineOverhaul.effect`: Twice the work from the engine room
+- `shop.chandlery.helmOverhaul.name`: Helm Overhaul
+- `shop.chandlery.helmOverhaul.puff`: The latest steering gear, chain and quadrant. She’ll answer the wheel like a thoroughbred, through the worst snags on the river.
+- `shop.chandlery.helmOverhaul.effect`: +6 strength at debris, for the hand
 - `shop.chandlery.bandstand.name`: A Bandstand
 - `shop.chandlery.bandstand.puff`: Room for a ten-piece orchestra on your Texas deck, and dancing aboard every evening. Extensions and furnishings are built to order at our Clinton yard.
 - `shop.chandlery.bandstand.effect`: Requires a Texas Deck

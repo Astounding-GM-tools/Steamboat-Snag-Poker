@@ -63,6 +63,13 @@ export const BOAT = {
   parts: { boiler: 1, engine: 1, kitchen: 0, rooms: 0, rudder: 1, paddles: 1 } as BoatParts,
 };
 
+/**
+ * The helm overhauled (the rudder at tier 2): this much more strength brought to a debris table, the
+ * table's only. A bigger stack for a single hand, where it hardly matters: a trap for the rapids
+ * (it does nothing there), worth more on the way down.
+ */
+export const HELM_STEADY = 6;
+
 /** A hire lasts the day they sign on and the next. */
 export const HIRE_DAYS = 2;
 
@@ -131,6 +138,8 @@ export const ITEMS: Record<string, ItemDef> = {
   fireman: { id: 'fireman', price: 4, effect: { hire: 'fireman' } },
   boilerOverhaul: { id: 'boilerOverhaul', price: 40, effect: { part: { name: 'boiler', tier: 2 } }, once: true },
   engineOverhaul: { id: 'engineOverhaul', price: 60, effect: { part: { name: 'engine', tier: 2 } }, once: true },
+  /** New steering gear: steadier among the snags (HELM_STEADY at a debris table), and no help up the rapids. */
+  helmOverhaul: { id: 'helmOverhaul', price: 50, effect: { part: { name: 'rudder', tier: 2 } }, once: true },
   stove: { id: 'stove', price: 15, effect: { part: { name: 'kitchen', tier: 1 } }, once: true },
   cook: { id: 'cook', price: 6, effect: { hire: 'pfund', needs: { name: 'kitchen', tier: 1 } } },
 };
