@@ -7,8 +7,8 @@
 
   /**
    * Your cards, the same at every table, in fixed cells so nothing moves:
-   * your hand (at the showdown the cards you played first, then the rest),
-   * your snags, and your discards. Tall enough for a lifted card.
+   * your hand (played or not, each card where it was held), your snags, and
+   * your discards. Tall enough for a lifted card.
    */
   interface Look {
     selected?: boolean;
@@ -33,14 +33,28 @@
     flopDiscards?: number;
   }
   let { played, hand, look, ontap, thrown, snags, snagLook, onsnag, discarded, flopDiscards }: Props = $props();
+
+  /**
+   * Where each card was held, remembered until the hand's played: then the cards played stay in their
+   * slots (raised), and those kept back in theirs, instead of closing up.
+   */
+  // (Taken in only as the hand fills, dealt or swapped: when it shrinks, the cards are being played.)
+  let held = new Map<string, number>();
+  let count = 0;
+  const slotOf = $derived.by(() => {
+    if (!played.length && hand.length > count) held = new Map(hand.map(({ card, slot }) => [card.id, slot]));
+    count = hand.length;
+    const at = held;
+    return (card: Card, fallback: number) => at.get(card.id) ?? fallback;
+  });
 </script>
 
 <div class="hand-row">
   <div class="hand-cell">
-    {#each played as card (card.id)}<CardView {card} selected />{/each}
+    {#each played as card, k (card.id)}<span class="held" style="--slot: {slotOf(card, k)}"><CardView {card} selected /></span>{/each}
     {#each hand as { card, slot } (card.id)}
       {@const l = look(card)}
-      <span class="held" style="--slot: {played.length + slot}" out:thrown={card}><CardView {card} deal="left" selected={l.selected} toss={l.toss} used={l.used} faded={l.faded} onclick={ontap ? () => ontap?.(card) : undefined} /></span>
+      <span class="held" style="--slot: {slotOf(card, played.length + slot)}" out:thrown={card}><CardView {card} deal="left" selected={l.selected} toss={l.toss} used={l.used} faded={l.faded} onclick={ontap ? () => ontap?.(card) : undefined} /></span>
     {/each}
   </div>
   <div class="fan-cell"><SnagFan cards={snags} look={snagLook} ontap={onsnag} /></div>
