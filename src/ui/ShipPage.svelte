@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BOAT, CREW, STATIONS, morningStrength, snagDef, type BoatParts, type JourneyState, type Station } from '../story/mechanics';
+  import { BOAT, CREW, STATIONS, morningStrength, shipControl, snagDef, type BoatParts, type JourneyState, type Station } from '../story/mechanics';
   import { t } from '../i18n';
   import { called, snagTitle } from './format';
 
@@ -31,6 +31,8 @@
 
   <h3>{t('ship.strength')}: {morningStrength(journey)}</h3>
   <p class="note">{t('ship.strengthNote')}</p>
+  <h3>{t('ship.control')}: {shipControl(journey.crew, journey.stations, journey.parts)}</h3>
+  <p class="note">{t('ship.controlNote')}</p>
 
   <h3>{t('ship.crew')}</h3>
   <p class="note">{t('ship.bridge')}</p>

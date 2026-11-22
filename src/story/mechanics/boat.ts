@@ -86,6 +86,14 @@ export function stationOutput(id: string, station: Station, parts: BoatParts): n
   return station === 'furnace' || station === 'engine' ? rate * WORKING : station === 'galley' ? rate : 0;
 }
 
+/**
+ * Control: whoever stands at the deck, times the rudder's tier (the same rate as a hand at the furnace or the
+ * engine). Shown from the start; it tells going downriver (chapter two), where power hardly does.
+ */
+export function shipControl(crew: string[], stations: Stations, parts: BoatParts): number {
+  return crew.filter((id) => stations[id] === 'deck').reduce((a, id) => a + (CREW[id]?.ratings.deck ?? 0) * parts.rudder * WORKING, 0);
+}
+
 /** What the crew make between them each morning: the furnace and the engine add up; the galley feeds everyone else, as well as its best cook. */
 export function shipStrength(crew: string[], stations: Stations, parts: BoatParts): number {
   const working = crew.filter((id) => stations[id] === 'furnace' || stations[id] === 'engine');

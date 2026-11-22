@@ -43,7 +43,7 @@ import {
   type StoryDef,
   STORY_CONFIG,
 } from './journey';
-import { BOAT, shipStrength } from './boat';
+import { BOAT, shipControl, shipStrength } from './boat';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
@@ -943,6 +943,14 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     if (step?.type !== 'council') return;
     expect(step.shops?.map((x) => x.id)).toEqual(['exchange', 'diner', 'chandlery']);
     expect(step.shops!.flatMap((x) => x.items).sort()).toEqual([...step.trader].sort());
+  });
+
+  it('makes Control of whoever stands at the deck, and the rudder: none there, none of it', () => {
+    const s = at([]);
+    expect(shipControl(s.crew, s.stations, s.parts)).toBe(0);
+    const willieOnDeck = { ...s.stations, willie: 'deck' as const };
+    expect(shipControl(s.crew, willieOnDeck, s.parts)).toBe(6);
+    expect(shipControl(s.crew, willieOnDeck, { ...s.parts, rudder: 2 as const })).toBe(12);
   });
 
   it('hires no one over the counter: hands come aboard by the story', () => {

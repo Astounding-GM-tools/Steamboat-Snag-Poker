@@ -1412,7 +1412,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `hub.job:mail.name`: Job: Mail run
 - `hub.job:mail.desc`: -1 coal, +$9
 - `hub.job:salvage.name`: Job: Salvage camping
-- `hub.job:salvage.desc`: No coal. Crates below the rapids, for the crew’s strength
+- `hub.job:salvage.desc`: No coal. Crates below the rapids, for the crew’s power
 
 ### river
 
@@ -1447,7 +1447,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.won.rapids.3`: She claws up another yard!
 - `river.won.rapids.4`: The wheel bites! Up she goes.
 - `river.purse`: Purse
-- `river.strength`: Strength
+- `river.strength`: Power
+- `river.control`: Control
 - `river.coal`: Coal
 - `river.coalLoads`: {n} of {max} loads
 - `river.continue`: Continue
@@ -1456,19 +1457,21 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - `ship.title`: The Best Intentions
 - `ship.bunker`: Coal bunker
-- `ship.strength`: Ship’s strength
-- `ship.strengthNote`: What the crew make each morning
+- `ship.strength`: Ship’s power
+- `ship.strengthNote`: What the crew make each morning, at the furnace and the engine
+- `ship.control`: Control
+- `ship.controlNote`: Whoever stands at the deck, and the rudder
 - `ship.crew`: Crew
 - `ship.hires`: Hired hands
 - `ship.daysLeft`: {n} days left
 - `ship.dayLeft`: Last day
 - `ship.rehire`: Re-hire (${wage})
-- `ship.noHires`: None. Moline Mercantile has hands for hire.
+- `ship.noHires`: None.
 - `ship.repairs`: Needs repair
 - `ship.noRepairs`: Nothing. She’s sound.
 - `ship.vessel`: The vessel
 - `ship.bridge`: The bridge: yours, Captain.
-- `ship.tomorrow`: Tap to move someone. It shows in tomorrow’s strength.
+- `ship.tomorrow`: Tap to move someone. It shows in tomorrow’s power.
 - `ship.station.furnace`: Furnace
 - `ship.station.engine`: Engine
 - `ship.station.galley`: Galley
@@ -1558,10 +1561,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.coal.desc`: The miners’ strike has driven prices up
 - `item.coal.log`: a load of coal
 - `item.food.name`: Buy: Crew Supper
-- `item.food.desc`: A proper supper today increases crew strength (+4) tomorrow
+- `item.food.desc`: A proper supper today increases crew power (+4) tomorrow
 - `item.food.log`: a proper supper
 - `item.hammocks.name`: Hammocks
-- `item.hammocks.desc`: The crew sleep better: +3 strength every morning.
+- `item.hammocks.desc`: The crew sleep better: +3 power every morning.
 - `item.sparePole.name`: A spare pole
 - `item.sparePole.desc`: Replaces a Broken Pole, or saves you from the next.
 - `item.sellCoal.name`: Sell Coal
@@ -1620,7 +1623,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.diner.dish.11`: Sarsaparilla
 - `shop.diner.price`: Any Supper on the Bill, the Whole Crew, Four Dollars.
 - `shop.diner.fine`: Coffee with every supper. Boats hailed from the window.
-- `shop.diner.effect`: Crew Supper: +{n} strength tomorrow
+- `shop.diner.effect`: Crew Supper: +{n} power tomorrow
 - `shop.diner.order`: Order Supper ${n}
 - `shop.diner.ordered`: Supper ordered for tomorrow
 - `shop.diner.log`: Supper at the lunch room: {dish}. ${n}.
@@ -1654,7 +1657,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.chandlery.engineOverhaul.effect`: Twice the work from the engine room
 - `shop.chandlery.helmOverhaul.name`: Helm Overhaul
 - `shop.chandlery.helmOverhaul.puff`: The latest steering gear, chain and quadrant. She’ll answer the wheel like a thoroughbred, through the worst snags on the river.
-- `shop.chandlery.helmOverhaul.effect`: +6 strength at debris, for the hand
+- `shop.chandlery.helmOverhaul.effect`: +6 power at debris, for the hand
 - `shop.chandlery.bandstand.name`: A Bandstand
 - `shop.chandlery.bandstand.puff`: Room for a ten-piece orchestra on your Texas deck, and dancing aboard every evening. Extensions and furnishings are built to order at our Clinton yard.
 - `shop.chandlery.bandstand.effect`: Requires a Texas Deck
