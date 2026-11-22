@@ -187,6 +187,13 @@ export type Step =
       /** On again after a piece of debris: nothing worth Willie writing her under way again. */
       quiet?: boolean;
       /**
+       * Where she sets out from on the leg (0 to 1), if she isn't somewhere on this stretch already: off a
+       * landing she'd left the map at (Davenport, for the rapids).
+       */
+      from?: number;
+      /** Nothing in the water: a breather (between the rapids' chains). */
+      calm?: boolean;
+      /**
        * Set pieces: what the stretch's first fills are, in order, before the river's own coin flips
        * (out of Muscatine, a crate, always). Each one met is gone from what's left of the stretch.
        */
@@ -471,6 +478,11 @@ function advance(state: JourneyState, story: StoryDef): JourneyState {
 function arrive(state: JourneyState, story: StoryDef): JourneyState {
   const step = currentStep(state, story);
   if (!step || state.done) return state;
+  // Setting out from where the stretch says, unless she's on it already.
+  if (step.type === 'steam' && step.from !== undefined) {
+    const r = state.river;
+    if (!r || r.leg !== step.leg || r.t < step.from || r.t >= step.to) state.river = { leg: step.leg, t: step.from };
+  }
   if (step.type === 'dawn') {
     tickHires(state);
     state.strength = morningStrength(state);

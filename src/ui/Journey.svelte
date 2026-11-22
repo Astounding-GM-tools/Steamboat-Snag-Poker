@@ -227,7 +227,12 @@
   /** Anchored downstream of the dock for the night (it's free), the evening's deck game ahead: not docked. */
   const anchored = $derived([step, ...journey.pending].some((x) => x?.type === 'encounter' && x.encounter.id === 'deckIntel'));
   /** Partway up the rapids: between pushes (go again, or back?), or at Hampton before the last of them. */
-  const climbing = $derived(step?.type === 'fork' || (step?.type === 'caption' && journey.pending[1]?.type === 'encounter' && !!journey.pending[1].encounter.push));
+  // (On the rapids: between pushes, at Hampton, and steaming the calm stretches between the chains.)
+  const climbing = $derived(
+    step?.type === 'fork' ||
+      (step?.type === 'steam' && !!step.calm) ||
+      (step?.type === 'caption' && journey.pending[1]?.type === 'encounter' && !!journey.pending[1].encounter.push),
+  );
   const boundFor = $derived.by(() => {
     const day = RIVER.days.find((d) => d.day === journey.day);
     const rest = [...journey.pending, ...(day?.steps.slice(journey.step) ?? [])];
@@ -390,7 +395,7 @@
           return;
         }
         // A set piece first, if the stretch owes one (out of Muscatine, a crate); then the river's coin flip.
-        if (call.kind === 'debris' && !adrift && !racing && debrisAffordable(journey) && up) {
+        if (call.kind === 'debris' && !step.calm && !adrift && !racing && debrisAffordable(journey) && up) {
           const key = `${step.leg}:${call.at.toFixed(4)}`;
           adrift = { t: call.at, debris: setPieceDue(step) === 'crate' ? crateAt(journey.seed, key) : debrisAt(journey.seed, key) };
         }

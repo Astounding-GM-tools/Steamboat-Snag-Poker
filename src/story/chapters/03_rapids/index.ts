@@ -6,6 +6,7 @@ import { Rng, TROUBLE, morningStrength, type RoundScript, type Step, type StoryL
 import { AT_LECLAIRE } from '../../log';
 import { hiredTalk, quarrel } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
+import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
 import { say, you } from '../../lines';
 import { CLIMB_HANDS, GAYLORD_LAST_DAY, MORNING_ENTRY, NOON_ENTRY, READY_STRENGTH, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
@@ -27,8 +28,21 @@ const ENTRANTS = [
   { id: 'crabb', ai: 'stubborn' as const },
 ];
 
+/**
+ * Where the climb is on the chart (chapter one's leg, Muscatine 0, LeClaire 1), placed from the 1904
+ * chart's landmarks: the Moline chain off the Moline waterfront, Campbell's chain at Campbell's Island,
+ * Hampton, then the Long Reach up to LeClaire.
+ */
+const RAPIDS_AT = { molineChain: 0.7, campbellsChain: 0.82, hampton: 0.88, leClaire: 1 };
+/** A stretch of the climb on the map: from where the last left her, up to the next; calm (the chains are the trouble). */
+const upTo = (from: number, to: number): Step => ({ type: 'steam', leg: CHAPTER_1, from, to, calm: true });
+
+/** Back at Davenport, off the map: where a climb called off (or swept back) leaves her. */
+const backAtDavenport: Step = { type: 'travel', coal: 0, to: 'triCities' };
+
 /** Out of coal on the rapids: back where you started, and the queue again. */
 const sweptBack: Step[] = [
+  backAtDavenport,
   {
     type: 'caption',
     lines: [
@@ -42,6 +56,7 @@ const sweptBack: Step[] = [
 
 /** Calling it off: the same way down, with the coal you saved, and no shame in it. */
 const turnedBack: Step[] = [
+  backAtDavenport,
   {
     type: 'caption',
     lines: [
@@ -109,10 +124,16 @@ export const tournament: Step[] = [
     failed: [{ who: 'ellie', text: 'Not today, Captain. Same time tomorrow.' }],
     onFail: DAY_OVER,
   },
+  // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
+  // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.
+  upTo(TRI_CITIES_AT, RAPIDS_AT.molineChain),
   stage('molineChain', STAGE_STRENGTH.molineChain, [TROUBLE.bustedBoiler]),
+  upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
   stage('campbellsChain', STAGE_STRENGTH.campbellsChain, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
+  upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: [{ who: 'ellie', text: 'St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you.' }], log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
   stage('longReach', STAGE_STRENGTH.longReach, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
+  upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },
   { type: 'nightfall', label: DAY_OVER },

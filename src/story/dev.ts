@@ -60,8 +60,8 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'The Rapids: Moline Chain', state: () => tournament(2) },
   // A crew fit for the rapids: boiler and engine overhauled, a good supper last night (34, against the Chain's 35).
   { label: 'The Rapids, fit for them', state: () => tournament(2, 3, fit) },
-  { label: 'The Rapids: Campbell’s Chain', state: () => tournament(3) },
-  { label: 'The Rapids: the Long Reach', state: () => tournament(5) },
+  { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4) },
+  { label: 'The Rapids: the Long Reach', state: () => tournament(6) },
   // { label: 'Breakfast, Gaylord for hire', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: 3 }, RIVER, 'breakfast') },
   // { label: 'Gaylord plays your seat', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.gaylordsClient], 6), mornings: 8 }, RIVER, 'seat') },
   // { label: 'Breakfast, Gaylord’s loan', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.beatGaylord], 6), mornings: 7 }, RIVER, 'breakfast') },

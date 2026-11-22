@@ -10,11 +10,11 @@ import { AGROUND_NIGHT, LEAVING_MUSCATINE, STRUCK_SANDBAR } from '../../log';
 
 /** The river map's leg (public/maptiles/river-1904/chapter-1/travel), and where on it things happen: Muscatine is 0, LeClaire 1. */
 /** Chapter one's leg on the chart: Muscatine up to the rapids and LeClaire. */
-const CHAPTER_1 = 'chapter-1-upbound';
+export const CHAPTER_1 = 'chapter-1-upbound';
 /** Where the dev jumps put her for The Sandbar (in play the event stream picks the spot, in the middle of the way to the Tri-Cities). */
 export const SANDBAR_AT = 0.3;
 /** The Tri-Cities landing, as the map's sidecar has it. */
-const TRI_CITIES_AT = 0.6429;
+export const TRI_CITIES_AT = 0.6429;
 
 /** Willie, as the Captain walks over to the harbour master's: the chain of command, and what he hopes of the run. */
 const NEW_FIRST_MATE = 'First Mate made Captain, and I am the new First Mate now.';
