@@ -38,20 +38,21 @@ const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneySta
 const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, strength: 34 });
 
 export const SCENES: { label: string; state: () => JourneyState }[] = [
-  { label: 'Harbour master', state: () => dayOne('harbourTalk', { ...start(), snags: [jokerCard(DOCK_FEE)] }) },
+  // (Off for now, the playtest from the Pilot Games up: each comes back by taking its `//` away.)
+  // { label: 'Harbour master', state: () => dayOne('harbourTalk', { ...start(), snags: [jokerCard(DOCK_FEE)] }) },
   // The river and nothing else, round and round: Muscatine to LeClaire, no islands, no chatter, no encounters.
   // The whole river on the chart, Dubuque down to St. Louis, round and round: for looking the chart over (Skip races).
-  { label: 'Endless amble: the whole river', state: () => jumpTo({ ...start(), flags: ['dev:endless', 'downbound'] }, RIVER, [{ type: 'steam', leg: 'whole-river', to: 1, seconds: 3300 }]) },
-  { label: 'Endless ambling', state: () => jumpTo({ ...start(), flags: ['dev:endless'] }, RIVER, [{ type: 'steam', leg: 'chapter-1-upbound', to: 1 }]) },
+  // { label: 'Endless amble: the whole river', state: () => jumpTo({ ...start(), flags: ['dev:endless', 'downbound'] }, RIVER, [{ type: 'steam', leg: 'whole-river', to: 1, seconds: 3300 }]) },
+  // { label: 'Endless ambling', state: () => jumpTo({ ...start(), flags: ['dev:endless'] }, RIVER, [{ type: 'steam', leg: 'chapter-1-upbound', to: 1 }]) },
   // Out from Muscatine on the river map: the harbour master's done with, the dock fee paid.
-  { label: 'Ambling along', state: () => jumpTo({ ...start(), step: RIVER.days[0].steps.findIndex((s) => s.type === 'steam') }, RIVER, []) },
-  { label: 'Under way', state: () => dayOne('underway', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
-  { label: 'Sandbar', state: () => dayOne('sandbar', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
-  { label: 'Tri-Cities, evening', state: () => hub('evening') },
-  { label: 'Tri-Cities, morning', state: () => hub('morning', [FLAG.heardOfPilot, FLAG.jobFound], 6) },
-  { label: 'Deck game (Willie’s intel)', state: () => jumpTo(hub('evening'), RIVER, option('anchor').steps.slice(1)) },
-  { label: 'Bettendorf Saloon', state: () => goTo(hub('evening'), RIVER, 'bettendorf') },
-  { label: 'Coal Depot', state: () => goTo(hub('morning'), RIVER, 'depot') },
+  // { label: 'Ambling along', state: () => jumpTo({ ...start(), step: RIVER.days[0].steps.findIndex((s) => s.type === 'steam') }, RIVER, []) },
+  // { label: 'Under way', state: () => dayOne('underway', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
+  // { label: 'Sandbar', state: () => dayOne('sandbar', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
+  // { label: 'Tri-Cities, evening', state: () => hub('evening') },
+  // { label: 'Tri-Cities, morning', state: () => hub('morning', [FLAG.heardOfPilot, FLAG.jobFound], 6) },
+  // { label: 'Deck game (Willie’s intel)', state: () => jumpTo(hub('evening'), RIVER, option('anchor').steps.slice(1)) },
+  // { label: 'Bettendorf Saloon', state: () => goTo(hub('evening'), RIVER, 'bettendorf') },
+  // { label: 'Coal Depot', state: () => goTo(hub('morning'), RIVER, 'depot') },
   { label: 'Pilot Games, morning', state: () => tournament(0) },
   { label: 'Pilot Games, noon', state: () => tournament(1) },
   { label: 'Pilot Games, noon, the Bingo day', state: () => tournament(1, 5) },
@@ -61,8 +62,8 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'The Rapids, fit for them', state: () => tournament(2, 3, fit) },
   { label: 'The Rapids: Campbell’s Chain', state: () => tournament(3) },
   { label: 'The Rapids: the Long Reach', state: () => tournament(5) },
-  { label: 'Breakfast, Gaylord for hire', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: 3 }, RIVER, 'breakfast') },
-  { label: 'Gaylord plays your seat', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.gaylordsClient], 6), mornings: 8 }, RIVER, 'seat') },
-  { label: 'Breakfast, Gaylord’s loan', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.beatGaylord], 6), mornings: 7 }, RIVER, 'breakfast') },
-  { label: 'Bettendorf, after the week', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, 'met:triCities'], 6), mornings: 10 }, RIVER, 'bettendorf') },
+  // { label: 'Breakfast, Gaylord for hire', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: 3 }, RIVER, 'breakfast') },
+  // { label: 'Gaylord plays your seat', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.gaylordsClient], 6), mornings: 8 }, RIVER, 'seat') },
+  // { label: 'Breakfast, Gaylord’s loan', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.beatGaylord], 6), mornings: 7 }, RIVER, 'breakfast') },
+  // { label: 'Bettendorf, after the week', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, 'met:triCities'], 6), mornings: 10 }, RIVER, 'bettendorf') },
 ];
