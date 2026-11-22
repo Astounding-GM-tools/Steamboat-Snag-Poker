@@ -1460,7 +1460,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `ship.strength`: Ship’s power
 - `ship.strengthNote`: What the crew make each morning, at the furnace and the engine
 - `ship.control`: Control
-- `ship.controlNote`: Whoever stands at the deck, and the rudder
+- `ship.controlNote`: Whoever stands at the deck, and the rudder; a good supper and a good night’s sleep
 - `ship.crew`: Crew
 - `ship.hires`: Hired hands
 - `ship.daysLeft`: {n} days left
@@ -1561,10 +1561,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.coal.desc`: The miners’ strike has driven prices up
 - `item.coal.log`: a load of coal
 - `item.food.name`: Buy: Crew Supper
-- `item.food.desc`: A proper supper today increases crew power (+4) tomorrow
+- `item.food.desc`: A proper supper today increases crew power and control (+4) tomorrow
 - `item.food.log`: a proper supper
 - `item.hammocks.name`: Hammocks
-- `item.hammocks.desc`: The crew sleep better: +3 power every morning.
+- `item.hammocks.desc`: The crew sleep better: +3 power and control every morning.
 - `item.sparePole.name`: A spare pole
 - `item.sparePole.desc`: Replaces a Broken Pole, or saves you from the next.
 - `item.sellCoal.name`: Sell Coal
@@ -1623,7 +1623,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.diner.dish.11`: Sarsaparilla
 - `shop.diner.price`: Any Supper on the Bill, the Whole Crew, Four Dollars.
 - `shop.diner.fine`: Coffee with every supper. Boats hailed from the window.
-- `shop.diner.effect`: Crew Supper: +{n} power tomorrow
+- `shop.diner.effect`: Crew Supper: +{n} power and control tomorrow
 - `shop.diner.order`: Order Supper ${n}
 - `shop.diner.ordered`: Supper ordered for tomorrow
 - `shop.diner.log`: Supper at the lunch room: {dish}. ${n}.

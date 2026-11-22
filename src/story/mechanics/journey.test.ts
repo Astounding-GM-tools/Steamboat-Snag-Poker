@@ -10,6 +10,8 @@ import {
   itemPrice,
   canCastOff,
   castOff,
+  controlToday,
+  morningControl,
   choose,
   closingLines,
   currentStep,
@@ -642,6 +644,21 @@ describe('Sandy', () => {
     expect(round(1)[0].replies?.length).toBe(2);
     expect(round(1)[0].text).not.toEqual(round(2)[0].text);
     expect(sandy({ ...context, hand: 4, attempt: 1 }).deal?.[0].text).toBe(SANDY.lastCall);
+  });
+});
+
+describe('a good supper', () => {
+  const story: StoryDef = {
+    days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'council', advice: [], trader: ['food'], coal: 0 }, { type: 'dawn' }, { type: 'caption', lines: [] }] }],
+    stuckNight: [],
+  };
+  it('adds to tomorrow\'s Control as to its power, and lasts the day', () => {
+    const s = newJourney(1, story, { purse: 100, coal: 2 });
+    const before = controlToday(s);
+    const fed = buy(s, story, 'food');
+    expect(morningControl(fed)).toBe(morningControl(s) + 4);
+    const next = castOff(fed, story);
+    expect(controlToday(next)).toBe(before + 4);
   });
 });
 

@@ -14,7 +14,7 @@ import { type JokerCard, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
-import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipStrength, type BoatParts, type Station, type Stations } from './boat';
+import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipControl, shipStrength, type BoatParts, type Station, type Stations } from './boat';
 import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
@@ -317,6 +317,8 @@ export interface JourneyState {
   strength: number;
   /** Strength added to tomorrow morning's only (a good supper). */
   tomorrow: number;
+  /** Last night's supper, today: in today's Control as it was in this morning's power. */
+  fed?: number;
   coal: number;
   crew: string[];
   /** Who stands where. */
@@ -427,6 +429,16 @@ export function morningStrength(state: JourneyState): number {
   return shipStrength(state.crew, state.stations, state.parts) + state.comfort + state.tomorrow;
 }
 
+/** Today's Control: the deck and the rudder, and a good night's sleep and last night's supper, as for power. */
+export function controlToday(state: JourneyState): number {
+  return shipControl(state.crew, state.stations, state.parts) + state.comfort + (state.fed ?? 0);
+}
+
+/** Tomorrow morning's Control: who'll stand at the deck, and tonight's supper. */
+export function morningControl(state: JourneyState): number {
+  return shipControl(state.crew, state.stations, state.parts) + state.comfort + state.tomorrow;
+}
+
 /**
  * Past the step she's stuck on, whatever it is (an encounter that won't be left, a step the screen
  * doesn't know): on to the next. A way out for a voyage that's gone wrong, not part of the story.
@@ -459,6 +471,7 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   if (step.type === 'dawn') {
     tickHires(state);
     state.strength = morningStrength(state);
+    state.fed = state.tomorrow;
     state.tomorrow = 0;
     state.time = 'morning';
     state.mornings++;

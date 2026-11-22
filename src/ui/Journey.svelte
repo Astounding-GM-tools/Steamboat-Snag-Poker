@@ -5,7 +5,7 @@
     BOAT,
     DOCK_FEE,
     ITEMS,
-    shipControl,
+    controlToday,
     chooseLane,
     meetDebris,
     driftOnRiver,
@@ -950,7 +950,7 @@
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
       <span>{t('river.purse')} ${journey.purse}</span>
       <span>{t('river.strength')} {journey.strength}</span>
-      <span>{t('river.control')} {shipControl(journey.crew, journey.stations, journey.parts)}</span>
+      <span>{t('river.control')} {controlToday(journey)}</span>
       <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
