@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+  A sketch, not the game: the Mercantile's diner as a newspaper ad, for chapter two.
+  Open on the dev server: http://localhost:5174/docs/sketches/diner.html
+  All the copy is a draft for the author to rewrite. The engraving is a stand-in for a
+  period one (a Sears catalogue cut, or a newspaper ad's, found later).
+  Every dish costs the same and does the same: one Crew Supper, $4, +4 strength tomorrow.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diner sketch</title>
+<style>
+  @font-face { font-family: 'Limelight'; src: url('/fonts/limelight-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Special Elite'; src: url('/fonts/special-elite-latin.woff2') format('woff2'); }
+  :root {
+    --ink: #111;
+    --paper: #f2efe6;
+    --news: #e9e3d2;
+    --grey: #8a877f;
+    --title-font: 'Limelight', Georgia, serif;
+    --body-font: 'Special Elite', 'Courier New', monospace;
+    --ad-font: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: var(--paper); font-family: var(--body-font); }
+  .screen {
+    max-width: 480px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 1rem 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  /* The header, as in the game. */
+  header { border-bottom: 1px solid var(--grey); padding-bottom: 0.4rem; }
+  header h1 { font-family: var(--title-font); font-weight: 400; font-size: 1.05rem; margin: 0 0 0.3rem; }
+  header p { margin: 0; font-size: 0.8rem; color: var(--grey); }
+
+  /* The ad: a clipping of newsprint, ink on paper, the one light thing on the screen. */
+  .ad {
+    margin: auto 0;
+    background: var(--news);
+    color: var(--ink);
+    font-family: var(--ad-font);
+    border: 3px double var(--ink);
+    outline: 1px solid var(--news);
+    outline-offset: 4px;
+    padding: 0.9rem 1rem 1rem;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(242, 239, 230, 0.08);
+    transform: rotate(-0.4deg);
+  }
+  .dateline { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
+  .rule { border: 0; border-top: 1px solid var(--ink); margin: 0.45rem 0; }
+  .rule.double { border-top: 3px double var(--ink); }
+  .ad h2 {
+    font-family: var(--title-font);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1;
+    margin: 0.35rem 0 0.15rem;
+    letter-spacing: 0.02em;
+  }
+  .ad .sub { font-style: italic; font-size: 0.95rem; margin: 0 0 0.4rem; }
+  .cut { width: 170px; height: auto; display: block; margin: 0.2rem auto 0.3rem; }
+  .puff { font-size: 0.86rem; line-height: 1.35; margin: 0.3rem 0; }
+  .puff strong { font-variant: small-caps; letter-spacing: 0.04em; }
+  .bill-head {
+    font-variant: small-caps;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0.2rem;
+  }
+  /* The bill of fare: tap a dish to order it. */
+  .bill { list-style: none; margin: 0; padding: 0; text-align: left; font-size: 0.88rem; }
+  .bill button {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1.3em 1fr;
+    width: 100%;
+    padding: 0.18rem 0.2rem;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .bill button::before { content: ''; }
+  .bill button[aria-pressed='true'] { background: rgba(17, 17, 17, 0.09); }
+  .bill button[aria-pressed='true']::before { content: '☞'; }
+  .bill .dish { border-bottom: 1px dotted rgba(17, 17, 17, 0.35); padding-bottom: 0.12rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
+  .fine { font-size: 0.7rem; font-style: italic; margin: 0.5rem 0 0; }
+
+  /* The game's two buttons: black left, white right. */
+  .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .dock button {
+    font-family: var(--title-font);
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 3px double var(--ink);
+    outline: 2px solid var(--paper);
+    outline-offset: -2px;
+    padding: 0.6em 0.4em;
+    cursor: pointer;
+  }
+  .dock button:disabled { opacity: 0.35; cursor: default; }
+  .dock button.ghost { background: transparent; color: var(--paper); border-color: var(--paper); outline: none; }
+  .effect { text-align: center; font-size: 0.8rem; color: var(--grey); margin: 0; }
+  .log { min-height: 1.2em; font-size: 0.8rem; margin: 0; color: var(--paper); text-align: center; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header>
+    <h1>Day 3: The Tri-Cities, docked · Evening</h1>
+    <p>Purse $27 · Strength 18 · Coal 6 of 6 loads</p>
+  </header>
+
+  <article class="ad" aria-label="The Levee Lunch Room">
+    <p class="dateline">Moline, Ill. · On the Levee · Open Day and Night</p>
+    <hr class="rule double" />
+    <h2>The Levee<br />Lunch Room</h2>
+    <p class="sub">Rivermen’s Suppers a Specialty</p>
+
+    <!-- A stand-in for a period engraving: a pie, steaming. -->
+    <svg class="cut" viewBox="0 0 120 70" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round">
+      <path d="M44 20c-4-5 4-8 0-14M60 18c-4-5 4-8 0-14M76 20c-4-5 4-8 0-14" stroke-width="1" />
+      <ellipse cx="60" cy="40" rx="44" ry="12" />
+      <path d="M16 40v8c0 7 20 12 44 12s44-5 44-12v-8" />
+      <path d="M22 44v6M30 46v7M38 47v7M46 48v7M54 48v8M62 48v8M70 48v7M78 47v7M86 46v7M94 44v6" stroke-width="0.7" />
+      <path d="M30 37c8 3 14 3 22 0M56 35c7 3 13 3 20 0M78 38c5 2 10 2 14 0M40 43c6 2 12 2 18 0M64 44c6 2 12 2 18 0" stroke-width="0.8" />
+      <path d="M4 62h112" stroke-width="0.8" />
+    </svg>
+
+    <p class="puff">
+      <strong>Hot, Wholesome, and Plenty of It.</strong> Steamboat crews fed at all hours, at one price, whatever
+      they choose from the bill. Our cooks are Swedes, and our apple pie is talked of in three cities.
+    </p>
+    <p class="puff"><strong>Positively No Beans.</strong></p>
+
+    <hr class="rule" />
+    <p class="bill-head">Bill of Fare</p>
+    <div class="cols">
+      <ul class="bill" id="bill">
+        <li><button aria-pressed="false"><span class="dish">Fried River Catfish, Corn Bread</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Potato Sausage &amp; Lingonberries</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Roast Pork &amp; Kraut, Davenport Style</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Oyster Stew, Crackers</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Pot Roast, Mashed &amp; Gravy</span></button></li>
+      </ul>
+      <ul class="bill">
+        <li><button aria-pressed="false"><span class="dish">Meatballs &amp; Brown Gravy</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Lutefisk, Fridays</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Swedish Pancakes</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Apple Pie, à la Mode</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Ice Cream Soda</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Milk Shake</span></button></li>
+        <li><button aria-pressed="false"><span class="dish">Sarsaparilla</span></button></li>
+      </ul>
+    </div>
+    <hr class="rule" />
+    <p class="puff"><strong>Any Supper on the Bill, the Whole Crew, Four Dollars.</strong></p>
+    <p class="fine">Coffee with every supper. Boats hailed from the window.</p>
+  </article>
+
+  <p class="effect">Crew Supper: +4 strength tomorrow</p>
+  <p class="log" id="log"></p>
+  <div class="dock">
+    <button class="ghost" id="back">Back</button>
+    <button id="order" disabled>Order Supper $4</button>
+  </div>
+</div>
+
+<script>
+  // The sketch's only behaviour: pick a dish, order it, and see what Willie would log.
+  const dishes = [...document.querySelectorAll('.bill button')];
+  const order = document.getElementById('order');
+  const log = document.getElementById('log');
+  let chosen = null;
+  for (const b of dishes) {
+    b.addEventListener('click', () => {
+      for (const d of dishes) d.setAttribute('aria-pressed', String(d === b));
+      chosen = b.textContent.trim();
+      order.disabled = false;
+    });
+  }
+  order.addEventListener('click', () => {
+    if (!chosen) return;
+    log.textContent = `Supper at the lunch room: ${chosen.toLowerCase()}. $4.`;
+  });
+  document.getElementById('back').addEventListener('click', () => (log.textContent = ''));
+</script>
+</body>
+</html>

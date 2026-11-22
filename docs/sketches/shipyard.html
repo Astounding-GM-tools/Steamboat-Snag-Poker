@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  A sketch, not the game: the Mercantile's boat yard (repairs, upgrades and extensions) as a newspaper ad.
+  Open on the dev server: http://localhost:5174/docs/sketches/shipyard.html
+  It draws the snags with the game's own cards (src/ui/CardView.svelte).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Boat yard sketch</title>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+  import '/src/ui/app.css';
+  import { mount } from 'svelte';
+  import Shipyard from './Shipyard.svelte';
+  mount(Shipyard, { target: document.getElementById('app') });
+</script>
+</body>
+</html>
