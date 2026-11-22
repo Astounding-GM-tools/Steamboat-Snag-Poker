@@ -33,20 +33,25 @@
     { id: 'boiler', name: 'Boiler Overhaul', puff: 'Our Special Offer. Twice the work from the same coal, or your money cheerfully refunded.', effect: 'Boiler 2: twice the work from the furnace', price: 40 },
     { id: 'engine', name: 'Engine Overhaul', puff: 'New bearings, a true shaft. She’ll run like a watch.', effect: 'Engine 2', price: 60 },
     { id: 'stove', name: 'A Proper Galley Stove', puff: 'Six lids and a warming oven. Feed your crew like a hotel.', effect: 'A galley a cook can work in', price: 15 },
-    { id: 'bandstand', name: 'A Bandstand', puff: 'Room for a ten-piece orchestra. Built to order. Inquire within.', effect: 'Requires a Texas Deck', price: null, requires: 'Requires a Texas Deck' },
+    { id: 'bandstand', name: 'A Bandstand', puff: 'Room for a ten-piece orchestra on your Texas deck, and dancing aboard every evening. Extensions and furnishings are built to order at our Clinton yard.', effect: 'Requires a Texas Deck', price: null, requires: 'Requires a Texas Deck' },
   ];
   /** Picked from the catalogue, in the order picked: bought together, the prices added up. */
   let picked = $state<Offer['id'][]>([]);
   const basket = $derived(picked.map((id) => offers.find((o) => o.id === id)!));
   const total = $derived(basket.reduce((n, o) => n + (o.price ?? 0), 0));
   /** The last one picked: its ad shown under the tiles. */
-  const shown = $derived(basket.at(-1) ?? null);
+  /** One tapped that can't be picked (the bandstand, one out of reach): its ad shown all the same. */
+  let peeked = $state<Offer['id'] | null>(null);
+  const peek = $derived(offers.find((o) => o.id === peeked) ?? null);
+  const shown = $derived(peek ?? basket.at(-1) ?? null);
   /** Why it can't be picked: something it needs isn't aboard, or the strongbox won't stretch to it (with what's picked). */
   const blocked = (o: Offer) =>
     o.requires ?? (o.price === null ? 'To Order' : !picked.includes(o.id) && total + o.price > purse ? 'Can’t Afford' : null);
   function pick(o: Offer) {
+    peeked = null;
     if (picked.includes(o.id)) picked = picked.filter((id) => id !== o.id);
     else if (!blocked(o)) picked = [...picked, o.id];
+    else peeked = o.id;
   }
 
   const REPAIR = 10;
@@ -57,6 +62,7 @@
     page = p;
     chosenSnag = null;
     picked = [];
+    peeked = null;
   }
   function tapSnag(index: number) {
     if (!REPAIRABLE.includes(index) || purse < REPAIR) return;
@@ -75,6 +81,7 @@
       purse -= total;
       log = `Bought ${list}, $${total}.`;
       picked = [];
+    peeked = null;
     }
   }
 </script>
@@ -119,7 +126,7 @@
         {#each offers as o (o.id)}
           {@const why = blocked(o)}
           {@const on = picked.includes(o.id)}
-          <button class="tile" class:on class:out={!on && !!why} onclick={() => pick(o)}>
+          <button class="tile" class:on class:out={!on && !!why} class:peek={peeked === o.id} onclick={() => pick(o)}>
             <!-- Stand-ins for period engravings. -->
             <svg class="cut" viewBox="0 0 60 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
               {#if o.id === 'boiler'}
@@ -149,7 +156,7 @@
 
   <p class="effect">
     {#if page === 'repairs'}{chosenSnag !== null ? `Mends the ${snagTitle(chosenSnag)}: gone from your snags` : 'Pick a trouble to mend'}
-    {:else}{basket.length ? basket.map((o) => o.effect).join(' · ') : 'Pick from the catalogue, as many as you like'}{/if}
+    {:else}{peek ? peek.effect : basket.length ? basket.map((o) => o.effect).join(' · ') : 'Pick from the catalogue, as many as you like'}{/if}
   </p>
   <p class="strongbox">In the strongbox: <strong>${purse}</strong></p>
   <p class="log">{log}</p>
@@ -228,6 +235,7 @@
   .tile .name { font-weight: bold; font-size: 0.8rem; line-height: 1.15; }
   .tile .price { font-family: var(--title-font); font-size: 0.95rem; min-height: 1.1em; }
   .tile.on { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 6px 0 rgba(17, 17, 17, 0.25); }
+  .tile.peek { border-style: dashed; }
   .tile.out { color: rgba(17, 17, 17, 0.45); border-color: rgba(17, 17, 17, 0.45); }
   .stamp {
     position: absolute;
@@ -244,7 +252,7 @@
     white-space: nowrap;
   }
   .stamp.long { white-space: normal; width: 80%; text-align: center; font-size: 0.68rem; line-height: 1.1; }
-  .picked { font-style: italic; margin-top: 0.7rem; min-height: calc(3 * 1.35em); }
+  .picked { font-style: italic; margin-top: 0.7rem; min-height: calc(4 * 1.35em); }
 
   .effect { text-align: center; font-size: 0.8rem; color: var(--grey); margin: 0; min-height: calc(2 * 1.3em); line-height: 1.3; }
   .strongbox { text-align: center; font-size: 0.85rem; margin: 0; }
