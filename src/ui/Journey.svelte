@@ -823,7 +823,7 @@
     } else if (step.type !== 'council') unstuck(new Error(`Nothing to continue from (${step.type})`));
   }
   function purchase(id: string) {
-    if (canBuy(journey, RIVER, id)) journey = writeLog(buy(journey, RIVER, id), tradeRecord(t(`item.${id}.name`), itemPrice(journey, id)));
+    if (canBuy(journey, RIVER, id)) journey = writeLog(buy(journey, RIVER, id), tradeRecord(t(`item.${id}.log`), itemPrice(journey, id)));
   }
 
   /** What the encounter left you: troubles taken on (against an obstacle). */

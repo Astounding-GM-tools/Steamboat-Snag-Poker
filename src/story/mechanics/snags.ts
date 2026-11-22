@@ -29,6 +29,8 @@ export interface SnagDef {
   helps?: { from: number; to: number } | 'random';
   /** The crew member who sees to it: handed to anyone at the deck game, it ends up with them, and it's gone. */
   fixer?: string;
+  /** A trouble of the crew's, not the boat's: no yard mends it. */
+  personal?: boolean;
   /** What Willie logs when the fixer's seen to it (the deck game over). */
   fixedLog?: string;
   /** Where it belongs: stopping there resolves it. */
@@ -57,8 +59,8 @@ export const SNAGS: SnagDef[] = [
   { index: 15, kind: 'trouble', fixer: 'gus' }, // the Twisted Crankshaft
   { index: 16, kind: 'trouble', fixer: 'lars' }, // the Broken Paddle
   { index: 17, kind: 'trouble', fixer: 'gus' }, // the Busted Boiler
-  { index: 18, kind: 'trouble', fixer: 'willie' }, // Fatigue
-  { index: 19, kind: 'trouble', fixer: 'willie' }, // the Broken Heart
+  { index: 18, kind: 'trouble', fixer: 'willie', personal: true }, // Fatigue
+  { index: 19, kind: 'trouble', fixer: 'willie', personal: true }, // the Broken Heart
   // Bills and the like: the story's own duties.
   { index: 20, kind: 'duty' }, // the Dock Fee
   { index: 21, kind: 'duty' }, // Pamphlet Distribution
@@ -103,6 +105,8 @@ export function snagDef(index: number): SnagDef {
 /** Every trouble (by index). Handed to anyone in the crew, it gets to whoever fixes it. */
 export const TROUBLES = SNAGS.filter((s) => s.kind === 'trouble').map((s) => s.index);
 /** What the crew can see to at the deck game: the troubles, and any other snag someone aboard will take on (the button). */
+/** What the yard mends (Repairs at the Mercantile): the boat's troubles, mechanical and structural. */
+export const REPAIRABLE = SNAGS.filter((s) => s.kind === 'trouble' && !s.personal).map((s) => s.index);
 export const FIXABLE = SNAGS.filter((s) => s.kind === 'trouble' || !!s.fixer).map((s) => s.index);
 
 /** Does this snag volunteer in this hand of the day? (`random`: the hand drawn for it today.) */

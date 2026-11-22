@@ -19,7 +19,7 @@ import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
 import { newSession, nextSessionHand, playOn, seatOf, submit, waitingFor, type TableSession } from '../../engine/session';
-import { FIXABLE, SNAGS, coveredHands, snagDef } from './snags';
+import { FIXABLE, REPAIRABLE, SNAGS, coveredHands, snagDef } from './snags';
 
 /** A line said in a caption: by someone (a character's id, `willie`, `you`), or the intertitle's own words (no `who`). */
 export interface StoryLine {
@@ -725,7 +725,7 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
   if (item.once && state.upgrades.includes(itemId)) return false;
   if (item.effect.coal && (state.coal + item.effect.coal > BOAT.bunker || state.coal + item.effect.coal < 0)) return false;
   if (item.effect.salvage && (state.salvage ?? 0) + item.effect.salvage < 0) return false;
-  if (item.effect.repair && !state.snags.some((j) => snagDef(j.index).kind === 'trouble')) return false;
+  if (item.effect.repair && !state.snags.some((j) => REPAIRABLE.includes(j.index))) return false;
   if (item.effect.hire && state.crew.includes(item.effect.hire)) return false;
   if (item.effect.needs && state.parts[item.effect.needs.name] < item.effect.needs.tier) return false;
   return true;
@@ -742,7 +742,7 @@ export function buy(prev: JourneyState, story: StoryDef, itemId: string): Journe
   if (e.coal) state.coal += e.coal;
   if (e.salvage) state.salvage = (state.salvage ?? 0) + e.salvage * n;
   if (e.repair) {
-    const k = state.snags.findIndex((j) => snagDef(j.index).kind === 'trouble');
+    const k = state.snags.findIndex((j) => REPAIRABLE.includes(j.index));
     if (k >= 0) state.snags.splice(k, 1);
   }
   if (e.comfort) {

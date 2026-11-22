@@ -897,12 +897,14 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     return { ...s, step: RIVER.days[0].steps.findIndex((x) => x.type === 'hub'), encounter: null, time: 'morning' as Slot, flags: ['met:deckIntel'], purse, snags: snags.map(jokerCard) };
   };
 
-  it('has the yard mend a trouble at the Mercantile, for about a crate\'s worth, and nothing else', () => {
+  it('has the yard mend what\'s broken on the boat at the Mercantile, for about a crate\'s worth, and nothing else', () => {
     const shop = (st: JourneyState) => goTo(st, RIVER, 'mercantile');
     expect(canBuy(shop(at([PAMPHLETS])), RIVER, 'repair')).toBe(false);
-    const s = shop(at([PAMPHLETS, TROUBLE.bustedBoiler]));
+    // Mechanical and structural: the boat's troubles, not the crew's.
+    expect(canBuy(shop(at([18, 19])), RIVER, 'repair')).toBe(false);
+    const s = shop(at([PAMPHLETS, 19, TROUBLE.bustedBoiler]));
     const mended = buy(s, RIVER, 'repair');
-    expect(mended.snags.map((j) => j.index)).toEqual([PAMPHLETS]);
+    expect(mended.snags.map((j) => j.index)).toEqual([PAMPHLETS, 19]);
     expect(s.purse - mended.purse).toBe(10);
   });
 

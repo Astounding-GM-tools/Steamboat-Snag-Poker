@@ -136,8 +136,15 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
     gap: 1rem;
+    /* The boat as wide as the buttons below. */
+    --boat-width: 100%;
+  }
+  /* The title card as wide as the buttons (its outer rule, 7px out, on their edges), halfway between the boat and them. */
+  .stage > .intertitle {
+    width: calc(100% - 14px);
+    max-width: none;
+    margin: auto;
   }
   .dock {
     grid-column: 1 / -1;
