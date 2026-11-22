@@ -2,7 +2,8 @@
   /*
    * A sketch, not the game: the Mercantile's boat yard as a newspaper ad, in two pages.
    * Repairs: the snags aboard, the game's own cards; tap a trouble to mend it.
-   * The catalogue: upgrades and extensions, picked the same way; the bandstand a promise for later.
+   * The catalogue: upgrades and extensions, picked the same way (several at once, the prices added up);
+   * the bandstand a promise for later (it needs a Texas deck, and there's none to be had yet).
    * All the copy is a draft for the author to rewrite.
    */
   import CardView from '../../src/ui/CardView.svelte';
@@ -12,7 +13,7 @@
 
   type Page = 'repairs' | 'catalogue';
   let page = $state<Page>('repairs');
-  let purse = $state(52);
+  let purse = $state(62);
   let log = $state('');
 
   // What's aboard (the sketch's own): two troubles for the yard, one for nobody's yard, a duty.
@@ -25,26 +26,37 @@
     puff: string;
     effect: string;
     price: number | null;
+    /** What has to be aboard first (none of it to be had yet): stamped on the tile, not for sale. */
+    requires?: string;
   }
   const offers: Offer[] = [
     { id: 'boiler', name: 'Boiler Overhaul', puff: 'Our Special Offer. Twice the work from the same coal, or your money cheerfully refunded.', effect: 'Boiler 2: twice the work from the furnace', price: 40 },
     { id: 'engine', name: 'Engine Overhaul', puff: 'New bearings, a true shaft. She’ll run like a watch.', effect: 'Engine 2', price: 60 },
     { id: 'stove', name: 'A Proper Galley Stove', puff: 'Six lids and a warming oven. Feed your crew like a hotel.', effect: 'A galley a cook can work in', price: 15 },
-    { id: 'bandstand', name: 'A Bandstand', puff: 'For the Texas deck. Room for a ten-piece orchestra. Built to order. Inquire within.', effect: 'Not this season', price: null },
+    { id: 'bandstand', name: 'A Bandstand', puff: 'Room for a ten-piece orchestra. Built to order. Inquire within.', effect: 'Requires a Texas Deck', price: null, requires: 'Requires a Texas Deck' },
   ];
-  let chosenOffer = $state<Offer['id'] | null>(null);
-  const offer = $derived(offers.find((o) => o.id === chosenOffer) ?? null);
-  /** Why it can't be had: not sold yet, or more than the strongbox holds. */
-  const blocked = (o: Offer) => (o.price === null ? 'To Order' : o.price > purse ? 'Can’t Afford' : null);
+  /** Picked from the catalogue, in the order picked: bought together, the prices added up. */
+  let picked = $state<Offer['id'][]>([]);
+  const basket = $derived(picked.map((id) => offers.find((o) => o.id === id)!));
+  const total = $derived(basket.reduce((n, o) => n + (o.price ?? 0), 0));
+  /** The last one picked: its ad shown under the tiles. */
+  const shown = $derived(basket.at(-1) ?? null);
+  /** Why it can't be picked: something it needs isn't aboard, or the strongbox won't stretch to it (with what's picked). */
+  const blocked = (o: Offer) =>
+    o.requires ?? (o.price === null ? 'To Order' : !picked.includes(o.id) && total + o.price > purse ? 'Can’t Afford' : null);
+  function pick(o: Offer) {
+    if (picked.includes(o.id)) picked = picked.filter((id) => id !== o.id);
+    else if (!blocked(o)) picked = [...picked, o.id];
+  }
 
   const REPAIR = 10;
   const canRepair = $derived(chosenSnag !== null && purse >= REPAIR);
-  const canBuy = $derived(!!offer && !blocked(offer));
+  const canBuy = $derived(picked.length > 0 && total <= purse);
 
   function go(p: Page) {
     page = p;
     chosenSnag = null;
-    chosenOffer = null;
+    picked = [];
   }
   function tapSnag(index: number) {
     if (!REPAIRABLE.includes(index) || purse < REPAIR) return;
@@ -57,10 +69,12 @@
       purse -= REPAIR;
       log = `Had the yard mend the ${name.toLowerCase()}, $${REPAIR}.`;
       chosenSnag = null;
-    } else if (page === 'catalogue' && canBuy && offer) {
-      purse -= offer.price!;
-      log = `Bought ${offer.name.toLowerCase()}, $${offer.price}.`;
-      chosenOffer = null;
+    } else if (page === 'catalogue' && canBuy) {
+      const names = basket.map((o) => o.name.toLowerCase());
+      const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+      purse -= total;
+      log = `Bought ${list}, $${total}.`;
+      picked = [];
     }
   }
 </script>
@@ -80,7 +94,7 @@
   <article class="ad">
     <p class="dateline">Moline, Ill. · Foot of the Levee · Telephone 212</p>
     <hr class="rule double" />
-    <h2>Levee Boat Works<br /><small>&amp; Chandlery</small></h2>
+    <h2>Moline Chandlery</h2>
 
     {#if page === 'repairs'}
       <p class="sub">Troubles Mended While You Wait</p>
@@ -104,7 +118,8 @@
       <div class="tiles">
         {#each offers as o (o.id)}
           {@const why = blocked(o)}
-          <button class="tile" class:on={chosenOffer === o.id} class:out={!!why} onclick={() => (chosenOffer = chosenOffer === o.id ? null : o.id)}>
+          {@const on = picked.includes(o.id)}
+          <button class="tile" class:on class:out={!on && !!why} onclick={() => pick(o)}>
             <!-- Stand-ins for period engravings. -->
             <svg class="cut" viewBox="0 0 60 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
               {#if o.id === 'boiler'}
@@ -123,17 +138,18 @@
             </svg>
             <span class="name">{o.name}</span>
             <span class="price">{o.price === null ? '' : `$${o.price}`}</span>
-            {#if why}<span class="stamp">{why}</span>{/if}
+            {#if !on && why}<span class="stamp" class:long={why.length > 14}>{why}</span>{/if}
           </button>
         {/each}
       </div>
-      {#if offer}<p class="puff picked">{offer.puff}</p>{/if}
+      <!-- The last pick's ad, in room kept for it: picking moves nothing else. -->
+      <p class="puff picked">{shown?.puff ?? ''}</p>
     {/if}
   </article>
 
   <p class="effect">
     {#if page === 'repairs'}{chosenSnag !== null ? `Mends the ${snagTitle(chosenSnag)}: gone from your snags` : 'Pick a trouble to mend'}
-    {:else}{offer ? offer.effect : 'Pick from the catalogue'}{/if}
+    {:else}{basket.length ? basket.map((o) => o.effect).join(' · ') : 'Pick from the catalogue, as many as you like'}{/if}
   </p>
   <p class="strongbox">In the strongbox: <strong>${purse}</strong></p>
   <p class="log">{log}</p>
@@ -142,7 +158,7 @@
     {#if page === 'repairs'}
       <button disabled={!canRepair} onclick={act}>Repair ${REPAIR}</button>
     {:else}
-      <button disabled={!canBuy} onclick={act}>{offer ? (blocked(offer) === 'To Order' ? 'Not This Season' : `Buy $${offer.price}`) : 'Buy'}</button>
+      <button disabled={!canBuy} onclick={act}>{picked.length ? `Buy $${total}` : 'Buy'}</button>
     {/if}
   </div>
 </div>
@@ -167,7 +183,7 @@
 
   .ad {
     --news: #e9e3d2;
-    margin: auto 0;
+    margin: 0 0 auto;
     background: var(--news);
     color: var(--ink);
     font-family: Georgia, 'Times New Roman', serif;
@@ -227,9 +243,10 @@
     letter-spacing: 0.05em;
     white-space: nowrap;
   }
-  .picked { font-style: italic; margin-top: 0.7rem; }
+  .stamp.long { white-space: normal; width: 80%; text-align: center; font-size: 0.68rem; line-height: 1.1; }
+  .picked { font-style: italic; margin-top: 0.7rem; min-height: calc(3 * 1.35em); }
 
-  .effect { text-align: center; font-size: 0.8rem; color: var(--grey); margin: 0; }
+  .effect { text-align: center; font-size: 0.8rem; color: var(--grey); margin: 0; min-height: calc(2 * 1.3em); line-height: 1.3; }
   .strongbox { text-align: center; font-size: 0.85rem; margin: 0; }
   .strongbox strong { font-family: var(--title-font); font-weight: 400; }
   .log { min-height: 1.2em; font-size: 0.8rem; margin: 0; text-align: center; }
