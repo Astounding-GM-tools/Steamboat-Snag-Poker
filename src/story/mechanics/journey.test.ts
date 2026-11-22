@@ -51,6 +51,7 @@ import { newSession, nextSessionHand, submit, type TableSession } from '../../en
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
 import { GOSSIP, gossip } from '../characters/crew';
+import { levee } from '../chapters/02_triCities/gazette';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
 /** Plays the voyage as a careful captain would; returns every state passed through. */
@@ -968,6 +969,18 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     const willieOnDeck = { ...s.stations, willie: 'deck' as const };
     expect(shipControl(s.crew, willieOnDeck, s.parts)).toBe(6);
     expect(shipControl(s.crew, willieOnDeck, { ...s.parts, rudder: 2 as const })).toBe(12);
+  });
+
+  it('prints the Levee Ledger: a headline a day that fits, the same for a reload, and the rapids report', () => {
+    const day = (mornings: number, flags: string[] = []) => levee({ ...at([]), mornings, flags });
+    expect(day(4)).toEqual(day(4));
+    const heads = new Set(Array.from({ length: 8 }, (_, d) => day(d + 1).lead.head));
+    expect(heads.size).toBeGreaterThan(3);
+    // The Pilot Games make the paper only once Willie's told you of them.
+    const all = (flags: string[]) => Array.from({ length: 12 }, (_, d) => day(d + 1, flags).lead.head);
+    expect(all([])).not.toContain('Boats Line Up at Davenport');
+    expect(all(['met:deckIntel'])).toContain('Boats Line Up at Davenport');
+    expect(day(5).briefs.at(-1)?.head).toBe('At the Rapids Yesterday');
   });
 
   it('hires no one over the counter: hands come aboard by the story', () => {

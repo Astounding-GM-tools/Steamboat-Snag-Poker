@@ -47,7 +47,7 @@
   import { seatOf, type Action } from '../engine';
   import { t } from '../i18n';
   import { capital } from '../story/lines';
-  import { RIVER, RIVER_START, RIVER_TALK } from '../story/river';
+  import { RIVER, RIVER_NEWS, RIVER_START, RIVER_TALK } from '../story/river';
   import { roundScript } from '../story/mechanics/script';
   import BoatScene from './BoatScene.svelte';
   import RiverBackdrop from './map/RiverBackdrop.svelte';
@@ -61,6 +61,7 @@
   import Exchange from './shops/Exchange.svelte';
   import Diner from './shops/Diner.svelte';
   import Chandlery from './shops/Chandlery.svelte';
+  import FrontPage from './shops/FrontPage.svelte';
   import { CHOICE_RECORDS, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
   import { DOCK_FEE_AMOUNT } from '../story/numbers';
   import { islandKey, pointAlong, route, sides, type Island, type Pt, type TravelSidecar } from './map/route';
@@ -833,6 +834,8 @@
   /** The Mercantile's shop open (its ad), if any: the shop list otherwise. Not saved: a reload is back at the list. */
   let shop = $state<string | null>(null);
   const shopOpen = $derived(step?.type === 'council' && shop ? (step.shops?.find((x) => x.id === shop) ?? null) : null);
+  /** A council with shops (the Mercantile): its front page, the local paper, or a shop's own. */
+  const shopping = $derived(step?.type === 'council' && !!step.shops);
   $effect(() => {
     if (step?.type !== 'council') shop = null;
   });
@@ -961,11 +964,20 @@
       </button>
     </div>
 
-    {#if shopOpen}
+    {#if shopping && step.type === 'council'}
       {@const owned = (id: string) => journey.upgrades.includes(id)}
       <div class="shopping">
-      {#if shopOpen.id === 'diner'}
-        <Diner purse={journey.purse} price={itemPrice(journey, 'food')} strength={ITEMS.food.effect.tomorrow ?? 0} can={canBuy(journey, RIVER, 'food')} onorder={orderSupper} onback={() => (shop = null)} />
+      {#if !shopOpen}
+        <FrontPage
+          news={RIVER_NEWS[journey.place]?.(journey) ?? null}
+          shops={(step.shops ?? []).map((x) => x.id)}
+          purse={journey.purse}
+          leave={step.leave ?? t('river.castOff')}
+          onshop={(id) => (shop = id)}
+          onmenu={onmenu}
+          onleave={onwards}
+        />
+      {:else if shopOpen.id === 'diner'}        <Diner purse={journey.purse} price={itemPrice(journey, 'food')} strength={ITEMS.food.effect.tomorrow ?? 0} can={canBuy(journey, RIVER, 'food')} onorder={orderSupper} onback={() => (shop = null)} />
       {:else if shopOpen.id === 'chandlery'}
         <Chandlery
           purse={journey.purse}
@@ -1014,16 +1026,6 @@
           {@const who = speaker(line)}
           <p class:said={!!who}>{#if who}<span class="who">{who}:</span>{' '}{/if}{line.text}</p>
         {/each}
-      {:else if step.type === 'council' && step.shops}
-        <h2>{t(step.title ?? 'river.council')}</h2>
-        <ul class="trader">
-          {#each step.shops as { id }}
-            <li>
-              <span class="item"><strong>{t(`shop.${id}.name`)}</strong><small>{t(`shop.${id}.desc`)}</small></span>
-              <button class="ghost" onclick={() => (shop = id)}>{t('shop.open')}</button>
-            </li>
-          {/each}
-        </ul>
       {:else if step.type === 'council'}
         <h2>{t(step.title ?? 'river.council')}</h2>
         <ul class="trader">
@@ -1055,7 +1057,7 @@
 
     {/if}
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
-    {#if !shopOpen}
+    {#if !shopping}
     <div class="dock">
       {#if step.type === 'fork'}
         <button class="ghost" onclick={() => (journey = turnBack(journey, RIVER))}>{t('river.turnBack')}</button>

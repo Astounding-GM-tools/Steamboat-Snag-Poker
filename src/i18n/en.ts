@@ -616,6 +616,7 @@ export const en = {
   'item.stove.desc': 'Kitchen 1. Whoever’s in the galley can cook at last.',
   // The Mercantile's shops, each a newspaper ad of its own.
   'shop.open': 'Go',
+  'shop.along': 'Along the Levee',
   'shop.back': 'Back',
   'shop.done': 'Done',
   'shop.strongbox': 'In the strongbox:',

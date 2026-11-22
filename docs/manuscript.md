@@ -1594,6 +1594,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 ### shop
 
 - `shop.open`: Go
+- `shop.along`: Along the Levee
 - `shop.back`: Back
 - `shop.done`: Done
 - `shop.strongbox`: In the strongbox:

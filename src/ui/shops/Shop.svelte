@@ -12,9 +12,11 @@
     effect?: string;
     action: { label: string; disabled?: boolean; onclick: () => void };
     onback: () => void;
+    /** The black button's word (default: Back, to the Mercantile). */
+    back?: string;
     children: Snippet;
   }
-  let { purse, effect, action, onback, children }: Props = $props();
+  let { purse, effect, action, onback, back, children }: Props = $props();
 </script>
 
 <div class="shop">
@@ -24,7 +26,7 @@
     <p class="strongbox">{t('shop.strongbox')} <strong>${purse}</strong></p>
   </div>
   <div class="dock">
-    <button class="ghost" onclick={onback}>{t('shop.back')}</button>
+    <button class="ghost" onclick={onback}>{back ?? t('shop.back')}</button>
     <button disabled={action.disabled} onclick={action.onclick}>{action.label}</button>
   </div>
 </div>

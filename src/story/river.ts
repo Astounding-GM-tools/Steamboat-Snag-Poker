@@ -3,13 +3,14 @@
  * say what happens, story/characters who recurs, story/mechanics how it all
  * plays; docs/story.md says why.
  */
-import type { StoryDef, Talk } from './mechanics';
+import type { JourneyState, StoryDef, Talk } from './mechanics';
 import { deckIntelTalk, deckTalk, stuckNight } from './characters/crew';
 import { muscatine, muscatineTalk } from './chapters/01_muscatine';
 import { triCities, triCitiesTalks } from './chapters/02_triCities';
 import { leClaire, pushReading, rapidsTalk } from './chapters/03_rapids';
 import { START_COAL, START_PURSE } from './numbers';
 import { debrisTalk } from './characters/debris';
+import { levee, type FrontPage } from './chapters/02_triCities/gazette';
 
 export const RIVER: StoryDef = {
   days: [
@@ -32,4 +33,9 @@ export const RIVER_TALK: Record<string, Talk> = {
   ...debrisTalk,
   deck: deckTalk,
   deckIntel: deckIntelTalk,
+};
+
+/** The local paper, by place: the front page of the Mercantile (where there's a paper to read). */
+export const RIVER_NEWS: Record<string, (s: JourneyState) => FrontPage> = {
+  triCities: levee,
 };
