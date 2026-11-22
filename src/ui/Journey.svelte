@@ -958,7 +958,10 @@
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} promptly={step.type === 'shot' || departing} />{/if}
     </div>
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
-    {#if forkLine && !logOpen}
+    {#if step.type === 'shot' && step.say && !logOpen}
+      <!-- A word over the map, held there till the player goes on (Willie at the Davenport landing). -->
+      <div class="chatter"><Speech line={step.say as SpeechLine} name={called(step.say.who)} opponent={false} top={0} bottom={0} /></div>
+    {:else if forkLine && !logOpen}
       <!-- An island ahead: the call goes up, and the two buttons are the helm till she's chosen (or she keeps to the main channel). -->
       {#key forkLine}
         <div class="chatter"><Speech line={forkLine} name={called('willie')} opponent={false} top={0} bottom={0} /></div>
@@ -981,7 +984,7 @@
         <button class="ghost" onclick={onmenu}>{t('river.pause')}</button>
         {#if step.type === 'shot' && step.hold}
           <!-- (Held: on when the player says, once Willie's written it.) -->
-          <button disabled={!!step.log && !willieTyped} onclick={skipShot}>{t('river.next')}</button>
+          <button disabled={!!step.log && !willieTyped} onclick={skipShot}>{step.next ?? t('river.next')}</button>
         {:else if step.type === 'shot'}
           <button onclick={skipShot}>{t('river.skip')}</button>
         {:else}

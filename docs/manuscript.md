@@ -559,18 +559,16 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:137</sub>
 - Winner gets to take the pilot up the rapids. <sub>log.text[2] · index.ts:137</sub>
+- **Willie:** Good luck in the Pilot Games, Captain. <sub>say.text[1] · index.ts:141</sub>
+- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>say.text[2] · index.ts:142</sub>
+- Enter Pilot Games <sub>next · index.ts:146</sub>
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:174</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:175</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:185</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:185</sub>
-
-**morningTalk**
-
-- **Willie:** Good luck in the Pilot Games, Captain. <sub>deal[1][1] · index.ts:214</sub>
-- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>deal[1][2] · index.ts:215</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:182</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:183</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:193</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:193</sub>
 
 **intro**
 

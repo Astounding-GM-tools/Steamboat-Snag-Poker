@@ -732,7 +732,9 @@
   }
   /** Settled purses show only at the verdict; until then, what each had at the start of the hand, less what's in the pot. */
   const settled = $derived(view === 'verdict' && !round.result?.rides);
-  const purse = (seat: number) => (settled ? table.money[seat] : table.start[seat] - betOf(seat));
+  /** The hand's antes are waiting to go in (the felt sliding back in): the purses show them still there. */
+  let antesHeld = $state(false);
+  const purse = (seat: number) => (settled ? table.money[seat] : table.start[seat] - (antesHeld ? 0 : betOf(seat)));
   /** What each seat has in the pot, as far as the table has seen. */
   const shownBets = $derived(round.seats.map((_, s) => betOf(s)));
   const potCount = $derived(shownBets.reduce((a, b) => a + b, 0));
@@ -900,9 +902,11 @@
         const away = preamble;
         const said = fire('deal');
         preamble = said;
+        if (said || away) antesHeld = true;
         const go = () => {
           preamble = false;
           if (said || away) coins.later(() => new Promise((r) => setTimeout(r, FELT_BACK_MS)));
+          antesHeld = false;
           payIn();
           coins.later(() => deal().then(() => void (dealtHand = hand)));
         };
@@ -920,7 +924,7 @@
   /** The table is moving: money in the air, cards being dealt. The buttons wait. */
   const busy = $derived(coins.pending > 0);
   /** What a seat has paid out this hand (into the pot, and forfeits at the verdict) and won (at the verdict): its purse settles them. */
-  const paidOut = (seat: number) => (settled && round.result ? round.bets[seat] + round.result.forfeit[seat] : betOf(seat));
+  const paidOut = (seat: number) => (settled && round.result ? round.bets[seat] + round.result.forfeit[seat] : antesHeld ? 0 : betOf(seat));
   const wonIn = (seat: number) => (settled && round.result ? round.result.share[seat] : 0);
   /** The street the board shows (a new card waits for the replay to end). */
   const streetName = $derived(STREETS[Math.min(boardShown - 3, 2)]);

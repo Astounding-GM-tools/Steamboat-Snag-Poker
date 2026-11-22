@@ -126,8 +126,19 @@ export type Step =
    * player skips. (Without `wait` he types on through what follows.) `opening`: the voyage's first shot
    * (out of the black, the view pans and zooms in to her).
    */
-  // (`hold`: it waits for the player's Next, Willie's lines typed, instead of going on by itself.)
-  | { type: 'shot'; look?: [number, number]; log?: { text: string; kind?: 'record' | 'musing' }; seconds?: number; wait?: boolean; opening?: boolean; hold?: boolean }
+  // (`hold`: it waits for the player to go on, Willie's lines typed, instead of going on by itself; `next`, the button's
+  // word for it; `say`, a line said over the map meanwhile.)
+  | {
+      type: 'shot';
+      look?: [number, number];
+      log?: { text: string; kind?: 'record' | 'musing' };
+      seconds?: number;
+      wait?: boolean;
+      opening?: boolean;
+      hold?: boolean;
+      next?: string;
+      say?: { who: string; text: string | string[] };
+    }
   /** A new day: the crew's strength made, wages paid, yesterday's hired hands paid off. */
   | { type: 'dawn' }
   /** The morning council: the crew's advice, the landing's trader, and casting off (with `coal` loads aboard at least). */

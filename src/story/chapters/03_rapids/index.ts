@@ -135,7 +135,15 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 const atDavenport: Step = {
   type: 'shot',
   log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
+  say: {
+    who: 'willie',
+    text: [
+      'Good luck in the Pilot Games, Captain.',
+      'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
+    ],
+  },
   hold: true,
+  next: 'Enter Pilot Games',
 };
 
 export const tournament: Step[] = [
@@ -205,17 +213,9 @@ export const gaylordPlaysYourSeat: Step[] = [
 
 /** The queue at Davenport. */
 // (Each said before the first hand only: the deal comes every hand, and so would they.)
-function morningTalk({ met, hand }: TalkContext): RoundScript {
-  return met || hand > 1
-    ? {}
-    : {
-        deal: [
-          say('willie', [
-            'Good luck in the Pilot Games, Captain.',
-            'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
-          ]),
-        ],
-      };
+// (Willie's said his piece at the landing, before the tables: the Games begin with the deal.)
+function morningTalk(_: TalkContext): RoundScript {
+  return {};
 }
 
 function noonTalk({ met, day, hand }: TalkContext): RoundScript {
