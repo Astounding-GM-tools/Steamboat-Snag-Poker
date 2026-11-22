@@ -195,6 +195,8 @@ export type Step =
       from?: number;
       /** Nothing in the water: a breather (between the rapids' chains). */
       calm?: boolean;
+      /** A stretch of the rapids (the heading says so). */
+      rapids?: boolean;
       /**
        * Set pieces: what the stretch's first fills are, in order, before the river's own coin flips
        * (out of Muscatine, a crate, always). Each one met is gone from what's left of the stretch.

@@ -231,7 +231,7 @@
   // (On the rapids: between pushes, at Hampton, and steaming the calm stretches between the chains.)
   const climbing = $derived(
     step?.type === 'fork' ||
-      (step?.type === 'steam' && !!step.calm) ||
+      (step?.type === 'steam' && !!step.rapids) ||
       (step?.type === 'caption' && journey.pending[1]?.type === 'encounter' && !!journey.pending[1].encounter.push),
   );
   const boundFor = $derived.by(() => {
@@ -313,6 +313,16 @@
   });
   /** Where she is on the leg's map, as she steams. */
   let boatT = $state(untrack(() => journey.river?.t ?? 0));
+  // A new stretch (its leg, its start, its end): she starts it where the voyage has her, not where the
+  // map last left her (off the anchorage below Davenport, after a morning ashore at the Tri-Cities).
+  let stretchKey = '';
+  $effect.pre(() => {
+    if (step?.type !== 'steam') return;
+    const key = `${step.leg}:${steamFrom}:${step.to}`;
+    if (key === stretchKey) return;
+    stretchKey = key;
+    boatT = steamFrom;
+  });
   /** Skip held: she races on to wherever she's bound, or till something stops her. */
   let racing = $state(false);
   /**

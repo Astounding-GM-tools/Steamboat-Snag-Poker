@@ -61,11 +61,12 @@ const awayFromDavenport: Step = {
   from: TRI_CITIES_AT,
   to: RAPIDS_AT.molineChain,
   calm: true,
+  rapids: true,
   landing: DAVENPORT_LANDING,
   musings: [{ at: 0, text: UNDER_STEAM, record: true }],
 };
 /** A stretch of the climb on the map: from where the last left her, up to the next; calm (the chains are the trouble). */
-const upTo = (from: number, to: number): Step => ({ type: 'steam', leg: CHAPTER_1, from, to, calm: true });
+const upTo = (from: number, to: number): Step => ({ type: 'steam', leg: CHAPTER_1, from, to, calm: true, rapids: true });
 
 /** Back at Davenport, off the map: where a climb called off (or swept back) leaves her. */
 const backAtDavenport: Step = { type: 'travel', coal: 0, to: 'triCities' };
