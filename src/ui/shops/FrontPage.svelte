@@ -5,18 +5,35 @@
 
   /**
    * The Mercantile's front page: the local paper, today's headline and the news under it, and the
-   * businesses along the levee as their ads (tap one to step in).
+   * classifieds: the businesses' ads (tap one to step in; the Chandlery's boiler offer opens on its
+   * upgrades).
    */
   interface Props {
     news: FrontPage | null;
     shops: string[];
     purse: number;
     leave: string;
-    onshop: (id: string) => void;
+    onshop: (id: string, page?: string) => void;
     onmenu: () => void;
     onleave: () => void;
   }
   let { news, shops, purse, leave, onshop, onmenu, onleave }: Props = $props();
+
+  /** How each line of an ad is set: a small line over it, the big one, the body, a small line, the business's name. */
+  type Line = 'kicker' | 'big' | 'line' | 'line2' | 'small' | 'sig';
+  interface Classified {
+    ad: string;
+    shop: string;
+    page?: string;
+    lines: Line[];
+  }
+  const CLASSIFIEDS: Classified[] = [
+    { ad: 'exchange', shop: 'exchange', lines: ['kicker', 'big', 'line', 'sig'] },
+    { ad: 'diner', shop: 'diner', lines: ['big', 'line', 'line2', 'sig'] },
+    { ad: 'chandlery', shop: 'chandlery', lines: ['big', 'line', 'small', 'sig'] },
+    { ad: 'boiler', shop: 'chandlery', page: 'upgrades', lines: ['kicker', 'big', 'line', 'sig'] },
+  ];
+  const ads = $derived(CLASSIFIEDS.filter((c) => shops.includes(c.shop)));
 </script>
 
 <Shop {purse} back={t('river.menu')} onback={onmenu} action={{ label: leave, onclick: onleave }}>
@@ -38,12 +55,12 @@
       </div>
       <hr class="rule double" />
     {/if}
-    <p class="along">{t('shop.along')}</p>
+    <p class="along">{t('shop.classifieds')}</p>
     <div class="ads">
-      {#each shops as id}
-        <button class="ad" data-shop={id} onclick={() => onshop(id)}>
-          <span class="name">{t(`shop.${id}.name`)}</span>
-          <span class="tag">{t(`shop.${id}.desc`)}</span>
+      {#each ads as c (c.ad)}
+        <button class="ad" data-ad={c.ad} onclick={() => onshop(c.shop, c.page)}>
+          {#each c.lines as line}<span class={line}>{t(`shop.ad.${c.ad}.${line}`)}</span>{/each}
+          <span class="inquire">{t('shop.inquire')}</span>
         </button>
       {/each}
     </div>
@@ -88,13 +105,17 @@
   .rule.double {
     border-top: 3px double var(--ink);
   }
+  /* The headline: big, in two balanced lines, set full measure (justified, the last line too). */
   .lead {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: bold;
-    font-size: 1.35rem;
-    line-height: 1.1;
+    font-size: min(2.1rem, 8.4vw);
+    line-height: 1.02;
     text-transform: uppercase;
-    margin: 0.35rem 0 0.25rem;
+    text-wrap: balance;
+    text-align: justify;
+    text-align-last: justify;
+    margin: 0.3rem 0 0.3rem;
   }
   .deck {
     font-style: italic;
@@ -140,6 +161,9 @@
     grid-column: 1 / -1;
   }
   .ad {
+    align-content: space-between;
+  }
+  .ad {
     all: unset;
     box-sizing: border-box;
     display: grid;
@@ -153,45 +177,85 @@
   .ad:focus-visible {
     transform: rotate(-0.8deg) scale(1.02);
   }
-  .ad .name {
+  .ad > span {
+    display: block;
+    line-height: 1.15;
+  }
+  .ad .kicker,
+  .ad .small {
+    font-size: 0.7rem;
+    font-style: italic;
+  }
+  .ad .big {
     font-family: var(--title-font);
-    font-size: 1.02rem;
+    font-size: 1.05rem;
+    text-transform: uppercase;
     line-height: 1.05;
   }
-  .ad .tag {
+  .ad .line,
+  .ad .line2 {
+    font-size: 0.74rem;
+  }
+  .ad .sig {
+    font-variant: small-caps;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--ink);
+    padding-top: 0.2rem;
+    margin-top: 0.15rem;
+  }
+  /* What says it can be tapped: the hand pointing in, as the old ads had it. */
+  .ad .inquire {
+    font-size: 0.68rem;
     font-style: italic;
-    font-size: 0.75rem;
-    line-height: 1.2;
+    text-align: right;
+    margin-top: 0.1rem;
   }
   /* A short phone: the paper set tighter, so the three ads are all in sight without scrolling. */
-  @media (max-height: 740px) {
+  /* A phone: the paper set tighter, so the classifieds are in sight (the smallest phones scroll the rest). */
+  @media (max-height: 900px) {
     .paper {
-      padding: 0.6rem 0.7rem 0.7rem;
+      padding: 0.55rem 0.65rem 0.6rem;
     }
     .masthead {
       font-size: min(1.9rem, 8vw);
     }
     .lead {
-      font-size: 1.05rem;
+      font-size: min(1.6rem, 7.2vw);
+      margin: 0.2rem 0;
     }
     .deck {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    .briefs h3,
+    .rule {
+      margin: 0.35rem 0;
+    }
+    .briefs h3 {
+      font-size: 0.68rem;
+    }
     .briefs p {
       font-size: 0.7rem;
+      line-height: 1.25;
     }
     .along {
-      margin: 0.2rem 0 0.35rem;
+      margin: 0.15rem 0 0.3rem;
+    }
+    .ads {
+      gap: 0.4rem;
     }
     .ad {
-      padding: 0.35rem 0.3rem;
+      padding: 0.3rem 0.3rem 0.25rem;
     }
-    .ad .name {
+    .ad .big {
       font-size: 0.92rem;
     }
-    .ad .tag {
-      font-size: 0.68rem;
+    .ad .line,
+    .ad .line2 {
+      font-size: 0.7rem;
+    }
+    .ad .sig {
+      font-size: 0.74rem;
     }
   }
 </style>

@@ -833,6 +833,8 @@
 
   /** The Mercantile's shop open (its ad), if any: the shop list otherwise. Not saved: a reload is back at the list. */
   let shop = $state<string | null>(null);
+  /** The page it opens on (the Chandlery's upgrades, from its boiler offer). */
+  let shopPage = $state<string | undefined>(undefined);
   const shopOpen = $derived(step?.type === 'council' && shop ? (step.shops?.find((x) => x.id === shop) ?? null) : null);
   /** A council with shops (the Mercantile): its front page, the local paper, or a shop's own. */
   const shopping = $derived(step?.type === 'council' && !!step.shops);
@@ -973,13 +975,14 @@
           shops={(step.shops ?? []).map((x) => x.id)}
           purse={journey.purse}
           leave={step.leave ?? t('river.castOff')}
-          onshop={(id) => (shop = id)}
+          onshop={(id, page) => ((shop = id), (shopPage = page))}
           onmenu={onmenu}
           onleave={onwards}
         />
       {:else if shopOpen.id === 'diner'}        <Diner purse={journey.purse} price={itemPrice(journey, 'food')} strength={ITEMS.food.effect.tomorrow ?? 0} can={canBuy(journey, RIVER, 'food')} onorder={orderSupper} onback={() => (shop = null)} />
       {:else if shopOpen.id === 'chandlery'}
         <Chandlery
+          start={shopPage === 'upgrades' ? 'upgrades' : 'repairs'}
           purse={journey.purse}
           snags={journey.snags}
           upgrades={shopOpen.items.filter((id) => id !== 'repair')}

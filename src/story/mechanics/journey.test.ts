@@ -972,15 +972,13 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
   });
 
   it('prints the Tri-Cities Times: a headline a day that fits, the same for a reload, and the rapids report', () => {
-    const day = (mornings: number, flags: string[] = []) => levee({ ...at([]), mornings, flags });
+    const day = (mornings: number) => levee({ ...at([]), mornings });
     expect(day(4)).toEqual(day(4));
     const heads = new Set(Array.from({ length: 8 }, (_, d) => day(d + 1).lead.head));
     expect(heads.size).toBeGreaterThan(3);
-    // The Pilot Games make the paper only once Willie's told you of them.
-    const all = (flags: string[]) => Array.from({ length: 12 }, (_, d) => day(d + 1, flags).lead.head);
-    expect(all([])).not.toContain('Boats Line Up at Davenport');
-    expect(all(['met:deckIntel'])).toContain('Boats Line Up at Davenport');
-    expect(day(5).briefs.at(-1)?.head).toBe('At the Rapids Yesterday');
+    // News is news: the Pilot Games make the paper whether Willie's told you of them or not.
+    expect(Array.from({ length: 12 }, (_, d) => day(d + 1).lead.head)).toContain('Boats Line Up at Davenport');
+    expect(day(5).briefs.at(-1)?.head).toBe('Spring Flow Wreckage');
   });
 
   it('hires no one over the counter: hands come aboard by the story', () => {

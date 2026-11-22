@@ -13,6 +13,8 @@
    * stretches to, the prices added up; and the bandstand, not to be had yet (it needs a Texas deck).
    */
   interface Props {
+    /** The page it opens on. */
+    start?: 'repairs' | 'upgrades';
     purse: number;
     snags: JokerCard[];
     /** The upgrades sold here (item ids), in catalogue order. */
@@ -25,10 +27,11 @@
     onupgrade: (ids: string[]) => void;
     onback: () => void;
   }
-  let { purse, snags, upgrades, repairPrice, canRepair, price, owned, onrepair, onupgrade, onback }: Props = $props();
+  let { start = 'repairs', purse, snags, upgrades, repairPrice, canRepair, price, owned, onrepair, onupgrade, onback }: Props = $props();
 
   type Page = 'repairs' | 'upgrades';
-  let page = $state<Page>('repairs');
+  // svelte-ignore state_referenced_locally
+  let page = $state<Page>(start);
 
   // Repairs.
   let chosenSnag = $state<number | null>(null);

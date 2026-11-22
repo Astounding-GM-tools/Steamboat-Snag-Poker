@@ -5,7 +5,6 @@
  * voyage's own, the same for a reload). All the copy is a draft for the author to rewrite.
  */
 import { Rng } from '../../../engine/rng';
-import { FLAG } from '../../flags';
 import type { JourneyState } from '../../mechanics';
 import { GAYLORD_FIRST_HIRE, GAYLORD_LEAVES } from '../../numbers';
 
@@ -26,15 +25,12 @@ interface Story extends NewsItem {
 
 /** The stories, in the order they take the headline (each day the next that fits). */
 const STORIES: Story[] = [
-  {
-    head: 'Boats Line Up at Davenport',
-    deck: 'Captains from three states for the Pilot Games; a pilot up the rapids for the winner.',
-    when: (s) => s.flags.includes(FLAG.heardOfPilot),
-  },
+  // (News is news: the paper may print it before Willie brings it, or after.)
+  { head: 'Boats Line Up at Davenport', deck: 'Captains from three states for the Pilot Games; a pilot up the rapids for the winner.' },
   { head: 'Miners Stay Out', deck: 'Coal dear at every landing. The strikers pass the hat on the levee.' },
   { head: 'Timber Rafts Scratch Up the Docks', deck: 'City Council does nothing.' },
-  { head: 'Rock River Residents Receive No Mail', deck: 'Coal too dear to make the mail run pay, says one captain.' },
-  { head: 'Salvagers Camp at the Foot of the Rapids', deck: 'Crates fished out below the chains fetch good money at the Exchange, no questions asked.' },
+  { head: 'No Mail for Rock River Residents', deck: 'Coal too dear to make the mail run pay, says one captain.' },
+  { head: 'Salvagers Camp the Rapids', deck: 'Crates fished out below the chains fetch good money at the Exchange.' },
   {
     head: 'A Pilot Takes Rooms at Bettendorf',
     deck: 'Mr. Gaylord Montague breakfasts at the saloon, and will hear offers.',
@@ -50,14 +46,14 @@ const hash = (seed: number, key: string) => {
   return h;
 };
 
-/** Yesterday at the rapids: some boats tried the chains; some came back down. */
+/** Yesterday at the rapids: some boats braved the chains; some made it. */
 function rapidsReport(s: JourneyState): NewsItem {
   const rng = new Rng(hash(s.seed, `rapids:${s.mornings}`));
   const tried = 1 + rng.int(4);
-  const back = rng.int(tried + 1);
-  const boats = tried === 1 ? 'boat' : 'boats';
-  const after = back === 0 ? (tried === 1 ? 'she went through.' : 'all went through.') : back === tried ? (tried === 1 ? 'she came back down.' : 'every one came back down.') : `${NUMBERS[back].toLowerCase()} came back down.`;
-  return { head: 'At the Rapids Yesterday', deck: `${NUMBERS[tried]} ${boats} tried the chains; ${after}` };
+  const made = rng.int(tried + 1);
+  const braved = `${NUMBERS[tried]} ${tried === 1 ? 'boat' : 'boats'} braved the chains.`;
+  const news = made === 0 ? (tried === 1 ? 'She didn’t make it.' : 'None made it.') : made === tried ? (tried === 1 ? 'The good news: she made it.' : 'The good news: all made it.') : `The good news: ${NUMBERS[made]} made it.`;
+  return { head: 'Spring Flow Wreckage', deck: `${braved} ${news}` };
 }
 
 /** Today's front page. */
