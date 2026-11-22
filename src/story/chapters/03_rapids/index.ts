@@ -123,7 +123,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
 export const tournament: Step[] = [
   toDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 3, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
+  { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
   {
     type: 'encounter',
     encounter: {
@@ -177,7 +177,7 @@ const noon = tournament.find((s) => s.type === 'encounter' && s.encounter.id ===
 const climb = tournament.slice(tournament.indexOf(noon) + 1);
 export const gaylordPlaysYourSeat: Step[] = [
   toDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 3, finalists: 2 },
+  { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2 },
   { ...noon, encounter: { ...noon.encounter, id: 'hired', proxy: 'gambler' } },
   ...climb,
 ];

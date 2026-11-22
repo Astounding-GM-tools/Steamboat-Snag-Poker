@@ -868,6 +868,11 @@ describe('Gaylord\'s week', () => {
     s = proceed(s, RIVER);
     expect(s.river?.t).toBe(0.6429);
     expect(s.encounter?.def.id).toBe('morning');
+    // You and three at the morning table; the other heats (three each) send their two to noon.
+    expect(s.mates).toHaveLength(3);
+    expect(s.encounter?.session.seats).toHaveLength(4);
+    expect(s.finalists).toHaveLength(2);
+    expect(s.finalists.filter((f) => s.mates.some((m) => m.id === f.id))).toEqual([]);
     for (let k = 0; k < 600 && !s.encounter?.outcome; k++) {
       const e = s.encounter!;
       if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? { type: 'fold' } : null);

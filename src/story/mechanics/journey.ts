@@ -159,6 +159,8 @@ export type Step =
       type: 'draw';
       entrants: { id: string; ai: AiId }[];
       tableSize: number;
+      /** Your own table's size, if not the others' (the Pilot Games' morning: you and three). */
+      ownTable?: number;
       finalists: number;
       /** Someone who comes through their table every day until the day given (that last day only if the flag isn't up: they've someone else to play for). */
       regular?: { id: string; ai: AiId; until: number; engaged?: string };
@@ -922,8 +924,9 @@ export const DECK_GAME_LEAST = 3;
 function drawTables(state: JourneyState, step: Extract<Step, { type: 'draw' }>) {
   const rng = new Rng(state.rngState);
   const entrants = rng.shuffle(step.entrants);
-  state.mates = entrants.slice(0, step.tableSize - 1);
-  const rest = entrants.slice(step.tableSize - 1);
+  const own = step.ownTable ?? step.tableSize;
+  state.mates = entrants.slice(0, own - 1);
+  const rest = entrants.slice(own - 1);
   state.finalists = Array.from({ length: step.finalists }, (_, k) => {
     const table = rest.slice(k * step.tableSize, (k + 1) * step.tableSize);
     let s = newSession(rng.int(2 ** 31), table.map((r) => ({ ...r, money: 5 })), STORY_CONFIG);
