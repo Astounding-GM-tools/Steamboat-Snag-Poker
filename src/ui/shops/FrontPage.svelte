@@ -67,7 +67,9 @@
   .masthead {
     font-family: var(--title-font);
     font-weight: 400;
-    font-size: 1.9rem;
+    /* On one line, whatever the phone. */
+    font-size: min(1.9rem, 6.4vw);
+    white-space: nowrap;
     line-height: 1;
     margin: 0.1rem 0 0.25rem;
     letter-spacing: 0.02em;
@@ -167,7 +169,7 @@
       padding: 0.6rem 0.7rem 0.7rem;
     }
     .masthead {
-      font-size: 1.5rem;
+      font-size: min(1.5rem, 6.4vw);
     }
     .lead {
       font-size: 1.05rem;
