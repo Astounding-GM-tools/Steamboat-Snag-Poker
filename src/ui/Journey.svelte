@@ -276,7 +276,7 @@
    * if it waits for him; then on. The player can skip it.
    */
   $effect(() => {
-    if (step?.type !== 'shot') return;
+    if (step?.type !== 'shot' || step.hold) return;
     const st = step, began = performance.now();
     const timer = setInterval(() => {
       if (performance.now() - began >= (st.seconds ?? 6) * 1000 && (!st.wait || shotTyped(st))) skipShot();
@@ -979,7 +979,10 @@
         <button onclick={() => (hushed = [...hushed, chatterIndex])}>{t('river.aye')}</button>
       {:else}
         <button class="ghost" onclick={onmenu}>{t('river.pause')}</button>
-        {#if step.type === 'shot'}
+        {#if step.type === 'shot' && step.hold}
+          <!-- (Held: on when the player says, once Willie's written it.) -->
+          <button disabled={!!step.log && !willieTyped} onclick={skipShot}>{t('river.next')}</button>
+        {:else if step.type === 'shot'}
           <button onclick={skipShot}>{t('river.skip')}</button>
         {:else}
           <button data-heavy="true" disabled={racing} onclick={() => (racing = true)}>{t('river.skip')}</button>

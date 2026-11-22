@@ -608,6 +608,9 @@
   const MOORED_ANGLE = (20 * Math.PI) / 180;
   /** Set out from a landing: the opening shot (the felt lifts slowly). */
   const opening = untrack(() => !!departure && openingShot);
+  /** Up on her at a landing, no opening shot (Davenport): the felt lifts slowly and the view comes down to her. */
+  const fadingIn = untrack(() => !!departure && !openingShot);
+  const FADE_ZOOM_MS = 6000;
   /** Coming in to a landing: how long she takes to glide into her berth, bow to the bank. */
   const BERTH_MS = 3200;
   let berthRaf = 0;
@@ -674,6 +677,11 @@
       const from = !opening && boat ? { ...boat } : null;
       if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
       else boat = { p: moored, heading: into };
+      // Up on her at the landing: from the river's height down to her, as the felt lifts.
+      if (!from && fadingIn) {
+        zoom.set(voyage.steamZoom, { duration: 0 });
+        zoom.set(voyage.dockZoom, { duration: FADE_ZOOM_MS, easing: cubicInOut });
+      }
       departEffort = 0;
       departWheel = 'still';
       if (!opening) {
@@ -782,7 +790,7 @@
   {/if}
 {/snippet}
 
-<div class="backdrop" class:opening class:play={mode === 'play'} class:jolt aria-hidden="true">
+<div class="backdrop" class:opening class:fading={fadingIn} class:play={mode === 'play'} class:jolt aria-hidden="true">
   {#if sidecar && boat}
     <div class="map" bind:clientWidth={mapW} bind:clientHeight={mapH}>
       <TileMap base={ROOT} tiles={sidecar.tiles} {center} {scale} children={SHOW_PATH ? coursePath : undefined} />
@@ -864,6 +872,10 @@
   /* The opening shot: the chart comes up out of the black slowly, as the view pans in. */
   .opening .felt {
     animation: lift 10s ease-in-out 0.3s both;
+  }
+  /* Up on her at a landing (Davenport): a slower lift, as the view comes down to her. */
+  .fading .felt {
+    animation: lift 4s ease-in-out 0.3s both;
   }
   @keyframes lift {
     from {

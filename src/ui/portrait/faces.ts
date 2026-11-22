@@ -821,8 +821,29 @@ const crabb: Face = {
   moods: undefined,
 };
 
+/** Martha Quist, "Widow", of the Augusta: Morag's face, hair drawn back hard, spectacles, under her late husband's captain's cap. */
+const quist: Face = {
+  ...morag,
+  parts: [...(morag.parts ?? []), ...hat({ width: 25, top: 13, jaw: 80, chin: 16, bottom: 88 }, { kind: 'officer', band: 26, layer: 'over' })],
+  brim: 34,
+  rest: { mouthCurve: -0.35, browTilt: 0.5 },
+};
+
+/** Silas Dunn, "Deadwood", of the Hesper: Steamboat Bill's long face and doomed stare, under a captain's cap, in a full grey beard. */
+const dunn: Face = {
+  ...steamboatBill,
+  mouth: { ...steamboatBill.mouth, hidden: true },
+  parts: [
+    ...(steamboatBill.parts ?? []).filter((p) => p.layer !== 'over'),
+    // A full beard, down past the frame, and the moustache over it.
+    { layer: 'face', spill: true, d: 'M25 56 C24 72 28 90 36 101 L64 101 C72 90 76 72 75 56 C70 66 62 69 50 69 C38 69 30 66 25 56 Z', fill: 'grey', stroke: 'ink', width: 2.2 },
+    { layer: 'mouth', d: 'M50 66 C43 63 33 64 30 71 C36 70 43 72 50 71 C57 72 64 70 70 71 C67 64 57 63 50 66 Z', fill: 'grey', stroke: 'ink', width: 1.8 },
+    ...hat(steamboatBillHead, { kind: 'officer', band: 31 }),
+  ],
+};
+
 /** By the id they go by at the table and in the story. */
-export const FACES = { gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, finlay, crate, sawyer, deadhead, driftPile };
+export const FACES = { gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, quist, dunn, finlay, crate, sawyer, deadhead, driftPile };
 export type FaceId = keyof typeof FACES;
 
 export const hasFace = (id: string): id is FaceId => id in FACES;

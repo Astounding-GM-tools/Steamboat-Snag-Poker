@@ -878,7 +878,7 @@ describe('Gaylord\'s week', () => {
     expect(currentStep(s, RIVER)?.type).toBe('shot');
     s = proceed(s, RIVER);
     expect(s.encounter?.def.id).toBe('morning');
-    // You and three at the morning table; the other heats (three each) send their two to noon.
+    // Three tables of four: you and three at yours; the other two send their winners to noon.
     expect(s.mates).toHaveLength(3);
     expect(s.encounter?.session.seats).toHaveLength(4);
     expect(s.finalists).toHaveLength(2);

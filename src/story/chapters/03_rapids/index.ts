@@ -26,6 +26,8 @@ const ENTRANTS = [
   { id: 'pruitt', ai: 'stubborn' as const },
   { id: 'lund', ai: 'defeatist' as const },
   { id: 'crabb', ai: 'stubborn' as const },
+  { id: 'quist', ai: 'stubborn' as const },
+  { id: 'dunn', ai: 'defeatist' as const },
 ];
 
 /**
@@ -48,8 +50,8 @@ const toDavenport: Step = {
   leg: CHAPTER_1,
   from: TRI_CITIES_AT,
   to: TRI_CITIES_AT,
-  // (Set by eye: a quarter turn counterclockwise from the reckoned berth, and 20 px up, bow on the boardwalk.)
-  moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT, turn: -Math.PI / 2, shift: [0, -20] },
+  // (Set by eye: a quarter turn counterclockwise from the reckoned berth, 20 px up and 20 east, bow on the levee clear of the chart's lettering.)
+  moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT, turn: -Math.PI / 2, shift: [20, -20] },
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
@@ -129,18 +131,17 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 });
 
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
-/** Made fast at Davenport: the map fades in on her at the landing, Willie writing, and then the tables. */
+/** Made fast at Davenport: the map fades in on her at the landing, the view coming down to her as Willie writes; Next, and the tables. */
 const atDavenport: Step = {
   type: 'shot',
   log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
-  seconds: 5,
-  wait: true,
+  hold: true,
 };
 
 export const tournament: Step[] = [
   toDavenport,
   atDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
+  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
   {
     type: 'encounter',
     encounter: {
@@ -197,7 +198,7 @@ const climb = tournament.slice(tournament.indexOf(noon) + 1);
 export const gaylordPlaysYourSeat: Step[] = [
   toDavenport,
   atDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 3, ownTable: 4, finalists: 2 },
+  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2 },
   { ...noon, encounter: { ...noon.encounter, id: 'hired', proxy: 'gambler' } },
   ...climb,
 ];
@@ -205,7 +206,16 @@ export const gaylordPlaysYourSeat: Step[] = [
 /** The queue at Davenport. */
 // (Each said before the first hand only: the deal comes every hand, and so would they.)
 function morningTalk({ met, hand }: TalkContext): RoundScript {
-  return met || hand > 1 ? {} : { deal: [say('willie', 'Five dollars in, Captain. Last one with money sits down with Ellie at noon.')] };
+  return met || hand > 1
+    ? {}
+    : {
+        deal: [
+          say('willie', [
+            'Good luck in the Pilot Games, Captain.',
+            'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
+          ]),
+        ],
+      };
 }
 
 function noonTalk({ met, day, hand }: TalkContext): RoundScript {

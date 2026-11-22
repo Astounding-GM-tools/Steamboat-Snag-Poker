@@ -2,12 +2,12 @@
  * The Tri-Cities (or four): the first hub. Davenport's queue, Rock Island's
  * coal, Moline's market, Bettendorf's bets.
  */
-import { PAMPHLETS, morningStrength, snagDef, type Hub, type HubOption, type JourneyState, type Slot, type Step, type Talk } from '../../mechanics';
+import { PAMPHLETS, snagDef, type Hub, type HubOption, type JourneyState, type Slot, type Step, type Talk } from '../../mechanics';
 import { t } from '../../../i18n';
-import { deckGame, deckLines, nagsFor } from '../../characters/crew';
+import { deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
 import { capital } from '../../lines';
-import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LAST_DAY, GAYLORD_LEAVES, JOB_COAL, JOB_PAY, MORNING_ENTRY, READY_STRENGTH, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
+import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LAST_DAY, GAYLORD_LEAVES, JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
 import { debrisAt, debrisStep } from '../../characters/debris';
 import { gaylordPlaysYourSeat, tournament } from '../03_rapids';
 import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
@@ -43,8 +43,6 @@ const salvageCamp = (state: JourneyState): Step[] => [
 export const triCities: Hub = {
   advice: (state) => {
     if (state.submenu === 'jobs') return { who: 'willie', text: 'At these coal prices the mail runs don’t pay, Captain.' };
-    const nags = nagsFor(state.upgrades);
-    if (state.flags.includes(FLAG.heardOfPilot) && morningStrength(state) < READY_STRENGTH && nags.length) return nags[state.mornings % nags.length];
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
     if (troubled && state.time === 'evening') return { who: 'gus', text: `${capital(t(`joker.${troubled.index}`))} wants seeing to, Captain. A night at anchor would do it.` };
     if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re near broke, Captain. I could wade ashore and ask around.' };
