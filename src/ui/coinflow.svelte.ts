@@ -100,6 +100,8 @@ export class CoinFlow {
     const moves: Moves = [];
     for (let k = a; k < b; k++) {
       const spot = pot?.querySelector<HTMLElement>(`[data-k="${this.#owners.length}"]`);
+      // (A coin of a pot gone down the river, its place taken again.)
+      spot?.classList.remove('washed');
       this.#owners.push(seat);
       const src = purse?.querySelector(`[data-d="${k}"]`);
       if (!spot || !src || k >= a + MAX_FLYERS) continue;
@@ -110,8 +112,12 @@ export class CoinFlow {
     if (moves.length) this.later(() => this.pour(moves));
   }
 
-  /** The verdict: the pot flies to the winners (a winner's own coins back to it, the rest shared out among them in turn). */
-  payOut(winners: number[]) {
+  /**
+   * The verdict: the pot flies to the winners (a winner's own coins back to it, the rest shared out among
+   * them in turn). At an attrition table (`washed`), the winners take back only their own: everyone
+   * else's coins go down the river (they drift off the table and are gone).
+   */
+  payOut(winners: number[], washed = false) {
     const pot = this.places.pot();
     if (!pot || !winners.length) return;
     const landed = new Map<number, number>();
@@ -119,8 +125,10 @@ export class CoinFlow {
     const coins = [...pot.querySelectorAll<HTMLElement>('[data-k]')];
     const first = Math.max(0, coins.length - MAX_FLYERS * 2);
     const moves: Moves = [];
+    const gone: HTMLElement[] = [];
     coins.forEach((c, i) => {
       const owner = this.#owners[Number(c.dataset.k)];
+      if (washed && !winners.includes(owner)) return void gone.push(c);
       const to = winners.includes(owner) ? owner : winners[shared++ % winners.length];
       const g = landed.get(to) ?? 0;
       landed.set(to, g + 1);
@@ -130,6 +138,8 @@ export class CoinFlow {
       c.classList.add('waiting');
       moves.push([c, spot]);
     });
+    // Down the river: the losers' coins drift off, a few at a time.
+    if (gone.length) this.later(async () => gone.forEach((c, i) => setTimeout(() => c.classList.add('washed'), Math.floor(i / 3) * 45)));
     // A pot is heavy too, but paid out in handfuls: big pots still look big, without the wait.
     if (moves.length) this.later(() => this.pour(moves, { handful: 3, gap: 45 }).then(() => moves.forEach(([c]) => c.classList.remove('waiting'))));
   }

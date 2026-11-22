@@ -896,7 +896,7 @@
       }
       if (winners && paidHand !== hand) {
         paidHand = hand;
-        coins.payOut(winners);
+        coins.payOut(winners, !!table.config.attrition);
         const dumped = round.result ? [...round.result.dumped, ...round.result.boardTaken] : [];
         if (dumped.length) void slideSnags(dumped.map((j) => j.id));
       }

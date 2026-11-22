@@ -330,6 +330,17 @@ button.ghost {
     linear-gradient(#cccccc, #717171);
 }
 
+/* A pot coin gone down the river (an attrition table's losers' coins): it drifts off and is gone. */
+.coin.washed {
+  animation: washed 0.9s ease-in forwards;
+}
+@keyframes washed {
+  to {
+    transform: translate(-1.6rem, 2.2rem) rotate(50deg);
+    opacity: 0;
+  }
+}
+
 /* A pot coin whose flight hasn't landed yet. */
 .landing {
   visibility: hidden !important;

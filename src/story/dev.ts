@@ -29,10 +29,13 @@ const hubIndex = RIVER.days[0].steps.findIndex((s) => s.type === 'hub');
 const hub = (time: Slot, flags: string[] = [], coal = 2): JourneyState => ({ ...start(), step: hubIndex, pending: [], encounter: null, place: 'triCities', time, flags, coal, purse: 30, mornings: 3 });
 const option = (id: string): HubOption & { steps: Step[] } => RIVER.hubs!.triCities.options.find((o) => o.id === id)! as HubOption & { steps: Step[] };
 /** The Tournament from a later table (the steps before it passed by, the draw kept). */
-const tournament = (skip: number, day = 3): JourneyState => {
+const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneyState = (s) => s): JourneyState => {
   const [draw, ...rest] = option('tournament').steps;
-  return jumpTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day }, RIVER, [draw, ...rest.slice(skip)]);
+  return jumpTo(boat({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day }), RIVER, [draw, ...rest.slice(skip)]);
 };
+
+/** The boat as a careful captain brings her to the rapids: both overhauls bought, supper the night before. */
+const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, strength: 34 });
 
 export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'Harbour master', state: () => dayOne('harbourTalk', { ...start(), snags: [jokerCard(DOCK_FEE)] }) },
@@ -54,6 +57,8 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'Pilot Games, noon, the Bingo day', state: () => tournament(1, 5) },
   { label: 'Pilot Games, noon, after Gaylord', state: () => tournament(1, 9) },
   { label: 'The Rapids: Moline Chain', state: () => tournament(2) },
+  // A crew fit for the rapids: boiler and engine overhauled, a good supper last night (34, against the Chain's 35).
+  { label: 'The Rapids, fit for them', state: () => tournament(2, 3, fit) },
   { label: 'The Rapids: Campbell’s Chain', state: () => tournament(3) },
   { label: 'The Rapids: the Long Reach', state: () => tournament(5) },
   { label: 'Breakfast, Gaylord for hire', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: 3 }, RIVER, 'breakfast') },
