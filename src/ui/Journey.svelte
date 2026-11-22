@@ -57,6 +57,9 @@
   import { crateAnteFor, crateAt, crateWorth, debrisAffordable, debrisAt, debrisRecord, debrisStep, type Debris } from '../story/characters/debris';
   import TypedLine from './TypedLine.svelte';
   import LogView from './LogView.svelte';
+  import Exchange from './shops/Exchange.svelte';
+  import Diner from './shops/Diner.svelte';
+  import Chandlery from './shops/Chandlery.svelte';
   import { CHOICE_RECORDS, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
   import { DOCK_FEE_AMOUNT } from '../story/numbers';
   import { islandKey, pointAlong, route, sides, type Island, type Pt, type TravelSidecar } from './map/route';
@@ -826,6 +829,36 @@
     if (canBuy(journey, RIVER, id)) journey = writeLog(buy(journey, RIVER, id), tradeRecord(t(`item.${id}.log`), itemPrice(journey, id)));
   }
 
+  /** The Mercantile's shop open (its ad), if any: the shop list otherwise. Not saved: a reload is back at the list. */
+  let shop = $state<string | null>(null);
+  const shopOpen = $derived(step?.type === 'council' && shop ? (step.shops?.find((x) => x.id === shop) ?? null) : null);
+  $effect(() => {
+    if (step?.type !== 'council') shop = null;
+  });
+  /** Supper ordered at the Lunch Room: the dish in Willie's log. */
+  function orderSupper(dish: string) {
+    if (canBuy(journey, RIVER, 'food')) journey = writeLog(buy(journey, RIVER, 'food'), t('shop.diner.log', { dish: dish.toLowerCase(), n: itemPrice(journey, 'food') }));
+  }
+  /** The yard mends the trouble picked. */
+  function repairSnag(snag: number) {
+    if (canBuy(journey, RIVER, 'repair')) journey = writeLog(buy(journey, RIVER, 'repair', { snag }), t('shop.chandlery.log', { snag: snagTitle(snag).toLowerCase(), n: itemPrice(journey, 'repair') }));
+  }
+  /** Upgrades bought together: one entry in the log, the prices added up. */
+  function buyUpgrades(ids: string[]) {
+    let j = journey;
+    const bought: string[] = [];
+    let total = 0;
+    for (const id of ids) {
+      if (!canBuy(j, RIVER, id)) continue;
+      total += itemPrice(j, id);
+      j = buy(j, RIVER, id);
+      bought.push(t(`item.${id}.log`));
+    }
+    if (!bought.length) return;
+    const list = bought.length > 1 ? `${bought.slice(0, -1).join(', ')} and ${bought.at(-1)}` : bought[0];
+    journey = writeLog(j, tradeRecord(list, total));
+  }
+
   /** What the encounter left you: troubles taken on (against an obstacle). */
   const taken = $derived.by(() => {
     if (!enc?.outcome) return [] as string[];
@@ -926,6 +959,29 @@
       </button>
     </div>
 
+    {#if shopOpen}
+      {@const owned = (id: string) => journey.upgrades.includes(id)}
+      <div class="shopping">
+      {#if shopOpen.id === 'diner'}
+        <Diner purse={journey.purse} price={itemPrice(journey, 'food')} strength={ITEMS.food.effect.tomorrow ?? 0} can={canBuy(journey, RIVER, 'food')} onorder={orderSupper} onback={() => (shop = null)} />
+      {:else if shopOpen.id === 'chandlery'}
+        <Chandlery
+          purse={journey.purse}
+          snags={journey.snags}
+          upgrades={shopOpen.items.filter((id) => id !== 'repair')}
+          repairPrice={itemPrice(journey, 'repair')}
+          canRepair={canBuy(journey, RIVER, 'repair')}
+          price={(id) => itemPrice(journey, id)}
+          {owned}
+          onrepair={repairSnag}
+          onupgrade={buyUpgrades}
+          onback={() => (shop = null)}
+        />
+      {:else}
+        <Exchange items={shopOpen.items} purse={journey.purse} can={(id) => canBuy(journey, RIVER, id)} price={(id) => itemPrice(journey, id)} {owned} onbuy={purchase} onback={() => (shop = null)} />
+      {/if}
+      </div>
+    {:else}
     {#if step.type === 'hub' || step.type === 'council' || step.type === 'caption' || step.type === 'fork'}
       <div class="scene">
         <div class="boat"><BoatScene /></div>
@@ -956,6 +1012,16 @@
           {@const who = speaker(line)}
           <p class:said={!!who}>{#if who}<span class="who">{who}:</span>{' '}{/if}{line.text}</p>
         {/each}
+      {:else if step.type === 'council' && step.shops}
+        <h2>{t(step.title ?? 'river.council')}</h2>
+        <ul class="trader">
+          {#each step.shops as { id }}
+            <li>
+              <span class="item"><strong>{t(`shop.${id}.name`)}</strong><small>{t(`shop.${id}.desc`)}</small></span>
+              <button class="ghost" onclick={() => (shop = id)}>{t('shop.open')}</button>
+            </li>
+          {/each}
+        </ul>
       {:else if step.type === 'council'}
         <h2>{t(step.title ?? 'river.council')}</h2>
         <ul class="trader">
@@ -985,7 +1051,9 @@
       {/if}
     </div>
 
+    {/if}
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
+    {#if !shopOpen}
     <div class="dock">
       {#if step.type === 'fork'}
         <button class="ghost" onclick={() => (journey = turnBack(journey, RIVER))}>{t('river.turnBack')}</button>
@@ -1002,6 +1070,7 @@
         </button>
       {/if}
     </div>
+    {/if}
   </div>
 {/if}
 
@@ -1158,6 +1227,17 @@
   }
   .page > :global(*) {
     --u: clamp(1rem, 3.7cqw, 1.7rem);
+  }
+  /* In a shop: its page fills the screen under the heading, the ad at the top and the buttons at the bottom (a pick, or the other page, moves nothing). */
+  .page:has(> .shopping) {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    height: 100svh;
+  }
+  .shopping {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
   }
   /* The opening shot: the heading ("Muscatine") comes up early, out of the black, so Willie's typing is seen as the view pans in. */
   .status.opening {

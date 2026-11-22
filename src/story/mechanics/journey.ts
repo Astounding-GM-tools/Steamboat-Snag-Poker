@@ -134,6 +134,8 @@ export type Step =
       title?: string;
       /** What leaving the council is called (default: casting off). */
       leave?: string;
+      /** The trader's wares by shop (the Mercantile's Exchange, Lunch Room and Chandlery), each a page of its own. */
+      shops?: Shop[];
     }
   /** A push failed, with coal left: go again, or call it off. */
   | { type: 'fork'; lines: StoryLine[]; stage: Step; turnedBack: Step[] }
@@ -731,7 +733,18 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
   return true;
 }
 
-export function buy(prev: JourneyState, story: StoryDef, itemId: string): JourneyState {
+/** A shop at a council: its wares (all of them in the council's `trader` too). */
+export interface Shop {
+  id: string;
+  items: string[];
+}
+
+/** What's chosen with a purchase: the trouble the yard is to mend (repairs; otherwise the first of them). */
+export interface BuyChoice {
+  snag?: number;
+}
+
+export function buy(prev: JourneyState, story: StoryDef, itemId: string, choice: BuyChoice = {}): JourneyState {
   if (!canBuy(prev, story, itemId)) throw new Error(`Can't buy ${itemId}`);
   const state = clone(prev);
   const item = ITEMS[itemId];
@@ -742,7 +755,8 @@ export function buy(prev: JourneyState, story: StoryDef, itemId: string): Journe
   if (e.coal) state.coal += e.coal;
   if (e.salvage) state.salvage = (state.salvage ?? 0) + e.salvage * n;
   if (e.repair) {
-    const k = state.snags.findIndex((j) => REPAIRABLE.includes(j.index));
+    const chosen = choice.snag !== undefined && REPAIRABLE.includes(choice.snag) ? state.snags.findIndex((j) => j.index === choice.snag) : -1;
+    const k = chosen >= 0 ? chosen : state.snags.findIndex((j) => REPAIRABLE.includes(j.index));
     if (k >= 0) state.snags.splice(k, 1);
   }
   if (e.comfort) {

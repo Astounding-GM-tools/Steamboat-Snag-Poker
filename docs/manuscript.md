@@ -287,11 +287,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Willie:** They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four. <sub>advice.text · index.ts:51</sub>
 - Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
 - **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:75</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:87</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:100</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:101</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:102</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:81</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:93</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:106</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:107</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:108</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -1584,6 +1584,77 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.engineOverhaul.log`: an engine overhaul
 - `item.stove.name`: A proper stove
 - `item.stove.desc`: Kitchen 1. Whoever’s in the galley can cook at last.
+
+### shop
+
+- `shop.open`: Go
+- `shop.back`: Back
+- `shop.done`: Done
+- `shop.strongbox`: In the strongbox:
+- `shop.exchange.name`: Coal & Salvage Exchange
+- `shop.exchange.desc`: Coal bought and sold; salvage, no questions
+- `shop.exchange.dateline`: Moline, Ill. · On the Levee · Cash Paid
+- `shop.exchange.sub`: Bought and Sold by the Load
+- `shop.diner.name`: The Levee Lunch Room
+- `shop.diner.desc`: Rivermen’s suppers a specialty
+- `shop.diner.dateline`: Moline, Ill. · On the Levee · Open Day and Night
+- `shop.diner.sub`: Rivermen’s Suppers a Specialty
+- `shop.diner.puff`: Steamboat crews fed at all hours, at one price, whatever they choose from the bill. Our cooks are Swedes, and our apple pie is talked of in three cities.
+- `shop.diner.puffHead`: Hot, Wholesome, and Plenty of It.
+- `shop.diner.noBeans`: Positively No Beans.
+- `shop.diner.bill`: Bill of Fare
+- `shop.diner.dish.0`: Fried River Catfish, Corn Bread
+- `shop.diner.dish.1`: Potato Sausage & Lingonberries
+- `shop.diner.dish.2`: Roast Pork & Kraut, Davenport Style
+- `shop.diner.dish.3`: Oyster Stew, Crackers
+- `shop.diner.dish.4`: Pot Roast, Mashed & Gravy
+- `shop.diner.dish.5`: Meatballs & Brown Gravy
+- `shop.diner.dish.6`: Lutefisk, Fridays
+- `shop.diner.dish.7`: Swedish Pancakes
+- `shop.diner.dish.8`: Apple Pie, à la Mode
+- `shop.diner.dish.9`: Ice Cream Soda
+- `shop.diner.dish.10`: Milk Shake
+- `shop.diner.dish.11`: Sarsaparilla
+- `shop.diner.price`: Any Supper on the Bill, the Whole Crew, Four Dollars.
+- `shop.diner.fine`: Coffee with every supper. Boats hailed from the window.
+- `shop.diner.effect`: Crew Supper: +{n} strength tomorrow
+- `shop.diner.order`: Order Supper ${n}
+- `shop.diner.ordered`: Supper ordered for tomorrow
+- `shop.diner.log`: Supper at the lunch room: {dish}. ${n}.
+- `shop.chandlery.name`: Moline Chandlery
+- `shop.chandlery.desc`: Repairs, upgrades & extensions
+- `shop.chandlery.dateline`: Moline, Ill. · Foot of the Levee · Telephone 212
+- `shop.chandlery.repairs`: Repairs
+- `shop.chandlery.upgrades`: Upgrades & Extensions
+- `shop.chandlery.repairsSub`: Troubles Mended While You Wait
+- `shop.chandlery.repairsPuffHead`: Boilers, Shafts, Paddles, Planking.
+- `shop.chandlery.repairsPuff`: Skilled mechanics on the levee day and night. Ten dollars the job, any job.
+- `shop.chandlery.troubles`: Your Troubles, Captain
+- `shop.chandlery.notOurs`: Not our line
+- `shop.chandlery.cantAfford`: Can’t afford
+- `shop.chandlery.nothing`: Nothing aboard for us to mend. Come again.
+- `shop.chandlery.pickTrouble`: Pick a trouble to mend
+- `shop.chandlery.mends`: Mends the {snag}: gone from your snags
+- `shop.chandlery.repair`: Repair ${n}
+- `shop.chandlery.log`: Had the yard mend the {snag}, ${n}.
+- `shop.chandlery.catalogue`: Pick from the Catalogue
+- `shop.chandlery.pickUpgrades`: Pick from the catalogue, as many as you like
+- `shop.chandlery.buy`: Buy
+- `shop.chandlery.buyFor`: Buy ${n}
+- `shop.chandlery.stampAfford`: Can’t Afford
+- `shop.chandlery.stampAboard`: Aboard
+- `shop.chandlery.boilerOverhaul.name`: Boiler Overhaul
+- `shop.chandlery.boilerOverhaul.puff`: Our Special Offer. Twice the work from the same coal, or your money cheerfully refunded.
+- `shop.chandlery.boilerOverhaul.effect`: Twice the work from the furnace
+- `shop.chandlery.engineOverhaul.name`: Engine Overhaul
+- `shop.chandlery.engineOverhaul.puff`: New bearings, a true shaft. She’ll run like a watch.
+- `shop.chandlery.engineOverhaul.effect`: Twice the work from the engine room
+- `shop.chandlery.bandstand.name`: A Bandstand
+- `shop.chandlery.bandstand.puff`: Room for a ten-piece orchestra on your Texas deck, and dancing aboard every evening. Extensions and furnishings are built to order at our Clinton yard.
+- `shop.chandlery.bandstand.effect`: Requires a Texas Deck
+
+### item
+
 - `item.cook.name`: Mrs. Pfund, cook
 - `item.cook.desc`: Needs a kitchen. Takes the galley, for today and tomorrow.
 

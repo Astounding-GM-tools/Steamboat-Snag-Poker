@@ -918,6 +918,21 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     expect(canBuy(done, RIVER, 'engineOverhaul')).toBe(false);
   });
 
+  it('has the yard mend the trouble you pick, and not one that isn\'t its line', () => {
+    const shop = goTo(at([TROUBLE.bustedBoiler, 19, 26]), RIVER, 'mercantile');
+    expect(buy(shop, RIVER, 'repair', { snag: 26 }).snags.map((j) => j.index)).toEqual([TROUBLE.bustedBoiler, 19]);
+    // The Broken Heart picked: the yard takes the first of its own instead.
+    expect(buy(shop, RIVER, 'repair', { snag: 19 }).snags.map((j) => j.index)).toEqual([19, 26]);
+  });
+
+  it('lays the Mercantile out in shops, every ware in one of them', () => {
+    const step = currentStep(goTo(at([]), RIVER, 'mercantile'), RIVER);
+    expect(step?.type).toBe('council');
+    if (step?.type !== 'council') return;
+    expect(step.shops?.map((x) => x.id)).toEqual(['exchange', 'diner', 'chandlery']);
+    expect(step.shops!.flatMap((x) => x.items).sort()).toEqual([...step.trader].sort());
+  });
+
   it('hires no one over the counter: hands come aboard by the story', () => {
     expect(canBuy(goTo(at([], 70), RIVER, 'mercantile'), RIVER, 'fireman')).toBe(false);
   });
