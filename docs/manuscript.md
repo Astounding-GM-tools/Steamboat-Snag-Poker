@@ -1555,26 +1555,34 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 ### item
 
-- `item.coal.name`: A load of coal
-- `item.coal.desc`: Buy one, at what they’re asking.
-- `item.food.name`: A proper supper
-- `item.food.desc`: Better than beans: +4 strength tomorrow morning.
+- `item.coal.name`: Buy Coal
+- `item.coal.desc`: The miners’ strike has driven prices up
+- `item.coal.log`: a load of coal
+- `item.food.name`: Buy: Crew Supper
+- `item.food.desc`: A proper supper today increases crew strength (+4) tomorrow
+- `item.food.log`: a proper supper
 - `item.hammocks.name`: Hammocks
 - `item.hammocks.desc`: The crew sleep better: +3 strength every morning.
 - `item.sparePole.name`: A spare pole
 - `item.sparePole.desc`: Replaces a Broken Pole, or saves you from the next.
-- `item.sellCoal.name`: A load of coal
-- `item.sellCoal.desc`: Sell one. Coal’s short while the strike’s on.
-- `item.sellSalvage.name`: Salvage
-- `item.sellSalvage.desc`: What was fished out of the river, all of it.
-- `item.repair.name`: Repairs
-- `item.repair.desc`: The yard mends a trouble aboard, one at a time.
-- `item.fireman.name`: A second fireman
-- `item.fireman.desc`: A second shovel at the furnace, for today and tomorrow.
-- `item.boilerOverhaul.name`: Boiler overhaul
-- `item.boilerOverhaul.desc`: Boiler 2. Twice the work from the furnace.
-- `item.engineOverhaul.name`: Engine overhaul
-- `item.engineOverhaul.desc`: Engine 2. Twice the work from the engine room.
+- `item.sellCoal.name`: Sell Coal
+- `item.sellCoal.desc`: Surplus coal bought for premium price
+- `item.sellCoal.log`: a load of coal
+- `item.sellSalvage.name`: Sell Salvage
+- `item.sellSalvage.desc`: The Salvage Exchange asks no questions
+- `item.sellSalvage.log`: salvage
+- `item.repair.name`: Buy: Repairs
+- `item.repair.desc`: Fix mechanical and structural snags
+- `item.repair.log`: repairs
+- `item.fireman.name`: Hire: Fireman
+- `item.fireman.desc`: A second coal-shoveler (+4) today and tomorrow
+- `item.fireman.log`: a second fireman
+- `item.boilerOverhaul.name`: Buy: Upgrades & Extensions
+- `item.boilerOverhaul.desc`: Special offer on boiler upgrade: Get twice the work from your furnace
+- `item.boilerOverhaul.log`: a boiler overhaul
+- `item.engineOverhaul.name`: Buy: Engine Overhaul
+- `item.engineOverhaul.desc`: New bearings, a true shaft: twice the work from your engine room
+- `item.engineOverhaul.log`: an engine overhaul
 - `item.stove.name`: A proper stove
 - `item.stove.desc`: Kitchen 1. Whoever’s in the galley can cook at last.
 - `item.cook.name`: Mrs. Pfund, cook

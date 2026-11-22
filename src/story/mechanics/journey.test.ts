@@ -908,6 +908,16 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     expect(s.purse - mended.purse).toBe(10);
   });
 
+  it('sells the engine overhaul at the Mercantile: the engine room\'s work doubled, from that morning on', () => {
+    const shop = goTo(at([], 70), RIVER, 'mercantile');
+    expect(canBuy(shop, RIVER, 'engineOverhaul')).toBe(true);
+    const done = buy(shop, RIVER, 'engineOverhaul');
+    expect(done.parts.engine).toBe(2);
+    // Gus at the engine (rating 2): 6 more.
+    expect(done.strength - shop.strength).toBe(6);
+    expect(canBuy(done, RIVER, 'engineOverhaul')).toBe(false);
+  });
+
   it('lets Willie spend an afternoon handing out the strikers\' pamphlets, while you have them', () => {
     const ids = (st: JourneyState) => hubOptions(st, RIVER).map((o) => o.option.id);
     expect(ids(at([]))).not.toContain('pamphlets');
