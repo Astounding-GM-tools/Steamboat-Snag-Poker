@@ -16,7 +16,6 @@ const config: RulesConfig = {
   preset: TUTORIAL,
   pot: false,
   totalJokers: 0,
-  drainPerJoker: 0,
 };
 
 const STAND_PAT: Action = { type: 'draw', cardIds: [] };
@@ -81,8 +80,6 @@ export function giveButtons(prev: GameState): GameState {
     pot: true,
     anteEvery: 1,
     antePast: 1,
-    drainPerJoker: 1,
-    jokerForfeit: 2,
   };
   state.currency = 'buttons';
   state.month = Math.max(state.month, HANDS_ROUND);

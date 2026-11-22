@@ -54,7 +54,7 @@
   import { loadLeg } from './map/legs';
   import { creepRoom, nextOnRiver } from '../story/mechanics/stream';
   import { REAL_PACE_PX, crept } from './map/creep';
-  import { crateAnte, crateAnteFor, debrisAffordable, debrisAt, debrisRecord, debrisStep, type Debris } from '../story/characters/debris';
+  import { crateAnteFor, crateAt, crateWorth, debrisAffordable, debrisAt, debrisRecord, debrisStep, type Debris } from '../story/characters/debris';
   import TypedLine from './TypedLine.svelte';
   import LogView from './LogView.svelte';
   import { CHOICE_RECORDS, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
@@ -355,7 +355,7 @@
       const lane = !racing && debrisAffordable(journey) ? laneCrates.find((c) => c.hers && boatT >= c.t) : undefined;
       if (lane && willieDone()) {
         const marked = { ...journey, flags: [...journey.flags, laneCrateFlag(lane.key)] };
-        journey = meetDebris(marked, RIVER, boatT, debrisStep({ kind: 'crate' }, crateAnteFor(journey, step.leg)), false);
+        journey = meetDebris(marked, RIVER, boatT, debrisStep(crateAt(journey.seed, lane.key), crateAnteFor(journey, step.leg)), false);
         return;
       }
       // The event stream (stream.ts), asked twice a second: the stretch's main event now, or debris ahead?
@@ -381,7 +381,7 @@
         // A set piece first, if the stretch owes one (out of Muscatine, a crate); then the river's coin flip.
         if (call.kind === 'debris' && !adrift && !racing && debrisAffordable(journey) && up) {
           const key = `${step.leg}:${call.at.toFixed(4)}`;
-          adrift = { t: call.at, debris: setPieceDue(step) === 'crate' ? { kind: 'crate' } : debrisAt(journey.seed, key) };
+          adrift = { t: call.at, debris: setPieceDue(step) === 'crate' ? crateAt(journey.seed, key) : debrisAt(journey.seed, key) };
         }
       }
       // Endless (development): back to where she started, and round again.
@@ -752,8 +752,8 @@
       ? undefined
       : obstacle
         ? met === 1 && e.def.id === 'crate'
-          ? firstCrateRecord(j.seed, e.outcome === 'solved', crateAnte(e.def))
-          : debrisRecord(e.def.id, e.outcome, crateAnte(e.def), struck)
+          ? firstCrateRecord(j.seed, e.outcome === 'solved', crateWorth(e.def))
+          : debrisRecord(e.def.id, e.outcome, crateWorth(e.def), struck)
         : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome];
     // X marks the spot: a word or two on the chart where it happened (the first crate's says what was in it).
     const mark = !e?.outcome ? undefined : obstacle ? debrisMark(e.def.id, e.outcome, struck !== undefined, met === 1 ? j.seed : undefined) : ENCOUNTER_MARKS[e.def.id];
@@ -971,7 +971,7 @@
         {#if !canCastOff(journey, RIVER)}<p class="warn">{t('river.needCoal', { n: step.coal })}</p>{/if}
       {:else if step.type === 'encounter' && enc?.outcome}
         {@const lines = closingLines(journey, step, enc.outcome)}
-        {#if enc.oddJob}<p class="note">{t('river.oddJob', { n: enc.oddJob })}</p>{/if}
+        {#if enc.iou}<p class="note">{t('river.iou', { n: enc.iou })}</p>{/if}
         {#each lines as line}
           {@const who = speaker(line)}
           <p class:said={!!who}>{#if who}<span class="who">{who}:</span>{' '}{/if}{line.text}</p>

@@ -9,6 +9,7 @@
  * after supper for buttons. Plain, serializable data, and every function
  * pure, like the rest of the engine.
  */
+import { anteFor } from '../../engine/pot';
 import { type JokerCard, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
@@ -18,7 +19,7 @@ import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
 import { newSession, nextSessionHand, playOn, seatOf, submit, waitingFor, type TableSession } from '../../engine/session';
-import { SNAGS, TROUBLES, coveredHands, snagDef } from './snags';
+import { FIXABLE, SNAGS, coveredHands, snagDef } from './snags';
 
 /** A line said in a caption: by someone (a character's id, `willie`, `you`), or the intertitle's own words (no `who`). */
 export interface StoryLine {
@@ -48,10 +49,6 @@ export interface Rival {
   /** Snags they sit down with (indices). */
   jokers?: number[];
   obstacle?: boolean;
-  /** An obstacle that can only be worn down: it gains nothing from what you lose. */
-  steady?: boolean;
-  /** Takes any snag that comes their way off your hands (striking miners have the time). */
-  obliging?: boolean;
 }
 
 export interface EncounterDef {
@@ -63,6 +60,8 @@ export interface EncounterDef {
   goal: Goal;
   /** Hands at most (the day's hours, against an obstacle). */
   hands: number;
+  /** A crate's: what its salvage fetches at the Mercantile, won (its ante is only the price of playing for it). */
+  worth?: number;
   /**
    * The count of hands matters here (who holds the bill at the end, the daylight left, the pushes the coal
    * allows): the table shows which hand it is, of how many. (Where it doesn't, Bill's say, nothing.)
@@ -244,6 +243,8 @@ export interface HubOption {
   to?: number;
   /** Only with this much coal aboard. */
   coal?: number;
+  /** Only while you hold this snag (the strikers' pamphlets, to hand out). */
+  holding?: number;
   /** What it plays: set steps, or steps drawn as it's taken (from the voyage's seed and the day, say). */
   steps: Step[] | ((state: JourneyState) => Step[]);
 }
@@ -286,7 +287,8 @@ export interface Encounter {
   /** Seats gone from a tournament table, hand by hand (the last of them are the runners-up). */
   busted: string[][];
   /** You came to it nearly broke, and Willie found an odd job (this much) to stake you. */
-  oddJob?: number;
+  /** "I'm good for it": what the house lent you to be dealt in, repaid from your purse when the table's done. */
+  iou?: number;
   /** Troubles fixed along the way (snag indices): bestowed on whoever fixes them. */
   fixed: number[];
 }
@@ -370,7 +372,7 @@ export function markChart(prev: JourneyState, label: string): JourneyState {
  * snag here is somebody's), and lighter on them: a dollar's upkeep for each
  * one carried, a dollar's forfeit for each played in a losing hand.
  */
-export const STORY_CONFIG: RulesConfig = { ...DEFAULT_CONFIG, preset: 'story', totalJokers: 0, drainPerJoker: 1, jokerForfeit: 1 };
+export const STORY_CONFIG: RulesConfig = { ...DEFAULT_CONFIG, preset: 'story', totalJokers: 0, jokerForfeit: 1 };
 
 const clone = <T>(x: T): T => structuredClone(x);
 export const PLAYER_ID = 'captain';
@@ -641,7 +643,8 @@ export function hubOptions(state: JourneyState, story: StoryDef): { option: HubO
         (!option.flag || state.flags.includes(option.flag)) &&
         !option.notFlag?.some((f) => state.flags.includes(f)) &&
         state.mornings >= (option.from ?? 0) &&
-        state.mornings <= (option.to ?? Infinity),
+        state.mornings <= (option.to ?? Infinity) &&
+        (option.holding === undefined || state.snags.some((j) => j.index === option.holding)),
     )
     .map((option) => ({ option, open: state.purse >= (option.cost ?? 0) && state.coal >= (option.coal ?? 0) }));
 }
@@ -722,6 +725,7 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
   if (item.once && state.upgrades.includes(itemId)) return false;
   if (item.effect.coal && (state.coal + item.effect.coal > BOAT.bunker || state.coal + item.effect.coal < 0)) return false;
   if (item.effect.salvage && (state.salvage ?? 0) + item.effect.salvage < 0) return false;
+  if (item.effect.repair && !state.snags.some((j) => snagDef(j.index).kind === 'trouble')) return false;
   if (item.effect.hire && state.crew.includes(item.effect.hire)) return false;
   if (item.effect.needs && state.parts[item.effect.needs.name] < item.effect.needs.tier) return false;
   return true;
@@ -737,6 +741,10 @@ export function buy(prev: JourneyState, story: StoryDef, itemId: string): Journe
   if (item.once) state.upgrades.push(itemId);
   if (e.coal) state.coal += e.coal;
   if (e.salvage) state.salvage = (state.salvage ?? 0) + e.salvage * n;
+  if (e.repair) {
+    const k = state.snags.findIndex((j) => snagDef(j.index).kind === 'trouble');
+    if (k >= 0) state.snags.splice(k, 1);
+  }
   if (e.comfort) {
     state.comfort += e.comfort;
     state.strength += e.comfort;
@@ -826,8 +834,17 @@ export function passIsland(prev: JourneyState, key: string): JourneyState {
   return { ...prev, passed: [...(prev.passed ?? []), key] };
 }
 
-/** Never stuck for a stake: come to a table for money with next to none, and there's an odd job to be had. */
-export const ODD_JOB = { below: 6, pays: 10 };
+/**
+ * "I'm good for it": nobody's turned away from a table for money for want of it. Short of what it takes to be
+ * dealt in (the entry, or the first ante, snags and all), the house lends you the difference, and no more: a debt,
+ * repaid from your purse when the table's done, as far as it goes (the rest is settled off-screen). In play, short of a
+ * price, you go all in, as the rules have it: you're never asked for more than you have, so it's never needed again.
+ */
+function goodForIt(state: JourneyState, def: EncounterDef): number {
+  if (def.stake !== 'purse' || def.proxy || def.rules?.pot === false) return 0;
+  const needed = def.entry ?? anteFor({ ...STORY_CONFIG, ...def.rules }, 1, state.snags.length);
+  return Math.max(0, needed - state.purse);
+}
 
 function seat(state: JourneyState, def: EncounterDef) {
   if (def.push) {
@@ -835,36 +852,35 @@ function seat(state: JourneyState, def: EncounterDef) {
     state.strength = morningStrength(state);
   }
   const rng = new Rng(state.rngState);
-  const oddJob = def.stake === 'purse' && !def.proxy && def.rules?.pot !== false && state.purse < (def.entry ?? ODD_JOB.below) ? ODD_JOB.pays : 0;
-  state.purse += oddJob - (def.proxy ? 0 : (def.entry ?? 0));
+  const iou = goodForIt(state, def);
+  state.purse += iou - (def.proxy ? 0 : (def.entry ?? 0));
   const seed = rng.int(2 ** 31);
   // At the deck game everyone finds a button or two, however hard the day.
   const money = def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? Math.max(state.strength, DECK_GAME_LEAST) : state.strength;
-  const troubles = state.snags.filter((j) => snagDef(j.index).kind === 'trouble');
-  // Against an obstacle your snags stay aside (it cares nothing for your duties), but the volunteers among them cover their hands.
+  // What the crew can see to: brought to the deck game (the rest stays aside there).
+  const fixable = state.snags.filter((j) => FIXABLE.includes(j.index));
+  // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
+  // volunteers among them also cover their hands against an obstacle).
   const obstacle = def.rivals !== 'crew' && def.rivals.some((r) => r.obstacle);
-  const jokers = obstacle || def.proxy ? [] : def.rivals === 'crew' ? troubles : state.snags;
+  const jokers = def.proxy ? [] : def.rivals === 'crew' ? fixable : state.snags;
   const randomHand = 1 + rng.int(def.hands);
   const me = {
     id: PLAYER_ID,
     money,
     jokers,
     ...(obstacle ? { cover: coveredHands(state.snags, def.hands, randomHand) } : {}),
-    ...(def.rivals === 'crew' ? { unhands: true } : {}),
   };
   const joined = (def.joined === 'mates' ? state.mates : def.joined === 'finalists' ? state.finalists : []).map((r) => ({ ...r, money: def.entry ?? 0 }));
   const guests = (def.guests ?? []).filter((g) => state.mornings >= (g.from ?? 0) && state.mornings <= (g.to ?? Infinity)).map((g) => g.rival);
   const rivals =
     def.rivals === 'crew'
-      ? deckCrew(state).map((id) => ({ id, ai: CREW[id].ai, money: DECK_STACK, fixes: TROUBLES }))
+      ? deckCrew(state).map((id) => ({ id, ai: CREW[id].ai, money: DECK_STACK, fixes: FIXABLE }))
       : def.rivals.map((r) => ({
           id: r.id,
           ai: r.ai,
           money: r.money,
           jokers: (r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard),
           ...(r.obstacle ? { obstacle: true } : {}),
-          ...(r.steady ? { steady: true } : {}),
-          ...(r.obliging ? { fixes: SNAGS.map((j) => j.index).filter((i) => !r.jokers?.includes(i)) } : {}),
         }));
   const session = newSession(seed, [me, ...rivals, ...guests, ...joined], { ...STORY_CONFIG, ...def.rules });
   state.rngState = rng.state;
@@ -877,7 +893,7 @@ function seat(state: JourneyState, def: EncounterDef) {
     fixed: [],
     busted: [],
     start: session.seated.map((i) => session.seats[i].money),
-    ...(oddJob ? { oddJob } : {}),
+    ...(iou ? { iou } : {}),
   };
 }
 
@@ -988,9 +1004,11 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   if (e.def.entry) state.purse += mine.money;
   else if (e.def.stake === 'purse') state.purse = mine.money;
   else state.strength = mine.money;
+  // The house's loan, repaid as far as the purse goes; the rest is settled off-screen.
+  if (e.iou) state.purse -= Math.min(e.iou, Math.max(0, state.purse));
   const obstacle = e.def.rivals !== 'crew' && e.def.rivals.some((r) => r.obstacle);
-  if (obstacle) state.snags = [...state.snags, ...mine.jokers];
-  else if (e.def.rivals === 'crew') state.snags = [...state.snags.filter((j) => snagDef(j.index).kind !== 'trouble'), ...mine.jokers];
+  // (What you hold when it's over is what you have: yours brought to the table, and whatever came your way.)
+  if (e.def.rivals === 'crew') state.snags = [...state.snags.filter((j) => !FIXABLE.includes(j.index)), ...mine.jokers];
   else state.snags = mine.jokers;
   e.outcome = outcome;
   return state;
@@ -1053,6 +1071,10 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
   // The table, and everyone at it, met: next time they say so (`met:<id>`).
   for (const id of [enc.def.id, ...enc.session.seats.map((p) => p.id)]) if (!state.flags.includes(`met:${id}`)) state.flags.push(`met:${id}`);
   const attempt = step.attempt ?? 1;
+  for (const snag of new Set(enc.fixed)) {
+    const said = snagDef(snag).fixedLog;
+    if (said && state.log?.at(-1)?.text !== said) state.log = writeLog(state, said, 'record').log;
+  }
   const entry = step.log?.[state.mornings % step.log.length];
   if (entry) state.log = writeLog(state, entry, 'record').log;
   if (enc.outcome === 'failed' && step.sweptBack) {

@@ -2,7 +2,7 @@
  * The Tri-Cities (or four): the first hub. Davenport's queue, Rock Island's
  * coal, Moline's market, Bettendorf's bets.
  */
-import { morningStrength, snagDef, type Hub, type HubOption, type JourneyState, type Slot, type Step, type Talk } from '../../mechanics';
+import { PAMPHLETS, morningStrength, snagDef, type Hub, type HubOption, type JourneyState, type Slot, type Step, type Talk } from '../../mechanics';
 import { t } from '../../../i18n';
 import { NAGS, deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
@@ -70,7 +70,7 @@ export const triCities: Hub = {
           type: 'council',
           title: 'hub.mercantile.name',
           advice: [{ who: 'gus', text: 'An overhaul gets twice the work from the same coal, Captain.' }],
-          trader: ['coal', 'sellCoal', 'sellSalvage', 'food', 'fireman', 'boilerOverhaul'],
+          trader: ['coal', 'sellCoal', 'sellSalvage', 'repair', 'food', 'fireman', 'boilerOverhaul'],
           coal: 0,
           leave: 'Done',
         },
@@ -78,6 +78,16 @@ export const triCities: Hub = {
       ],
     },
     { id: 'depot', times: DAYTIME, steps: depot },
+    // The strikers' pamphlets, handed out: Willie's afternoon, and they're gone.
+    {
+      id: 'pamphlets',
+      times: DAYTIME,
+      holding: PAMPHLETS,
+      steps: [
+        { type: 'caption', lines: [], log: [{ text: 'Handed out the strikers’ pamphlets all afternoon.', kind: 'record' }], effects: { settle: { snag: PAMPHLETS, amount: 0 } } },
+        { type: 'slot' },
+      ],
+    },
     { id: 'bettendorf', times: ['evening'], steps: saloon },
     { id: 'tournament', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
     { id: 'seat', times: ['morning'], flag: FLAG.gaylordsClient, from: GAYLORD_LAST_DAY, to: GAYLORD_LAST_DAY, coal: CLIMB_COAL, steps: gaylordPlaysYourSeat },

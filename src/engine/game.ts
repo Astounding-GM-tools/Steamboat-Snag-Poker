@@ -3,6 +3,7 @@
  * month-by-month flow. Every exported function is pure: it clones the state it
  * receives and returns a new one.
  */
+import { upkeepFor } from './pot';
 import { chooseAction, viewFor } from './ai';
 import { jokerCard, type JokerCard } from './cards';
 import { HUMAN_ID, ROSTER, drawLineUp, type AiId, type LineUpEntry } from './characters';
@@ -259,10 +260,9 @@ function finishMonth(state: GameState, rng: Rng) {
   for (const p of state.players) {
     if (p.status !== 'active') continue;
     before[p.id] ??= p.money;
-    // In pot mode Joker upkeep is paid into each ante instead, except by the
-    // captain sitting the round out, who has no ante but still pays upkeep.
-    const potUpkeep = cfg.pot;
-    const drained = !potUpkeep || p.id === state.sitterId ? p.jokers.length * cfg.drainPerJoker : 0;
+    // Snag upkeep is paid into each ante, except by the captain sitting the round out, who has no
+    // ante but still pays it. Without a pot (a lesson) there's no ante, and so no upkeep.
+    const drained = cfg.pot && p.id === state.sitterId ? p.jokers.length * upkeepFor(cfg, state.month) : 0;
     if (drained) p.money = Math.max(0, p.money - drained);
     money[p.id] = { before: before[p.id], after: p.money, drained };
     if (p.money <= 0) {

@@ -1,6 +1,6 @@
 # Manuscript: every word the player sees
 
-Generated from the source by `node scripts/manuscript.mjs` (2026-11-21): don't edit it here, edit the
+Generated from the source by `node scripts/manuscript.mjs` (2026-11-22): don't edit it here, edit the
 source (each line says where: the declaration, and file:line), then run it again.
 
 How to read it: **Speaker:** the line; **You** is the player (the Captain, or Bill's First Mate before
@@ -80,91 +80,95 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **SANDY**
 
-- **Sandy:** Welcome to The Sandbar! I’ll be your bartender this evening. <sub>opening[1] · sandy.ts:26</sub>
-- **Sandy:** Today’s specials are the Paddle Split, Crankshaft with a Twist, and Best Intentions, served on the Rocks. <sub>opening[2] · sandy.ts:26</sub>
-- **Sandy:** Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure. <sub>mornings[1] · sandy.ts:27</sub>
-- **Sandy:** Another round, Captain? <sub>rounds[1].text · sandy.ts:29</sub>
-- *button* Leave <sub>rounds[1].answers[1].label · sandy.ts:29</sub>
-- *comeback* **Sandy:** You wish. <sub>rounds[1].answers[1].comeback · sandy.ts:29</sub>
-- *button* Deal <sub>rounds[1].answers[2].label · sandy.ts:29</sub>
-- *comeback* **Sandy:** Shore thing. <sub>rounds[1].answers[2].comeback · sandy.ts:29</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[2].text[1] · sandy.ts:30</sub>
-- **Sandy:** Name a man-made structure for retaining water. <sub>rounds[2].text[2] · sandy.ts:30</sub>
-- *button* Well <sub>rounds[2].answers[1].label · sandy.ts:30</sub>
-- *button* Dam <sub>rounds[2].answers[2].label · sandy.ts:30</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[3].text[1] · sandy.ts:31</sub>
-- **Sandy:** Name a common river sediment. <sub>rounds[3].text[2] · sandy.ts:31</sub>
-- *button* Leaves <sub>rounds[3].answers[1].label · sandy.ts:31</sub>
-- *button* Quartz <sub>rounds[3].answers[2].label · sandy.ts:31</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[4].text[1] · sandy.ts:33</sub>
-- **Sandy:** What do bankers raise along a river? <sub>rounds[4].text[2] · sandy.ts:33</sub>
-- *button* Levy <sub>rounds[4].answers[1].label · sandy.ts:34</sub>
-- *button* Levee <sub>rounds[4].answers[2].label · sandy.ts:34</sub>
-- *button* I just want to leave. Please let me leave. <sub>rounds[4].answers[3].label · sandy.ts:34</sub>
-- **Sandy:** Deuce drifts into a sandbar. Orders a beer. <sub>quips[1][1] · sandy.ts:38</sub>
-- **Sandy:** Says: “Put it on my bill.” <sub>quips[1][2] · sandy.ts:38</sub>
-- **Sandy:** It wasn’t easy for me, growing up. <sub>quips[1] · sandy.ts:39</sub>
-- **Sandy:** You see, my mother was a beach. <sub>quips[2][2] · sandy.ts:39</sub>
-- **Sandy:** You are a very grounded person, Captain. <sub>quips[3] · sandy.ts:40</sub>
-- **Sandy:** You’ve got true grit, Captain. <sub>quips[4] · sandy.ts:41</sub>
-- **Sandy:** What’s your poison, Captain? We’ve got a fine selection of silt. <sub>quips[5][1] · sandy.ts:42</sub>
-- **Sandy:** Moonshine too, if you stick around. <sub>quips[5][2] · sandy.ts:42</sub>
-- **Sandy:** That is a very fine sediment, Captain. <sub>quips[6] · sandy.ts:43</sub>
-- **Sandy:** The nerve of some people! <sub>quips[7][1] · sandy.ts:44</sub>
-- **Sandy:** Calling me shallow! <sub>quips[7][2] · sandy.ts:44</sub>
-- **Sandy:** I aspire to be a Beach Club one day. <sub>quips[8] · sandy.ts:45</sub>
-- **Sandy:** ♪ Sand and deliver! ♪ <sub>quips[9][1] · sandy.ts:46</sub>
-- **Sandy:** ♪ Your money and your time! ♪ <sub>quips[9][2] · sandy.ts:46</sub>
-- **Sandy:** I used to be a mountain, you know. <sub>quips[10][1] · sandy.ts:47</sub>
-- **Sandy:** Erosion was a constant grind. <sub>quips[10][2] · sandy.ts:47</sub>
-- **Sandy:** Do you like the impression I made of your hull? <sub>quips[11][1] · sandy.ts:48</sub>
-- **Sandy:** Wait until you see my work on the engine! <sub>quips[11][2] · sandy.ts:48</sub>
-- **Sandy:** Do you know what the best thing about sand is? <sub>quips[12][1] · sandy.ts:49</sub>
-- **Sandy:** Sand gets everywhere. <sub>quips[12][2] · sandy.ts:49</sub>
-- **Sandy:** ♪ Do you like Piña Coladas? ♪ <sub>quips[13][1] · sandy.ts:50</sub>
-- **Sandy:** ♪ And being stuck in the sand? ♪ <sub>quips[13][2] · sandy.ts:50</sub>
-- **Sandy:** Last call! <sub>lastCall · sandy.ts:52</sub>
-- **Sandy:** I’ll slink off downstream now. See you later, Captain... if you catch my drift! <sub>cleared · sandy.ts:53</sub>
-- **Sandy:** I think you’ve had enough. You’re in no shape to navigate, better spend the night. <sub>beaten · sandy.ts:54</sub>
+- **Sandy:** Welcome to The Sandbar! I’ll be your bartender this evening. <sub>opening[1] · sandy.ts:27</sub>
+- **Sandy:** Today’s specials are the Paddle Split, Crankshaft with a Twist, and Best Intentions, served on the Rocks. <sub>opening[2] · sandy.ts:27</sub>
+- **Sandy:** Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure. <sub>mornings[1] · sandy.ts:28</sub>
+- **Sandy:** Another round, Captain? <sub>rounds[1].text · sandy.ts:30</sub>
+- *button* Leave <sub>rounds[1].answers[1].label · sandy.ts:30</sub>
+- *comeback* **Sandy:** You wish. <sub>rounds[1].answers[1].comeback · sandy.ts:30</sub>
+- *button* Deal <sub>rounds[1].answers[2].label · sandy.ts:30</sub>
+- *comeback* **Sandy:** Shore thing. <sub>rounds[1].answers[2].comeback · sandy.ts:30</sub>
+- **Sandy:** Pub quiz, Captain! <sub>rounds[2].text[1] · sandy.ts:31</sub>
+- **Sandy:** Name a man-made structure for retaining water. <sub>rounds[2].text[2] · sandy.ts:31</sub>
+- *button* Well <sub>rounds[2].answers[1].label · sandy.ts:31</sub>
+- *button* Dam <sub>rounds[2].answers[2].label · sandy.ts:31</sub>
+- **Sandy:** Pub quiz, Captain! <sub>rounds[3].text[1] · sandy.ts:32</sub>
+- **Sandy:** Name a common river sediment. <sub>rounds[3].text[2] · sandy.ts:32</sub>
+- *button* Leaves <sub>rounds[3].answers[1].label · sandy.ts:32</sub>
+- *button* Quartz <sub>rounds[3].answers[2].label · sandy.ts:32</sub>
+- **Sandy:** Pub quiz, Captain! <sub>rounds[4].text[1] · sandy.ts:34</sub>
+- **Sandy:** What do bankers raise along a river? <sub>rounds[4].text[2] · sandy.ts:34</sub>
+- *button* Levy <sub>rounds[4].answers[1].label · sandy.ts:35</sub>
+- *button* Levee <sub>rounds[4].answers[2].label · sandy.ts:35</sub>
+- *button* I just want to leave. Please let me leave. <sub>rounds[4].answers[3].label · sandy.ts:35</sub>
+- **Sandy:** Deuce drifts into a sandbar. Orders a beer. <sub>quips[1][1] · sandy.ts:39</sub>
+- **Sandy:** Says: “Put it on my bill.” <sub>quips[1][2] · sandy.ts:39</sub>
+- **Sandy:** It wasn’t easy for me, growing up. <sub>quips[1] · sandy.ts:40</sub>
+- **Sandy:** You see, my mother was a beach. <sub>quips[2][2] · sandy.ts:40</sub>
+- **Sandy:** You are a very grounded person, Captain. <sub>quips[3] · sandy.ts:41</sub>
+- **Sandy:** You’ve got true grit, Captain. <sub>quips[4] · sandy.ts:42</sub>
+- **Sandy:** What’s your poison, Captain? We’ve got a fine selection of silt. <sub>quips[5][1] · sandy.ts:43</sub>
+- **Sandy:** Moonshine too, if you stick around. <sub>quips[5][2] · sandy.ts:43</sub>
+- **Sandy:** That is a very fine sediment, Captain. <sub>quips[6] · sandy.ts:44</sub>
+- **Sandy:** The nerve of some people! <sub>quips[7][1] · sandy.ts:45</sub>
+- **Sandy:** Calling me shallow! <sub>quips[7][2] · sandy.ts:45</sub>
+- **Sandy:** I aspire to be a Beach Club one day. <sub>quips[8] · sandy.ts:46</sub>
+- **Sandy:** ♪ Sand and deliver! ♪ <sub>quips[9][1] · sandy.ts:47</sub>
+- **Sandy:** ♪ Your money and your time! ♪ <sub>quips[9][2] · sandy.ts:47</sub>
+- **Sandy:** I used to be a mountain, you know. <sub>quips[10][1] · sandy.ts:48</sub>
+- **Sandy:** Erosion was a constant grind. <sub>quips[10][2] · sandy.ts:48</sub>
+- **Sandy:** Do you like the impression I made of your hull? <sub>quips[11][1] · sandy.ts:49</sub>
+- **Sandy:** Wait until you see my work on the engine! <sub>quips[11][2] · sandy.ts:49</sub>
+- **Sandy:** Do you know what the best thing about sand is? <sub>quips[12][1] · sandy.ts:50</sub>
+- **Sandy:** Sand gets everywhere. <sub>quips[12][2] · sandy.ts:50</sub>
+- **Sandy:** ♪ Do you like Piña Coladas? ♪ <sub>quips[13][1] · sandy.ts:51</sub>
+- **Sandy:** ♪ And being stuck in the sand? ♪ <sub>quips[13][2] · sandy.ts:51</sub>
+- **Sandy:** Last call! <sub>lastCall · sandy.ts:53</sub>
+- **Sandy:** I’ll slink off downstream now. See you later, Captain... if you catch my drift! <sub>cleared · sandy.ts:54</sub>
+- **Sandy:** I think you’ve had enough. You’re in no shape to navigate, better spend the night. <sub>beaten · sandy.ts:55</sub>
 
 **sandbarTalk**
 
-- **Sandy:** Going to sand pat, Captain? <sub>pat[1] · sandy.ts:71</sub>
-- **Sandy:** Sand pat again? Don’t mind if you do. <sub>pat[1] · sandy.ts:71</sub>
-- **Sandy:** Sand pat again? You’ll fit right in. <sub>pat[1] · sandy.ts:71</sub>
-- **Sandy:** You’re getting the hang of this. Do nothing. <sub>pat[1] · sandy.ts:71</sub>
-- **Gus:** That’s our own sweat won back, Captain, no more. What we lose, the river keeps. <sub>verdict[1][1].text · sandy.ts:75</sub>
-- **Sandy:** Your first one’s on the house. So’s your boat. <sub>verdict[1][2] · sandy.ts:76</sub>
-- **Willie:** She’s off, Captain! We’re floating! <sub>verdict[4].text · sandy.ts:81</sub>
-- **Gus:** That’s all they’ve got, Captain. There’s not another shove in them today. <sub>verdict[6].text · sandy.ts:83</sub>
-- **Willie:** That’s the light gone. She won’t move tonight. <sub>verdict[7][1].text · sandy.ts:87</sub>
+- **Sandy:** Going to sand pat, Captain? <sub>pat[1] · sandy.ts:72</sub>
+- **Sandy:** Sand pat again? Don’t mind if you do. <sub>pat[1] · sandy.ts:72</sub>
+- **Sandy:** Sand pat again? You’ll fit right in. <sub>pat[1] · sandy.ts:72</sub>
+- **Sandy:** You’re getting the hang of this. Do nothing. <sub>pat[1] · sandy.ts:72</sub>
+- **Gus:** That’s our own sweat won back, Captain, no more. What we lose, the river keeps. <sub>verdict[1][1].text · sandy.ts:76</sub>
+- **Sandy:** Your first one’s on the house. So’s your boat. <sub>verdict[1][2] · sandy.ts:77</sub>
+- **Willie:** She’s off, Captain! We’re floating! <sub>verdict[4].text · sandy.ts:82</sub>
+- **Gus:** That’s all they’ve got, Captain. There’s not another shove in them today. <sub>verdict[6].text · sandy.ts:84</sub>
+- **Willie:** That’s the light gone. She won’t move tonight. <sub>verdict[7][1].text · sandy.ts:88</sub>
 
 ### src/story/characters/debris.ts
 
 
+**rng**
+
+- {key}:worth <sub> · debris.ts:45</sub>
+
 **crateTalk**
 
-- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:88</sub>
-- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:90</sub>
-- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:91</sub>
+- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:102</sub>
+- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:104</sub>
+- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:105</sub>
 
 **SIGHTED**
 
-- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:98</sub>
-- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:99</sub>
-- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:100</sub>
+- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:112</sub>
+- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:113</sub>
+- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:114</sub>
 
 **hazardTalk**
 
-- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:110</sub>
-- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:110</sub>
+- **Gus:** That’s {snag}, Captain. We’ll live. <sub>verdict[1] · debris.ts:124</sub>
+- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:124</sub>
 
 **debrisRecord**
 
-- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:122</sub>
-- Fished out a crate. Soggy cotton. <sub> · debris.ts:122</sub>
-- Struck a {what}: {snag}. <sub> · debris.ts:124</sub>
-- Steered clear of a {what}. <sub> · debris.ts:124</sub>
+- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:136</sub>
+- Fished out a crate. Soggy cotton. <sub> · debris.ts:136</sub>
+- Struck a {what}: {snag}. <sub> · debris.ts:138</sub>
+- Steered clear of a {what}. <sub> · debris.ts:138</sub>
 
 ### src/story/log.ts
 
@@ -284,9 +288,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip. <sub>options[1].steps[1].log[1].text · index.ts:59</sub>
 - **Gus:** An overhaul gets twice the work from the same coal, Captain. <sub>options[2].steps[1].advice[1].text · index.ts:72</sub>
 - Done <sub>options[2].steps[1].leave · index.ts:75</sub>
-- Herded timber rafts off the bridge piers. <sub>options[8].menu[1] · index.ts:90</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[8].menu[2] · index.ts:91</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[8].menu[3] · index.ts:92</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:87</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:100</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell. <sub>options[9].menu[2] · index.ts:101</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs. <sub>options[9].menu[3] · index.ts:102</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -542,66 +547,66 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:103</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:104</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:109</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:109</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[3].solved[1].text · index.ts:104</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[3].failed[1].text · index.ts:105</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[6].lines[1].text · index.ts:110</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[6].log[1].text · index.ts:110</sub>
 
 **morningTalk**
 
-- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:128</sub>
+- **Willie:** Five dollars in, Captain. Last one with money sits down with Ellie at noon. <sub>deal[1] · index.ts:129</sub>
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:133</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:133</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:133</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:133</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:134</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:134</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:134</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:134</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:140</sub>
-- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:140</sub>
-- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:141</sub>
-- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:141</sub>
-- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:141</sub>
-- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:141</sub>
-- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:142</sub>
-- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:145</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:146</sub>
-- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:146</sub>
-- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:146</sub>
-- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:146</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:147</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:150</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:151</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:151</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:151</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:151</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:152</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else. <sub>molineChain.first[1] · index.ts:141</sub>
+- **Gus:** Every push burns a load, Captain. We’ve six. There’s no more where they came from. <sub>molineChain.first[2] · index.ts:141</sub>
+- Jackstaff on the white house. Hold her there. <sub>molineChain.marks[1] · index.ts:142</sub>
+- That’s Brazil Rock. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:142</sub>
+- Mason’s Rock to port. Don’t look at it. <sub>molineChain.marks[3] · index.ts:142</sub>
+- Duck Creek chain. The War Eagle sat here a week. <sub>molineChain.marks[4] · index.ts:142</sub>
+- That’s the Moline chain, Captain. That was the easy one. <sub>molineChain.cleared · index.ts:143</sub>
+- **Ellie:** Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island. <sub>campbellsChain.first[1] · index.ts:146</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:147</sub>
+- Hold her. Hold her. Now. <sub>campbellsChain.marks[2] · index.ts:147</sub>
+- The Danube’s down there, somewhere. <sub>campbellsChain.marks[3] · index.ts:147</sub>
+- Next mark’s the church. If you can see it. <sub>campbellsChain.marks[4] · index.ts:147</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:148</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:151</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:152</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:152</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:152</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:152</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. <sub>longReach.cleared · index.ts:153</sub>
 
 **warned**
 
-- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:161</sub>
-- *button* Full steam <sub>[1].replies[1].label · index.ts:161</sub>
-- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:161</sub>
-- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:161</sub>
+- **Gus:** She hasn’t the strength for this, Captain. <sub>[1] · index.ts:162</sub>
+- *button* Full steam <sub>[1].replies[1].label · index.ts:162</sub>
+- **You:** Just give me all she’s got, Mr. Klemm. <sub>[2] · index.ts:162</sub>
+- **Gus:** It does not work like that, Captain. <sub>[3] · index.ts:162</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:166</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:166</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:167</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:167</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:184</sub>
-- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:186</sub>
-- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:188</sub>
-- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:189</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:185</sub>
+- **Gus:** We dented her, Captain. A quarter, no more. <sub>text · index.ts:187</sub>
+- **Gus:** Half of her, Captain. It wasn’t enough. <sub>text · index.ts:189</sub>
+- **Gus:** Nearly, Captain. Another push like that… <sub>text · index.ts:190</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:206</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:207</sub>
 
 ## The tutorial (League mode)
 
@@ -610,133 +615,133 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **AFTER**
 
-- Cleaned out by a deckhand. <sub>[1].text[1] · tutorial.ts:150</sub>
-- And I do hold a grudging respect for you, it seems. Well done. <sub>[1].text[2] · tutorial.ts:150</sub>
-- *button* Deckhand? <sub>[1].replies[1].label · tutorial.ts:151</sub>
-- *button* Again? <sub>[1].replies[2].label · tutorial.ts:151</sub>
-- *button* Thank you, ma’am <sub>[1].replies[3].label · tutorial.ts:151</sub>
-- Cleaned out by a deckhand. <sub>[2].text[1] · tutorial.ts:158</sub>
-- Yet your snag remains with you. <sub>[2].text[2] · tutorial.ts:158</sub>
-- *button* Deckhand? <sub>[2].replies[1].label · tutorial.ts:159</sub>
-- *button* Again? <sub>[2].replies[2].label · tutorial.ts:159</sub>
-- *button* Thank you, ma’am <sub>[2].replies[3].label · tutorial.ts:159</sub>
-- You are out of buttons. <sub>[3].text[1] · tutorial.ts:166</sub>
-- But I do find myself holding a grudging respect for you. <sub>[3].text[2] · tutorial.ts:166</sub>
-- *button* Again? <sub>[3].replies[1].label · tutorial.ts:167</sub>
-- *button* Thank you, ma’am <sub>[3].replies[2].label · tutorial.ts:167</sub>
-- You are out of buttons. <sub>[4].text[1] · tutorial.ts:175</sub>
-- And your snag remains with you. <sub>[4].text[2] · tutorial.ts:175</sub>
-- *button* Again? <sub>[4].replies[1].label · tutorial.ts:176</sub>
-- *button* Thank you, ma’am <sub>[4].replies[2].label · tutorial.ts:176</sub>
-- **You:** First mate, actually. <sub>[5].text · tutorial.ts:179</sub>
-- I stand corrected. <sub>[6].text[1] · tutorial.ts:184</sub>
-- Cleaned out all the same. <sub>[6].text[2] · tutorial.ts:184</sub>
-- *button* Again? <sub>[6].replies[1].label · tutorial.ts:185</sub>
-- *button* Thank you, ma’am <sub>[6].replies[2].label · tutorial.ts:185</sub>
-- Now you know what Snag Poker is. <sub>[7].text[1] · tutorial.ts:191</sub>
-- Do you swear never to play this game for money? <sub>[7].text[2] · tutorial.ts:191</sub>
-- *button* I swear <sub>[7].replies[1].label · tutorial.ts:192</sub>
-- *button* Yes. I do. <sub>[7].replies[2].label · tutorial.ts:192</sub>
-- Buttons are not money. <sub>[8].text[1] · tutorial.ts:200</sub>
-- My oath is quite safe. Deal. <sub>[8].text[2] · tutorial.ts:200</sub>
-- *button* Deal <sub>[8].replies[1].label · tutorial.ts:201</sub>
+- Cleaned out by a deckhand. <sub>[1].text[1] · tutorial.ts:147</sub>
+- And I do hold a grudging respect for you, it seems. Well done. <sub>[1].text[2] · tutorial.ts:147</sub>
+- *button* Deckhand? <sub>[1].replies[1].label · tutorial.ts:148</sub>
+- *button* Again? <sub>[1].replies[2].label · tutorial.ts:148</sub>
+- *button* Thank you, ma’am <sub>[1].replies[3].label · tutorial.ts:148</sub>
+- Cleaned out by a deckhand. <sub>[2].text[1] · tutorial.ts:155</sub>
+- Yet your snag remains with you. <sub>[2].text[2] · tutorial.ts:155</sub>
+- *button* Deckhand? <sub>[2].replies[1].label · tutorial.ts:156</sub>
+- *button* Again? <sub>[2].replies[2].label · tutorial.ts:156</sub>
+- *button* Thank you, ma’am <sub>[2].replies[3].label · tutorial.ts:156</sub>
+- You are out of buttons. <sub>[3].text[1] · tutorial.ts:163</sub>
+- But I do find myself holding a grudging respect for you. <sub>[3].text[2] · tutorial.ts:163</sub>
+- *button* Again? <sub>[3].replies[1].label · tutorial.ts:164</sub>
+- *button* Thank you, ma’am <sub>[3].replies[2].label · tutorial.ts:164</sub>
+- You are out of buttons. <sub>[4].text[1] · tutorial.ts:172</sub>
+- And your snag remains with you. <sub>[4].text[2] · tutorial.ts:172</sub>
+- *button* Again? <sub>[4].replies[1].label · tutorial.ts:173</sub>
+- *button* Thank you, ma’am <sub>[4].replies[2].label · tutorial.ts:173</sub>
+- **You:** First mate, actually. <sub>[5].text · tutorial.ts:176</sub>
+- I stand corrected. <sub>[6].text[1] · tutorial.ts:181</sub>
+- Cleaned out all the same. <sub>[6].text[2] · tutorial.ts:181</sub>
+- *button* Again? <sub>[6].replies[1].label · tutorial.ts:182</sub>
+- *button* Thank you, ma’am <sub>[6].replies[2].label · tutorial.ts:182</sub>
+- Now you know what Snag Poker is. <sub>[7].text[1] · tutorial.ts:188</sub>
+- Do you swear never to play this game for money? <sub>[7].text[2] · tutorial.ts:188</sub>
+- *button* I swear <sub>[7].replies[1].label · tutorial.ts:189</sub>
+- *button* Yes. I do. <sub>[7].replies[2].label · tutorial.ts:189</sub>
+- Buttons are not money. <sub>[8].text[1] · tutorial.ts:197</sub>
+- My oath is quite safe. Deal. <sub>[8].text[2] · tutorial.ts:197</sub>
+- *button* Deal <sub>[8].replies[1].label · tutorial.ts:198</sub>
 
 **SNAGS**
 
-- And that’s how you dodge snags: you win, or you fold wisely. <sub>[1].text · tutorial.ts:210</sub>
-- *button* Snag? <sub>[1].replies[1].label · tutorial.ts:211</sub>
-- Ah yes, snags. We’d need some stakes for that. Here, have some buttons, so we have something for the pot. <sub>[2].text · tutorial.ts:216</sub>
-- *button* Buttons? <sub>[2].replies[1].label · tutorial.ts:217</sub>
-- You should NEVER play for money! <sub>[3].text · tutorial.ts:222</sub>
-- *button* Yes, ma’am <sub>[3].replies[1].label · tutorial.ts:223</sub>
+- And that’s how you dodge snags: you win, or you fold wisely. <sub>[1].text · tutorial.ts:207</sub>
+- *button* Snag? <sub>[1].replies[1].label · tutorial.ts:208</sub>
+- Ah yes, snags. We’d need some stakes for that. Here, have some buttons, so we have something for the pot. <sub>[2].text · tutorial.ts:213</sub>
+- *button* Buttons? <sub>[2].replies[1].label · tutorial.ts:214</sub>
+- You should NEVER play for money! <sub>[3].text · tutorial.ts:219</sub>
+- *button* Yes, ma’am <sub>[3].replies[1].label · tutorial.ts:220</sub>
 
 **tutorialScript**
 
-- You, there! <sub>rounds[1].deal[1].text[1] · tutorial.ts:234</sub>
-- Have you seen my lout of a husband? <sub>rounds[1].deal[1].text[2] · tutorial.ts:234</sub>
-- *button* Lout? <sub>rounds[1].deal[1].replies[1].label · tutorial.ts:235</sub>
-- *button* Who? <sub>rounds[1].deal[1].replies[2].label · tutorial.ts:235</sub>
-- Finlay by name, good‑for‑nothing by nature. <sub>rounds[1].deal[2].text[1] · tutorial.ts:241</sub>
-- Always sneaking off to play Snag Poker. <sub>rounds[1].deal[2].text[2] · tutorial.ts:241</sub>
-- *button* Snag? <sub>rounds[1].deal[2].replies[1].label · tutorial.ts:243</sub>
-- *button* Poker? <sub>rounds[1].deal[2].replies[2].label · tutorial.ts:243</sub>
+- You, there! <sub>rounds[1].deal[1].text[1] · tutorial.ts:231</sub>
+- Have you seen my lout of a husband? <sub>rounds[1].deal[1].text[2] · tutorial.ts:231</sub>
+- *button* Lout? <sub>rounds[1].deal[1].replies[1].label · tutorial.ts:232</sub>
+- *button* Who? <sub>rounds[1].deal[1].replies[2].label · tutorial.ts:232</sub>
+- Finlay by name, good‑for‑nothing by nature. <sub>rounds[1].deal[2].text[1] · tutorial.ts:238</sub>
+- Always sneaking off to play Snag Poker. <sub>rounds[1].deal[2].text[2] · tutorial.ts:238</sub>
+- *button* Snag? <sub>rounds[1].deal[2].replies[1].label · tutorial.ts:240</sub>
+- *button* Poker? <sub>rounds[1].deal[2].replies[2].label · tutorial.ts:240</sub>
 - A vile game!  
-> Fit for drunkards, and liars… <sub>rounds[1].deal[3].text[1] · tutorial.ts:249</sub>
-- … do you not know it? <sub>rounds[1].deal[3].text[2] · tutorial.ts:249</sub>
-- *button* No, ma’am <sub>rounds[1].deal[3].replies[1].label · tutorial.ts:250</sub>
-- Well. We can’t have that. <sub>rounds[1].deal[4].text[1] · tutorial.ts:256</sub>
-- I’ll show you. <sub>rounds[1].deal[4].text[2] · tutorial.ts:256</sub>
-- Three cards each, and three in the middle. <sub>rounds[1].flop[1].text[1] · tutorial.ts:267</sub>
-- This is The Flop. <sub>rounds[1].flop[1].text[2] · tutorial.ts:267</sub>
-- *button* Flop? <sub>rounds[1].flop[1].replies[1].label · tutorial.ts:269</sub>
-- Since you are learning, I’ll show you my cards from the start. <sub>rounds[1].flop[2].text[1] · tutorial.ts:277</sub>
-- See what I have? <sub>rounds[1].flop[2].text[2] · tutorial.ts:277</sub>
-- *button* Aces! <sub>rounds[1].flop[2].replies[1].label · tutorial.ts:278</sub>
-- Indeed. Let me see your cards… ah. <sub>rounds[1].flop[3].text[1] · tutorial.ts:285</sub>
+> Fit for drunkards, and liars… <sub>rounds[1].deal[3].text[1] · tutorial.ts:246</sub>
+- … do you not know it? <sub>rounds[1].deal[3].text[2] · tutorial.ts:246</sub>
+- *button* No, ma’am <sub>rounds[1].deal[3].replies[1].label · tutorial.ts:247</sub>
+- Well. We can’t have that. <sub>rounds[1].deal[4].text[1] · tutorial.ts:253</sub>
+- I’ll show you. <sub>rounds[1].deal[4].text[2] · tutorial.ts:253</sub>
+- Three cards each, and three in the middle. <sub>rounds[1].flop[1].text[1] · tutorial.ts:264</sub>
+- This is The Flop. <sub>rounds[1].flop[1].text[2] · tutorial.ts:264</sub>
+- *button* Flop? <sub>rounds[1].flop[1].replies[1].label · tutorial.ts:266</sub>
+- Since you are learning, I’ll show you my cards from the start. <sub>rounds[1].flop[2].text[1] · tutorial.ts:274</sub>
+- See what I have? <sub>rounds[1].flop[2].text[2] · tutorial.ts:274</sub>
+- *button* Aces! <sub>rounds[1].flop[2].replies[1].label · tutorial.ts:275</sub>
+- Indeed. Let me see your cards… ah. <sub>rounds[1].flop[3].text[1] · tutorial.ts:282</sub>
 - My aces beat your ladies.  
-> So how can you make your hand stronger? <sub>rounds[1].flop[3].text[2] · tutorial.ts:285</sub>
-- *button* Swap? <sub>rounds[1].flop[3].replies[1].label · tutorial.ts:286</sub>
-- Not yet. Keep what you have, and see what comes. <sub>rounds[1].flop[4].text · tutorial.ts:292</sub>
-- A fourth card arrives. <sub>rounds[1].turn[1].text[1] · tutorial.ts:302</sub>
-- This is The Turn. <sub>rounds[1].turn[1].text[2] · tutorial.ts:302</sub>
-- *button* Turn? <sub>rounds[1].turn[1].replies[1].label · tutorial.ts:303</sub>
-- This is where the game is won and lost: the point of no return. <sub>rounds[1].turn[2].text · tutorial.ts:309</sub>
-- *button* …lost? <sub>rounds[1].turn[2].replies[1].label · tutorial.ts:310</sub>
-- Not lost, not yet. Now you swap. <sub>rounds[1].turn[3].text[1] · tutorial.ts:317</sub>
-- Ditch the boys, keep the queen. <sub>rounds[1].turn[3].text[2] · tutorial.ts:317</sub>
-- *button* Both? <sub>rounds[1].turn[3].replies[1].label · tutorial.ts:318</sub>
-- Both. <sub>rounds[1].turn[4].text · tutorial.ts:322</sub>
-- **You:** Bah. Only number cards. <sub>rounds[1].river[1].text · tutorial.ts:326</sub>
-- Numbers win battles, not kings and queens. <sub>rounds[1].river[2].text[1] · tutorial.ts:331</sub>
-- Look at the ducks. <sub>rounds[1].river[2].text[2] · tutorial.ts:331</sub>
-- *button* Ducks? <sub>rounds[1].river[2].replies[1].label · tutorial.ts:332</sub>
-- Hush. This is The River. <sub>rounds[1].river[3].text[1] · tutorial.ts:338</sub>
-- Pick cards to go with the ones in the middle. <sub>rounds[1].river[3].text[2] · tutorial.ts:338</sub>
-- *button* Five? <sub>rounds[1].river[3].replies[1].label · tutorial.ts:339</sub>
-- Five make a hand. Tap your queen and your deuce. <sub>rounds[1].river[4].text · tutorial.ts:345</sub>
-- There you go: the mighty aces brought low by a flock of ducks. <sub>rounds[1].verdict[1].text · tutorial.ts:353</sub>
-- *button* Ducks?? <sub>rounds[1].verdict[1].replies[1].label · tutorial.ts:354</sub>
-- Deuces, or Ducks, when they come in pairs. <sub>rounds[1].verdict[2].text[1] · tutorial.ts:359</sub>
-- Because they look a bit like ducks, swimming on the river. <sub>rounds[1].verdict[2].text[2] · tutorial.ts:359</sub>
-- *button* Aces, then? <sub>rounds[1].verdict[2].replies[1].label · tutorial.ts:360</sub>
-- A pair of aces are Bullets, and so on. <sub>rounds[1].verdict[3].text[1] · tutorial.ts:366</sub>
-- Knowing how ducks can beat bullets is the same as knowing when to fold and when to call. <sub>rounds[1].verdict[3].text[2] · tutorial.ts:367</sub>
-- *button* Call? <sub>rounds[1].verdict[3].replies[1].label · tutorial.ts:369</sub>
-- *button* Fold? <sub>rounds[1].verdict[3].replies[2].label · tutorial.ts:369</sub>
-- Better shown than told. Another hand. <sub>rounds[1].verdict[4].text · tutorial.ts:374</sub>
-- *button* Next <sub>rounds[1].verdict[4].replies[1].label · tutorial.ts:375</sub>
-- Swap a card, or keep them and see what comes? <sub>rounds[2].flop[1].text · tutorial.ts:384</sub>
-- When there is no cost to stay in the game, that is a check. <sub>rounds[2].turn[1].text[1] · tutorial.ts:394</sub>
-- You should always check. <sub>rounds[2].turn[1].text[2] · tutorial.ts:394</sub>
-- Let me see your cards… <sub>rounds[2].turn[2].text[1] · tutorial.ts:401</sub>
-- Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand. <sub>rounds[2].turn[2].text[2] · tutorial.ts:401</sub>
-- *button* Fold? <sub>rounds[2].turn[2].replies[1].label · tutorial.ts:402</sub>
-- A big part of the game is knowing when to quit. <sub>rounds[2].turn[3].text · tutorial.ts:404</sub>
-- Wise. My queen of hearts made the best flush this board allows. <sub>rounds[2].verdict[1].text · tutorial.ts:410</sub>
-- *button* Best? <sub>rounds[2].verdict[1].replies[1].label · tutorial.ts:412</sub>
-- Your jacks never stood a chance. <sub>rounds[2].verdict[2].text[1] · tutorial.ts:417</sub>
-- Do you know your hands, child? Which beats which? <sub>rounds[2].verdict[2].text[2] · tutorial.ts:417</sub>
-- *button* No, ma’am <sub>rounds[2].verdict[2].replies[1].label · tutorial.ts:419</sub>
-- *button* Of course <sub>rounds[2].verdict[2].replies[2].label · tutorial.ts:419</sub>
-- Here: Grudging Respect, for you. Bestow it on me, if you can. <sub>rounds[4].deal[1].text · tutorial.ts:433</sub>
-- *button* Snag? <sub>rounds[4].deal[1].replies[1].label · tutorial.ts:434</sub>
-- A snag is a burden. Win with it in your hand, and the loser takes it. Lose with it, and it costs you. <sub>rounds[4].deal[2].text · tutorial.ts:439</sub>
-- *button* And yours? <sub>rounds[4].deal[2].replies[1].label · tutorial.ts:440</sub>
-- A Solemn Oath, never to play Snag Poker for money. You’ll be holding that soon enough. <sub>rounds[4].deal[3].text · tutorial.ts:445</sub>
-- *button* We’ll see <sub>rounds[4].deal[3].replies[1].label · tutorial.ts:446</sub>
-- Now it costs a button to see the next card. You can fold, or pay to stay in the game: that’s a call. <sub>rounds[4].flop[1].text · tutorial.ts:453</sub>
-- *button* Call? <sub>rounds[4].flop[1].replies[1].label · tutorial.ts:454</sub>
-- Yes. Call. <sub>rounds[4].flop[2].text · tutorial.ts:456</sub>
-- And again, to see the River. <sub>rounds[4].turn[1].text · tutorial.ts:458</sub>
-- Hmph. Grudging Respect, landed on me. <sub>rounds[4].verdict[1].text[1] · tutorial.ts:465</sub>
-- I suppose you’ve earned it. <sub>rounds[4].verdict[1].text[2] · tutorial.ts:465</sub>
-- *button* Next <sub>rounds[4].verdict[1].replies[1].label · tutorial.ts:466</sub>
-- A full house: a fine hand, with no room for a snag. <sub>rounds[4].verdict[2].text[1] · tutorial.ts:472</sub>
-- The pot is yours. So is your Respect, still. <sub>rounds[4].verdict[2].text[2] · tutorial.ts:472</sub>
-- *button* Next <sub>rounds[4].verdict[2].replies[1].label · tutorial.ts:473</sub>
-- And now you carry my Oath. <sub>rounds[4].verdict[3].text[1] · tutorial.ts:479</sub>
-- Mind your cards. <sub>rounds[4].verdict[3].text[2] · tutorial.ts:479</sub>
-- *button* Next <sub>rounds[4].verdict[3].replies[1].label · tutorial.ts:480</sub>
+> So how can you make your hand stronger? <sub>rounds[1].flop[3].text[2] · tutorial.ts:282</sub>
+- *button* Swap? <sub>rounds[1].flop[3].replies[1].label · tutorial.ts:283</sub>
+- Not yet. Keep what you have, and see what comes. <sub>rounds[1].flop[4].text · tutorial.ts:289</sub>
+- A fourth card arrives. <sub>rounds[1].turn[1].text[1] · tutorial.ts:299</sub>
+- This is The Turn. <sub>rounds[1].turn[1].text[2] · tutorial.ts:299</sub>
+- *button* Turn? <sub>rounds[1].turn[1].replies[1].label · tutorial.ts:300</sub>
+- This is where the game is won and lost: the point of no return. <sub>rounds[1].turn[2].text · tutorial.ts:306</sub>
+- *button* …lost? <sub>rounds[1].turn[2].replies[1].label · tutorial.ts:307</sub>
+- Not lost, not yet. Now you swap. <sub>rounds[1].turn[3].text[1] · tutorial.ts:314</sub>
+- Ditch the boys, keep the queen. <sub>rounds[1].turn[3].text[2] · tutorial.ts:314</sub>
+- *button* Both? <sub>rounds[1].turn[3].replies[1].label · tutorial.ts:315</sub>
+- Both. <sub>rounds[1].turn[4].text · tutorial.ts:319</sub>
+- **You:** Bah. Only number cards. <sub>rounds[1].river[1].text · tutorial.ts:323</sub>
+- Numbers win battles, not kings and queens. <sub>rounds[1].river[2].text[1] · tutorial.ts:328</sub>
+- Look at the ducks. <sub>rounds[1].river[2].text[2] · tutorial.ts:328</sub>
+- *button* Ducks? <sub>rounds[1].river[2].replies[1].label · tutorial.ts:329</sub>
+- Hush. This is The River. <sub>rounds[1].river[3].text[1] · tutorial.ts:335</sub>
+- Pick cards to go with the ones in the middle. <sub>rounds[1].river[3].text[2] · tutorial.ts:335</sub>
+- *button* Five? <sub>rounds[1].river[3].replies[1].label · tutorial.ts:336</sub>
+- Five make a hand. Tap your queen and your deuce. <sub>rounds[1].river[4].text · tutorial.ts:342</sub>
+- There you go: the mighty aces brought low by a flock of ducks. <sub>rounds[1].verdict[1].text · tutorial.ts:350</sub>
+- *button* Ducks?? <sub>rounds[1].verdict[1].replies[1].label · tutorial.ts:351</sub>
+- Deuces, or Ducks, when they come in pairs. <sub>rounds[1].verdict[2].text[1] · tutorial.ts:356</sub>
+- Because they look a bit like ducks, swimming on the river. <sub>rounds[1].verdict[2].text[2] · tutorial.ts:356</sub>
+- *button* Aces, then? <sub>rounds[1].verdict[2].replies[1].label · tutorial.ts:357</sub>
+- A pair of aces are Bullets, and so on. <sub>rounds[1].verdict[3].text[1] · tutorial.ts:363</sub>
+- Knowing how ducks can beat bullets is the same as knowing when to fold and when to call. <sub>rounds[1].verdict[3].text[2] · tutorial.ts:364</sub>
+- *button* Call? <sub>rounds[1].verdict[3].replies[1].label · tutorial.ts:366</sub>
+- *button* Fold? <sub>rounds[1].verdict[3].replies[2].label · tutorial.ts:366</sub>
+- Better shown than told. Another hand. <sub>rounds[1].verdict[4].text · tutorial.ts:371</sub>
+- *button* Next <sub>rounds[1].verdict[4].replies[1].label · tutorial.ts:372</sub>
+- Swap a card, or keep them and see what comes? <sub>rounds[2].flop[1].text · tutorial.ts:381</sub>
+- When there is no cost to stay in the game, that is a check. <sub>rounds[2].turn[1].text[1] · tutorial.ts:391</sub>
+- You should always check. <sub>rounds[2].turn[1].text[2] · tutorial.ts:391</sub>
+- Let me see your cards… <sub>rounds[2].turn[2].text[1] · tutorial.ts:398</sub>
+- Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand. <sub>rounds[2].turn[2].text[2] · tutorial.ts:398</sub>
+- *button* Fold? <sub>rounds[2].turn[2].replies[1].label · tutorial.ts:399</sub>
+- A big part of the game is knowing when to quit. <sub>rounds[2].turn[3].text · tutorial.ts:401</sub>
+- Wise. My queen of hearts made the best flush this board allows. <sub>rounds[2].verdict[1].text · tutorial.ts:407</sub>
+- *button* Best? <sub>rounds[2].verdict[1].replies[1].label · tutorial.ts:409</sub>
+- Your jacks never stood a chance. <sub>rounds[2].verdict[2].text[1] · tutorial.ts:414</sub>
+- Do you know your hands, child? Which beats which? <sub>rounds[2].verdict[2].text[2] · tutorial.ts:414</sub>
+- *button* No, ma’am <sub>rounds[2].verdict[2].replies[1].label · tutorial.ts:416</sub>
+- *button* Of course <sub>rounds[2].verdict[2].replies[2].label · tutorial.ts:416</sub>
+- Here: Grudging Respect, for you. Bestow it on me, if you can. <sub>rounds[4].deal[1].text · tutorial.ts:430</sub>
+- *button* Snag? <sub>rounds[4].deal[1].replies[1].label · tutorial.ts:431</sub>
+- A snag is a burden. Win with it in your hand, and the loser takes it. Lose with it, and it costs you. <sub>rounds[4].deal[2].text · tutorial.ts:436</sub>
+- *button* And yours? <sub>rounds[4].deal[2].replies[1].label · tutorial.ts:437</sub>
+- A Solemn Oath, never to play Snag Poker for money. You’ll be holding that soon enough. <sub>rounds[4].deal[3].text · tutorial.ts:442</sub>
+- *button* We’ll see <sub>rounds[4].deal[3].replies[1].label · tutorial.ts:443</sub>
+- Now it costs a button to see the next card. You can fold, or pay to stay in the game: that’s a call. <sub>rounds[4].flop[1].text · tutorial.ts:450</sub>
+- *button* Call? <sub>rounds[4].flop[1].replies[1].label · tutorial.ts:451</sub>
+- Yes. Call. <sub>rounds[4].flop[2].text · tutorial.ts:453</sub>
+- And again, to see the River. <sub>rounds[4].turn[1].text · tutorial.ts:455</sub>
+- Hmph. Grudging Respect, landed on me. <sub>rounds[4].verdict[1].text[1] · tutorial.ts:462</sub>
+- I suppose you’ve earned it. <sub>rounds[4].verdict[1].text[2] · tutorial.ts:462</sub>
+- *button* Next <sub>rounds[4].verdict[1].replies[1].label · tutorial.ts:463</sub>
+- A full house: a fine hand, with no room for a snag. <sub>rounds[4].verdict[2].text[1] · tutorial.ts:469</sub>
+- The pot is yours. So is your Respect, still. <sub>rounds[4].verdict[2].text[2] · tutorial.ts:469</sub>
+- *button* Next <sub>rounds[4].verdict[2].replies[1].label · tutorial.ts:470</sub>
+- And now you carry my Oath. <sub>rounds[4].verdict[3].text[1] · tutorial.ts:476</sub>
+- Mind your cards. <sub>rounds[4].verdict[3].text[2] · tutorial.ts:476</sub>
+- *button* Next <sub>rounds[4].verdict[3].replies[1].label · tutorial.ts:477</sub>
 
 ### src/story/chapters/00_tutorial/hands.ts
 
@@ -1391,6 +1396,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `hub.mercantile.desc`: Docking fee. Chandler, market halls, dock hands
 - `hub.depot.name`: Rock Island Coal Depot
 - `hub.depot.desc`: Fill bunker ({n} of {max})
+- `hub.pamphlets.name`: Hand Out Pamphlets
+- `hub.pamphlets.desc`: Willie spends an afternoon at it, for the strikers
 - `hub.tournament.name`: Davenport Pilot Games
 - `hub.tournament.desc`: A pilot up the rapids, for the winner
 - `hub.job:timber.name`: Job: Timber herding
@@ -1503,7 +1510,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.owned`: Aboard
 - `river.needCoal`: {n} loads of coal needed to cast off.
 - `river.snags`: Aboard, besides
-- `river.oddJob`: Nearly broke: Willie finds an odd job unloading barrels. ${n}.
+- `river.iou`: “I’m good for it.” The house staked you ${n}, out of your winnings.
 - `river.troublesTaken`: Taken on: {list}.
 - `river.absorbed`: Fixed: {list}.
 
@@ -1560,6 +1567,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `item.sellCoal.desc`: Sell one. Coal’s short while the strike’s on.
 - `item.sellSalvage.name`: Salvage
 - `item.sellSalvage.desc`: What was fished out of the river, all of it.
+- `item.repair.name`: Repairs
+- `item.repair.desc`: The yard mends a trouble aboard, one at a time.
 - `item.fireman.name`: A second fireman
 - `item.fireman.desc`: A second shovel at the furnace, for today and tomorrow.
 - `item.boilerOverhaul.name`: Boiler overhaul

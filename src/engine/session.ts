@@ -10,16 +10,13 @@
  *
  * The story seats three kinds of seat beside the usual (all generic: what a
  * snag or a crew member is comes from snags.ts and boat.ts):
- * - **an obstacle** (the Sandbar): its purse is the obstacle. Against it,
- *   nobody else takes more from a pot than they put in: win, and you get your
- *   own back while its share drifts away; lose, and it gains what you lost.
- *   A `steady` obstacle gains nothing: what you lose goes down the river.
+ * - **an obstacle** (the Sandbar): its purse is the obstacle, worn down at an
+ *   attrition table (RulesConfig `attrition`: each pot goes down the river).
  * - **cover**: the hands in which a seat's losses are given back (the
  *   volunteers among its snags).
- * - **fixes**: snags a seat absorbs when they come to it (a crew member who
- *   fixes them): taken, and gone.
- * - **unhands**: at a friendly table, the snags this seat plays leave it win
- *   or lose: someone else at the table takes them.
+ * - **fixes**: snags a seat will see to (a crew member who fixes them): when
+ *   one comes to it, it says so (`settled.absorbed`), and holds it like any
+ *   snag till the table's done. What happens to it then is the story's.
  */
 import { chooseAction, viewFor } from './ai';
 import { isJoker, jokerCard, type JokerCard } from './cards';
@@ -39,13 +36,10 @@ export interface SessionSeat {
   out: boolean;
   /** An obstacle, not a player: see above. */
   obstacle?: boolean;
-  steady?: boolean;
-  /** Hands (1, 2, 3…) in which this seat's losses are given back. */
+  /** Hands (1, 2, 3…) in which this seat's losses are given back (at an attrition table: the volunteers among its snags). */
   cover?: number[];
-  /** Snag indices this seat fixes: absorbed when they come to it. */
+  /** Snag indices this seat fixes: noted when they come to it, held like any snag till the table's done. */
   fixes?: number[];
-  /** The snags it plays go, win or lose: see above. */
-  unhands?: boolean;
 }
 
 export interface TableSession {
@@ -77,10 +71,8 @@ export interface SessionPlayer {
   /** Snags they sit down with. */
   jokers?: JokerCard[];
   obstacle?: boolean;
-  steady?: boolean;
   cover?: number[];
   fixes?: number[];
-  unhands?: boolean;
 }
 
 /** A new table: the players in their seats, everyone with the same purse unless given one, and the first hand dealt. */
@@ -98,10 +90,8 @@ export function newSession(seed: number, players: SessionPlayer[], config: Rules
       jokers: p.jokers?.slice() ?? [],
       out: false,
       ...(p.obstacle ? { obstacle: true } : {}),
-      ...(p.steady ? { steady: true } : {}),
       ...(p.cover ? { cover: p.cover } : {}),
       ...(p.fixes ? { fixes: p.fixes } : {}),
-      ...(p.unhands ? { unhands: true } : {}),
     })),
     button: rng.int(players.length),
     pool: Array.from({ length: config.totalJokers }, (_, i) => jokerCard(i)),
@@ -195,35 +185,27 @@ function settle(session: TableSession) {
   const at = (k: number) => session.seats[session.seated[k]];
   const covered: number[] = [];
   const absorbed: { seat: number; snag: number }[] = [];
-  const obstacle = round.seats.findIndex((_, k) => at(k).obstacle);
-  if (obstacle >= 0) {
-    // Against an obstacle nobody comes out ahead: a pot won gives back only what you put in.
+  if (session.config.attrition) {
+    // An attrition game: the pot goes down the river. A winner takes back only their own stake; the losers' is gone.
     round.seats.forEach((_, k) => {
-      if (k === obstacle) return;
       res.share[k] = Math.min(res.share[k], round.bets[k] + res.forfeit[k]);
-      // A loss in a covered hand is given back, and the obstacle gains nothing by it.
+      // (The story's volunteers: a loss in a covered hand is given back.)
       const lost = round.bets[k] + res.forfeit[k] - res.share[k];
       if (lost > 0 && at(k).cover?.includes(session.hand)) {
         res.share[k] += lost;
-        res.share[obstacle] = Math.max(0, res.share[obstacle] - lost);
         covered.push(k);
       }
     });
-    if (at(obstacle).steady) res.share[obstacle] = Math.min(res.share[obstacle], round.bets[obstacle]);
   }
   round.seats.forEach((seat, k) => {
     const p = at(k);
     p.money += res.share[k] - round.bets[k] - res.forfeit[k];
+    // A fixer says so when one of theirs comes to them (new this hand), and holds it like any snag, by the rules.
     const fixes = p.fixes ?? [];
-    for (const j of seat.jokers) if (fixes.includes(j.index)) absorbed.push({ seat: k, snag: j.index });
-    p.jokers = seat.jokers.filter((j) => !fixes.includes(j.index));
-    if (p.unhands) {
-      // Whatever it played and still has, whoever's turn it is takes.
-      const played = seat.played.filter(isJoker).map((j) => j.id);
-      const others = round.seats.map((_, s) => s).filter((s) => s !== k);
-      for (const j of p.jokers.filter((x) => played.includes(x.id))) absorbed.push({ seat: others[session.hand % others.length], snag: j.index });
-      p.jokers = p.jokers.filter((x) => !played.includes(x.id));
-    }
+    const had = p.jokers.filter((j) => fixes.includes(j.index)).length;
+    const now = seat.jokers.filter((j) => fixes.includes(j.index));
+    for (const j of now.slice(had)) absorbed.push({ seat: k, snag: j.index });
+    p.jokers = seat.jokers;
   });
   session.settled = { covered, absorbed };
   session.pool.push(...res.returnedToPool);

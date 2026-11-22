@@ -23,8 +23,8 @@ export const depot: Step[] = [
       id: 'depot',
       stake: 'purse',
       rivals: [
-        { id: 'foreman', ai: 'careful', money: DEPOT_PURSE, jokers: [PAMPHLETS], obliging: true },
-        { id: 'rourke', ai: 'loose', money: DEPOT_PURSE, jokers: [STRIKE_BUTTON], obliging: true },
+        { id: 'foreman', ai: 'careful', money: DEPOT_PURSE, jokers: [PAMPHLETS] },
+        { id: 'rourke', ai: 'loose', money: DEPOT_PURSE, jokers: [STRIKE_BUTTON] },
       ],
       goal: { type: 'lose', min: DEPOT_LOSS, max: 25 },
       hands: DEPOT_HANDS,

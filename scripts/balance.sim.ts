@@ -2,7 +2,7 @@
  * Balance simulation: lets an AI play the Captain for many games under each
  * rules preset and prints how long games last.
  *   npm run sim
- *   SIM_GAMES=10 SIM_PRESETS=draw,kansasDraw SIM_DRAIN=3 npm run sim
+ *   SIM_GAMES=10 SIM_PRESETS=draw,kansasDraw npm run sim
  *   SIM_CAPTAINS=careful,gambler (skip the clueless captain, who never wins)
  *
  * "final4": how often the Captain is still afloat when four captains are left
@@ -16,7 +16,6 @@ import { HUMAN_ID, PRESETS, chooseAction, newGame, nextMonth, player, submitActi
 const GAMES = Number(process.env.SIM_GAMES ?? 30);
 const PRESET_NAMES = (process.env.SIM_PRESETS ?? Object.keys(PRESETS).join(',')).split(',');
 const overrides = {
-  ...(process.env.SIM_DRAIN ? { drainPerJoker: Number(process.env.SIM_DRAIN) } : {}),
   ...(process.env.SIM_JOKERS ? { totalJokers: Number(process.env.SIM_JOKERS) } : {}),
   ...(process.env.SIM_ANTE ? { anteEvery: Number(process.env.SIM_ANTE) } : {}),
   ...(process.env.SIM_FORFEIT ? { jokerForfeit: Number(process.env.SIM_FORFEIT) } : {}),
@@ -50,7 +49,8 @@ it('balance', () => {
           }
           if (s.phase === 'monthEnd') s = nextMonth(s);
           else {
-            s = submitAction(s, chooseAction(captainAi, viewFor(s.round!, 0, config), config, rng));
+            // (A tie: the pot rides, and the captain rides on with it.)
+            s = submitAction(s, s.round!.result?.rides ? { type: 'ride' } : chooseAction(captainAi, viewFor(s.round!, 0, config), config, rng));
             if (s.report) {
               const r = s.report.duel.result;
               captainDuels++;

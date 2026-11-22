@@ -11,12 +11,16 @@ export interface RulesConfig {
   totalJokers: number;
   /** One more unowned snag goes into the deck every N crossings. */
   shuffledJokerEveryMonths: number;
-  /** Snag upkeep: added to the ante for every snag carried (or, sitting a crossing out, paid at its end). */
-  drainPerJoker: number;
   /** Dollars the loser pays the winner for every snag they put in their losing hand. */
   jokerForfeit: number;
   /** Play for a pot (antes, street fees, discard fees); without one (a lesson), no money changes hands. */
   pot: boolean;
+  /**
+   * A table's side rule, an attrition game: each pot goes down the river. Whoever wins it takes back only their own
+   * stake; what the losers put in is gone. Nobody comes out ahead: the last with anything left wins. (The river's
+   * tables in the story: The Sandbar, debris, the rapids. Never the League.)
+   */
+  attrition?: boolean;
   /** The ante is ceil(crossing / anteEvery). */
   anteEvery: number;
   /** Crossings played before the pot came in (a lesson's), not counted towards the ante. */
@@ -39,7 +43,6 @@ export const PRESETS: Record<string, RulesConfig> = {
     handSize: 3,
     totalJokers: 10,
     shuffledJokerEveryMonths: 2,
-    drainPerJoker: 4,
     jokerForfeit: 5,
     pot: true,
     anteEvery: 3,

@@ -10,9 +10,14 @@ export function baseAnte(config: RulesConfig, month: number): number {
   return Math.ceil((month - (config.antePast ?? 0)) / (config.anteEvery || 3));
 }
 
-/** A captain's ante: the table ante (times the stakes) plus upkeep for every snag they carry (not raised by the stakes). */
+/** A captain's ante: the table ante (times the stakes), and the same again for every snag they carry (its upkeep). */
 export function anteFor(config: RulesConfig, month: number, jokers: number, stakes = 1): number {
-  return baseAnte(config, month) * stakes + jokers * config.drainPerJoker;
+  return baseAnte(config, month) * stakes * (1 + jokers);
+}
+
+/** What one snag costs to carry this crossing: the table ante again. */
+export function upkeepFor(config: RulesConfig, month: number): number {
+  return baseAnte(config, month);
 }
 
 /** Fee to see the next street (1 = Turn, 2 = River): the table ante (times the stakes) over a divisor. */

@@ -216,12 +216,12 @@ describe('the River raise', () => {
     expect(res.share[1]).toBe(res.pot);
   });
 
-  it('the stakes multiply the ante, the fees and the raise, not the snags\' upkeep', () => {
+  it('the stakes multiply the ante, the fees and the raise, and so the snags\' upkeep (the ante again, each)', () => {
     const plain = table(30, players(4, [1]), 0, undefined, { raising: true });
     const doubled = table(30, players(4, [1]), 0, undefined, { raising: true, stakes: 2 });
     const ante = baseAnte(config, 30);
     expect(doubled.bets[1] - plain.bets[1]).toBe(ante); // no snags: twice the ante
-    expect(doubled.bets[0] - plain.bets[0]).toBe(ante); // a snag's upkeep isn't doubled
+    expect(doubled.bets[0] - plain.bets[0]).toBe(2 * ante); // one snag: its upkeep, the ante again, doubled with it
     expect(doubled.raise).toBe(2 * plain.raise);
     expect(feeFor(doubled, config, 2)).toBe(2 * feeFor(plain, config, 2));
   });

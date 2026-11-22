@@ -39,7 +39,8 @@ export const TOURNAMENT_HANDS = 40;
 
 /** The rapids: a full bunker to try them, each push a load. */
 export const CLIMB_COAL = 6;
-export const STAGE_STRENGTH = { molineChain: 15, campbellsChain: 30, longReach: 60 };
+/** The rapids' stacks, against a crew of about 35 (a boiler overhauled): even, then twice theirs, then three times. */
+export const STAGE_STRENGTH = { molineChain: 35, campbellsChain: 70, longReach: 105 };
 /** A push goes on till one side has nothing left; this is only so it can't go on for ever. (What a failed push wore off the river stays worn off.) */
 export const CLIMB_HANDS = 60;
 /** The strength Gus would call ready. */

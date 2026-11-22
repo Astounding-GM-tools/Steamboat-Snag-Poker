@@ -212,7 +212,8 @@ export interface RunRecord {
   /** The morning each thing first happened: the boiler bought, the first day at the Games, the first noon won, the climb done. */
   milestones: { boiler?: number; firstGames?: number; firstNoonWin?: number; ready?: number };
   /** Odd jobs (a stake found when nearly broke). */
-  oddJobs: number;
+  /** Tables sat down at on the house's credit ("I'm good for it"). */
+  ious: number;
   lowestPurse: number;
   /** The Games: days queued, mornings won, noons won; the climb: pushes, and how each stage went. */
   tournaments: number;
@@ -288,7 +289,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     depotCost: [],
     purseDelta: {},
     milestones: {},
-    oddJobs: 0,
+    ious: 0,
     lowestPurse: Infinity,
     tournaments: 0,
     pushes: [],
@@ -492,6 +493,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       go('jobs');
       return;
     }
+    if (open('pamphlets')) return go('pamphlets');
     if (open('depot')) return go('depot');
     if (open('mercantile')) return go('mercantile');
     return go(opts.find((o) => o.open && !o.option.menu)!.option.id);
@@ -522,6 +524,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       if (id === 'sellSalvage') rec.salvageSold += held - (s.salvage ?? 0);
     };
     while (canBuy(s, story, 'sellSalvage') && (s.salvage ?? 0) > 0) purchase('sellSalvage');
+    // A trouble mended, with money to spare for tomorrow's entry.
+    while (canBuy(s, story, 'repair') && s.purse >= ITEMS.repair.price + MORNING_ENTRY) purchase('repair');
     // Coal, sold while saving up (a load kept back for a job).
     if (persona.sellsCoal && saving()) while (s.coal > 1 && canBuy(s, story, 'sellCoal')) purchase('sellCoal');
     if (persona.upgrades) {
@@ -547,7 +551,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       const before = troublesAtSeat;
       if (e.def.stake === 'purse' && !e.def.proxy && e.def.rules?.pot !== false) (rec.purseDelta[id] ??= []).push(s.purse - purseAtSeat);
       if (id === 'noon' && e.outcome === 'solved') rec.milestones.firstNoonWin ??= s.mornings;
-      if (e.oddJob && !e.def.proxy) rec.oddJobs++;
+      if (e.iou) rec.ious++;
       if (id === 'depot') rec.depotCost.push(purseAtSeat - s.purse);
       rec.troublesFixed += e.fixed.filter((i) => snagDef(i).kind === 'trouble').length;
       if (debrisNow) {
@@ -567,7 +571,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         if (d.kind === 'crate' && won) rec.salvageEarned += step.effects?.salvage ?? 0;
         // As the UI writes it: out of Muscatine the first is the set-piece crate; after the second, the dock fee.
         const n = s.place === 'muscatine' && s.fillsMet?.leg === s.river?.leg ? (s.fillsMet?.n ?? 0) : 0;
-        const r = n === 1 && d.kind === 'crate' ? firstCrateRecord(s.seed, won, step.effects?.salvage ?? 0) : d.kind === 'crate' ? 'Salvaged goods, worth $2 at the Mercantile.' : 'Steered clear of a snag.';
+        const r = n === 1 && d.kind === 'crate' ? firstCrateRecord(s.seed, won, step.effects?.salvage ?? 0) : d.kind === 'crate' ? `Salvaged goods, worth $${step.effects?.salvage ?? 0} at the Mercantile.` : 'Steered clear of a snag.';
         if (!s.log?.some((x) => x.text === r)) log(r);
         if (n === 1 && d.kind === 'crate') log(SMOOTH_RUN);
         // (The dock fee's written as she casts off now.)
@@ -630,7 +634,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     }
     if (e.session.phase === 'hand') {
       if (e.session.hand === 1 && !e.session.round?.street && !e.session.round?.result) {
-        purseAtSeat = s.purse - (e.oddJob ?? 0) + (e.def.entry ?? 0);
+        purseAtSeat = s.purse - (e.iou ?? 0) + (e.def.entry ?? 0);
         troublesAtSeat = troubles(s);
       }
       const me = mySeatAt(e);

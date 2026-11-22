@@ -9,9 +9,10 @@ import { Rng } from './rng';
 const config = PRESETS.draw;
 
 describe('pot mode', () => {
-  it('the ante rises every three crossings, plus upkeep per Joker', () => {
+  it('the ante rises every three crossings, and each snag carried costs it again', () => {
     expect([1, 3, 4, 6, 7, 20].map((m) => baseAnte(config, m))).toEqual([1, 1, 2, 2, 3, 7]);
-    expect(anteFor(config, 4, 2)).toBe(2 + 2 * config.drainPerJoker);
+    expect(anteFor(config, 4, 2)).toBe(2 * 3);
+    expect(anteFor(config, 20, 1)).toBe(7 * 2);
   });
 
   it('street fees are floor(ante / 3) for the Turn and floor(ante / 2) for the River', () => {

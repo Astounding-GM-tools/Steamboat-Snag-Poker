@@ -6,6 +6,7 @@ import { chooseAction, viewFor } from './ai';
 import { newHighRollers } from './highrollers';
 import { legalActions } from './round';
 import { Rng } from './rng';
+import { upkeepFor } from './pot';
 
 function jokerCount(s: GameState) {
   const owned = s.players.reduce((n, p) => n + p.jokers.length, 0);
@@ -99,8 +100,10 @@ describe('game', () => {
     const rng = new Rng(9);
     while (s.phase === 'duel') s = submitAction(s, rng.pick(legalActions(s.round!, 0)));
     expect(s.report!.sittingOut).toBe(sitter);
-    expect(player(s, sitter).money).toBe(before - 2 * DEFAULT_CONFIG.drainPerJoker);
-    expect(s.report!.money[sitter].drained).toBe(2 * DEFAULT_CONFIG.drainPerJoker);
+    // (A snag's upkeep: the crossing's ante, each.)
+    const upkeep = 2 * upkeepFor(DEFAULT_CONFIG, s.report!.month);
+    expect(player(s, sitter).money).toBe(before - upkeep);
+    expect(s.report!.money[sitter].drained).toBe(upkeep);
     // Next round someone else sits out.
     s = nextMonth(s);
     expect(s.sitterId).not.toBe(sitter);

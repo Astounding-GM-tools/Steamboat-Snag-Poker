@@ -82,9 +82,9 @@ describe('the tutorial', () => {
     expect(g.month).toBe(4); // round three, the lesson on the hands, passed by
     expect(g.round!.potMode).toBe(true);
     expect(g.players.map((p) => p.jokers.map((j) => j.index))).toEqual([[RESPECT], [OATH]]);
-    expect(anteFor(g.config, 4, 1)).toBe(4); // the ante, 3 (the lesson doesn't count), and a button of upkeep
+    expect(anteFor(g.config, 4, 1)).toBe(6); // the ante, 3 (the lesson doesn't count), and the same again for her snag
     expect([streetFee(g.config, 4, 1), streetFee(g.config, 4, 2)]).toEqual([1, 1]);
-    expect(g.round!.bets).toEqual([4, 4]);
+    expect(g.round!.bets).toEqual([6, 6]);
   });
 
   it('round four: three eights with Respect riding beat her two pair, and she takes your Respect', () => {

@@ -54,12 +54,15 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
   encounter: {
     id,
     stake: 'strength',
-    rivals: [{ id, ai: 'stubborn', money: strength, jokers, obstacle: true, steady: true }],
+    // (The rapids play like Max Moritz: all force, forever trying to pass their snags on. That's what makes them dangerous, and beatable.)
+    rivals: [{ id, ai: 'griefer', money: strength, jokers, obstacle: true }],
     goal: { type: 'clear' },
     hands: CLIMB_HANDS,
     // (Not counted on the board: a push goes on till the river or the crew is spent; its hands are only a ceiling.)
     push: true,
-    rules: { jokerForfeit: 0, drainPerJoker: 0 },
+    // (An attrition game, the river's: each pot goes down the river.)
+    rules: { attrition: true },
+    // (Played by the rules of Snag Poker, as every table: the river pays for every snag it holds, so wearing it down means not taking them.)
   },
   jolt: true,
   solved: [],
@@ -81,7 +84,6 @@ export const tournament: Step[] = [
       entry: MORNING_ENTRY,
       goal: { type: 'lastStanding' },
       hands: TOURNAMENT_HANDS,
-      rules: { drainPerJoker: 0, jokerForfeit: 0 },
     },
     solved: [],
     failed: [],
@@ -98,7 +100,6 @@ export const tournament: Step[] = [
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'lastStanding', host: 'ellie' },
       hands: TOURNAMENT_HANDS,
-      rules: { drainPerJoker: 0, jokerForfeit: 0 },
     },
     solved: [{ who: 'ellie', text: 'That’s you, Captain. Get your hat.' }],
     failed: [{ who: 'ellie', text: 'Not today, Captain. Same time tomorrow.' }],

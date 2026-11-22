@@ -27,8 +27,10 @@ export interface SnagDef {
    * drawn each day. Missing: it never helps.
    */
   helps?: { from: number; to: number } | 'random';
-  /** The crew member who fixes it: handed to anyone at the deck game, it ends up with them, and it's gone. */
+  /** The crew member who sees to it: handed to anyone at the deck game, it ends up with them, and it's gone. */
   fixer?: string;
+  /** What Willie logs when the fixer's seen to it (the deck game over). */
+  fixedLog?: string;
   /** Where it belongs: stopping there resolves it. */
   address?: string;
 }
@@ -60,7 +62,8 @@ export const SNAGS: SnagDef[] = [
   // Bills and the like: the story's own duties.
   { index: 20, kind: 'duty' }, // the Dock Fee
   { index: 21, kind: 'duty' }, // Pamphlet Distribution
-  { index: 22, kind: 'duty' }, // the Strike Support Button
+  // (Lars wears it at the deck game, not quite understanding what it says.)
+  { index: 22, kind: 'duty', fixer: 'lars', fixedLog: 'Lars takes the button, and pins it to his collar with pride.' }, // the Strike Support Button
   // More troubles.
   { index: 23, kind: 'trouble' }, // On the Rocks (a scraped hull): no trade of its own, whoever gets it mends it
   // What the debris on the river leaves her with (a sawyer, a deadhead, a drift pile), one at a time.
@@ -99,6 +102,8 @@ export function snagDef(index: number): SnagDef {
 
 /** Every trouble (by index). Handed to anyone in the crew, it gets to whoever fixes it. */
 export const TROUBLES = SNAGS.filter((s) => s.kind === 'trouble').map((s) => s.index);
+/** What the crew can see to at the deck game: the troubles, and any other snag someone aboard will take on (the button). */
+export const FIXABLE = SNAGS.filter((s) => s.kind === 'trouble' || !!s.fixer).map((s) => s.index);
 
 /** Does this snag volunteer in this hand of the day? (`random`: the hand drawn for it today.) */
 export function helpsIn(snag: JokerCard, hand: number, randomHand: number): boolean {

@@ -46,7 +46,7 @@ import {
 import { BOAT, shipStrength } from './boat';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
-import { DOCK_FEE, TROUBLE, coveredHands } from './snags';
+import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
 import { GOSSIP, gossip } from '../characters/crew';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
@@ -146,23 +146,24 @@ describe('a table with an obstacle', () => {
   }
   const config = { ...newSession(1, [{ id: 'a' }, { id: 'b' }]).config, totalJokers: 0 };
 
-  it('never pays you more than you put in; what you lose turns to its pile', () => {
+  it('plays an attrition game: each pot goes down the river, and nobody comes out ahead', () => {
     const rng = new Rng(2);
-    let s = newSession(3, [{ id: 'captain', money: 30 }, { id: 'sandbar', ai: 'stubborn', money: 20, obstacle: true }], config);
+    let s = newSession(3, [{ id: 'captain', money: 30 }, { id: 'sandbar', ai: 'stubborn', money: 20, obstacle: true }], { ...config, attrition: true });
+    let shrunk = 0;
     for (let h = 0; h < 8 && s.phase !== 'over'; h++) {
       const before = s.seats.map((p) => p.money);
       s = play(s, rng);
-      const r = s.round!.result!;
-      const mine = s.seats[0].money - before[0];
-      expect(mine).toBeLessThanOrEqual(0);
-      if (r.winners.includes(s.seated.indexOf(1)) && r.winners.length === 1) expect(s.seats[1].money - before[1]).toBe(-mine);
+      // The winner takes back only their own stake; the loser's is gone.
+      s.seats.forEach((p, k) => expect(p.money).toBeLessThanOrEqual(before[k]));
+      shrunk += before[1] - s.seats[1].money;
       if (s.phase === 'handEnd') s = nextSessionHand(s);
     }
+    expect(shrunk).toBeGreaterThan(0);
   });
 
   it('gives back a loss in a covered hand', () => {
     const rng = new Rng(5);
-    let s = newSession(7, [{ id: 'captain', money: 30, cover: [1, 2, 3, 4, 5, 6] }, { id: 'sandbar', ai: 'stubborn', money: 20, obstacle: true }], config);
+    let s = newSession(7, [{ id: 'captain', money: 30, cover: [1, 2, 3, 4, 5, 6] }, { id: 'sandbar', ai: 'stubborn', money: 20, obstacle: true }], { ...config, attrition: true });
     for (let h = 0; h < 6 && s.phase !== 'over'; h++) {
       s = play(s, rng);
       expect(s.seats[0].money).toBe(30);
@@ -170,33 +171,42 @@ describe('a table with an obstacle', () => {
     }
   });
 
-  it('lets a crew member absorb the troubles they fix', () => {
+  it('has a crew member say so when a trouble they fix comes to them, and hold it like any snag', () => {
     const rng = new Rng(1);
     let absorbed = 0;
     for (let g = 0; g < 40; g++) {
       let s = newSession(g, [{ id: 'captain', money: 20, jokers: [jokerCard(17), jokerCard(17)] }, { id: 'gus', ai: 'defeatist', money: 20, fixes: [17] }], config);
       s = play(s, rng);
-      absorbed += s.settled!.absorbed.length;
-      expect(s.seats[1].jokers.some((j) => j.index === 17)).toBe(false);
+      const said = s.settled!.absorbed.length;
+      absorbed += said;
+      // What's noted is what he holds: kept by the rules, to be seen to after the table.
+      expect(s.seats[1].jokers.filter((j) => j.index === 17).length).toBe(said);
     }
     expect(absorbed).toBeGreaterThan(0);
   });
 });
 
 describe('the deck game', () => {
-  it('takes every snag you play, win or lose', () => {
-    const config = { ...STORY_CONFIG, drainPerJoker: 0, jokerForfeit: 0 };
-    for (let g = 0; g < 10; g++) {
-      let s = newSession(g, [{ id: 'captain', money: 20, unhands: true, jokers: [jokerCard(14), jokerCard(17)] }, { id: 'gus', ai: 'careful', money: 20, fixes: [14, 17] }], config);
+  it('gives nothing away: a snag played leaves you only if you win the hand', () => {
+    let passed = 0, kept = 0;
+    for (let g = 0; g < 20; g++) {
+      let s = newSession(g, [{ id: 'captain', money: 20, jokers: [jokerCard(14), jokerCard(17)] }, { id: 'gus', ai: 'careful', money: 20, fixes: [14, 17] }], STORY_CONFIG);
       while (s.phase === 'hand') {
         const round = s.round!;
         const me = s.seated.indexOf(0);
         const hand = round.seats[me].hand.map((c) => c.id);
         s = submit(s, me, round.street === 2 ? { type: 'compose', cardIds: hand.slice(0, 2), jokers: 2 } : { type: 'draw', cardIds: [] });
       }
-      expect(s.seats[0].jokers).toEqual([]);
-      expect(s.settled!.absorbed.map((a) => a.snag).sort()).toEqual([14, 17]);
+      const won = s.round!.result!.winners.includes(s.seated.indexOf(0));
+      if (won) {
+        passed++;
+        expect(s.seats[0].jokers).toEqual([]);
+      } else {
+        kept++;
+        expect(s.seats[0].jokers.map((j) => j.index).sort()).toEqual([14, 17]);
+      }
     }
+    expect(passed + kept).toBe(20);
   });
 });
 
@@ -269,8 +279,11 @@ describe('debris on the river', () => {
       expect(at(rest.main!.window[0])).toBeCloseTo(0.05 + 0.55 * (0.6429 - 0.05));
       expect(at(rest.main!.window[1])).toBeCloseTo(0.05 + 0.75 * (0.6429 - 0.05));
     }
-    // Won, the crate is salvage worth its ante; lost, nothing.
-    expect(on.salvage ?? 0).toBe(after.encounter!.outcome === 'solved' ? CRATE_ANTE : 0);
+    // Won, the crate is salvage worth its own worth ($8 to $12, whatever its ante); lost, nothing.
+    const worth = after.encounter!.def.worth!;
+    expect(worth).toBeGreaterThanOrEqual(8);
+    expect(worth).toBeLessThanOrEqual(12);
+    expect(on.salvage ?? 0).toBe(after.encounter!.outcome === 'solved' ? worth : 0);
   });
   it('starts the rest of the stretch where she crept to during the hand, its main event where it was', () => {
     const j = underWay();
@@ -544,13 +557,13 @@ describe('the Tri-Cities', () => {
       if (e.outcome) {
         expect(['crate', ...HAZARDS]).toContain(e.def.id);
         pieces++;
-        if (e.outcome === 'solved' && e.def.id === 'crate') won++;
+        if (e.outcome === 'solved' && e.def.id === 'crate') won += e.def.worth!;
         s = leaveEncounter(s, RIVER);
       } else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
       else s = handDone(s, RIVER);
     }
     expect(pieces).toBe(SALVAGE_CRATES);
-    expect(s.salvage ?? 0).toBe(won * SALVAGE_ANTE);
+    expect(s.salvage ?? 0).toBe(won);
     expect(s.coal).toBe(0);
     expect(s.time).toBe('afternoon');
     expect(currentStep(s, RIVER)?.type).toBe('hub');
@@ -658,7 +671,7 @@ describe('hired hands', () => {
 });
 
 describe('the climb', () => {
-  const stage = { type: 'encounter', solved: [], failed: [], sweptBack: [{ type: 'caption', lines: [{ text: 'Swept back.' }] }, { type: 'nightfall' }], encounter: { id: 'molineChain', stake: 'strength', push: true, rivals: [{ id: 'molineChain', ai: 'stubborn', money: 15, obstacle: true, steady: true }], goal: { type: 'clear' }, hands: 60 } } as Step;
+  const stage = { type: 'encounter', solved: [], failed: [], sweptBack: [{ type: 'caption', lines: [{ text: 'Swept back.' }] }, { type: 'nightfall' }], encounter: { id: 'molineChain', stake: 'strength', push: true, rules: { attrition: true }, rivals: [{ id: 'molineChain', ai: 'stubborn', money: 15, obstacle: true }], goal: { type: 'clear' }, hands: 60 } } as Step;
   const hub = { type: 'hub', hub: 'x' } as Step;
   const story: StoryDef = { days: [{ day: 1, place: 'davenport', steps: [{ type: 'dawn' }, stage, { type: 'caption', lines: [{ text: 'At the top.' }] }, hub] }], stuckNight: [], hubs: { x: { options: [], advice: () => null } } };
 
@@ -698,7 +711,7 @@ describe('the climb', () => {
 
   it('can only be worn down', () => {
     const rng = new Rng(4);
-    let s = newSession(5, [{ id: 'captain', money: 40 }, { id: 'stage', ai: 'stubborn', money: 15, obstacle: true, steady: true }], STORY_CONFIG);
+    let s = newSession(5, [{ id: 'captain', money: 40 }, { id: 'stage', ai: 'stubborn', money: 15, obstacle: true }], { ...STORY_CONFIG, attrition: true });
     for (let h = 0; h < 6 && s.phase !== 'over'; h++) {
       const before = s.seats[1].money;
       while (s.phase === 'hand') s = submit(s, s.seated.indexOf(0), s.round!.result?.rides ? { type: 'ride' } : chooseAction('careful', viewFor(s.round!, s.seated.indexOf(0), s.config), s.config, rng));
@@ -841,6 +854,76 @@ describe('evenings', () => {
     const entries = Array.from({ length: days }, (_, d) => written(d + 1));
     expect(new Set(entries).size).toBeGreaterThan(2);
     expect(written(1)).toBe(written(1 + days));
+  });
+});
+
+describe('"I\'m good for it"', () => {
+  // A table for money, one hand, a rival with plenty: what the house lends to deal you in, and what comes back.
+  const table = (entry?: number): StoryDef => ({
+    days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'encounter', solved: [], encounter: { id: 'test', stake: 'purse', rivals: [{ id: 'rival', ai: 'careful', money: 40 }], goal: { type: 'evening' }, hands: 1, ...(entry ? { entry } : {}) } }] }],
+    stuckNight: [],
+  });
+  const seated = (purse: number, story: StoryDef) => jumpTo({ ...newJourney(3, story, RIVER_START), purse, step: 1 }, story, []);
+
+  it('lends exactly what it takes to be dealt in, and nothing to whoever has it', () => {
+    expect(seated(0, table(5)).encounter?.iou).toBe(5);
+    expect(seated(2, table(5)).encounter?.iou).toBe(3);
+    expect(seated(9, table(5)).encounter?.iou).toBeUndefined();
+    // No entry: the first ante, and the same again for every snag carried.
+    const broke = seated(0, table());
+    expect(broke.encounter?.iou).toBe(1);
+    expect(broke.encounter?.session.seats[0].money).toBe(1);
+  });
+
+  it('is repaid from the purse when the table\'s done, as far as it goes', () => {
+    const story = table(5);
+    for (let seed = 1; seed <= 12; seed++) {
+      let s = jumpTo({ ...newJourney(seed, story, RIVER_START), purse: 0, step: 1 }, story, []);
+      const rng = new Rng(seed);
+      for (let guard = 0; guard < 200 && s.encounter && !s.encounter.outcome; guard++) {
+        const e = s.encounter;
+        if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+        else s = handDone(s, story);
+      }
+      const won = s.encounter!.session.seats[0].money;
+      expect(s.purse, `seed ${seed}`).toBe(Math.max(0, won - 5));
+    }
+  });
+});
+
+describe('ways to be rid of snags at the Tri-Cities', () => {
+  const at = (snags: number[], purse = 30) => {
+    const s = newJourney(1, RIVER, RIVER_START);
+    return { ...s, step: RIVER.days[0].steps.findIndex((x) => x.type === 'hub'), encounter: null, time: 'morning' as Slot, flags: ['met:deckIntel'], purse, snags: snags.map(jokerCard) };
+  };
+
+  it('has the yard mend a trouble at the Mercantile, for about a crate\'s worth, and nothing else', () => {
+    const shop = (st: JourneyState) => goTo(st, RIVER, 'mercantile');
+    expect(canBuy(shop(at([PAMPHLETS])), RIVER, 'repair')).toBe(false);
+    const s = shop(at([PAMPHLETS, TROUBLE.bustedBoiler]));
+    const mended = buy(s, RIVER, 'repair');
+    expect(mended.snags.map((j) => j.index)).toEqual([PAMPHLETS]);
+    expect(s.purse - mended.purse).toBe(10);
+  });
+
+  it('lets Willie spend an afternoon handing out the strikers\' pamphlets, while you have them', () => {
+    const ids = (st: JourneyState) => hubOptions(st, RIVER).map((o) => o.option.id);
+    expect(ids(at([]))).not.toContain('pamphlets');
+    const s = goTo(at([PAMPHLETS, STRIKE_BUTTON]), RIVER, 'pamphlets');
+    expect(s.log?.at(-1)?.text).toMatch(/pamphlets/);
+    // Read, and the afternoon's gone, and so are they.
+    const after = proceed(s, RIVER);
+    expect(after.snags.map((j) => j.index)).toEqual([STRIKE_BUTTON]);
+    expect(after.time).toBe('afternoon');
+  });
+
+  it('brings the strike button to the deck game, where Lars sees to it', () => {
+    expect(FIXABLE).toContain(STRIKE_BUTTON);
+    expect(snagDef(STRIKE_BUTTON).fixer).toBe('lars');
+    const deck = RIVER.stuckNight.find((x) => x.type === 'encounter')!;
+    const s = jumpTo({ ...at([STRIKE_BUTTON, PAMPHLETS]), time: 'evening' }, RIVER, [deck]);
+    // The button comes to the table; the pamphlets (nobody aboard's job) stay aside.
+    expect(s.encounter!.session.seats[0].jokers.map((j) => j.index)).toEqual([STRIKE_BUTTON]);
   });
 });
 

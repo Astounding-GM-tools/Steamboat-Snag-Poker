@@ -13,7 +13,10 @@ import { Rng } from '../../engine/rng';
 import { t } from '../../i18n';
 
 /** What's in the water: salvage, or trouble with a snag to give. */
-export type Debris = { kind: 'crate' } | { kind: 'obstacle'; id: Hazard; snag: number };
+export type Debris = { kind: 'crate'; worth?: number } | { kind: 'obstacle'; id: Hazard; snag: number };
+
+/** What a crate's salvage fetches at the Mercantile: $8 to $12, whatever its ante (the price of playing for it). */
+export const CRATE_WORTH = { from: 8, to: 12 };
 
 /** The river's hazards, as the pilots called them. */
 export const HAZARDS = ['sawyer', 'deadhead', 'driftPile'] as const;
@@ -37,21 +40,30 @@ const hash = (seed: number, key: string) => {
   return h;
 };
 
+/** A crate at `key`, on this voyage: what it's worth (the same for a reload). */
+export function crateAt(seed: number, key: string): Debris {
+  const rng = new Rng(hash(seed, `${key}:worth`));
+  return { kind: 'crate', worth: CRATE_WORTH.from + rng.int(CRATE_WORTH.to - CRATE_WORTH.from + 1) };
+}
+
 /** What lies at `key` (a spot on the river, or a passage round an island), on this voyage: a coin flip. */
 export function debrisAt(seed: number, key: string): Debris {
   const rng = new Rng(hash(seed, key));
-  if (rng.int(2)) return { kind: 'crate' };
+  if (rng.int(2)) return crateAt(seed, key);
   return { kind: 'obstacle', id: HAZARDS[rng.int(HAZARDS.length)], snag: DEBRIS_TROUBLES[rng.int(DEBRIS_TROUBLES.length)] };
 }
 
 /** The next crate's ante on this leg: the same for every one (the count of crates met is kept, should it climb again). */
 export const crateAnteFor = (_state: JourneyState, _leg: string) => CRATE_ANTE;
 
-/** One hand, from the first: an ante of `ante` (the ante is ceil((hand − antePast) / 3)). */
-const oneHand = (ante: number) => ({ jokerForfeit: 0, antePast: 1 - 3 * ante });
+/** One hand, from the first: an ante of `ante`, at an attrition table (the river's: each pot goes down it). */
+const oneHand = (ante: number) => ({ antePast: 1 - 3 * ante, attrition: true });
 
 /** The crate's ante, read back from its table's rules. */
 export const crateAnte = (def: EncounterDef) => Math.ceil((1 - (def.rules?.antePast ?? 0)) / 3);
+
+/** What a crate's salvage is worth, read back from its table. */
+export const crateWorth = (def: EncounterDef) => def.worth ?? Math.round((CRATE_WORTH.from + CRATE_WORTH.to) / 2);
 
 /**
  * The encounter for a piece of debris: one hand for the crew's strength against something that can only
@@ -60,19 +72,21 @@ export const crateAnte = (def: EncounterDef) => Math.ceil((1 - (def.rules?.anteP
  */
 export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 'encounter' }> {
   const id = debris.kind === 'crate' ? 'crate' : debris.id;
+  const worth = debris.kind === 'crate' ? (debris.worth ?? Math.round((CRATE_WORTH.from + CRATE_WORTH.to) / 2)) : 0;
   return {
     type: 'encounter',
     encounter: {
       id,
       stake: 'strength',
-      rivals: [{ id, ai: debris.kind === 'crate' ? 'loose' : 'stubborn', money: DEBRIS_PILE, jokers: debris.kind === 'obstacle' ? [debris.snag] : [], obstacle: true, steady: true }],
+      rivals: [{ id, ai: debris.kind === 'crate' ? 'loose' : 'stubborn', money: DEBRIS_PILE, jokers: debris.kind === 'obstacle' ? [debris.snag] : [], obstacle: true }],
       goal: { type: 'winPot' },
       hands: 1,
       rules: oneHand(debris.kind === 'crate' ? ante : CRATE_ANTE),
+      ...(debris.kind === 'crate' ? { worth } : {}),
     },
     solved: [],
     failed: [],
-    ...(debris.kind === 'crate' ? { effects: { salvage: ante } } : {}),
+    ...(debris.kind === 'crate' ? { effects: { salvage: worth } } : {}),
   };
 }
 
@@ -83,7 +97,7 @@ const gus = (text: string | string[]) => say('gus', text);
 /** What's said over a crate: Willie spots it; won, what it's worth; lost, what it was. */
 function crateTalk({ journey }: TalkContext): RoundScript {
   const def = journey.encounter?.def;
-  const worth = def ? crateAnte(def) : CRATE_ANTE;
+  const worth = def ? crateWorth(def) : CRATE_WORTH.from;
   return {
     deal: [willie('Crate in the water, Captain! Let’s fish it out.')],
     verdict: [

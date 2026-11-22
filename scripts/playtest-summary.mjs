@@ -101,7 +101,7 @@ out.push(
         }),
         q(rs.map((r) => r.lowestPurse), 0.5),
         pct(rs.filter((r) => r.lowestPurse === 0).length, rs.length),
-        mean(rs.map((r) => r.oddJobs)),
+        mean(rs.map((r) => r.ious)),
         q(rs.map((r) => r.spent), 0.5),
       ];
     }),

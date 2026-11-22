@@ -14,11 +14,12 @@ const quip = (text: string | string[]): SpeechLine => ({ ...aside('sandbar', '')
 export const sandbar: EncounterDef = {
   id: 'sandbar',
   stake: 'strength',
-  rivals: [{ id: 'sandbar', ai: 'stubborn', money: SANDBAR_PILE, jokers: [TROUBLE.onTheRocks, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft], obstacle: true, steady: true }],
+  rivals: [{ id: 'sandbar', ai: 'stubborn', money: SANDBAR_PILE, jokers: [TROUBLE.onTheRocks, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft], obstacle: true }],
   goal: { type: 'clear' },
   hands: SANDBAR_HANDS,
   counted: true,
-  rules: { jokerForfeit: 0, antePast: -3 },
+  // (An attrition game, the river's: each pot goes down the river.)
+  rules: { antePast: -3, attrition: true },
 };
 
 export const SANDY: Routine = {

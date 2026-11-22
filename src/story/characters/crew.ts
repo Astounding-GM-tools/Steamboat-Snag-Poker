@@ -9,7 +9,7 @@ import { aside, called, capital, say, you } from '../lines';
 import { A_WEEK } from '../numbers';
 
 /** The evening's game aboard: crew and lantern, for buttons. */
-export const deckGame: EncounterDef = { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3, rules: { drainPerJoker: 0, jokerForfeit: 0 } };
+export const deckGame: EncounterDef = { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 };
 
 export const deckLines: Step = {
   type: 'encounter',

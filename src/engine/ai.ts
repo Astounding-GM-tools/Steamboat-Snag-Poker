@@ -7,7 +7,7 @@ import type { AiId } from './characters';
 import type { RulesConfig } from './config';
 import { bestScore, CATEGORIES, categoryOf, type Category, type OwnCardRule } from './evaluate';
 import { canFold, feeFor, inHand, isComposing, subsets, type Action, type RoundState } from './round';
-import { discardCost } from './pot';
+import { discardCost, upkeepFor } from './pot';
 import type { Rng } from './rng';
 
 /**
@@ -275,7 +275,8 @@ function smartCompose(view: SeatView, config: RulesConfig, rng: Rng, options: Co
     const opp = rng.shuffle(pool).slice(0, view.opponentHandSize);
     theirs.push(bestScore(opp, view.community, ANY_OWN(opp.length)));
   }
-  const jokerValue = config.drainPerJoker * 3;
+  // A snag's worth: three crossings of its upkeep (the table ante, each).
+  const jokerValue = upkeepFor(config, view.month) * 3;
   const stakes = expectedStakes(view);
   let best = options[0];
   let bestValue = -Infinity;

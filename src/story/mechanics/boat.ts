@@ -104,6 +104,8 @@ export interface ItemEffect {
   part?: { name: keyof BoatParts; tier: Rating };
   /** Only with a part of the boat at this tier. */
   needs?: { name: keyof BoatParts; tier: Rating };
+  /** A trouble aboard mended (the first of them). */
+  repair?: boolean;
 }
 
 export interface ItemDef {
@@ -121,6 +123,8 @@ export const ITEMS: Record<string, ItemDef> = {
   coal: { id: 'coal', price: 10, effect: { coal: 1 } },
   sellCoal: { id: 'sellCoal', price: -8, effect: { coal: -1 } },
   sellSalvage: { id: 'sellSalvage', price: -1, effect: { salvage: -1 }, lot: 'salvage' },
+  /** The yard mends a trouble: about what a crate of salvage fetches. */
+  repair: { id: 'repair', price: 10, effect: { repair: true } },
   food: { id: 'food', price: 4, effect: { tomorrow: 4 } },
   hammocks: { id: 'hammocks', price: 12, effect: { comfort: 3 }, once: true },
   sparePole: { id: 'sparePole', price: 6, effect: { spare: TROUBLE.brokenPole }, once: true },
