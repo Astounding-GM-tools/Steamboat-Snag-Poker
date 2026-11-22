@@ -53,6 +53,8 @@ const toDavenport: Step = {
   calm: true,
   gentle: true,
   moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT },
+  // Willie at his log as she sets off.
+  musings: [{ at: 0, text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), record: true }],
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
@@ -132,13 +134,8 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 });
 
 /** The Pilot Tournament, at Davenport. Lost at either table, the day's done. */
-/** Made fast at Davenport: a moment on the map before the tables (she glides into her berth meanwhile), Willie writing. */
-const atDavenport: Step = {
-  type: 'shot',
-  log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
-  seconds: 6,
-  wait: true,
-};
+/** Made fast at Davenport: a moment on the map before the tables, as she glides into her berth. */
+const atDavenport: Step = { type: 'shot', seconds: 4 };
 
 export const tournament: Step[] = [
   toDavenport,

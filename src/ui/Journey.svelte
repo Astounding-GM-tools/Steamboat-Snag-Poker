@@ -993,8 +993,7 @@
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="status opens" class:unseen={!journey.mornings} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => journey.log?.length && (logOpen = !logOpen)}>
       <span class="day">{heading}{#if step.type === 'hub'}&nbsp;· {t(`river.slot.${journey.time}`)}{/if}</span>
-      {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
-      <!-- The figures, on one line: purse, power, control, coal, hold. -->
+      <!-- The figures, on one line, under the title (above Willie's typing: a wrapped line of his moves nothing). -->
       <span class="figures">
         <span>${journey.purse}</span>
         <span>{t('river.strength')} {journey.strength}</span>
@@ -1002,6 +1001,8 @@
         <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
         <span>{t('river.hold', { n: journey.cargo?.length ?? 0, max: holdSize(journey.parts) })}</span>
       </span>
+      {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
+
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -1311,15 +1312,14 @@
       opacity: 0;
     }
   }
-  /* The figures on one line, the width of the page (under the wheel too: it's in the row above). */
+  /* The figures on one line, the width of the page (up to the wheel: it's beside them now). */
   .figures {
-    flex-basis: calc(100% + 3rem);
+    flex-basis: 100%;
     display: flex;
     justify-content: space-between;
     gap: 0.6rem;
     white-space: nowrap;
-    margin-right: -3rem;
-    font-size: min(0.85rem, 3.5vw);
+    font-size: min(0.85rem, 3.4vw);
   }
   .status {
     min-width: 0;

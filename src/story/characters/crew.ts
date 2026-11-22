@@ -36,8 +36,8 @@ export const NAGS: { who: string; text: string; unless?: string }[] = [
   { who: 'gus', text: 'A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans.', unless: 'stove' },
   { who: 'gus', text: 'We should upgrade the boiler before even thinking about those rapids, Captain.', unless: 'boilerOverhaul' },
 ];
-/** What's still worth nagging about, as things stand. */
-export const nagsFor = (upgrades: string[]) => NAGS.filter((n) => !n.unless || !upgrades.includes(n.unless));
+/** What's still worth nagging about, as things stand: nothing at all once the boiler's done (he's had his way). */
+export const nagsFor = (upgrades: string[]) => (upgrades.includes('boilerOverhaul') ? [] : NAGS.filter((n) => !n.unless || !upgrades.includes(n.unless)));
 
 /**
  * Lars sings: the language is beyond him, and his own is half a tune anyway,
