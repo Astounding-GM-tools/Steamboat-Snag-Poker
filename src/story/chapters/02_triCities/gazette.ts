@@ -1,5 +1,5 @@
 /**
- * The Tri-Cities Herald: the Tri-Cities' paper, the Mercantile's front page. A headline a day from the
+ * Tri-Cities Times: the Tri-Cities' paper, the Mercantile's front page. A headline a day from the
  * stories that fit (what's known by then, the week Gaylord's in town), two more below it, and the
  * rapids report: how many boats tried the chains yesterday, and how many came back down (this
  * voyage's own, the same for a reload). All the copy is a draft for the author to rewrite.
@@ -66,7 +66,7 @@ export function levee(s: JourneyState): FrontPage {
   const day = Math.max(1, s.mornings);
   const at = (k: number) => fit[(day + k) % fit.length];
   return {
-    paper: 'The Tri-Cities Herald',
+    paper: 'Tri-Cities Times',
     dateline: `Moline, Ill. · Day ${day} · One Cent`,
     lead: at(0),
     briefs: [at(1), rapidsReport(s)],

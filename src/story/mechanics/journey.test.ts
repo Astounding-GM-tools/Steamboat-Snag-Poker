@@ -971,7 +971,7 @@ describe('ways to be rid of snags at the Tri-Cities', () => {
     expect(shipControl(s.crew, willieOnDeck, { ...s.parts, rudder: 2 as const })).toBe(12);
   });
 
-  it('prints the Tri-Cities Herald: a headline a day that fits, the same for a reload, and the rapids report', () => {
+  it('prints the Tri-Cities Times: a headline a day that fits, the same for a reload, and the rapids report', () => {
     const day = (mornings: number, flags: string[] = []) => levee({ ...at([]), mornings, flags });
     expect(day(4)).toEqual(day(4));
     const heads = new Set(Array.from({ length: 8 }, (_, d) => day(d + 1).lead.head));
