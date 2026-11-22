@@ -4,7 +4,7 @@
   import Shop from './Shop.svelte';
 
   /**
-   * The Levee Lunch Room: a bill of fare, every dish one Crew Supper (the same price, the same
+   * The Davenport Lunch Room: a bill of fare, every dish one Crew Supper (the same price, the same
    * strength tomorrow). Pick a dish and order it; Willie logs what the crew had.
    */
   interface Props {

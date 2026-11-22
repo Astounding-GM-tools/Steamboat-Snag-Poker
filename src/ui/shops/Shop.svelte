@@ -32,7 +32,9 @@
 </div>
 
 <style>
+  /* Every line in the paper and the shops balanced (it's inherited: the ads, the news, the buttons' words). */
   .shop {
+    text-wrap: balance;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto auto;
     gap: 0.8rem;
