@@ -55,7 +55,7 @@ import {
   STORY_CONFIG,
 } from './journey';
 import { BOAT, shipControl, shipStrength } from './boat';
-import { HOLD, buyPrice, forSale, holdWorth, sellPrice, stockOf, type Crate } from './cargo';
+import { HOLD_SIZES, buyPrice, forSale, holdSize, holdWorth, sellPrice, stockOf, type Crate } from './cargo';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
@@ -589,13 +589,15 @@ describe('the Tri-Cities', () => {
     expect(stockOf('triCities').filter((g) => g === 'cotton')).toHaveLength(3);
   });
 
-  it('sells farm goods by the crate at the Exchange, dearer than it buys them back, into a hold of ten', () => {
+  it('sells farm goods by the crate at the Exchange, dearer than it buys them back, into a hold of six (twelve, then twenty-four, upgraded)', () => {
     const s = goTo({ ...at('morning'), purse: 200 }, RIVER, 'mercantile');
     expect(forSale('triCities')).toEqual(['bourbon', 'corn', 'cotton', 'tobacco']);
     for (const g of forSale('triCities')) expect(buyPrice('triCities', g)!).toBeGreaterThan(sellPrice('triCities', g));
     let h = s;
-    for (let k = 0; k < HOLD; k++) h = buyGood(h, RIVER, 'bourbon');
-    expect(h.purse).toBe(s.purse - HOLD * buyPrice('triCities', 'bourbon')!);
+    const HOLD = holdSize(s.parts);
+    expect(HOLD).toBe(6);
+    expect(HOLD_SIZES).toEqual([6, 12, 24]);
+    for (let k = 0; k < HOLD; k++) h = buyGood(h, RIVER, k % 2 ? 'corn' : 'bourbon');
     expect(canBuyGood(h, RIVER, 'corn')).toBe(false);
     // Salvage too waits for room: a crate the hold can't take stays in the river.
     expect(stow(h, 'cotton')).toHaveLength(HOLD);

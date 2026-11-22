@@ -15,8 +15,9 @@ export interface Crate {
   salvaged?: boolean;
 }
 
-/** What the hold carries, salvage and bought goods together. */
-export const HOLD = 10;
+/** What the hold carries, salvage and bought goods together, by its tier: 6, then 12, then 24 crates. */
+export const HOLD_SIZES = [6, 12, 24] as const;
+export const holdSize = (parts: { hold?: number }) => HOLD_SIZES[parts.hold ?? 0] ?? HOLD_SIZES[0];
 
 /** A market's prices, by good: what it sells a crate for (if it sells that good, and how many crates it has), and what it pays for one. */
 export type Market = Partial<Record<GoodId, { buy?: number; stock?: number; sell: number }>>;

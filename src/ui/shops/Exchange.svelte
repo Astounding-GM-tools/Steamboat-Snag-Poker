@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '../../i18n';
-  import { HOLD, buyPrice, sellPrice, stockOf, type Crate, type Deal } from '../../story/mechanics';
+  import { buyPrice, sellPrice, stockOf, type Crate, type Deal } from '../../story/mechanics';
   import Ad from './Ad.svelte';
   import Shop from './Shop.svelte';
 
@@ -13,6 +13,8 @@
   interface Props {
     market: string;
     cargo: Crate[];
+    /** How many crates the hold takes. */
+    hold: number;
     coal: number;
     bunker: number;
     purse: number;
@@ -22,7 +24,7 @@
     ondeal: (deal: Deal) => void;
     onback: () => void;
   }
-  let { market, cargo, coal, bunker, purse, coalPrice, coalFetches, ondeal, onback }: Props = $props();
+  let { market, cargo, hold, coal, bunker, purse, coalPrice, coalFetches, ondeal, onback }: Props = $props();
 
   let buyCoal = $state<number[]>([]);
   let sellCoal = $state<number[]>([]);
@@ -51,7 +53,7 @@
   }
   function pickCrate(k: number) {
     if (buy.includes(k)) buy = buy.filter((x) => x !== k);
-    else if (holdAfter < HOLD && !afford(buyPrice(market, stock[k]) ?? 0)) buy = [...buy, k];
+    else if (holdAfter < hold && !afford(buyPrice(market, stock[k]) ?? 0)) buy = [...buy, k];
   }
   function close() {
     if (!dealt) return onback();
@@ -72,7 +74,7 @@
 <Shop
   {purse}
   {onback}
-  effect={t('shop.exchange.after', { hold: holdAfter, holdMax: HOLD, coal: coalAfter, bunker })}
+  effect={t('shop.exchange.after', { hold: holdAfter, holdMax: hold, coal: coalAfter, bunker })}
   action={{ label, disabled: dealt && !affordable, onclick: close }}
 >
   <Ad dateline={t('shop.exchange.dateline')} name={t('shop.exchange.name')}>
@@ -124,7 +126,7 @@
     <div class="hand">
       {#each stock as g, k}
         {@const on = buy.includes(k)}
-        {@const why = on ? null : holdAfter >= HOLD ? t('shop.exchange.full') : afford(buyPrice(market, g) ?? 0)}
+        {@const why = on ? null : holdAfter >= hold ? t('shop.exchange.full') : afford(buyPrice(market, g) ?? 0)}
         <button class="tile" class:on class:out={!!why} onclick={() => pickCrate(k)}>
           {@render box()}
           <span class="name">{t(`good.${g}`)}</span>

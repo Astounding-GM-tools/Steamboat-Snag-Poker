@@ -1450,7 +1450,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `river.strength`: Power
 - `river.control`: Control
 - `river.coal`: Coal
-- `river.coalLoads`: {n} of {max} loads
+- `river.coalLoads`: {n} of {max}
 - `river.continue`: Continue
 
 ### ship
@@ -1482,6 +1482,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `ship.part.rooms`: Passenger rooms
 - `ship.part.rudder`: Rudder
 - `ship.part.paddles`: Paddles
+- `ship.part.hold`: Hold
+- `ship.holdSize`: {n} crates
 - `ship.rooms.0`: Storage
 - `ship.rooms.1`: Cabin
 - `ship.rooms.2`: Luxury
@@ -1614,9 +1616,9 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `shop.exchange.name`: The Mercantile Exchange
 - `shop.exchange.dateline`: Rock Island, Ill. · On the Levee · Cash Paid
 - `shop.exchange.sellSalvage`: Sell Salvage
-- `shop.exchange.sellSalvageDesc`: The Salvage Exchange asks no questions
+- `shop.exchange.sellSalvageDesc`: No inquiries pertaining to provenance
 - `shop.exchange.buyGoods`: Buy Goods
-- `shop.exchange.buyGoodsDesc`: Fresh from the farms; dearer upriver
+- `shop.exchange.buyGoodsDesc`: Fresh from the farms or the river
 - `shop.exchange.empty`: Nothing in the hold.
 - `shop.exchange.bunkerFull`: The bunker’s full.
 - `shop.exchange.noCoal`: No coal aboard.

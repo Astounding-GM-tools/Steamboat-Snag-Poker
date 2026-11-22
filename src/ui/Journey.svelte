@@ -5,7 +5,7 @@
     BOAT,
     DOCK_FEE,
     ITEMS,
-    HOLD,
+    holdSize,
     canDeal,
     closeDeal,
     dealBalance,
@@ -933,7 +933,6 @@
     <div class="status opens" class:opening={step.type === 'shot' && !!step.opening} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => (logOpen = !logOpen)}>
       <span class="day">{heading}</span>
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} promptly={step.type === 'shot' || departing} />{/if}
-      {#if journey.cargo?.length}<span>{t('river.hold', { n: journey.cargo.length, max: HOLD })}</span>{/if}
     </div>
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
     {#if forkLine && !logOpen}
@@ -973,11 +972,14 @@
     <div class="status opens" class:unseen={!journey.mornings} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => journey.log?.length && (logOpen = !logOpen)}>
       <span class="day">{heading}{#if step.type === 'hub'}&nbsp;· {t(`river.slot.${journey.time}`)}{/if}</span>
       {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
-      <span>{t('river.purse')} ${journey.purse}</span>
-      <span>{t('river.strength')} {journey.strength}</span>
-      <span>{t('river.control')} {controlToday(journey)}</span>
-      <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
-      {#if journey.cargo?.length}<span>{t('river.hold', { n: journey.cargo.length, max: HOLD })}</span>{/if}
+      <!-- The figures, on one line: purse, power, control, coal, hold. -->
+      <span class="figures">
+        <span>${journey.purse}</span>
+        <span>{t('river.strength')} {journey.strength}</span>
+        <span>{t('river.control')} {controlToday(journey)}</span>
+        <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
+        <span>{t('river.hold', { n: journey.cargo?.length ?? 0, max: holdSize(journey.parts) })}</span>
+      </span>
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -1019,6 +1021,7 @@
         <Exchange
           market={step.market ?? ''}
           cargo={journey.cargo ?? []}
+          hold={holdSize(journey.parts)}
           coal={journey.coal}
           bunker={BOAT.bunker}
           purse={journey.purse}
@@ -1285,6 +1288,16 @@
     from {
       opacity: 0;
     }
+  }
+  /* The figures on one line, the width of the page (under the wheel too: it's in the row above). */
+  .figures {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    white-space: nowrap;
+    margin-right: -3rem;
+    font-size: min(0.85rem, 3.5vw);
   }
   .status {
     min-width: 0;

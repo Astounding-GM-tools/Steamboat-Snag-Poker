@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BOAT, CREW, STATIONS, morningControl, morningStrength, snagDef, type BoatParts, type JourneyState, type Station } from '../story/mechanics';
+  import { BOAT, CREW, STATIONS, holdSize, morningControl, morningStrength, snagDef, type BoatParts, type JourneyState, type Station } from '../story/mechanics';
   import { t } from '../i18n';
   import { called, snagTitle } from './format';
 
@@ -77,7 +77,7 @@
         <tr>
           <td>{t(`ship.part.${part}`)}</td>
           <td class="pips">{pips(journey.parts[part])}</td>
-          <td class="note">{part === 'rooms' ? t(`ship.rooms.${journey.parts.rooms}`) : ''}</td>
+          <td class="note">{part === 'rooms' ? t(`ship.rooms.${journey.parts.rooms}`) : part === 'hold' ? t('ship.holdSize', { n: holdSize(journey.parts) }) : ''}</td>
         </tr>
       {/each}
     </tbody>

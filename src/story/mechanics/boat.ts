@@ -50,6 +50,8 @@ export interface BoatParts {
   rooms: Rating;
   rudder: Rating;
   paddles: Rating;
+  /** The cargo hold: HOLD_SIZES crates, by its tier. */
+  hold: Rating;
 }
 
 /** What each station works. */
@@ -60,7 +62,7 @@ export const BOAT = {
   bunker: 6,
   /** Strength added every morning (hammocks). */
   comfort: 0,
-  parts: { boiler: 1, engine: 1, kitchen: 0, rooms: 0, rudder: 1, paddles: 1 } as BoatParts,
+  parts: { boiler: 1, engine: 1, kitchen: 0, rooms: 0, rudder: 1, paddles: 1, hold: 0 } as BoatParts,
 };
 
 /**

@@ -14,7 +14,7 @@ import { type JokerCard, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
-import { HOLD, buyPrice, sellPrice, type Crate, type GoodId } from './cargo';
+import { buyPrice, holdSize, sellPrice, type Crate, type GoodId } from './cargo';
 import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipControl, shipStrength, type BoatParts, type Station, type Stations } from './boat';
 import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
@@ -352,7 +352,7 @@ export interface JourneyState {
   lanes?: Record<string, 'left' | 'right'>;
   /** Islands passed (by key): what was in the water there has been picked up, or missed. */
   passed?: string[];
-  /** The hold: crates salvaged or bought (HOLD at most). */
+  /** The hold: crates salvaged or bought (as many as the hold's tier takes). */
   cargo?: Crate[];
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
@@ -529,7 +529,7 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
 /** The hold with a salvaged crate of it stowed, if there's room (if not, it stays in the river). */
 export function stow(state: JourneyState, good: GoodId): Crate[] {
   const cargo = state.cargo ?? [];
-  return cargo.length < HOLD ? [...cargo, { good, salvaged: true }] : cargo;
+  return cargo.length < holdSize(state.parts) ? [...cargo, { good, salvaged: true }] : cargo;
 }
 
 function applyEffects(state: JourneyState, effects: Effects | undefined) {
@@ -796,7 +796,7 @@ export function canDeal(state: JourneyState, story: StoryDef, d: Deal): boolean 
   if (d.sell.length && !canSellCargo(state, story, d.sell)) return false;
   const coal = state.coal + d.buyCoal - d.sellCoal;
   const crates = (state.cargo ?? []).length - d.sell.length + d.buy.length;
-  return d.buyCoal >= 0 && d.sellCoal >= 0 && coal >= 0 && coal <= BOAT.bunker && crates <= HOLD && state.purse + dealBalance(state, story, d) >= 0;
+  return d.buyCoal >= 0 && d.sellCoal >= 0 && coal >= 0 && coal <= BOAT.bunker && crates <= holdSize(state.parts) && state.purse + dealBalance(state, story, d) >= 0;
 }
 
 /** The deal closed: coal in and out of the bunker, crates out of and into the hold, the balance to the purse. */
@@ -813,7 +813,7 @@ export function closeDeal(prev: JourneyState, story: StoryDef, d: Deal): Journey
 export function canBuyGood(state: JourneyState, story: StoryDef, good: GoodId): boolean {
   const market = marketHere(state, story);
   const price = market ? buyPrice(market, good) : undefined;
-  return price !== undefined && state.purse >= price && (state.cargo ?? []).length < HOLD;
+  return price !== undefined && state.purse >= price && (state.cargo ?? []).length < holdSize(state.parts);
 }
 
 /** A crate of it, into the hold. */
