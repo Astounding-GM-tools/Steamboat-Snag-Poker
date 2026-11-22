@@ -57,12 +57,14 @@
     ondeparted?: () => void;
     /** Moored when the map comes up: the voyage's opening shot, panning in to her (Muscatine), or just there (Davenport). */
     opening?: boolean;
+    /** How she lies at the landing, set by eye: turned from the reckoned berth (radians, + clockwise), and shifted (px). */
+    berth?: { turn?: number; shift?: Pt } | null;
     /** Departing, the wheel turns ahead: she's about to get under way. */
     onturn?: () => void;
     /** Departing, the opening shot over: the view has come to rest on her at the landing. */
     onopened?: () => void;
   }
-  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, onturn, onopened }: Props = $props();
+  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -654,8 +656,9 @@
     const side = Math.sign(-uy * (start[0] - landing[0]) + ux * (start[1] - landing[1])) || 1;
     const px = -uy * side, py = ux * side;
     const nx = px * Math.cos(MOORED_ANGLE) - ux * Math.sin(MOORED_ANGLE), ny = py * Math.cos(MOORED_ANGLE) - uy * Math.sin(MOORED_ANGLE);
-    const moored: Pt = [landing[0] + nx * 0.5 * length, landing[1] + ny * 0.5 * length];
-    const into = Math.atan2(-ny, -nx);
+    const shift = berth?.shift ?? [0, 0];
+    const moored: Pt = [landing[0] + nx * 0.5 * length + shift[0], landing[1] + ny * 0.5 * length + shift[1]];
+    const into = Math.atan2(-ny, -nx) + (berth?.turn ?? 0);
     // Coming round: the stern swings downstream, so the bow turns the short way past the bank's normal.
     const swing = ((((up - into) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
     /** Off the levee, and down the river: she backs out over the backing, and drifts down until the wheel turns ahead. */

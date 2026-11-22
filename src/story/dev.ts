@@ -34,7 +34,7 @@ const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneySta
   const at = steps.findIndex((s) => s.type === 'draw');
   const [draw, ...rest] = steps.slice(at);
   // Tied up at the Davenport landing, on the map.
-  const davenport = { ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day, river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: { landing: [46218, 70410] as [number, number], look: [46200, 70290] as [number, number] } };
+  const davenport = { ...hub('morning', [FLAG.heardOfPilot], 6), mornings: day, river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: { landing: [46218, 70410] as [number, number], look: [46200, 70290] as [number, number], turn: -Math.PI / 2, shift: [0, -20] as [number, number] } };
   return jumpTo(boat(davenport), RIVER, [draw, ...rest.slice(skip)]);
 };
 

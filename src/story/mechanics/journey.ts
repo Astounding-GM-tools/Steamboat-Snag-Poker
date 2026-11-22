@@ -875,6 +875,9 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
 export interface Moorings {
   landing: [number, number];
   look?: [number, number];
+  /** How she lies there, set by eye: turned from the reckoned berth (radians, + clockwise on the chart), and shifted (px). */
+  turn?: number;
+  shift?: [number, number];
 }
 
 /** A shop at a council: its wares (all of them in the council's `trader` too). */

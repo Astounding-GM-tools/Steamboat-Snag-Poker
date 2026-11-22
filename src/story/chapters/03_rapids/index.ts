@@ -48,7 +48,8 @@ const toDavenport: Step = {
   leg: CHAPTER_1,
   from: TRI_CITIES_AT,
   to: TRI_CITIES_AT,
-  moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT },
+  // (Set by eye: a quarter turn counterclockwise from the reckoned berth, and 20 px up, bow on the boardwalk.)
+  moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT, turn: -Math.PI / 2, shift: [0, -20] },
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */

@@ -920,7 +920,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={journey.moored ? { turn: journey.moored.turn, shift: journey.moored.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">
