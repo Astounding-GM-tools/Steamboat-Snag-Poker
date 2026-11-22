@@ -689,18 +689,15 @@
   const view = $derived.by((): TableView | null => {
     if (!enc || enc.outcome) return null;
     const s = enc.session;
-    const n = s.seated.length;
     const me = mySeatAt(enc);
-    // Everyone else across the top, in seat order from the one after yours.
-    const from = me >= 0 ? me : 0;
-    const others = Array.from({ length: n - 1 }, (_, k) => (from + 1 + k) % n);
     return (last.view = {
       round: s.round!,
       config: s.config,
       hand: s.hand,
       ids: s.seated.map((i) => s.seats[i].id),
       me,
-      chairs: s.seats.flatMap((p, i) => (i === 0 ? [] : [{ id: p.id, seat: seatOf(s, i) }])).sort((a, b) => others.indexOf(a.seat) - others.indexOf(b.seat)),
+      // (Each keeps their chair, broke or not: in the table's own order, which is the seating from your left.)
+      chairs: s.seats.flatMap((p, i) => (i === 0 ? [] : [{ id: p.id, seat: seatOf(s, i) }])),
       start: enc.start,
       money: s.seated.map((i) => s.seats[i].money),
       phase: s.phase,
