@@ -168,6 +168,12 @@
   /** log2 of the scale: steaming, high enough to see the river's bends; at play, down on her. */
   const zoom = new Tween(untrack(() => (departure ? voyage.dockZoom : voyage.steamZoom)), { duration: 1100, easing: cubicInOut });
   let wasDeparting = untrack(() => !!departure);
+  /** The map's been up a moment (coming in to a landing later zooms in gently; opening at one, at once). */
+  let opened = false;
+  $effect(() => {
+    const id = setTimeout(() => (opened = true), 500);
+    return () => clearTimeout(id);
+  });
   /** Motion reduced: a hand is a plain stop, the view no closer as it goes on. */
   const STILL = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** When play began (a table came up), and how long the view takes to come down to the table's height. */
@@ -185,7 +191,7 @@
     const at = !!departure, m = mode;
     untrack(() => {
       if (at) {
-        if (!shooting) zoom.set(voyage.dockZoom, { duration: 0 });
+        if (!shooting) zoom.set(voyage.dockZoom, { duration: wasDeparting || !opened ? 0 : BERTH_MS * 1.5 });
       }
       // Under way from the landing: the camera draws back slowly to the river's height.
       else if (wasDeparting) zoom.set(voyage.steamZoom, { duration: 7000 });
@@ -598,6 +604,21 @@
   const MOORED_ANGLE = (20 * Math.PI) / 180;
   /** Set out from a landing: the opening shot (the felt lifts slowly). */
   const opening = untrack(() => !!departure);
+  /** Coming in to a landing: how long she takes to glide into her berth, bow to the bank. */
+  const BERTH_MS = 3200;
+  let berthRaf = 0;
+  /** She glides from where she is to her berth: eased, her bow coming round the short way. */
+  function glide(a: { p: Pt; heading: number }, b: { p: Pt; heading: number }, ms: number) {
+    cancelAnimationFrame(berthRaf);
+    const turn = ((((b.heading - a.heading) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    const t0 = performance.now();
+    const frame = (now: number) => {
+      const f = Math.min(1, (now - t0) / ms), e = f * f * (3 - 2 * f);
+      boat = { p: [a.p[0] + (b.p[0] - a.p[0]) * e, a.p[1] + (b.p[1] - a.p[1]) * e], heading: a.heading + turn * e };
+      if (f < 1) berthRaf = requestAnimationFrame(frame);
+    };
+    berthRaf = requestAnimationFrame(frame);
+  }
   let departEffort = $state(0);
   let departWheel = $state<'ahead' | 'astern' | 'still'>('still');
   /** The old film's scratches and specks, over the fade-in, gone once the picture's settled. */
@@ -644,12 +665,15 @@
     /** The opening's easing: it tapers off, coming to rest gently. */
     const settle = (f: number) => 1 - (1 - f) ** 3;
     untrack(() => {
-      boat = { p: moored, heading: into };
+      // Coming in to the landing under way (Davenport): she glides into her berth, the view with her.
+      const from = !opening && boat ? { ...boat } : null;
+      if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
+      else boat = { p: moored, heading: into };
       departEffort = 0;
       departWheel = 'still';
       if (!opening) {
         shot = true;
-        cam.set(moored, { duration: 0 });
+        cam.set(moored, { duration: from ? BERTH_MS : 0 });
         onopened?.();
         return;
       }

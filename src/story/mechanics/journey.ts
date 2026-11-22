@@ -197,6 +197,10 @@ export type Step =
       calm?: boolean;
       /** A stretch of the rapids (the heading says so). */
       rapids?: boolean;
+      /** Pottering along under a little steam (a short way, to a landing): slower, and the engine barely working. */
+      gentle?: boolean;
+      /** At the end, she ties up here, bow to the bank (and the view, at the table, rests on `look`). */
+      moor?: Moorings;
       /**
        * Set pieces: what the stretch's first fills are, in order, before the river's own coin flips
        * (out of Muscatine, a crate, always). Each one met is gone from what's left of the stretch.
@@ -365,6 +369,8 @@ export interface JourneyState {
   passed?: string[];
   /** The hold: crates salvaged or bought (as many as the hold's tier takes). */
   cargo?: Crate[];
+  /** Tied up at a landing on the map (Davenport, for the Pilot Games), till she casts off or leaves the map. */
+  moored?: Moorings;
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
   /** Pieces of debris met on this leg so far, of any kind (what Willie writes goes by it). */
@@ -536,6 +542,7 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
     state.place = step.to;
     // Tied up at the landing: off the river map.
     delete state.river;
+    delete state.moored;
     return advance(state, story);
   }
   if (step.type === 'encounter' && !state.encounter) seat(state, step.encounter);
@@ -669,8 +676,10 @@ export function proceed(prev: JourneyState, story: StoryDef): JourneyState {
     return meetOnRiver(prev, story, from + ((step.main.window[0] + step.main.window[1]) / 2) * (step.to - from));
   }
   const state = clone(prev);
-  if (step.type === 'steam') state.river = { leg: step.leg, t: step.to };
-  else applyEffects(state, step.effects);
+  if (step.type === 'steam') {
+    state.river = { leg: step.leg, t: step.to };
+    if (step.moor) state.moored = step.moor;
+  } else applyEffects(state, step.effects);
   return advance(state, story);
 }
 
@@ -852,6 +861,12 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
   if (item.effect.hire && state.crew.includes(item.effect.hire)) return false;
   if (item.effect.needs && state.parts[item.effect.needs.name] < item.effect.needs.tier) return false;
   return true;
+}
+
+/** Made fast at a landing on the chart (global px), and where the view rests meanwhile (a building on the waterfront). */
+export interface Moorings {
+  landing: [number, number];
+  look?: [number, number];
 }
 
 /** A shop at a council: its wares (all of them in the council's `trader` too). */
@@ -1101,9 +1116,12 @@ export function handDone(prev: JourneyState, story: StoryDef): JourneyState {
   if (gone.length) e.busted.push(gone);
   if (goal.type === 'lastStanding') {
     const left = s.seats.find((p) => !p.out);
-    if (over) outcome = left?.id === PLAYER_ID || (left?.id === goal.host && e.busted.at(-1)?.includes(PLAYER_ID)) ? 'solved' : 'failed';
-    // Out of a table with no host, there's nothing left for you to watch.
-    else if (mine.out && !goal.host) outcome = 'failed';
+    // With a host (Ellie at noon): won once nobody's left in it but you and her; out before that, lost.
+    const rivalsIn = s.seats.filter((p) => !p.out && p.id !== PLAYER_ID && p.id !== goal.host).length;
+    if (goal.host && !mine.out && rivalsIn === 0) outcome = 'solved';
+    else if (over) outcome = left?.id === PLAYER_ID || (left?.id === goal.host && e.busted.at(-1)?.includes(PLAYER_ID)) ? 'solved' : 'failed';
+    // Out of the table, there's nothing left for you to watch.
+    else if (mine.out) outcome = goal.host && rivalsIn === 0 && e.busted.at(-1)?.includes(PLAYER_ID) ? 'solved' : 'failed';
   } else if (goal.type === 'winPot') outcome = won ? 'solved' : mine.out || lastHand ? 'failed' : null;
   else if (goal.type === 'clear') {
     const pile = s.seats.find((p) => p.obstacle)!;

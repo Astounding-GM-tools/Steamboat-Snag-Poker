@@ -119,7 +119,8 @@
   /** How often she moves while steaming (ms): thirty times a second is smooth at a riverboat's pace. */
   const STEP_MS = 1000 / 30;
   /** Seconds a whole leg takes at her pace: the usual, or the stretch's own (a longer leg). */
-  const legSeconds = $derived(step?.type === 'steam' && step.seconds ? step.seconds : voyage.legSeconds);
+  // (Pottering to a landing under a little steam: a third of her pace.)
+  const legSeconds = $derived((step?.type === 'steam' && step.seconds ? step.seconds : voyage.legSeconds) * (step?.type === 'steam' && step.gentle ? 3 : 1));
 
   /** Development only: she steams the leg over and over, with nothing to stop her (no islands, chatter or encounters): something running while we work. */
   const endless = $derived(import.meta.env.DEV && journey.flags.includes('dev:endless'));
@@ -206,6 +207,8 @@
   const departing = $derived(step?.type === 'steam' && !!step.landing && !journey.flags.includes(departedFlag));
   function departed() {
     if (!journey.flags.includes(departedFlag)) journey = { ...journey, flags: [...journey.flags, departedFlag] };
+    // Cast off: no longer tied up.
+    if (journey.moored) journey = { ...journey, moored: undefined };
   }
 
 
@@ -247,6 +250,9 @@
     if (aground) return t('river.heading', { day, place: t('place.sandbar'), bound: t('river.aground') });
     if (climbing) return t('river.heading', { day, place: t('place.rapids'), bound: t('river.upbound') });
     if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t(anchored ? 'river.anchored' : 'river.docked') });
+    // Coming in to a landing here (to the Pilot Games at Davenport), or tied up at it.
+    if (step?.type === 'steam' && step.moor) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t('river.inbound') });
+    if (journey.moored && !departing) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t('river.docked') });
     const inbound = bound === 'upbound' && boundFor && boatT > boundFor.to / 2;
     return inbound
       ? t('river.heading', { day, place: capital(t(`place.${boundFor.place}`)), bound: t('river.inbound') })
@@ -313,16 +319,6 @@
   });
   /** Where she is on the leg's map, as she steams. */
   let boatT = $state(untrack(() => journey.river?.t ?? 0));
-  // A new stretch (its leg, its start, its end): she starts it where the voyage has her, not where the
-  // map last left her (off the anchorage below Davenport, after a morning ashore at the Tri-Cities).
-  let stretchKey = '';
-  $effect.pre(() => {
-    if (step?.type !== 'steam') return;
-    const key = `${step.leg}:${steamFrom}:${step.to}`;
-    if (key === stretchKey) return;
-    stretchKey = key;
-    boatT = steamFrom;
-  });
   /** Skip held: she races on to wherever she's bound, or till something stops her. */
   let racing = $state(false);
   /**
@@ -330,8 +326,8 @@
    * racing (Skip held) far harder; downstream, with the current, she barely has to try. (The
    * rapids' pushes are played at the table, where the steam isn't drawn.)
    */
-  const EFFORT = { upstream: 1, downstream: 0.55, racing: 2.5 };
-  const engineEffort = $derived(racing ? EFFORT.racing : bound === 'downbound' ? EFFORT.downstream : EFFORT.upstream);
+  const EFFORT = { upstream: 1, downstream: 0.55, racing: 2.5, gentle: 0.3 };
+  const engineEffort = $derived(racing ? EFFORT.racing : step?.type === 'steam' && step.gentle ? EFFORT.gentle : bound === 'downbound' ? EFFORT.downstream : EFFORT.upstream);
   $effect(() => {
     if (step?.type !== 'steam') {
       // (At a hand on the river she may have crept on: see `creeping`.)
@@ -469,6 +465,17 @@
 
   /** Where this stretch of river began (the boat's spot when the step came up). */
   const steamFrom = $derived(step?.type === 'steam' ? (journey.river?.t ?? 0) : 0);
+  // (After `steamFrom`: a pre-effect runs as the component's set up.)
+  // A new stretch (its leg, its start, its end): she starts it where the voyage has her, not where the
+  // map last left her (off the anchorage below Davenport, after a morning ashore at the Tri-Cities).
+  let stretchKey = '';
+  $effect.pre(() => {
+    if (step?.type !== 'steam') return;
+    const key = `${step.leg}:${steamFrom}:${step.to}`;
+    if (key === stretchKey) return;
+    stretchKey = key;
+    boatT = steamFrom;
+  });
   /** The crew's chatter on this stretch: evenly spaced along it, each up until a little before the next (or her arrival). */
   const chatterAt = $derived.by(() => {
     if (step?.type !== 'steam' || !step.chatter?.length) return [];
@@ -913,7 +920,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : null)} look={lookHeld} cast={departing} ondeparted={departed} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

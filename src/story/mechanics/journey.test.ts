@@ -864,9 +864,11 @@ describe('Gaylord\'s week', () => {
   it('steams from the anchorage up to the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
     let s = goTo(at(4), RIVER, 'tournament');
     expect(currentStep(s, RIVER)?.type).toBe('steam');
-    expect(s.river?.t).toBe(0.625);
+    expect(s.river?.t).toBe(0.61);
     s = proceed(s, RIVER);
     expect(s.river?.t).toBe(0.6429);
+    // Made fast at the Davenport landing for the day's tables.
+    expect(s.moored?.landing).toBeDefined();
     expect(s.encounter?.def.id).toBe('morning');
     // You and three at the morning table; the other heats (three each) send their two to noon.
     expect(s.mates).toHaveLength(3);
@@ -881,6 +883,7 @@ describe('Gaylord\'s week', () => {
     expect(s.encounter?.outcome).toBe('failed');
     s = leaveEncounter(s, RIVER);
     expect(s.river).toBeUndefined();
+    expect(s.moored).toBeUndefined();
     expect(s.place).toBe('triCities');
   });
 
