@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vitest/config';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import { formatNudges, parseNudges } from './src/ui/map/nudges';
+import { formatNudges, parseNudges } from './src/ui/map/nudges.ts';
 import { publicWithoutAssets } from './scripts/public-without-assets.js';
 
 /**

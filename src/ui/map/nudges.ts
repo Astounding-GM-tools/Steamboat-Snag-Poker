@@ -8,7 +8,7 @@
  * They're kept in the game (src/story/map/nudges.json), not with the tiles, so a re-export never
  * loses them, and every line over that water picks them up: up and down, and the whole river.
  */
-import type { Pt, TravelSidecar } from './route';
+import type { Pt, TravelSidecar } from './route.ts';
 
 export interface Nudge {
   /** The spot on the chart (map px). */
