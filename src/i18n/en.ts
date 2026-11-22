@@ -635,7 +635,6 @@ export const en = {
   'shop.ad.boiler.sig': 'Moline Chandlery',
   'shop.back': 'Back',
   'shop.done': 'Done',
-  'shop.strongbox': 'In the strongbox:',
   'shop.exchange.name': 'The Mercantile Exchange',
   'shop.exchange.dateline': 'Rock Island, Ill. · On the Levee · Cash Paid',
   'shop.exchange.sellSalvage': 'Sell Salvage',

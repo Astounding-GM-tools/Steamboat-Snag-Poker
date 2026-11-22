@@ -36,7 +36,7 @@
   const ads = $derived(CLASSIFIEDS.filter((c) => shops.includes(c.shop)));
 </script>
 
-<Shop {purse} back={t('river.menu')} onback={onmenu} action={{ label: leave, onclick: onleave }}>
+<Shop back={t('river.menu')} onback={onmenu} action={{ label: leave, onclick: onleave }}>
   <article class="paper">
     {#if news}
       <h1 class="masthead">{news.paper}</h1>

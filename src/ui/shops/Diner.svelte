@@ -32,7 +32,6 @@
 </script>
 
 <Shop
-  {purse}
   {onback}
   effect={t('shop.diner.effect', { n: strength })}
   action={{ label: t('shop.diner.order', { n: price }), disabled: !chosen || !can, onclick: order }}

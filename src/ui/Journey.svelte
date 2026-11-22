@@ -1291,7 +1291,7 @@
   }
   /* The figures on one line, the width of the page (under the wheel too: it's in the row above). */
   .figures {
-    flex-basis: 100%;
+    flex-basis: calc(100% + 3rem);
     display: flex;
     justify-content: space-between;
     gap: 0.6rem;

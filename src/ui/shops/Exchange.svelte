@@ -72,7 +72,6 @@
 </script>
 
 <Shop
-  {purse}
   {onback}
   effect={t('shop.exchange.after', { hold: holdAfter, holdMax: hold, coal: coalAfter, bunker })}
   action={{ label, disabled: dealt && !affordable, onclick: close }}

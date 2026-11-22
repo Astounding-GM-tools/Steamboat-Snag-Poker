@@ -3,11 +3,10 @@
   import { t } from '../../i18n';
 
   /**
-   * A shop's page: its ad on top; under it what the pick does (the game's own words), and the
-   * strongbox; at the bottom the two buttons, back to the Mercantile and the shop's own.
+   * A shop's page: its ad on top; under it what the pick does (the game's own words; the purse is in
+   * the heading); at the bottom the two buttons, back to the Mercantile and the shop's own.
    */
   interface Props {
-    purse: number;
     /** What the pick does, in the game's words (room kept for two lines, so a pick moves nothing). */
     effect?: string;
     action: { label: string; disabled?: boolean; onclick: () => void };
@@ -16,15 +15,12 @@
     back?: string;
     children: Snippet;
   }
-  let { purse, effect, action, onback, back, children }: Props = $props();
+  let { effect, action, onback, back, children }: Props = $props();
 </script>
 
 <div class="shop">
   <div class="page">{@render children()}</div>
-  <div class="foot">
-    {#if effect !== undefined}<p class="effect">{effect}</p>{/if}
-    <p class="strongbox">{t('shop.strongbox')} <strong>${purse}</strong></p>
-  </div>
+  {#if effect !== undefined}<p class="effect">{effect}</p>{/if}
   <div class="dock">
     <button class="ghost" onclick={onback}>{back ?? t('shop.back')}</button>
     <button disabled={action.disabled} onclick={action.onclick}>{action.label}</button>
@@ -36,7 +32,7 @@
   .shop {
     text-wrap: balance;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: 0.8rem;
     min-height: 0;
   }
@@ -46,26 +42,13 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .foot {
-    display: grid;
-    gap: 0.35rem;
-    text-align: center;
-  }
-  .foot p {
-    margin: 0;
-  }
   .effect {
+    margin: 0;
+    text-align: center;
     font-size: 0.8rem;
     color: var(--grey);
     min-height: calc(2 * 1.3em);
     line-height: 1.3;
-  }
-  .strongbox {
-    font-size: 0.85rem;
-  }
-  .strongbox strong {
-    font-family: var(--title-font);
-    font-weight: 400;
   }
   .dock {
     display: grid;

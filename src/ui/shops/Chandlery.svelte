@@ -96,7 +96,7 @@
   );
 </script>
 
-<Shop {purse} {onback} {effect} {action}>
+<Shop {onback} {effect} {action}>
   <!-- The chandlery's two pages, as a newspaper's sections. -->
   <nav class="pages">
     <button class="ghost" class:on={page === 'repairs'} onclick={() => go('repairs')}>{t('shop.chandlery.repairs')}</button>
