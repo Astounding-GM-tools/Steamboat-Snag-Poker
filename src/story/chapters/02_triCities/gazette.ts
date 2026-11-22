@@ -30,7 +30,7 @@ const STORIES: Story[] = [
   { head: 'Miners Stay Out', deck: 'Coal dear at every landing. The strikers pass the hat on the levee.' },
   { head: 'Timber Rafts Scratch Up the Docks', deck: 'City Council does nothing.' },
   { head: 'No Mail for Rock River Residents', deck: 'Coal too dear to make the mail run pay, says one captain.' },
-  { head: 'Salvagers Camp the Rapids', deck: 'Crates fished out below the chains fetch good money at the Exchange.' },
+  { head: 'Salvagers Camp Rapids', deck: 'Crates fished out below the chains fetch good money at the Exchange.' },
   {
     head: 'A Pilot Takes Rooms at Bettendorf',
     deck: 'Mr. Gaylord Montague breakfasts at the saloon, and will hear offers.',
