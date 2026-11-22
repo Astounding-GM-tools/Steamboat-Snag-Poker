@@ -274,6 +274,9 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
   /** A fireman to be hired at some trader on this river (none in chapter one: hires come by the story). */
   const hiring = sells(story, 'fireman');
   const firemanPrice = hiring ? ITEMS.fireman.price : 0;
+  /** The engine overhaul, on sale on this river: bought after the boiler. */
+  const engineSold = sells(story, 'engineOverhaul');
+  const upgraded = () => s.upgrades.includes('boilerOverhaul') && (!engineSold || s.upgrades.includes('engineOverhaul'));
   const maxDays = opts.maxDays ?? 40;
   const legSeconds = opts.legSeconds ?? LEG_SECONDS;
   const rng = new Rng(seed * 7919 + 17);
@@ -475,7 +478,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       s = closeMenu(s);
       return hub();
     }
-    const strength = morningStrength(s);
+    // In the morning, the day's strength as it stands (last night's supper in it); later, what tomorrow's will be.
+    const strength = s.time === 'morning' ? Math.max(s.strength, morningStrength(s)) : morningStrength(s);
     const troubled = troubles(s).length > 0;
     if (s.time === 'evening') {
       if (!s.flags.includes(FLAG.heardOfPilot) || troubled) return go('anchor');
@@ -517,13 +521,14 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
 
   /** Still saving: no boiler yet, or not the price of the day before the climb (fireman, food, the door, the entry). */
   function saving(): boolean {
-    return !s.upgrades.includes('boilerOverhaul') || s.purse < 3 + firemanPrice + ITEMS.food.price + MORNING_ENTRY + 12;
+    return !upgraded() || s.purse < 3 + firemanPrice + ITEMS.food.price + MORNING_ENTRY + 12;
   }
 
   /** The careful captain's shopping list: the boiler, then (ready for tomorrow) a fireman and food. */
   function wantsMercantile(): boolean {
     const boiler = s.upgrades.includes('boilerOverhaul');
     if (!boiler) return s.purse >= ITEMS.boilerOverhaul.price + 3 + MORNING_ENTRY;
+    if (!upgraded()) return s.purse >= ITEMS.engineOverhaul.price + 3 + MORNING_ENTRY;
     const fireman = !hiring || s.crew.includes('fireman');
     const tomorrow = s.time === 'afternoon' && s.coal >= CLIMB_COAL;
     return tomorrow && s.purse >= 3 + (fireman ? 0 : firemanPrice) + ITEMS.food.price + MORNING_ENTRY && (!s.crew.includes('fireman') || s.tomorrow === 0);
@@ -546,6 +551,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     if (persona.sellsCoal && saving()) while (s.coal > 1 && canBuy(s, story, 'sellCoal')) purchase('sellCoal');
     if (persona.upgrades) {
       if (canBuy(s, story, 'boilerOverhaul') && s.purse >= ITEMS.boilerOverhaul.price + MORNING_ENTRY) purchase('boilerOverhaul');
+      if (s.upgrades.includes('boilerOverhaul') && canBuy(s, story, 'engineOverhaul') && s.purse >= ITEMS.engineOverhaul.price + MORNING_ENTRY) purchase('engineOverhaul');
       const tomorrow = s.time === 'afternoon' && s.coal >= CLIMB_COAL && s.upgrades.includes('boilerOverhaul');
       if (tomorrow && canBuy(s, story, 'fireman') && s.purse >= ITEMS.fireman.price + MORNING_ENTRY) purchase('fireman');
       if (tomorrow && s.tomorrow === 0 && canBuy(s, story, 'food') && s.purse >= ITEMS.food.price + MORNING_ENTRY) purchase('food');

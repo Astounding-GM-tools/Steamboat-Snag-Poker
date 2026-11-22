@@ -25,6 +25,19 @@ const DAYS = Number(process.env.PLAYTEST_DAYS ?? 40);
 const story = TUNE ? tuned(RIVER, TUNE) : RIVER;
 /** A shop price to try: PLAYTEST_PRICE='{"boilerOverhaul":30}' (ITEMS is plain data, changed for this run only). */
 if (process.env.PLAYTEST_PRICE) for (const [id, price] of Object.entries(JSON.parse(process.env.PLAYTEST_PRICE) as Record<string, number>)) ITEMS[id].price = price;
+/** Wares to try: PLAYTEST_SELL=fireman,stove (put on every trader's shelf on the river, for this run only). */
+if (process.env.PLAYTEST_SELL) {
+  const wares = process.env.PLAYTEST_SELL.split(',');
+  const seen = new Set<unknown>();
+  const stock = (o: unknown) => {
+    if (!o || typeof o !== 'object' || seen.has(o)) return;
+    seen.add(o);
+    const trader = (o as { trader?: string[] }).trader;
+    if (Array.isArray(trader)) for (const id of wares) if (!trader.includes(id)) trader.push(id);
+    Object.values(o).forEach(stock);
+  };
+  stock(story);
+}
 
 it('playtest', { timeout: 6 * 3_600_000 }, () => {
   const runs: RunRecord[] = [];

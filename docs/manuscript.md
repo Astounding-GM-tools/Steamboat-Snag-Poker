@@ -469,65 +469,64 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - **Gus:** A boiler overhaul would get us the steam for the rapids, Captain. <sub>[1].text · crew.ts:34</sub>
 - **Willie:** Beans again, Captain. I’m sorry. I’m no real cook, and there’s no stove. <sub>[2].text · crew.ts:35</sub>
-- **Gus:** One fireman won’t get us up the rapids, Captain. <sub>[3].text · crew.ts:36</sub>
-- **Gus:** A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans. <sub>[4].text · crew.ts:37</sub>
-- **Gus:** We should upgrade the boiler before even thinking about those rapids, Captain. <sub>[5].text · crew.ts:38</sub>
+- **Gus:** A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans. <sub>[3].text · crew.ts:36</sub>
+- **Gus:** We should upgrade the boiler before even thinking about those rapids, Captain. <sub>[4].text · crew.ts:37</sub>
 
 **deckQuips**
 
-- **Gus:** The engine does not care much for sand, Captain. Needs an overhaul. <sub>[1] · crew.ts:49</sub>
-- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>[2] · crew.ts:50</sub>
-- **Lars:** Sjekk. <sub>[3] · crew.ts:51</sub>
-- **Gus:** She’s a good boat, the Best Intentions. <sub>[4] · crew.ts:52</sub>
-- **Willie:** I think he liked us, Captain. That Sandy. <sub>[5] · crew.ts:53</sub>
-- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[6] · crew.ts:54</sub>
-- **Willie:** They say the Thierry Belle is queued up at Davenport. <sub>[7] · crew.ts:55</sub>
-- **Gus:** Too early on the thaw to go up. Current’s too strong for our boiler. <sub>[8] · crew.ts:56</sub>
-- **Lars:** Fåld. <sub>[9] · crew.ts:57</sub>
+- **Gus:** The engine does not care much for sand, Captain. Needs an overhaul. <sub>[1] · crew.ts:48</sub>
+- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>[2] · crew.ts:49</sub>
+- **Lars:** Sjekk. <sub>[3] · crew.ts:50</sub>
+- **Gus:** She’s a good boat, the Best Intentions. <sub>[4] · crew.ts:51</sub>
+- **Willie:** I think he liked us, Captain. That Sandy. <sub>[5] · crew.ts:52</sub>
+- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[6] · crew.ts:53</sub>
+- **Willie:** They say the Thierry Belle is queued up at Davenport. <sub>[7] · crew.ts:54</sub>
+- **Gus:** Too early on the thaw to go up. Current’s too strong for our boiler. <sub>[8] · crew.ts:55</sub>
+- **Lars:** Fåld. <sub>[9] · crew.ts:56</sub>
 
 **FIXING**
 
-- I think I can fix {snag}, Captain. <sub>gus · crew.ts:62</sub>
-- Ja. Fiks. <sub>lars · crew.ts:63</sub>
-- Leave that one with me, Captain! <sub>willie · crew.ts:64</sub>
+- I think I can fix {snag}, Captain. <sub>gus · crew.ts:61</sub>
+- Ja. Fiks. <sub>lars · crew.ts:62</sub>
+- Leave that one with me, Captain! <sub>willie · crew.ts:63</sub>
 
 **PASSING**
 
-- {snag}? Not my trade. {fixer}? <sub>gus · crew.ts:69</sub>
-- Nei. <sub>lars · crew.ts:70</sub>
-- {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:71</sub>
-- Union says that’s {fixer}’s job. <sub>fireman · crew.ts:72</sub>
+- {snag}? Not my trade. {fixer}? <sub>gus · crew.ts:68</sub>
+- Nei. <sub>lars · crew.ts:69</sub>
+- {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:70</sub>
+- Union says that’s {fixer}’s job. <sub>fireman · crew.ts:71</sub>
 
 **deckTalk**
 
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[1].text · crew.ts:79</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[1].text · crew.ts:78</sub>
 
 **fixing**
 
-- Leave it with me, Captain. <sub>text · crew.ts:84</sub>
+- Leave it with me, Captain. <sub>text · crew.ts:83</sub>
 
 **deckTalk**
 
-- Not mine, Captain. <sub>verdict[1].text · crew.ts:86</sub>
+- Not mine, Captain. <sub>verdict[1].text · crew.ts:85</sub>
 
 **GOSSIP**
 
-- Coal’s fetching eight dollars a load at the Mercantile, Captain, and they’re still buying. Funny, how the strikers’ heap keeps losing sacks. <sub>[1].text · crew.ts:100</sub>
-- Rourke says the strike chest is running low. Any captain who loses a dozen dollars at their table is a friend of the union, he says. He winked, Captain. Twice. <sub>[2].text · crew.ts:105</sub>
-- They say the house always wins in Bettendorf, Captain. I think they mean Odds. <sub>[3].text · crew.ts:109</sub>
-- The captains who win at Davenport hardly swap a card when the table’s full, Captain. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:114</sub>
-- Every boat that tries the rapids and doesn’t make it comes down lighter, Captain. Folks camp below the Moline chain and fish out whatever floats by. <sub>[5].text · crew.ts:118</sub>
-- The Mercantile has a boiler overhaul for forty dollars, Captain. Gus has been to look at it three times. He thinks I didn’t notice. <sub>[6].text · crew.ts:122</sub>
+- Coal’s fetching eight dollars a load at the Mercantile, Captain, and they’re still buying. Funny, how the strikers’ heap keeps losing sacks. <sub>[1].text · crew.ts:99</sub>
+- Rourke says the strike chest is running low. Any captain who loses a dozen dollars at their table is a friend of the union, he says. He winked, Captain. Twice. <sub>[2].text · crew.ts:104</sub>
+- They say the house always wins in Bettendorf, Captain. I think they mean Odds. <sub>[3].text · crew.ts:108</sub>
+- The captains who win at Davenport hardly swap a card when the table’s full, Captain. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:113</sub>
+- Every boat that tries the rapids and doesn’t make it comes down lighter, Captain. Folks camp below the Moline chain and fish out whatever floats by. <sub>[5].text · crew.ts:117</sub>
+- The Mercantile has a boiler overhaul for forty dollars, Captain. Gus has been to look at it three times. He thinks I didn’t notice. <sub>[6].text · crew.ts:121</sub>
 
 **deckIntelTalk**
 
-- **Willie:** There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, the mail to Moline, and salvage below the rapids, for anyone with a boat hook. <sub>deal[2] · crew.ts:140</sub>
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[3] · crew.ts:141</sub>
-- **Willie:** I asked around, Captain. There’s one pilot for the rapids this early: Ellie Sawyer, out of Cordova. One boat a day. <sub>deal[1] · crew.ts:148</sub>
-- *button* One? <sub>deal[1].replies[1].label · crew.ts:148</sub>
-- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:149</sub>
-- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. <sub>deal[3] · crew.ts:150</sub>
-- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[4] · crew.ts:151</sub>
+- **Willie:** There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, the mail to Moline, and salvage below the rapids, for anyone with a boat hook. <sub>deal[2] · crew.ts:139</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[3] · crew.ts:140</sub>
+- **Willie:** I asked around, Captain. There’s one pilot for the rapids this early: Ellie Sawyer, out of Cordova. One boat a day. <sub>deal[1] · crew.ts:147</sub>
+- *button* One? <sub>deal[1].replies[1].label · crew.ts:147</sub>
+- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:148</sub>
+- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. <sub>deal[3] · crew.ts:149</sub>
+- **Gus:** Anything broken, Captain, lay it on the table. We’ll see to it. <sub>deal[4] · crew.ts:150</sub>
 
 ## Davenport, the rapids, LeClaire
 
