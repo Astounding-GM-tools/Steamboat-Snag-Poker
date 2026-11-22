@@ -28,10 +28,10 @@
     lines: Line[];
   }
   const CLASSIFIEDS: Classified[] = [
+    { ad: 'boiler', shop: 'chandlery', page: 'upgrades', lines: ['kicker', 'big', 'line', 'sig'] },
     { ad: 'exchange', shop: 'exchange', lines: ['kicker', 'big', 'line', 'sig'] },
     { ad: 'diner', shop: 'diner', lines: ['big', 'line', 'line2', 'sig'] },
     { ad: 'chandlery', shop: 'chandlery', lines: ['big', 'line', 'small', 'sig'] },
-    { ad: 'boiler', shop: 'chandlery', page: 'upgrades', lines: ['kicker', 'big', 'line', 'sig'] },
   ];
   const ads = $derived(CLASSIFIEDS.filter((c) => shops.includes(c.shop)));
 </script>
