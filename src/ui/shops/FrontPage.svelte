@@ -133,7 +133,10 @@
     border-left: 1px solid var(--ink);
     padding-left: 0.7rem;
   }
+  /* (The paper's own bold serif, as the lead: Limelight's G reads as a C this small.) */
   .briefs h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -212,7 +215,6 @@
     text-align: right;
     margin-top: 0.1rem;
   }
-  /* A short phone: the paper set tighter, so the three ads are all in sight without scrolling. */
   /* A phone: the paper set tighter, so the classifieds are in sight (the smallest phones scroll the rest). */
   @media (max-height: 900px) {
     .paper {
@@ -255,6 +257,18 @@
       font-size: 0.7rem;
     }
     .ad .sig {
+      font-size: 0.74rem;
+    }
+  }
+  /* A phone's width: the display face is too fine for a column this narrow; the ads' heads go in type. */
+  @media (max-width: 600px) {
+    .ad .big {
+      font-family: 'Special Elite', monospace;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .briefs h3 {
       font-size: 0.74rem;
     }
   }
