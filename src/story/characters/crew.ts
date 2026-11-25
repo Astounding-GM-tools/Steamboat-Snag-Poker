@@ -2,7 +2,7 @@
  * The crew of the Best Intentions: the deck game round the lantern, Lars's
  * songs, and what they have to say about the boat.
  */
-import { Rng, snagDef, type EncounterDef, type RoundScript, type Step, type StoryLine, type TalkContext, FIXABLE } from '../mechanics';
+import { Rng, deckCrew, snagDef, type EncounterDef, type RoundScript, type Step, type StoryLine, type TalkContext, FIXABLE } from '../mechanics';
 import { t } from '../../i18n';
 import type { SpeechLine } from '../../ui/Speech.svelte';
 import { aside, called, capital, say, you } from '../lines';
@@ -66,11 +66,50 @@ const PASSING: Record<string, (snag: string, fixer: string, day: number) => stri
   fireman: (_, fixer) => `Union says that’s ${fixer}’s job.`,
 };
 
+/**
+ * The Captain's questions, as the cards come round: each of the crew once an evening, or just Deal.
+ * Nobody reports unasked. Gus answers for the engine, in his mood (by its level); Willie with what he's
+ * heard; Lars about the coal, in notes or Norwegian. (docs/crew_questions.md. Drafts, for the author.)
+ */
+const QUESTIONS: { who: string; label: string; answer: (c: TalkContext) => SpeechLine }[] = [
+  { who: 'willie', label: 'Willie, any news?', answer: (c) => say('willie', gossip(c)) },
+  {
+    who: 'gus',
+    label: 'Mr. Klemm, the engine?',
+    answer: () =>
+      say('gus', 'Right as rain, Captain. Hear her?', {
+        nervous: 'Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain.',
+        confident: 'She purrs, Captain. New bearings, a true shaft. I could weep.',
+      }),
+  },
+  {
+    who: 'lars',
+    label: 'Lars, the furnace?',
+    answer: ({ journey, day }) =>
+      say('lars', journey.coal === 0 ? larsSays(day, '♪ …', 'Ovnen er sulten.') : journey.coal <= 2 ? larsSays(day, '♫ ♪ ?', 'Lite kull, kaptein.') : larsSays(day, '♪ ♫ ♪', 'Det går fint.')),
+  },
+];
+
+/** The question chips at a hand's deal: whoever's at the table and not yet asked tonight, and Deal. */
+function questions(context: TalkContext): SpeechLine[] {
+  const asked = (who: string) => context.journey.flags.includes(`said:ask:${who}:${context.day}`);
+  const here = deckCrew(context.journey);
+  const open = QUESTIONS.filter((q) => here.includes(q.who) && !asked(q.who));
+  if (!open.length) return [];
+  return [
+    { ...say(here[0], 'Cards, Captain?'), replies: [...open.map((q) => ({ label: q.label, go: `ask:${q.who}` })), { label: 'Deal', end: true }] },
+    ...open.map((q): SpeechLine => ({ ...q.answer(context), id: `ask:${q.who}`, branch: true, once: `ask:${q.who}:${context.day}` })),
+  ];
+}
+
 /** The deck game: someone says something on each Flop, and whatever you lay down, they sort out among themselves. */
-export function deckTalk({ hand, seed, fixed, day }: TalkContext): RoundScript {
+export function deckTalk(context: TalkContext): RoundScript {
+  const { hand, seed, fixed, day } = context;
   const quips = deckQuips(day);
+  const broken = context.journey.snags.some((j) => FIXABLE.includes(j.index));
   return {
-    ...(hand === 1 ? { deal: [{ size: 'scene', who: 'gus', text: 'Anything broken, Captain, play it on the table.' } as SpeechLine] } : {}),
+    // Something broken aboard: Gus says where it goes, the first hand. Then the Captain's questions, if any.
+    deal: [...(hand === 1 && broken ? [say('gus', 'Anything broken, Captain, play it on the table.')] : []), ...questions(context)],
     flop: [new Rng(seed).shuffle(quips)[hand % quips.length]],
     verdict: fixed.flatMap(({ id, snag }): SpeechLine[] => {
       const name = t(`joker.${snag}`);
@@ -126,17 +165,6 @@ export function gossip({ journey, day }: TalkContext): string {
 /** The evening Willie comes back from ashore: the pilot, the first time. */
 export const deckIntelTalk = (context: TalkContext): RoundScript => ({
     ...deckTalk(context),
-    // One voice as the cards come round: something broken aboard, Gus says where it goes; else Willie's
-    // one piece of news. (Two or three of them, one after another, is a barrage.)
-    ...(context.hand === 1 && context.met
-      ? {
-          deal: [
-            context.journey.snags.some((j) => FIXABLE.includes(j.index))
-              ? say('gus', 'Anything broken? Play it on the table.')
-              : say('willie', gossip(context)),
-          ],
-        }
-      : {}),
     ...(context.hand === 1 && !context.met
       ? {
           deal: [

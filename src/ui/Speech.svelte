@@ -28,6 +28,8 @@
     who: string;
     /** The words; a list is said in beats, each part a paragraph of its own, a moment after the last. A `\n` breaks a line within one. */
     text: string | string[];
+    /** The same said in another mood (the crew's, by their part of the boat): the words used in that mood instead. */
+    alt?: Partial<Record<'nervous' | 'confident', string | string[]>>;
     /**
      * The answers, and the line waits for one: one (on the white button), two
      * (black, white) or more. More than two, or any too long for half the row,

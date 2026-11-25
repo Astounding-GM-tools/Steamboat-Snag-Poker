@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SANDY } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
-import type { RoundScript } from './script';
+import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
 import {
@@ -157,7 +157,7 @@ describe('the voyage', () => {
     expect(proceed(s, story).parts.engine).toBe(0);
     expect(proceed({ ...s, parts: { ...s.parts, engine: 2 } }, story).parts.engine).toBe(2);
     const sandbarStep = RIVER.days.flatMap((d) => d.steps).flatMap((st) => (st.type === 'steam' && st.main ? st.main.steps : [st])).find((st) => st.type === 'encounter' && st.encounter.id === 'sandbar');
-    expect(sandbarStep?.effects?.damage).toBe('engine');
+    expect(sandbarStep && 'effects' in sandbarStep ? sandbarStep.effects?.damage : undefined).toBe('engine');
   });
 
   it('tells two copies of one snag apart, aboard and at the table (their ids are list keys)', () => {
@@ -685,12 +685,32 @@ describe('the Tri-Cities', () => {
     expect(ids(3)).toEqual(ids(3));
   });
 
-  it('says one thing as the deck game\'s cards come round: Gus, if something\'s broken; else Willie\'s news', () => {
+  it('reports only when asked at the deck game: a chip for each of the crew not asked tonight, or Deal', () => {
     const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
-    const ctx = (snags: number[]) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities']), snags: snags.map(jokerCard) } });
-    const broken = talk(ctx([TROUBLE.bustedBoiler])).deal!;
-    expect(broken.map((l) => l.who)).toEqual(['gus']);
-    expect(talk(ctx([])).deal!.map((l) => l.who)).toEqual(['willie']);
+    const ctx = (snags: number[], flags: string[] = []) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities', ...flags]), snags: snags.map(jokerCard) } });
+    // Something broken aboard: Gus says where it goes, first. Then the questions.
+    const broken = talk(ctx([TROUBLE.bustedBoiler])).deal!.filter((l) => !l.branch);
+    expect(broken[0].who).toBe('gus');
+    const ask = talk(ctx([])).deal!.filter((l) => !l.branch);
+    expect(ask).toHaveLength(1);
+    expect(ask[0].replies?.map((r) => r.label)).toEqual(['Willie, any news?', 'Mr. Klemm, the engine?', 'Lars, the furnace?', 'Deal']);
+    // Asked Gus already tonight: his chip's gone.
+    const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch);
+    expect(later[0].replies?.map((r) => r.label)).not.toContain('Mr. Klemm, the engine?');
+  });
+
+  it('has Gus answer for the engine in his mood: nervous at nothing, confident overhauled', () => {
+    const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
+    const gusSays = (engine: 0 | 1 | 2) => {
+      const journey = { ...at('evening', ['met:triCities']), parts: { ...at('evening').parts, engine } };
+      const script = inMood(talk({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey }), journey.parts);
+      return script.deal!.find((l) => l.id === 'ask:gus')!;
+    };
+    expect(gusSays(0).text).toMatch(/Grinding itself to death/);
+    expect(gusSays(0).mood).toBe('nervous');
+    expect(gusSays(1).text).toMatch(/Right as rain/);
+    expect(gusSays(1).mood).toBeUndefined();
+    expect(gusSays(2).mood).toBe('confident');
   });
 
   it('has Willie bring back gossip that’s true just now, a different line each night', () => {

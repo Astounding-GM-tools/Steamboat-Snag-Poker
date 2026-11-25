@@ -101,6 +101,7 @@
     onsaid,
     ontalk,
     onjolt,
+    moods = {},
   }: {
     table: TableView;
     /** Your move for the street (null: you're out of the hand, and it plays on without you). */
@@ -124,6 +125,8 @@
     ontalk?: (effect: string) => void;
     /** A line that hits as it's said came up: the picture lurches. */
     onjolt?: () => void;
+    /** How someone at the table is, before the game says otherwise (the crew, by their part of the boat). */
+    moods?: Record<string, 'nervous' | 'confident'>;
   } = $props();
 
   let tapped = $state<string[]>([]);
@@ -956,6 +959,10 @@
     if (view === 'choose' && round.raisers.includes(seat)) return 'confident';
     const start = table.start[seat] || 1;
     const nerves = Math.min(1, Math.max(0, 1 - purse(seat) / start));
+    // (A hand who's low about their part of the boat looks it all evening; a proud one, till the purse empties.)
+    const own = moods[table.ids[seat]];
+    if (own === 'nervous') return 'nervous';
+    if (own === 'confident') return { confident: 1 - nerves * 0.8, nervous: nerves * 0.8 };
     return { neutral: 1 - nerves * 0.8, nervous: nerves * 0.8 };
   }
   /** A rival's line under their cards: the move being shown, their hand at the showdown, or that they're out of it. */

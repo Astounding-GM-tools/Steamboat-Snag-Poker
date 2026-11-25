@@ -1,5 +1,31 @@
 import type { SpeechLine } from '../../ui/Speech.svelte';
+import type { Mood } from '../../ui/portrait/rig';
+import type { BoatParts } from './boat';
 import type { JourneyState } from './journey';
+
+/** What each of the crew answers for, and feels by: Gus the engine, Willie the rudder. */
+export const ANSWERS_FOR: Record<string, keyof BoatParts> = { gus: 'engine', willie: 'rudder' };
+
+/** How one of the crew is, by their part of the boat: nothing to it (tier 0) nervous, overhauled (2) confident. */
+export function crewMood(parts: BoatParts, who: string): Mood {
+  const part = ANSWERS_FOR[who];
+  if (!part) return 'neutral';
+  return parts[part] === 0 ? 'nervous' : parts[part] >= 2 ? 'confident' : 'neutral';
+}
+
+/**
+ * The lines as the crew say them today: in a mood, the version written for it (`alt`), if there is one,
+ * and the face to match (unless the line sets its own).
+ */
+export function inMood<S extends RoundScript | undefined>(script: S, parts: BoatParts): S {
+  if (!script) return script;
+  const moodily = (line: SpeechLine): SpeechLine => {
+    const mood = crewMood(parts, line.who);
+    if (mood === 'neutral') return line;
+    return { ...line, text: line.alt?.[mood] ?? line.text, mood: line.mood ?? mood };
+  };
+  return Object.fromEntries(Object.entries(script).map(([k, lines]) => [k, lines?.map(moodily)])) as S;
+}
 
 /**
  * When a round's lines are spoken: before the deal (the deal waits for them),

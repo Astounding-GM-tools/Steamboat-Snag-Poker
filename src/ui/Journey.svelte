@@ -30,6 +30,8 @@
     castOff,
     choose,
     closeMenu,
+    crewMood,
+    inMood,
     mended,
     closingLines,
     currentStep,
@@ -810,14 +812,15 @@
     const id = enc!.def.id;
     const talk = RIVER_TALK[id];
     if (!talk) return undefined;
-    if (typeof talk !== 'function') return roundScript(talk, enc!.session.hand);
+    // (The crew's lines in their moods: Gus by the engine, Willie by the rudder.)
+    if (typeof talk !== 'function') return inMood(roundScript(talk, enc!.session.hand), journey.parts);
     const s = enc!.session;
     const obstacle = s.seats.findIndex((p) => p.obstacle);
     const round = s.round;
     const res = round?.result;
     const me = mySeatAt(enc!);
     const fixed = res ? (s.settled?.absorbed ?? []).map((a) => ({ id: s.seats[s.seated[a.seat]].id, snag: a.snag })) : [];
-    return talk({
+    return inMood(talk({
       hand: s.hand,
       pile: s.seats[obstacle]?.money ?? 0,
       seed: journey.seed,
@@ -829,10 +832,12 @@
       met: journey.flags.includes(`met:${id}`),
       attempt: step?.type === 'encounter' ? (step.attempt ?? 1) : 1,
       journey,
-    });
+    }), journey.parts);
   }
 
   /** Quips said once a voyage, and said already (their keys, from the flags). */
+  /** The crew's moods at the table, by their part of the boat (none for a neutral one). */
+  const crewMoods = $derived(Object.fromEntries(['gus', 'willie'].flatMap((id) => { const m = crewMood(journey.parts, id); return m === 'neutral' ? [] : [[id, m]]; })) as Record<string, 'nervous' | 'confident'>);
   const saidOnce = $derived(journey.flags.filter((f) => f.startsWith('said:')).map((f) => f.slice(5)));
   function sayOnce(key: string) {
     if (!journey.flags.includes(`said:${key}`)) journey = { ...journey, flags: [...journey.flags, `said:${key}`] };
@@ -964,7 +969,7 @@
   {#key shownKey}
     <!-- Running aground: the whole picture lurches as the table comes up. On the river, the table's things slide in over the map, and off it again. -->
     <div class="over" class:river={onRiver} bind:this={overEl} class:jolt={step?.type === 'encounter' && step.jolt} class:lifting class:arriving inert={lifting || settling}>
-      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} />
+      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} />
     </div>
   {/key}
 {:else if step.type === 'steam' || step.type === 'shot'}
