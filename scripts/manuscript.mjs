@@ -28,7 +28,7 @@ const PARTS = [
   },
   {
     title: 'The Tri-Cities',
-    files: ['src/story/chapters/02_triCities/index.ts', 'src/story/chapters/02_triCities/depot.ts', 'src/story/chapters/02_triCities/bettendorf.ts', 'src/story/characters/gaylord.ts'],
+    files: ['src/story/chapters/02_triCities/index.ts', 'src/story/chapters/02_triCities/depot.ts', 'src/story/chapters/02_triCities/bettendorf.ts', 'src/story/characters/gaylord.ts', 'src/story/chapters/02_triCities/gazette.ts'],
   },
   { title: 'The crew, aboard (the deck game, advice, chatter)', files: ['src/story/characters/crew.ts'] },
   { title: 'Davenport, the rapids, LeClaire', files: ['src/story/chapters/03_rapids/index.ts'] },
@@ -42,7 +42,7 @@ const HIDDEN_PROPS = new Set([
   'to', 'from', 'times', 'notFlag', 'trader', 'hire', 'item', 'key', 'tic', 'layer', 'fill', 'stroke', 'effect',
 ]);
 /** Calls whose string arguments are keys, not text (the dictionary, flags, lookups). */
-const KEY_CALLS = new Set(['t', 'includes', 'startsWith', 'endsWith', 'has', 'get', 'push', 'filter', 'jokerCard', 'Error', 'find', 'indexOf', 'split', 'join', 'replace', 'flag', 'met']);
+const KEY_CALLS = new Set(['t', 'includes', 'startsWith', 'endsWith', 'has', 'get', 'push', 'filter', 'jokerCard', 'Error', 'find', 'indexOf', 'split', 'join', 'replace', 'flag', 'met', 'hash', 'debrisAt', 'crateAt']);
 /** Helpers that take the speaker as their first argument. */
 const SPEAKER_CALLS = new Set(['say', 'aside']);
 

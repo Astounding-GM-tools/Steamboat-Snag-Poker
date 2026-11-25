@@ -21,58 +21,58 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **muscatineTalk**
 
-- **Bill:** Landed a big job. <sub>bill.rounds[1].deal[1][1] · index.ts:122</sub>
-- **Bill:** Horseless carriage, up in Dubuque, bound for the World’s Fair in St. Louis. <sub>bill.rounds[1].deal[1][2] · index.ts:122</sub>
-- *button* Bad <sub>bill.rounds[1].deal[1].replies[1].label · index.ts:124</sub>
-- *button* Good <sub>bill.rounds[1].deal[1].replies[2].label · index.ts:125</sub>
-- **You:** This is good news, isn’t it, Captain? <sub>bill.rounds[1].deal[2] · index.ts:128</sub>
-- **Bill:** Good money. And the worst timing of my life. <sub>bill.rounds[1].deal[3] · index.ts:129</sub>
-- *button* How so? <sub>bill.rounds[1].deal[3].replies[1].label · index.ts:129</sub>
-- **You:** You say that like it’s bad news, Captain? <sub>bill.rounds[1].deal[4] · index.ts:130</sub>
-- **Bill:** It is good news. Just the timing that’s bad. <sub>bill.rounds[1].deal[5][1] · index.ts:131</sub>
-- **Bill:** Because I can’t come with. <sub>bill.rounds[1].deal[5][2] · index.ts:131</sub>
-- *button* Captain? <sub>bill.rounds[1].deal[5].replies[1].label · index.ts:131</sub>
-- **Bill:** Wife’s taken ill. Needs me here. So do the little ones. <sub>bill.rounds[1].flop[1] · index.ts:134</sub>
-- *button* Bring them? <sub>bill.rounds[1].flop[1].replies[1].label · index.ts:134</sub>
-- **You:** Can’t they come with us, on the river? <sub>bill.rounds[1].flop[2] · index.ts:135</sub>
-- **Bill:** River’s no place for little ones, and she needs the doctor’s care. <sub>bill.rounds[1].flop[3][1] · index.ts:136</sub>
-- **Bill:** So I’m making you captain. <sub>bill.rounds[1].flop[2] · index.ts:136</sub>
-- **You:** Me, Captain? I’m only the first mate. <sub>bill.rounds[2].deal[1] · index.ts:141</sub>
-- **Bill:** That’s what a first mate is for. <sub>bill.rounds[2].deal[2] · index.ts:142</sub>
-- *button* Gus? <sub>bill.rounds[2].deal[2].replies[1].label · index.ts:142</sub>
-- **You:** Why not Mr. Klemm? No one knows the boat better. <sub>bill.rounds[2].deal[3] · index.ts:143</sub>
-- **Bill:** Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could. <sub>bill.rounds[2].deal[4] · index.ts:144</sub>
-- **Bill:** Anything else on your mind? <sub>bill.rounds[2].flop[1] · index.ts:147</sub>
-- *button* Lars? <sub>bill.rounds[2].flop[1].replies[1].label · index.ts:147</sub>
-- **You:** Lars, then. He’s a grown man, and stronger than anyone. <sub>bill.rounds[2].flop[2] · index.ts:148</sub>
-- **Bill:** Lars don’t speak the language. We’re not even sure that’s his name. <sub>bill.rounds[2].flop[3][1] · index.ts:149</sub>
-- **Bill:** And he’s a hopeless Snag player. <sub>bill.rounds[2].flop[2] · index.ts:149</sub>
-- *button* Snag? <sub>bill.rounds[2].flop[3].replies[1].label · index.ts:149</sub>
-- **You:** What has Snag got to do with captaining? <sub>bill.rounds[2].flop[4] · index.ts:150</sub>
-- **Bill:** Everything. Poker is what makes the river run. <sub>bill.rounds[2].flop[5][1] · index.ts:151</sub>
-- **Bill:** Every decision on the river is made over a hand of cards. Just as we’re doing now. <sub>bill.rounds[2].flop[5][2] · index.ts:151</sub>
-- **Bill:** Well? <sub>bill.rounds[3].deal[1] · index.ts:156</sub>
-- *button* Willie? <sub>bill.rounds[3].deal[1].replies[1].label · index.ts:156</sub>
-- **You:** Willie, then. He’s a great player, and everyone likes him. <sub>bill.rounds[3].deal[2] · index.ts:157</sub>
-- **Bill:** Too young, and too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.rounds[3].deal[3] · index.ts:158</sub>
-- **Bill:** Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo. <sub>bill.rounds[3].verdict[1][1] · index.ts:161</sub>
-- **Bill:** Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers. <sub>bill.rounds[3].verdict[1][2] · index.ts:161</sub>
-- **The harbour master:** Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money. <sub>harbourTalk.rounds[1].deal[1] · index.ts:171</sub>
-- *button* Pay <sub>harbourTalk.rounds[1].deal[1].replies[1].label · index.ts:173</sub>
-- *button* Snag <sub>harbourTalk.rounds[1].deal[1].replies[2].label · index.ts:174</sub>
-- **The harbour master:** Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbourTalk.rounds[1].deal[2] · index.ts:178</sub>
-- *button* Pay <sub>harbourTalk.rounds[1].deal[2].replies[1].label · index.ts:182</sub>
-- *button* Deal <sub>harbourTalk.rounds[1].deal[2].replies[2].label · index.ts:183</sub>
-- **Willie:** It’s a fine day on the river, Captain! <sub>underway.rounds[1].deal[1].text[1] · index.ts:197</sub>
-- **Willie:** Clear water up to the Tri-Cities, Mr. Klemm says, and not a single sn— <sub>underway.rounds[1].deal[1].text[2] · index.ts:197</sub>
-- *button* Single what? <sub>underway.rounds[1].deal[1].replies[1].label · index.ts:198</sub>
-- **Willie:** Snag! We are aground, Captain! <sub>underway.rounds[1].deal[2].text[1] · index.ts:201</sub>
-- **Willie:** Stuck fast! <sub>underway.rounds[1].deal[2].text[2] · index.ts:201</sub>
-- **Gus:** We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles. <sub>underway.rounds[1].deal[3].text[1] · index.ts:206</sub>
-- **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.rounds[1].deal[3].text[2] · index.ts:206</sub>
-- *button* Next <sub>underway.rounds[1].deal[3].replies[1].label · index.ts:207</sub>
-- **The harbour master:** Thirty-seven dollars, Captain. Pleasure doing business. <sub>harbourMaster.rounds[5].verdict[1] · index.ts:222</sub>
-- **The harbour master:** Hrmpf. Mine to settle, then. Off with you. <sub>harbourMaster.rounds[5].verdict[2] · index.ts:223</sub>
+- **Bill:** Landed a big job. <sub>bill.rounds[1].deal[1][1] · index.ts:124</sub>
+- **Bill:** Horseless carriage, up in Dubuque, bound for the World’s Fair in St. Louis. <sub>bill.rounds[1].deal[1][2] · index.ts:124</sub>
+- *button* Bad <sub>bill.rounds[1].deal[1].replies[1].label · index.ts:126</sub>
+- *button* Good <sub>bill.rounds[1].deal[1].replies[2].label · index.ts:127</sub>
+- **You:** This is good news, isn’t it, Captain? <sub>bill.rounds[1].deal[2] · index.ts:130</sub>
+- **Bill:** Good money. And the worst timing of my life. <sub>bill.rounds[1].deal[3] · index.ts:131</sub>
+- *button* How so? <sub>bill.rounds[1].deal[3].replies[1].label · index.ts:131</sub>
+- **You:** You say that like it’s bad news, Captain? <sub>bill.rounds[1].deal[4] · index.ts:132</sub>
+- **Bill:** It is good news. Just the timing that’s bad. <sub>bill.rounds[1].deal[5][1] · index.ts:133</sub>
+- **Bill:** Because I can’t come with. <sub>bill.rounds[1].deal[5][2] · index.ts:133</sub>
+- *button* Captain? <sub>bill.rounds[1].deal[5].replies[1].label · index.ts:133</sub>
+- **Bill:** Wife’s taken ill. Needs me here. So do the little ones. <sub>bill.rounds[1].flop[1] · index.ts:136</sub>
+- *button* Bring them? <sub>bill.rounds[1].flop[1].replies[1].label · index.ts:136</sub>
+- **You:** Can’t they come with us, on the river? <sub>bill.rounds[1].flop[2] · index.ts:137</sub>
+- **Bill:** River’s no place for little ones, and she needs the doctor’s care. <sub>bill.rounds[1].flop[3][1] · index.ts:138</sub>
+- **Bill:** So I’m making you captain. <sub>bill.rounds[1].flop[2] · index.ts:138</sub>
+- **You:** Me, Captain? I’m only the first mate. <sub>bill.rounds[2].deal[1] · index.ts:143</sub>
+- **Bill:** That’s what a first mate is for. <sub>bill.rounds[2].deal[2] · index.ts:144</sub>
+- *button* Gus? <sub>bill.rounds[2].deal[2].replies[1].label · index.ts:144</sub>
+- **You:** Why not Mr. Klemm? No one knows the boat better. <sub>bill.rounds[2].deal[3] · index.ts:145</sub>
+- **Bill:** Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could. <sub>bill.rounds[2].deal[4] · index.ts:146</sub>
+- **Bill:** Anything else on your mind? <sub>bill.rounds[2].flop[1] · index.ts:149</sub>
+- *button* Lars? <sub>bill.rounds[2].flop[1].replies[1].label · index.ts:149</sub>
+- **You:** Lars, then. He’s a grown man, and stronger than anyone. <sub>bill.rounds[2].flop[2] · index.ts:150</sub>
+- **Bill:** Lars don’t speak the language. We’re not even sure that’s his name. <sub>bill.rounds[2].flop[3][1] · index.ts:151</sub>
+- **Bill:** And he’s a hopeless Snag player. <sub>bill.rounds[2].flop[2] · index.ts:151</sub>
+- *button* Snag? <sub>bill.rounds[2].flop[3].replies[1].label · index.ts:151</sub>
+- **You:** What has Snag got to do with captaining? <sub>bill.rounds[2].flop[4] · index.ts:152</sub>
+- **Bill:** Everything. Poker is what makes the river run. <sub>bill.rounds[2].flop[5][1] · index.ts:153</sub>
+- **Bill:** Every decision on the river is made over a hand of cards. Just as we’re doing now. <sub>bill.rounds[2].flop[5][2] · index.ts:153</sub>
+- **Bill:** Well? <sub>bill.rounds[3].deal[1] · index.ts:158</sub>
+- *button* Willie? <sub>bill.rounds[3].deal[1].replies[1].label · index.ts:158</sub>
+- **You:** Willie, then. He’s a great player, and everyone likes him. <sub>bill.rounds[3].deal[2] · index.ts:159</sub>
+- **Bill:** Too young, and too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.rounds[3].deal[3] · index.ts:160</sub>
+- **Bill:** Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo. <sub>bill.rounds[3].verdict[1][1] · index.ts:163</sub>
+- **Bill:** Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers. <sub>bill.rounds[3].verdict[1][2] · index.ts:163</sub>
+- **The harbour master:** Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money. <sub>harbourTalk.rounds[1].deal[1] · index.ts:173</sub>
+- *button* Pay <sub>harbourTalk.rounds[1].deal[1].replies[1].label · index.ts:175</sub>
+- *button* Snag <sub>harbourTalk.rounds[1].deal[1].replies[2].label · index.ts:176</sub>
+- **The harbour master:** Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbourTalk.rounds[1].deal[2] · index.ts:180</sub>
+- *button* Pay <sub>harbourTalk.rounds[1].deal[2].replies[1].label · index.ts:184</sub>
+- *button* Deal <sub>harbourTalk.rounds[1].deal[2].replies[2].label · index.ts:185</sub>
+- **Willie:** It’s a fine day on the river, Captain! <sub>underway.rounds[1].deal[1].text[1] · index.ts:199</sub>
+- **Willie:** Clear water up to the Tri-Cities, Mr. Klemm says, and not a single sn— <sub>underway.rounds[1].deal[1].text[2] · index.ts:199</sub>
+- *button* Single what? <sub>underway.rounds[1].deal[1].replies[1].label · index.ts:200</sub>
+- **Willie:** Snag! We are aground, Captain! <sub>underway.rounds[1].deal[2].text[1] · index.ts:203</sub>
+- **Willie:** Stuck fast! <sub>underway.rounds[1].deal[2].text[2] · index.ts:203</sub>
+- **Gus:** We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles. <sub>underway.rounds[1].deal[3].text[1] · index.ts:208</sub>
+- **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.rounds[1].deal[3].text[2] · index.ts:208</sub>
+- *button* Next <sub>underway.rounds[1].deal[3].replies[1].label · index.ts:209</sub>
+- **The harbour master:** Thirty-seven dollars, Captain. Pleasure doing business. <sub>harbourMaster.rounds[5].verdict[1] · index.ts:224</sub>
+- **The harbour master:** Hrmpf. Mine to settle, then. Off with you. <sub>harbourMaster.rounds[5].verdict[2] · index.ts:225</sub>
 
 ### src/story/characters/sandy.ts
 
@@ -141,33 +141,29 @@ descriptions, the river's calls and the log's labels) is at the end.
 ### src/story/characters/debris.ts
 
 
-**rng**
-
-- {key}:worth <sub> · debris.ts:47</sub>
-
 **crateTalk**
 
-- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:107</sub>
-- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:109</sub>
-- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:110</sub>
+- **Willie:** Crate in the water, Captain! Let’s fish it out. <sub>deal[1] · debris.ts:110</sub>
+- **Willie:** Salvaged goods, worth ${worth} at the Mercantile. <sub>verdict[1] · debris.ts:112</sub>
+- **Gus:** It’s just soggy cotton, boys. <sub>verdict[2] · debris.ts:113</sub>
 
 **SIGHTED**
 
-- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:117</sub>
-- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:118</sub>
-- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:119</sub>
+- Sawyer off the bow, Captain! She’ll need watching. <sub>sawyer · debris.ts:120</sub>
+- Deadhead, Captain! Just under the water, there. <sub>deadhead · debris.ts:121</sub>
+- Drift pile, dead ahead! Mind the wheel, Captain. <sub>driftPile · debris.ts:122</sub>
 
 **hazardTalk**
 
-- **Gus:** That’s {snag}, Captain. We’ll manage. <sub>verdict[1] · debris.ts:129</sub>
-- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:129</sub>
+- **Gus:** That’s {snag}, Captain. We’ll manage. <sub>verdict[1] · debris.ts:132</sub>
+- **Willie:** Clear of it, Captain! Not a scratch. <sub>verdict[1] · debris.ts:132</sub>
 
 **debrisRecord**
 
-- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:141</sub>
-- Fished out a crate. Soggy cotton. <sub> · debris.ts:141</sub>
-- Struck a {what}: {snag}. <sub> · debris.ts:143</sub>
-- Steered clear of a {what}. <sub> · debris.ts:143</sub>
+- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:144</sub>
+- Fished out a crate. Soggy cotton. <sub> · debris.ts:144</sub>
+- Struck a {what}: {snag}. <sub> · debris.ts:146</sub>
+- Steered clear of a {what}. <sub> · debris.ts:146</sub>
 
 ### src/story/log.ts
 
@@ -272,24 +268,36 @@ descriptions, the river's calls and the log's labels) is at the end.
 ### src/story/chapters/02_triCities/index.ts
 
 
+**RIVER_MARSHALL**
+
+- I asked Mr. Klemm why we solve everything with poker games, and he told me about The River Marshall. I think it’s best to note down what he told me, in his own words, or as close to them as I can remember.  
+>   
+> Once, not that long ago and pretty close by, violence ruled the river as it did the plains and the cities. Men would shoot each other up over petty squabbles: the price of a horse, some gossip they’d heard. Blood soaked the streets, and those who were fearful drank whisky and bourbon until they were not, and then went out to shoot up their neighbors or get themselves shot. The river didn’t quite run red with blood, but some say it had a tint.  
+>   
+> Then came the man they called The River Marshall. He was no lawman, just a steamboat captain who resolved to sort out differences over cards, not bullets. Poker, he said, and Snag Poker in particular were a better measure of a man than guns or knives. Poker requires wit and cunning, to think ahead and keep your temper. No quarrel exists that can’t be solved with cards, and at the end of it, everyone is still alive.  
+>   
+> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub> · index.ts:19</sub>
+
+**riverMarshall**
+
+- Willie is intently updating the First Mate’s log. <sub>[1].lines[1].text · index.ts:24</sub>
+
 **salvageCamp**
 
-- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:36</sub>
-- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:37</sub>
-- camp:{mornings}:{time}:{i} <sub>[2] · index.ts:39</sub>
+- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:45</sub>
+- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:46</sub>
 
 **triCities**
 
-- **Willie:** At these coal prices the mail runs don’t really pay, Captain. <sub>advice.text · index.ts:45</sub>
-- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:47</sub>
-- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:48</sub>
-- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>advice.text · index.ts:49</sub>
-- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:57</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:81</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:93</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:106</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:107</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:108</sub>
+- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:55</sub>
+- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:56</sub>
+- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>advice.text · index.ts:57</sub>
+- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:65</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:90</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:102</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:115</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:116</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:117</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -450,6 +458,57 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Gaylord:** My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance. <sub>[1] · gaylord.ts:98</sub>
 - **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites. <sub>[2][2] · gaylord.ts:98</sub>
 
+### src/story/chapters/02_triCities/gazette.ts
+
+
+**STORIES**
+
+- Boats Line Up at Davenport <sub>[1].head · gazette.ts:29</sub>
+- Captains come from three states for the Pilot Games; a pilot up the rapids for the winner. <sub>[1].deck · gazette.ts:29</sub>
+- Miners Strike Drags On <sub>[2].head · gazette.ts:30</sub>
+- Coal dear at every landing. Strikers pass the hat on the levee. <sub>[2].deck · gazette.ts:30</sub>
+- Timber Rafts Scratch Up Docks <sub>[3].head · gazette.ts:31</sub>
+- City Council does nothing. <sub>[3].deck · gazette.ts:31</sub>
+- No Mail for Rock River Residents <sub>[4].head · gazette.ts:32</sub>
+- Coal too dear to make the mail run pay, says captain. <sub>[4].deck · gazette.ts:32</sub>
+- Salvagers Camp Rapids <sub>[5].head · gazette.ts:33</sub>
+- Crates fished out below the chains fetch good money at the Exchange. <sub>[5].deck · gazette.ts:33</sub>
+- Card Sharp Enters Pilot Games <sub>[6].head · gazette.ts:35</sub>
+- Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games. <sub>[6].deck · gazette.ts:36</sub>
+- Card Sharp Curses Pilot Games <sub>[7].head · gazette.ts:40</sub>
+- "Bingo is vile, despicable", says Gaylord Montague, Esq. <sub>[7].deck · gazette.ts:41</sub>
+
+**NUMBERS**
+
+- No <sub>[1] · gazette.ts:46</sub>
+- One <sub>[2] · gazette.ts:46</sub>
+- Two <sub>[3] · gazette.ts:46</sub>
+- Three <sub>[4] · gazette.ts:46</sub>
+- Four <sub>[5] · gazette.ts:46</sub>
+- Five <sub>[6] · gazette.ts:46</sub>
+
+**braved**
+
+- {tried} {boats} braved the chains. <sub> · gazette.ts:59</sub>
+
+**news**
+
+- She didn’t make it. <sub> · gazette.ts:60</sub>
+- None made it. <sub> · gazette.ts:60</sub>
+- The good news: she made it. <sub> · gazette.ts:60</sub>
+- The good news: all made it. <sub> · gazette.ts:60</sub>
+- The good news: {made} made it. <sub> · gazette.ts:60</sub>
+
+**rapidsReport**
+
+- Spring Flow Wreckage <sub>head · gazette.ts:61</sub>
+- {braved} {news} <sub>deck · gazette.ts:61</sub>
+
+**levee**
+
+- Tri-City Times <sub>paper · gazette.ts:70</sub>
+- Moline, Ill. · Day {day} · One Cent <sub>dateline · gazette.ts:71</sub>
+
 ## The crew, aboard (the deck game, advice, chatter)
 
 ### src/story/characters/crew.ts
@@ -488,34 +547,52 @@ descriptions, the river's calls and the log's labels) is at the end.
 - {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:65</sub>
 - Union says that’s {fixer}’s job. <sub>fireman · crew.ts:66</sub>
 
+**QUESTIONS**
+
+- *button* Willie, any news? <sub>[1].label · crew.ts:75</sub>
+- *button* Mr. Klemm, the engine? <sub>[2].label · crew.ts:78</sub>
+- **Gus:** Right as rain, Captain. Hear her? <sub>[2].answer · crew.ts:80</sub>
+- **Gus:** Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain. <sub>[2].answer.nervous · crew.ts:81</sub>
+- **Gus:** She purrs, Captain. New bearings, a true shaft. I could weep. <sub>[2].answer.confident · crew.ts:82</sub>
+- *button* Lars, the furnace? <sub>[3].label · crew.ts:87</sub>
+- **Lars:** Ovnen er sulten. <sub>[3].answer · crew.ts:89</sub>
+- **Lars:** Lite kull, kaptein. <sub>[3].answer · crew.ts:89</sub>
+- **Lars:** Det går fint. <sub>[3].answer · crew.ts:89</sub>
+
+**questions**
+
+- Cards, Captain? <sub>[1] · crew.ts:100</sub>
+- ask:{who} <sub>[1].replies[1].go · crew.ts:100</sub>
+- *button* Deal <sub>[1].replies[2].label · crew.ts:100</sub>
+- ask:{who}:{day} <sub>[2].once · crew.ts:101</sub>
+
 **deckTalk**
 
-- **Gus:** Anything broken, Captain, play it on the table. <sub>deal[1].text · crew.ts:73</sub>
+- **Gus:** Anything broken, Captain, play it on the table. <sub>deal[1][1] · crew.ts:112</sub>
 
 **fixing**
 
-- Leave it with me, Captain. <sub>text · crew.ts:78</sub>
+- Leave it with me, Captain. <sub>text · crew.ts:117</sub>
 
 **deckTalk**
 
-- Not mine, Captain. <sub>verdict[1].text · crew.ts:80</sub>
+- Not mine, Captain. <sub>verdict[1].text · crew.ts:119</sub>
 
 **GOSSIP**
 
-- Coal’s fetching eight dollars a load at the Mercantile, Captain. Funny thing, how the strikers’ heap keeps spilling over. <sub>[1].text · crew.ts:94</sub>
-- Rourke says the strike chest is running low. Anyone who loses a dozen dollars at their table is a friend of the union, he says. <sub>[2].text · crew.ts:99</sub>
-- They say the house always used to win in Bettendorf, until that Card Sharp came along. The one they call the Esquire. <sub>[3].text · crew.ts:103</sub>
-- The captains who win at Davenport, they hardly swap a card when the table’s full. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:108</sub>
-- Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating along. <sub>[5].text · crew.ts:112</sub>
-- The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says it’s a good deal. <sub>[6].text · crew.ts:116</sub>
+- Coal’s fetching eight dollars a load at the Mercantile, Captain. Funny thing, how the strikers’ heap keeps spilling over. <sub>[1].text · crew.ts:133</sub>
+- Rourke says the strike chest is running low. Anyone who loses a dozen dollars at their table is a friend of the union, he says. <sub>[2].text · crew.ts:138</sub>
+- They say the house always used to win in Bettendorf, until that Card Sharp came along. The one they call the Esquire. <sub>[3].text · crew.ts:142</sub>
+- The captains who win at Davenport, they hardly swap a card when the table’s full. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:147</sub>
+- Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating along. <sub>[5].text · crew.ts:151</sub>
+- The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says it’s a good deal. <sub>[6].text · crew.ts:155</sub>
 
 **deckIntelTalk**
 
-- **Gus:** Anything broken? Play it on the table. <sub>deal[1] · crew.ts:135</sub>
-- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>deal[1] · crew.ts:143</sub>
-- *button* One? <sub>deal[1].replies[1].label · crew.ts:143</sub>
-- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:144</sub>
-- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings. <sub>deal[3] · crew.ts:145</sub>
+- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>deal[1] · crew.ts:171</sub>
+- *button* One? <sub>deal[1].replies[1].label · crew.ts:171</sub>
+- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:172</sub>
+- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings. <sub>deal[3] · crew.ts:173</sub>
 
 ## Davenport, the rapids, LeClaire
 
@@ -1422,13 +1499,13 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `hub.seat.desc`: Gaylord plays your seat today
 - `hub.jobs.name`: Odd Jobs
 - `hub.jobs.desc`: See what’s going
-- `hub.job:timber.desc`: -1 coal, +$10
+- `hub.job:timber.desc`: Pays $10 · 1 coal
 - `hub.job:cattle.name`: Job: Cattle freight
-- `hub.job:cattle.desc`: -1 coal, +$14
+- `hub.job:cattle.desc`: Pays $14 · 1 coal
 - `hub.job:mail.name`: Job: Mail run
-- `hub.job:mail.desc`: -1 coal, +$9
+- `hub.job:mail.desc`: Pays $9 · 1 coal
 - `hub.job:salvage.name`: Job: Salvage camping
-- `hub.job:salvage.desc`: No coal. Crates below the rapids, for the crew’s power
+- `hub.job:salvage.desc`: No coal · Crates for the crew’s power
 
 ### river
 
@@ -1610,6 +1687,31 @@ descriptions, the river's calls and the log's labels) is at the end.
 ### shop
 
 - `shop.classifieds`: Classifieds
+
+### jobs
+
+- `jobs.dateline`: Tri-City Times · Help Wanted · Free to Read
+- `jobs.name`: Help Wanted
+- `jobs.sub`: Boats for hire, by the day
+- `jobs.timber.kicker`: Wanted at once
+- `jobs.timber.big`: Raft Herding
+- `jobs.timber.line`: Timber rafts fouling the bridge piers. A steamboat to herd them clear.
+- `jobs.timber.sig`: The Bridge Office
+- `jobs.cattle.kicker`: Boat wanted
+- `jobs.cattle.big`: Cattle Freight
+- `jobs.cattle.line`: Stock to ferry across to the Davenport yards.
+- `jobs.cattle.sig`: Davenport Stock Yards
+- `jobs.mail.kicker`: Contract open
+- `jobs.mail.big`: Mail Run
+- `jobs.mail.line`: The Rock River landings, there and back.
+- `jobs.mail.sig`: U.S. Mail
+- `jobs.salvage.kicker`: Free for the taking
+- `jobs.salvage.big`: Salvage
+- `jobs.salvage.line`: Crates come down the rapids every day. Bring a boat hook.
+- `jobs.salvage.sig`: The Mercantile Exchange
+
+### shop
+
 - `shop.inquire`: ☞ Inquire within
 - `shop.ad.exchange.kicker`: We buy and sell
 - `shop.ad.exchange.big`: Salvage & Coal
