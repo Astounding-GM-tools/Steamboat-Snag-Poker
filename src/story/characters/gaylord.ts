@@ -13,16 +13,16 @@ import { GAYLORD_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LAST_DAY, GAYLORD_LAST_HIRE, L
 export function quarrel(day: number): SpeechLine[] {
   if (day <= 3)
     return [
-      say('ellie', 'You again, Mr. Montague.'),
-      say('gaylord', 'A different captain, Miss Sawyer. I merely sit in his chair.'),
-      say('ellie', 'Where is he, then?'),
-      say('gaylord', 'At breakfast. He has every confidence in me.'),
+      say('ellie', 'You’re an odd-looking captain, Mr. Montague.'),
+      say('gaylord', 'Not a captain at all, I am afraid. I represent the Thierry Belle.'),
+      say('ellie', 'And where is the captain of the Thierry Belle?'),
+      say('gaylord', 'At the Davenport Lunch Room, treating his crew to a splendid meal. He has every confidence in my abilities.'),
     ];
   if (day === 4)
     return [
-      say('ellie', 'One more hand of this, Montague, and you’ll be swimming to St. Louis.'),
-      say('gaylord', 'River Code, Miss Sawyer. It’s silent on the matter of representation.'),
-      say('ellie', 'It’s silent on the matter of drowning, too.'),
+      say('ellie', 'You again, Mr. Montague. Representing another captain, I see.'),
+      say('gaylord', 'River Code, Miss Sawyer, is silent on the matter of representation.'),
+      say('ellie', 'It’s silent on the name of the game, as well. We play poker because we like poker. But I am growing weary of this game, seeing you at this table every day now.'),
     ];
   if (day === 5)
     return [
@@ -30,14 +30,14 @@ export function quarrel(day: number): SpeechLine[] {
       say('gaylord', 'I signed those captains in good faith, Miss Sawyer. Their companies have lawyers.'),
       say('ellie', 'How many more contracts have you signed?'),
       say('gaylord', 'Three more.'),
-      say('ellie', ['This week only. Bring me a new client next week and the game is bingo.', 'The Code says game, Montague. It doesn’t say Snag. My auntie in Cordova is a cracking bingoist.']),
-      say('gaylord', '…This week only.'),
+      say('ellie', ['This week only. Bring me a new client next week and the game is bingo.', 'The Code says we play games, Montague, to avoid bloodshed. It does not specify Snag. My auntie in Cordova is a cracking bingoist. I can name the game and have my auntie represent me.']),
+      say('gaylord', 'Bingo? You would do that?'),
     ];
   if (day <= GAYLORD_LAST_DAY)
     return day === GAYLORD_LAST_DAY
       ? [say('ellie', 'Last one, Montague.'), say('gaylord', 'And a pleasure, as ever.'), say('ellie', 'I’ve told my auntie to stand down.')]
-      : [say('ellie', `${GAYLORD_LAST_DAY - day + 1} more, Montague.`), say('gaylord', 'I can count, Miss Sawyer. It’s rather the point of me.')];
-  return day <= GAYLORD_LAST_DAY + 2 ? [say('ellie', 'Captains only, today. Just how I like it. Anyone for bingo? No? Good.')] : [];
+      : [say('ellie', `${GAYLORD_LAST_DAY - day + 1} more, Montague.`), say('gaylord', 'I can count, Miss Sawyer. It’s rather what I do.')];
+  return day <= GAYLORD_LAST_DAY + 2 ? [say('ellie', 'Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then.')] : [];
 }
 
 /** Over breakfast: he only brings up what he'd offer you. */

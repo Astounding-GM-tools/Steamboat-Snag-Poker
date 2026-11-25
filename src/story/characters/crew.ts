@@ -49,26 +49,27 @@ const larsSays = (day: number, tune: string, word: string) => (day > A_WEEK ? wo
 const deckQuips = (day: number) => [
   aside('gus', 'The engine does not care much for sand, Captain. Needs an overhaul.'),
   aside('willie', 'Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove.'),
+  aside('willie', 'Burnt beans today, Captain. Tried cooking on the furnace. Won’t try that again.'),
   aside('lars', larsSays(day, '♪ ♪ ♫', 'Sjekk.')),
   aside('gus', 'She’s a good boat, the Best Intentions.'),
   aside('willie', 'I think he liked us, Captain. That Sandy.'),
   aside('willie', 'The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost.'),
   aside('willie', 'They say the Thierry Belle is queued up at Davenport.'),
-  aside('gus', 'Too early on the thaw to go up. Current’s too strong for our boiler.'),
+  aside('gus', 'Bit too early on the thaw to go up. Current’s too strong for our boiler.'),
   aside('lars', larsSays(day, '♫ ♪ ♫ ♪', 'Fåld.')),
 ];
 
 /** How each hand aboard takes on what they fix. */
 const FIXING: Record<string, (snag: string, day: number) => string> = {
   gus: (snag) => `I think I can fix ${snag}, Captain.`,
-  lars: (_, day) => larsSays(day, '♪ ♫ ♫ ♪', 'Ja. Fiks.'),
+  lars: (_, day) => larsSays(day, '♪ ♫ ♫ ♪', 'Ja. Jeg fikser.'),
   willie: () => 'Leave that one with me, Captain!',
 };
 
 /** And how they hand on what's better fixed by someone else. */
 const PASSING: Record<string, (snag: string, fixer: string, day: number) => string> = {
-  gus: (snag, fixer) => `${snag}? Not my trade. ${fixer}?`,
-  lars: (_, __, day) => larsSays(day, '♪ ♪ ?', 'Nei.'),
+  gus: (snag, fixer) => `${snag}? Not really my trade. ${fixer}?`,
+  lars: (_, __, day) => larsSays(day, '♪ ♪ ?', 'Nei, nei.'),
   willie: (snag, fixer) => `${snag}? That’s one for ${fixer}, Captain.`,
   fireman: (_, fixer) => `Union says that’s ${fixer}’s job.`,
 };
@@ -77,7 +78,7 @@ const PASSING: Record<string, (snag: string, fixer: string, day: number) => stri
 export function deckTalk({ hand, seed, fixed, day }: TalkContext): RoundScript {
   const quips = deckQuips(day);
   return {
-    ...(hand === 1 ? { deal: [{ size: 'scene', who: 'gus', text: 'Anything broken, Captain, lay it on the table. We’ll see to it.' } as SpeechLine] } : {}),
+    ...(hand === 1 ? { deal: [{ size: 'scene', who: 'gus', text: 'Anything broken, Captain, play it on the table.' } as SpeechLine] } : {}),
     flop: [new Rng(seed).shuffle(quips)[hand % quips.length]],
     verdict: fixed.flatMap(({ id, snag }): SpeechLine[] => {
       const name = t(`joker.${snag}`);
@@ -98,29 +99,29 @@ export const GOSSIP: { when: (j: TalkContext['journey']) => boolean; text: strin
   {
     // Coal's dear: sell it. The strikers' heap is the cheap end of that.
     when: (j) => !j.upgrades.includes('boilerOverhaul'),
-    text: 'Coal’s fetching eight dollars a load at the Mercantile, Captain, and they’re still buying. Funny, how the strikers’ heap keeps losing sacks.',
+    text: 'Coal’s fetching eight dollars a load at the Mercantile, Captain. Funny thing, how the strikers’ heap keeps spilling over.',
   },
   {
     // The depot: what the foreman never says.
     when: (j) => j.coal < 6,
-    text: 'Rourke says the strike chest is running low. Any captain who loses a dozen dollars at their table is a friend of the union, he says. He winked, Captain. Twice.',
+    text: 'Rourke says the strike chest is running low. Anyone who loses a dozen dollars at their table is a friend of the union, he says.',
   },
   {
     when: (j) => j.purse < 15 && j.flags.includes('met:triCities'),
-    text: 'They say the house always wins in Bettendorf, Captain. I think they mean Odds.',
+    text: 'They say the house always used to win in Bettendorf, until that Card Sharp came along. The one they call the Esquire.',
   },
   {
     // The Games: what the playtest found works at a crowded table.
     when: (j) => j.flags.includes('met:morning'),
-    text: 'The captains who win at Davenport hardly swap a card when the table’s full, Captain. They just sit there looking stubborn, and let the others throw their money about.',
+    text: 'The captains who win at Davenport, they hardly swap a card when the table’s full. They just sit there looking stubborn, and let the others throw their money about.',
   },
   {
     when: () => true,
-    text: 'Every boat that tries the rapids and doesn’t make it comes down lighter, Captain. Folks camp below the Moline chain and fish out whatever floats by.',
+    text: 'Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating along.',
   },
   {
     when: (j) => !j.upgrades.includes('boilerOverhaul') && j.mornings >= 5,
-    text: 'The Mercantile has a boiler overhaul for forty dollars, Captain. Gus has been to look at it three times. He thinks I didn’t notice.',
+    text: 'The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says it’s a good deal.',
   },
 ];
 
@@ -138,18 +139,18 @@ export const deckIntelTalk = (context: TalkContext): RoundScript => ({
       ? {
           deal: [
             say('willie', gossip(context)),
-            say('willie', 'There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, the mail to Moline, and salvage below the rapids, for anyone with a boat hook.'),
-            say('gus', 'Anything broken, Captain, lay it on the table. We’ll see to it.'),
+            say('willie', 'There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, and the mail to Moline, up Rock River. And there’s salvage coming down the rapids, for anyone with a boat hook.'),
+            say('gus', 'Anything broken? Play it on the table.'),
           ],
         }
       : {}),
     ...(context.hand === 1 && !context.met
       ? {
           deal: [
-            { ...say('willie', 'I asked around, Captain. There’s one pilot for the rapids this early: Ellie Sawyer, out of Cordova. One boat a day.'), replies: [{ label: 'One?' }] },
+            { ...say('willie', 'I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day.'), replies: [{ label: 'One?' }] },
             you('One boat? With half the river lined up at Davenport?'),
-            say('willie', 'They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon.'),
-            say('gus', 'Anything broken, Captain, lay it on the table. We’ll see to it.'),
+            say('willie', 'They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings.'),
+            say('gus', 'Anything broken, Captain, play it on the table. We’ll see to it.'),
           ],
         }
       : {}),

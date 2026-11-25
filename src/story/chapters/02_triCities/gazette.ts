@@ -26,15 +26,20 @@ interface Story extends NewsItem {
 /** The stories, in the order they take the headline (each day the next that fits). */
 const STORIES: Story[] = [
   // (News is news: the paper may print it before Willie brings it, or after.)
-  { head: 'Boats Line Up at Davenport', deck: 'Captains from three states for the Pilot Games; a pilot up the rapids for the winner.' },
-  { head: 'Miners Stay Out', deck: 'Coal dear at every landing. The strikers pass the hat on the levee.' },
-  { head: 'Timber Rafts Scratch Up the Docks', deck: 'City Council does nothing.' },
-  { head: 'No Mail for Rock River Residents', deck: 'Coal too dear to make the mail run pay, says one captain.' },
+  { head: 'Boats Line Up at Davenport', deck: 'Captains come from three states for the Pilot Games; a pilot up the rapids for the winner.' },
+  { head: 'Miners Strike Drags On', deck: 'Coal dear at every landing. Strikers pass the hat on the levee.' },
+  { head: 'Timber Rafts Scratch Up Docks', deck: 'City Council does nothing.' },
+  { head: 'No Mail for Rock River Residents', deck: 'Coal too dear to make the mail run pay, says captain.' },
   { head: 'Salvagers Camp Rapids', deck: 'Crates fished out below the chains fetch good money at the Exchange.' },
   {
-    head: 'A Pilot Takes Rooms at Bettendorf',
-    deck: 'Mr. Gaylord Montague breakfasts at the saloon, and will hear offers.',
+    head: 'Card Sharp Enters Pilot Games',
+    deck: 'Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games.',
     when: (s) => s.mornings >= GAYLORD_FIRST_HIRE && s.mornings < GAYLORD_LEAVES,
+  },
+  {
+    head: 'Card Sharp Curses Pilot Games',
+    deck: '"Bingo is vile, despicable", says Gaylord Montague, Esq.',
+    when: (s) => s.mornings === GAYLORD_LEAVES,
   },
 ];
 

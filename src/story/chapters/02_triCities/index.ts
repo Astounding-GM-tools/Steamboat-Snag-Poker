@@ -33,8 +33,8 @@ const job = (id: string, text: string, pays: number, flag?: string): HubOption =
 const salvageCamp = (state: JourneyState): Step[] => [
   {
     type: 'caption',
-    lines: [{ who: 'gus', text: 'Not a shovel of coal, Captain. Just patience and a boat hook.' }],
-    log: [{ text: 'Tied up below the Moline chain, to fish out what the rapids took off the boats that tried them.', kind: 'record' }],
+    lines: [{ who: 'gus', text: 'Don’t need coal for this, Captain. Just patience and a boat hook.' }],
+    log: [{ text: 'Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up.', kind: 'record' }],
   },
   ...Array.from({ length: SALVAGE_CRATES }, (_, i): Step => debrisStep(debrisAt(state.seed, `camp:${state.mornings}:${state.time}:${i}`), SALVAGE_ANTE)),
   { type: 'slot' },
@@ -42,12 +42,12 @@ const salvageCamp = (state: JourneyState): Step[] => [
 
 export const triCities: Hub = {
   advice: (state) => {
-    if (state.submenu === 'jobs') return { who: 'willie', text: 'At these coal prices the mail runs don’t pay, Captain.' };
+    if (state.submenu === 'jobs') return { who: 'willie', text: 'At these coal prices the mail runs don’t really pay, Captain.' };
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
     if (troubled && state.time === 'evening') return { who: 'gus', text: `${capital(t(`joker.${troubled.index}`))} wants seeing to, Captain. A night at anchor would do it.` };
-    if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re near broke, Captain. I could wade ashore and ask around.' };
+    if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re a hop and a skip from broke, Captain. I could wade ashore and ask around.' };
     if (state.flags.includes(FLAG.heardOfPilot) && state.coal < CLIMB_COAL) return { who: 'gus', text: 'She’ll want a full bunker for the rapids, Captain.' };
-    if (state.time === 'evening') return { who: 'willie', text: 'They’ll bet on anything in Bettendorf, Captain. Even on which it’ll be, three or four.' };
+    if (state.time === 'evening') return { who: 'willie', text: 'At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it.' };
     return null;
   },
   options: [
@@ -55,7 +55,7 @@ export const triCities: Hub = {
       id: 'anchor',
       times: ['evening'],
       steps: [
-        { type: 'caption', lines: [], log: [{ text: 'Anchored downstream of the dock, where it’s free. I waded ashore to look for work and gossip.', kind: 'record' }], effects: { flag: FLAG.jobFound } },
+        { type: 'caption', lines: [], log: [{ text: 'Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence.', kind: 'record' }], effects: { flag: FLAG.jobFound } },
         { ...deckLines, encounter: { ...deckGame, id: 'deckIntel' } } as Step,
         { type: 'dawn' },
       ],
@@ -68,7 +68,7 @@ export const triCities: Hub = {
         {
           type: 'council',
           title: 'hub.mercantile.name',
-          advice: [{ who: 'gus', text: 'An overhaul gets twice the work from the same coal, Captain.' }],
+          advice: [{ who: 'gus', text: 'A boiler overhaul would get us twice the work from the same coal.' }],
           trader: ['coal', 'sellCoal', 'repair', 'food', 'boilerOverhaul', 'engineOverhaul', 'helmOverhaul'],
           // The Exchange's goods: salvage sold off, farm goods bought (dearer upriver, in chapter two).
           market: 'triCities',
@@ -105,8 +105,8 @@ export const triCities: Hub = {
       steps: [],
       menu: [
         job('timber', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
-        job('cattle', 'Ferried cattle across. Cleanup took a while, but we have manure to sell.', JOB_PAY.cattle, FLAG.jobFound),
-        job('mail', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money, doing mail runs.', JOB_PAY.mail),
+        job('cattle', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound),
+        job('mail', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money.', JOB_PAY.mail),
         { id: 'job:salvage', times: DAYTIME, steps: salvageCamp },
       ],
     },

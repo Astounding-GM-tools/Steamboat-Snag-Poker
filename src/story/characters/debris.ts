@@ -126,7 +126,7 @@ const hazardTalk = (id: Hazard) =>
     const struck = left.at(-1);
     return {
       deal: [willie(SIGHTED[id])],
-      verdict: [struck ? gus(`That’s ${t(`joker.${struck.index}`)}, Captain. We’ll live.`) : willie('Clear of it, Captain! Not a scratch.')],
+      verdict: [struck ? gus(`That’s ${t(`joker.${struck.index}`)}, Captain. We’ll manage.`) : willie('Clear of it, Captain! Not a scratch.')],
     };
   };
 

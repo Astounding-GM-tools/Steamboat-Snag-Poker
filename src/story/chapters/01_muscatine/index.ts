@@ -126,22 +126,27 @@ export const muscatineTalk: Record<string, Talk> = {
             ],
           },
           { ...you('This is good news, isn’t it, Captain?'), id: 'good', branch: true, next: 'timing' },
-          { ...said(['Good money. And the worst timing of my life.', 'Because you’re the captain now.']), id: 'timing', branch: true, replies: [{ label: 'Me?', end: true }] },
+          { ...said('Good money. And the worst timing of my life.'), id: 'timing', branch: true, replies: [{ label: 'How so?', end: true }] },
           { ...you('You say that like it’s bad news, Captain?'), id: 'bad', branch: true, next: 'making' },
-          { ...said(['It is good news. It’s just the timing that’s bad.', 'Because I can’t come with. I’m making you the captain.']), id: 'making', branch: true, replies: [{ label: 'Me?', end: true }] },
+          { ...said(['It is good news. Just the timing that’s bad.', 'Because I can’t come with.']), id: 'making', branch: true, replies: [{ label: 'Captain?', end: true }] },
         ],
         flop: [
-          you('Me? I’m only the first mate.'),
-          { ...said('That’s what a first mate is for.'), replies: [{ label: 'Gus?' }] },
-          you('Why not Mr. Klemm? No one knows the boat better.'),
-          said('Gus only cares about his engine. He’d stay in port all day cleaning it if he could.'),
+          { ...said('Wife’s taken ill. Needs me here. So do the little ones.'), replies: [{ label: 'Bring them?' }] },
+          you('Can’t they come with us, on the river?'),
+          said(['River’s no place for little ones, and she needs the doctor’s care.', 'So I’m making you captain.']),
         ],
       },
       {
+        deal: [
+          you('Me, Captain? I’m only the first mate.'),
+          { ...said('That’s what a first mate is for.'), replies: [{ label: 'Gus?' }] },
+          you('Why not Mr. Klemm? No one knows the boat better.'),
+          said('Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could.'),
+        ],
         flop: [
           { ...said('Anything else on your mind?'), replies: [{ label: 'Lars?' }] },
           you('Lars, then. He’s a grown man, and stronger than anyone.'),
-          { ...said(['Lars doesn’t speak the language. We’re not even sure that’s his name.', 'And he’s a hopeless Snag player.']), replies: [{ label: 'Snag?' }] },
+          { ...said(['Lars don’t speak the language. We’re not even sure that’s his name.', 'And he’s a hopeless Snag player.']), replies: [{ label: 'Snag?' }] },
           you('What has Snag got to do with captaining?'),
           said(['Everything. Poker is what makes the river run.', 'Every decision on the river is made over a hand of cards. Just as we’re doing now.']),
         ],
@@ -150,12 +155,7 @@ export const muscatineTalk: Record<string, Talk> = {
         deal: [
           { ...said('Well?'), replies: [{ label: 'Willie?' }] },
           you('Willie, then. He’s a great player, and everyone likes him.'),
-          said('Too young, and too eager. Maybe in a few seasons. For now, it’s your turn.'),
-        ],
-        flop: [
-          { ...said('My wife’s taken ill. She needs me here, and so do the little ones.'), replies: [{ label: 'Bring them?' }] },
-          you('Can’t they come with us, on the river?'),
-          said(['The river’s no place for little ones, and she needs the doctor’s care.', 'This is how it must be. I’ve made my decision.']),
+          said('Too young, and too eager. Maybe in a few seasons. Now, it’s your turn.'),
         ],
         verdict: [
           said(['Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo.', 'Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers.']),

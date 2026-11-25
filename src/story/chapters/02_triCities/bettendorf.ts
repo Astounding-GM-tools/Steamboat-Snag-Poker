@@ -51,7 +51,7 @@ export const breakfast: Step[] = [
 ];
 
 /** Odds will lay you odds on anything. */
-const ODDS = ['Two to one you swap.', 'Evens the River’s red.', 'Eleven to four on rain.', 'Six to four the cat jumps left.', 'Five to one that boat of yours floats.', 'I’ve got a dollar on Finlay. Don’t tell Finlay.'];
+const ODDS = ['Anyone care to bet who the next president will be?', 'Pay up, Bertram. A bet’s a bet.', 'Eleven to four it’ll rain tomorrow.', 'Out of general interest... when will you be going up the rapids?', 'Are you, by any chance, a Sagittarius?', 'Help me settle a bet... were you born on a Sunday?'];
 
 /** The Tri-Cities: how many cities there are is a matter of opinion, and so is what settles a game. */
 export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkContext): RoundScript {
@@ -61,7 +61,7 @@ export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkCont
     ...(hand === 1 && met
       ? {
           deal: [
-            ...(day < GAYLORD_FIRST_HIRE || day > GAYLORD_LEAVES ? [say('tripp', 'Back again, Captain? Same house rule: three of a kind takes it.')] : []),
+            ...(day < GAYLORD_FIRST_HIRE || day > GAYLORD_LEAVES ? [say('tripp', 'Welcome back, Captain. Same house rule: three of a kind ends the game.')] : []),
             ...gaylordAtTheSaloon(day, client, journey.flags.includes('met:gaylord')),
           ],
         }
@@ -72,7 +72,7 @@ export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkCont
             say('willie', 'Here we are, at Bettendorf. They’re batty about betting here, Captain.'),
             { ...say('tripp', 'House rule: we play till somebody wins with three of a kind. Three cities, three of a kind.'), replies: [{ label: 'Three?' }] },
             you('I counted four cities on the way in.'),
-            say('odds', ['Four, if you ask Bettendorf. Bettendorf says hold out for four of a kind.', 'Three to one they win the argument by summer.']),
+            say('odds', ['Only if you count us, here in Bettendorf.', 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.']),
             ...gaylordAtTheSaloon(day, client),
           ],
         }

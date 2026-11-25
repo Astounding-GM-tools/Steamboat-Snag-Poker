@@ -50,13 +50,12 @@ const toDavenport: Step = {
   leg: CHAPTER_1,
   from: TRI_CITIES_AT,
   to: TRI_CITIES_AT,
-  // (Set by eye: a quarter turn counterclockwise from the reckoned berth, 20 px up and 20 east, bow on the levee clear of the chart's lettering.)
   moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT, turn: -Math.PI / 2, shift: [20, -20] },
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
 const UNDER_STEAM = [
-  'Captain won out the Pilot Games.',
+  'Captain won out, at the Pilot Games.',
   'Pilot boarded and took the helm.',
   'We are under steam, headed up.',
   'Mr. Klemm says this will be a hard day.',
@@ -87,7 +86,7 @@ const sweptBack: Step[] = [
     type: 'caption',
     lines: [
       { who: 'ellie', text: 'Nobody gets it every time, Captain. Same time tomorrow.' },
-      { who: 'gus', text: 'We’ll do better next time, Captain.' },
+      { who: 'gus', text: 'You’ll make it up next time, Captain. If you have more power.' },
     ],
     log: [{ text: 'Bunker empty. The river took us back down to Davenport.', kind: 'record' }],
   },
@@ -100,8 +99,8 @@ const turnedBack: Step[] = [
   {
     type: 'caption',
     lines: [
-      { who: 'ellie', text: 'Good. That’s the first sensible thing anyone’s said on this river. Back of the queue, Captain.' },
-      { who: 'gus', text: 'We kept the coal, Captain. That counts.' },
+      { who: 'ellie', text: 'Good. That’s the right call. You know where to find me.' },
+      { who: 'gus', text: 'We kept the coal, Captain. And the boat. We’ll try again.' },
     ],
   },
   { type: 'nightfall' },
@@ -134,7 +133,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 /** Made fast at Davenport: the map fades in on her at the landing, the view coming down to her as Willie writes; Next, and the tables. */
 const atDavenport: Step = {
   type: 'shot',
-  log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets to take the pilot up the rapids.'].join('\n'), kind: 'record' },
+  log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets the pilot, to go up the rapids.'].join('\n'), kind: 'record' },
   say: {
     who: 'willie',
     text: [
@@ -227,19 +226,19 @@ function noonTalk({ met, day, hand }: TalkContext): RoundScript {
 /** The climb: Ellie calling the marks, the chains named for what they sank, and nobody joking. */
 const climbLines = (): Record<string, { first: SpeechLine[]; marks: string[]; cleared: string }> => ({
   molineChain: {
-    first: [say('ellie', 'Mr. Klemm, every pound of steam you have. Captain, do as I say and nothing else.'), say('gus', 'Every push burns a load, Captain. We’ve six. There’s no more where they came from.')],
-    marks: ['Jackstaff on the white house. Hold her there.', 'That’s Brazil Rock. She was a good boat, the Brazil.', 'Mason’s Rock to port. Don’t look at it.', 'Duck Creek chain. The War Eagle sat here a week.'],
-    cleared: 'That’s the Moline chain, Captain. That was the easy one.',
+    first: [say('ellie', 'Mr. Klemm, every pound of steam you have, if you please.'), say('gus', 'Every push burns a load, Captain. We’ve got six, and far to go to get more.')],
+    marks: ['Jackstaff on the white house. Hold the line.', 'See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil.', 'Mason’s Rock to port. Steady, now.', 'Duck Creek chain. The War Eagle sat here a week, once.'],
+    cleared: 'And that’s the Moline chain passed. That was the easy one.',
   },
   campbellsChain: {
-    first: [say('ellie', 'Campbell’s chain. The Danube, the Louisville, the Little Eagle. Standing wave off the head of the island.')],
-    marks: ['Take the wave on the bow. On the bow!', 'Hold her. Hold her. Now.', 'The Danube’s down there, somewhere.', 'Next mark’s the church. If you can see it.'],
+    first: [say('ellie', 'Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island.')],
+    marks: ['Take the wave on the bow. On the bow!', 'Hold... Hold... Now! Full steam!', 'The Danube ended her journey right here.', 'Next mark’s the church. Steady on.'],
     cleared: 'Campbell’s is behind us. Tell your man to breathe.',
   },
   longReach: {
     first: [say('ellie', 'Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her.')],
     marks: ['St. Louis chain. The St. Louis was the dearest loss on the river.', 'Cabin chain! Mind the Mary C.!', 'Sycamore. Limestone. It doesn’t give.', 'Smith’s. Nearly. Don’t you dare.'],
-    cleared: 'That’s the top. That’s LeClaire. You can breathe, Captain.',
+    cleared: 'That’s the top. That’s LeClaire. You can breathe, Captain. We made it.',
   },
 });
 
@@ -273,10 +272,10 @@ export function pushReading(taken: number): StoryLine {
       taken < 0.25
         ? 'She barely felt that, Captain.'
         : taken < 0.5
-          ? 'We dented her, Captain. A quarter, no more.'
+          ? 'We made a dent, Captain, but no more.'
           : taken < 0.75
-            ? 'Half of her, Captain. It wasn’t enough.'
-            : 'Nearly, Captain. Another push like that…',
+            ? 'Halfway up, Captain.'
+            : 'Nearly there, Captain. Another push like that, and we have it.',
   };
 }
 

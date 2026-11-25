@@ -43,14 +43,13 @@ export const depot: Step[] = [
 ];
 
 /** What the strike chest hears, hand by hand. Nobody says what it's for. */
-const CHEST_UP = ['More for the strike chest! That should last us another day or two.', 'That’s the week’s bread and beans. Much obliged, Captain.', 'The union thanks you, Captain.'];
-const CHEST_DOWN = ['Plenty more where that came from. Union sends it up by the sack.', 'Take it, take it. It’s only the strike chest.', 'Easy come, Captain. Tuesday’s post brings more.'];
+const CHEST_UP = ['Funds for the strike chest! That should last us another day or two.', 'That’s the week’s bread and beans. Much obliged, Captain.', 'The union thanks you, Captain.'];
+const CHEST_DOWN = ['Well played, Captain.', 'Ah. You win some, you lose some.', 'Easy come, easy go.'];
 const RIVER_LIFE: SpeechLine[] = [
   { size: 'aside', who: 'foreman', text: 'You load sixteen tons, and what do you get?', once: 'sixteenTons' },
   // The joke is the captain's answer.
   { size: 'aside', who: 'rourke', text: 'How do I look, Captain?', replies: [{ label: 'Good' }, { label: 'Striking' }], once: 'striking' },
-  { size: 'aside', who: 'foreman', text: 'Bill still cheat at patience?', once: 'patience' },
-  { size: 'aside', who: 'rourke', text: 'Coal’s dear upriver, I hear.' },
+  { size: 'aside', who: 'rourke', text: 'Coal’s getting expensive, I hear. No better upriver.' },
 ];
 const FOLDED = 'Folding, Cap’n? You wouldn’t be… letting us win, now would you?';
 
@@ -96,14 +95,14 @@ export const depotTalks: Record<string, Talk> = {
           { ...say('foreman', 'Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill?'), replies: [{ label: 'Family' }] },
           you('Family business.'),
           {
-            ...say('foreman', 'Left you in charge, did he? Wise man. Alas, ain’t got no coal to sell you. Strike’s on, see.'),
+            ...say('foreman', 'Left you in charge, did he? Wise man. Ain’t got no coal to sell you, though. Strike’s on, see.'),
             replies: [
               { label: 'Leave', effect: 'leave', end: true },
               { label: 'Snag?', go: 'friendly' },
             ],
           },
           {
-            ...say('foreman', 'Can’t say no to a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business.'),
+            ...say('foreman', 'Can’t decline a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business.'),
             id: 'friendly',
             branch: true,
             replies: [{ label: 'Deal', effect: 'snag', end: true }],

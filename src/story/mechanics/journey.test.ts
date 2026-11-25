@@ -460,7 +460,7 @@ describe('table talk', () => {
   it('has Lars sing until he has a week of words', () => {
     const fixing = (day: number) => deck({ ...context, day, fixed: [{ id: 'lars', snag: TROUBLE.brokenPole }] }).verdict![0].text;
     expect(fixing(2)).toContain('♪');
-    expect(fixing(9)).toBe('Ja. Fiks.');
+    expect(fixing(9)).toBe('Ja. Jeg fikser.');
   });
 });
 
