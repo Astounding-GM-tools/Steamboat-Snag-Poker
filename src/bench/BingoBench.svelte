@@ -5,7 +5,7 @@
   let seed = $state(Date.now() >>> 0);
   let tally = $state<Record<string, number>>({});
   // Big, manly captains at a bingo sheet; Gaylord misses calls, marks the wrong square, and hates it.
-  const players = [{ id: 'you', human: true }, { id: 'gaylord', delay: 2, miss: 0.25, wrong: 0.06 }, { id: 'crabb', delay: 1 }, { id: 'dunn', delay: 2 }];
+  const players = [{ id: 'you', human: true }, { id: 'gaylord', miss: 0.3, wrong: 0.06 }, { id: 'crabb', miss: 0.12 }, { id: 'dunn', miss: 0.12 }];
   const names = { you: 'Captain', ellie: 'Ellie', gaylord: 'Gaylord', crabb: 'Lumberman', dunn: 'Deadwood' };
 </script>
 

@@ -13,8 +13,8 @@
 
   interface Props {
     seed: number;
-    /** Who's at the table, the Captain first; a rival's delay is how many calls they take to notice their bingo. */
-    players: { id: string; human?: boolean; delay?: number; miss?: number; wrong?: number }[];
+    /** Who's at the table, the Captain first; a rival's chances of missing a call, and of marking a wrong square. */
+    players: { id: string; human?: boolean; miss?: number; wrong?: number }[];
     names: Record<string, string>;
     /** Who calls the numbers (her face by the ball). */
     caller?: string;
@@ -130,21 +130,21 @@
 </div>
 
 <style>
+  /* Compact: everything stacked close from the top (the host decides where it sits on the screen). */
   .bingo {
     --news: #e9e3d2;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 0.8rem;
+    align-content: start;
+    gap: 0.5rem;
     max-width: 480px;
-    min-height: 100svh;
     margin: 0 auto;
-    padding: 1rem 1rem 0.75rem;
+    padding: 0.75rem 1rem;
     text-wrap: balance;
   }
   .caller {
     display: grid;
     justify-items: center;
-    gap: 0.3rem;
+    gap: 0.2rem;
   }
   .sign {
     display: flex;
@@ -169,13 +169,13 @@
   .ball {
     display: grid;
     place-content: center;
-    width: 5.2rem;
-    height: 5.2rem;
+    width: 4rem;
+    height: 4rem;
     border-radius: 50%;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--title-font);
-    font-size: 2.1rem;
+    font-size: 1.6rem;
     line-height: 1;
     box-shadow:
       0 0 0 3px var(--screen),
@@ -216,8 +216,8 @@
     gap: 0.2rem;
   }
   .face {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 2.6rem;
+    height: 2.6rem;
   }
   .name {
     font-family: var(--title-font);
@@ -242,9 +242,7 @@
     text-decoration: underline;
   }
   /* The sheet: newsprint, ruled, B I N G O across the top. */
-  /* Down by the button, in the thumb's reach. */
   .sheet {
-    align-self: end;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;

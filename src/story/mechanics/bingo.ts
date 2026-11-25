@@ -2,7 +2,7 @@
  * Bingo, at the Pilot Games' noon whenever Gaylord sits in (docs/bingo.md). Classic numbered bingo: 75
  * numbers, a sheet of 5 × 5 under B I N G O with a free square in the middle, the auntie calling them
  * one at a time. The Captain marks their own sheet and claims Bingo! themselves; the rivals mark theirs
- * as the numbers come, and claim theirs when they notice, each in their own time.
+ * as the numbers come, some better than others, and shout the moment their marks make a line.
  *
  * Plain, serializable data, and every function returns a new game: seeded, so a game replays the same.
  */
@@ -35,13 +35,11 @@ export interface BingoPlayer {
   marks: number[];
   /** The Captain: marks and claims by hand. The rest mark as numbers come and claim on their own. */
   human?: boolean;
-  /** Calls a rival takes to notice their own bingo (at least 1: the Captain always has a call's time). */
-  delay: number;
   /** A rival's chance of missing a call altogether (it's never marked). */
   miss?: number;
   /** A rival's chance, each call, of marking a square that wasn't called (Gaylord, who hates the game). */
   wrong?: number;
-  /** The call a rival's line was complete at (they claim `delay` calls later). */
+  /** The call a rival's marks made a line at: they shout before the next is called (the Captain has the same time). */
   since?: number;
   /** May not claim until this many calls have been made (after a false Bingo!). */
   lockedUntil: number;
@@ -73,7 +71,7 @@ export function dealSheet(rng: Rng): Sheet {
 }
 
 /** A game: a sheet each, the numbers shuffled. */
-export function newBingo(seed: number, players: { id: string; human?: boolean; delay?: number; miss?: number; wrong?: number }[]): BingoGame {
+export function newBingo(seed: number, players: { id: string; human?: boolean; miss?: number; wrong?: number }[]): BingoGame {
   const rng = new Rng(seed >>> 0);
   return {
     order: rng.shuffle(Array.from({ length: 75 }, (_, k) => k + 1)),
@@ -83,7 +81,6 @@ export function newBingo(seed: number, players: { id: string; human?: boolean; d
       sheet: dealSheet(rng),
       marks: [FREE],
       ...(p.human ? { human: true } : {}),
-      delay: Math.max(1, p.delay ?? 1),
       ...(p.miss ? { miss: p.miss } : {}),
       ...(p.wrong ? { wrong: p.wrong } : {}),
       lockedUntil: 0,
@@ -132,7 +129,7 @@ export function squaresToGo(player: BingoPlayer): number {
 export function callNext(prev: BingoGame): BingoGame {
   if (prev.winner || prev.calls >= prev.order.length) return prev;
   // A rival who's seen a line (true or not) shouts: a true one wins; a false one is locked out, and rubs out.
-  const claimant = prev.players.find((p) => !p.human && p.since !== undefined && prev.calls - p.since >= p.delay && prev.calls >= p.lockedUntil);
+  const claimant = prev.players.find((p) => !p.human && p.since !== undefined && prev.calls >= p.lockedUntil);
   if (claimant) return trueLine(prev, claimant) ? { ...prev, winner: claimant.id } : falseCall(prev, claimant);
   const rng = new Rng(prev.rng);
   const calls = prev.calls + 1;
