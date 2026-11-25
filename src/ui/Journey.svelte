@@ -194,8 +194,6 @@
   // (The river doesn't wait for him: he types through anything, debris included. docs/playtest-2026-11-17.md.)
   /** How far into the entry he'd typed (lines): away at a table, he picks up there, not from the top. */
   let typedLines = $state(0);
-  /** He's typed what's waiting, to the last letter (the time to read it's the reader's own). */
-  const willieTyped = $derived(!freshEntry || (seenLog >= ticker.length - 1 && !!lastEntry && typedLines >= lastEntry.split('\n').filter((l) => l.trim()).length));
   /** The log open over the river (the header opens it). */
   let logOpen = $state(false);
   /**
@@ -913,6 +911,19 @@
   });
   const carried = $derived(journey.snags.map((j) => snagTitle(j.index)));
   const troubles = $derived(journey.snags.filter((j) => snagDef(j.index).kind === 'trouble').length);
+  /**
+   * Docked (the hub, a council, a caption): no typing. His latest entry is simply there, whole, in a box of
+   * its own height (nothing below it moves), and he's caught up: the river won't type it again. A caption
+   * that's all his entries shows them all. (docs/playtest_feedback.md: typing is for the river.)
+   */
+  const docked = $derived(!!step && !journey.done && !(playing && view) && !lifting && step.type !== 'steam' && step.type !== 'shot');
+  const dockedEntry = $derived.by(() => {
+    const own = step?.type === 'caption' ? (step.log ?? []).map((e) => e.text) : [];
+    return own.length ? own.join('\n\n') : (ticker.at(-1)?.text ?? null);
+  });
+  $effect.pre(() => {
+    if (docked && seenLog < ticker.length) untrack(() => ((seenLog = ticker.length), (typedLines = 0)));
+  });
 </script>
 
 <NowPlaying />
@@ -981,7 +992,7 @@
         <button class="ghost" onclick={onmenu}>{t('river.pause')}</button>
         {#if step.type === 'shot' && step.hold}
           <!-- (Held: on when the player says, once Willie's written it.) -->
-          <button disabled={!!step.log && !willieTyped} onclick={skipShot}>{step.next ?? t('river.next')}</button>
+          <button onclick={skipShot}>{step.next ?? t('river.next')}</button>
         {:else if step.type === 'shot'}
           <button onclick={skipShot}>{t('river.skip')}</button>
         {:else}
@@ -1005,7 +1016,7 @@
         <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
         <span>{t('river.hold', { n: journey.cargo?.length ?? 0, max: holdSize(journey.parts) })}</span>
       </span>
-      {#if lastEntry}<TypedLine text={lastEntry} fresh={freshEntry} ontyped={typed} from={typedLines} online={(n) => ((typedLines = n), (linesTypedAt = performance.now()))} paused={racing} />{/if}
+      <span class="entry">{dockedEntry ?? ''}</span>
 
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1133,7 +1144,7 @@
       {/if}
       {#if step.type !== 'hub' && step.type !== 'fork'}
         <!-- (A page with Willie's entries on it waits till he's typed them: his last word isn't skipped.) -->
-        <button disabled={(step.type === 'council' && !canCastOff(journey, RIVER)) || (step.type === 'caption' && !!step.log && !willieTyped)} onclick={onwards}>
+        <button disabled={step.type === 'council' && !canCastOff(journey, RIVER)} onclick={onwards}>
           {step.type === 'council' ? (step.leave ?? t('river.castOff')) : t('river.continue')}
         </button>
       {/if}
@@ -1369,6 +1380,24 @@
     to {
       transform: rotate(360deg);
     }
+  }
+  /* His latest entry, docked: there at once, in a box the same height whatever he wrote (a long one scrolls). */
+  .entry {
+    flex-basis: 100%;
+    display: block;
+    min-width: 0;
+    height: calc(4 * 1.4em + 0.4rem);
+    overflow-y: auto;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--paper);
+    opacity: 0.85;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    border-top: 1px solid rgba(242, 239, 230, 0.4);
+    margin-top: -0.05rem;
+    padding-top: 0.4rem;
   }
   .status .day {
     flex-basis: 100%;

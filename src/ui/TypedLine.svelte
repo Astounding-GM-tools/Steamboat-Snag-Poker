@@ -43,23 +43,23 @@
   let first = true;
 
   /**
-   * River speed. A beginner's pace at the keys: a key every tenth to fifth of a second, never even, a
+   * River speed. A quick, uneven hand at the keys (faster than he was: docs/playtest_feedback.md), a
    * hunt for the next one now and then. Each line held long enough to read, then (in the header) the
    * paper rolls up and it goes, under the heading, before he types the next. Between sections (a
    * blank line in the entry) and between entries, a good long pause: this is the river.
    */
   function delay(c: string): number {
-    const base = 85 + Math.random() * 110;
-    if (c === ' ') return base + 60;
-    if (/[.,:;!?]/.test(c)) return base + 260 + Math.random() * 300;
-    return Math.random() < 0.06 ? base + 350 + Math.random() * 550 : base;
+    const base = 30 + Math.random() * 45;
+    if (c === ' ') return base + 25;
+    if (/[.,:;!?]/.test(c)) return base + 140 + Math.random() * 160;
+    return Math.random() < 0.04 ? base + 180 + Math.random() * 250 : base;
   }
   /** How long a typed line stays to be read: a few seconds, longer for a longer line. */
-  const readingTime = (l: string) => 5000 + l.length * 110;
+  const readingTime = (l: string) => 3000 + l.length * 60;
   /** The roll of the paper, and the pause between sections and before an entry. */
   const ROLL_MS = 450;
-  const SECTION_MS = 10000;
-  const ENTRY_MS = 4000;
+  const SECTION_MS = 6000;
+  const ENTRY_MS = 2500;
   /** The line rolling up out of view (header only). */
   let rolling = $state(false);
 
@@ -157,7 +157,8 @@
     display: block;
     min-width: 0;
     max-width: 100%;
-    min-height: 1.3em;
+    /* Room for a line that wraps to three, kept whether he's typing or not: nothing under it moves. */
+    min-height: calc(3 * 1.4em + 0.4rem);
     font-family: 'Special Elite', monospace;
     font-size: 0.85rem;
     color: var(--paper);
