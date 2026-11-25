@@ -30,6 +30,7 @@
     castOff,
     choose,
     closeMenu,
+    mended,
     closingLines,
     currentStep,
     goTo,
@@ -93,7 +94,13 @@
   /** The credits' Start again: asking first. */
   let confirmRestart = $state(false);
 
-  let journey = $state.raw<JourneyState>(untrack(() => (!fresh && loadJourney()) || newJourney(Date.now() >>> 0, RIVER, RIVER_START)));
+  // (A save from before snags were kept one of each is put right as it opens.)
+  let journey = $state.raw<JourneyState>(
+    untrack(() => {
+      const saved = !fresh && loadJourney();
+      return saved ? mended(saved, RIVER) : newJourney(Date.now() >>> 0, RIVER, RIVER_START);
+    }),
+  );
   $effect(() => {
     const j = journey;
     untrack(() => saveJourney(j));

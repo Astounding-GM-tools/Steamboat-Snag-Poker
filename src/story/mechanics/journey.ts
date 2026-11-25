@@ -10,7 +10,7 @@
  * pure, like the rest of the engine.
  */
 import { anteFor } from '../../engine/pot';
-import { type JokerCard, jokerCard } from '../../engine/cards';
+import { type JokerCard, distinctSnags, jokerCard } from '../../engine/cards';
 import type { AiId } from '../../engine/characters';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
@@ -582,7 +582,8 @@ function applyEffects(state: JourneyState, effects: Effects | undefined) {
   if (effects.flag && !state.flags.includes(effects.flag)) state.flags.push(effects.flag);
   if (effects.tomorrow) state.tomorrow += effects.tomorrow;
   if (effects.clear) state.flags = state.flags.filter((f) => f !== effects.clear);
-  if (effects.snag !== undefined) state.snags.push(jokerCard(effects.snag));
+  // (A second of a snag already aboard is a card of its own.)
+  if (effects.snag !== undefined) state.snags = distinctSnags([...state.snags, jokerCard(effects.snag)]);
   if (effects.crate) state.cargo = stow(state, effects.crate);
   if (effects.settle) {
     const { snag, amount } = effects.settle;
@@ -953,6 +954,28 @@ function spared(state: JourneyState): number[] {
   return state.upgrades.flatMap((id) => (ITEMS[id]?.effect.spare !== undefined ? [ITEMS[id].effect.spare!] : []));
 }
 
+/**
+ * A save from before each copy of a snag had an id of its own, put right as it's opened: the Captain's
+ * copies told apart; a table with two cards of one id at it is sat down again (as it would be now).
+ */
+export function mended(prev: JourneyState, story: StoryDef): JourneyState {
+  const twice = (lists: JokerCard[][]) => {
+    const ids = lists.flat().map((j) => j.id);
+    return new Set(ids).size < ids.length;
+  };
+  const session = prev.encounter?.session;
+  const tableTwice = !!session && (twice(session.seats.map((p) => p.jokers)) || (!!session.round && twice(session.round.seats.map((p) => [...p.jokers, ...p.played.filter((c): c is JokerCard => c.id.startsWith('X'))]))));
+  if (!twice([prev.snags]) && !tableTwice) return prev;
+  const state = clone(prev);
+  state.snags = distinctSnags(state.snags);
+  const step = currentStep(state, story);
+  if (tableTwice && !state.encounter!.outcome && step?.type === 'encounter') {
+    state.encounter = null;
+    seat(state, step.encounter);
+  }
+  return state;
+}
+
 /** Sits the encounter down: you, and whoever you're playing. */
 /** What each at the deck game brings, the Captain too (not the day's Power: what's turned in with goes to tomorrow's). */
 const DECK_STACK = 12;
@@ -1031,7 +1054,7 @@ function seat(state: JourneyState, def: EncounterDef) {
   // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
   // volunteers among them also cover their hands against an obstacle).
   const obstacle = def.rivals !== 'crew' && def.rivals.some((r) => r.obstacle);
-  const jokers = def.proxy ? [] : def.rivals === 'crew' ? fixable : state.snags;
+  const jokers = distinctSnags(def.proxy ? [] : def.rivals === 'crew' ? fixable : state.snags);
   const randomHand = 1 + rng.int(def.hands);
   const me = {
     id: PLAYER_ID,
@@ -1041,6 +1064,8 @@ function seat(state: JourneyState, def: EncounterDef) {
   };
   const joined = (def.joined === 'mates' ? state.mates : def.joined === 'finalists' ? state.finalists : []).map((r) => ({ ...r, money: def.entry ?? 0 }));
   const guests = (def.guests ?? []).filter((g) => state.mornings >= (g.from ?? 0) && state.mornings <= (g.to ?? Infinity)).map((g) => g.rival);
+  // (Each copy of a snag at the table its own card: the Captain may hold one the obstacle brings too.)
+  const taken = new Set(me.jokers.map((j) => j.id));
   const rivals =
     def.rivals === 'crew'
       ? deckCrew(state).map((id) => ({ id, ai: CREW[id].ai, money: DECK_STACK, fixes: FIXABLE }))
@@ -1048,7 +1073,7 @@ function seat(state: JourneyState, def: EncounterDef) {
           id: r.id,
           ai: r.ai,
           money: r.money,
-          jokers: (r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard),
+          jokers: distinctSnags((r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard), taken),
           ...(r.obstacle ? { obstacle: true } : {}),
         }));
   const session = newSession(seed, [me, ...rivals, ...guests, ...joined], { ...STORY_CONFIG, ...def.rules });
@@ -1182,7 +1207,7 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   if (e.iou) state.purse -= Math.min(e.iou, Math.max(0, state.purse));
   const obstacle = e.def.rivals !== 'crew' && e.def.rivals.some((r) => r.obstacle);
   // (What you hold when it's over is what you have: yours brought to the table, and whatever came your way.)
-  if (e.def.rivals === 'crew') state.snags = [...state.snags.filter((j) => !FIXABLE.includes(j.index)), ...mine.jokers];
+  if (e.def.rivals === 'crew') state.snags = distinctSnags([...state.snags.filter((j) => !FIXABLE.includes(j.index)), ...mine.jokers]);
   // The buttons the Captain turns in with go to tomorrow's Power and Control, on top of what the crew and the
   // boat make: a captain who runs the table, the crew trust the orders (docs/playtest_feedback.md).
   if (e.def.rivals === 'crew') state.tomorrow += Math.max(0, mine.money);

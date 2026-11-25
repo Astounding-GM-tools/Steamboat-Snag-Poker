@@ -39,6 +39,20 @@ export function jokerCard(index: number): JokerCard {
   return { kind: 'joker', id: `X${index}`, index };
 }
 
+/**
+ * Snags with ids of their own: a captain may carry two of the same trouble, and every list keyed by a
+ * card's id needs them told apart. A copy of one already in `taken` becomes `X27#2` (then `#3`...);
+ * `index` still says which snag it is.
+ */
+export function distinctSnags(cards: JokerCard[], taken: Set<string> = new Set()): JokerCard[] {
+  return cards.map((c) => {
+    let id = c.id;
+    for (let n = 2; taken.has(id); n++) id = `X${c.index}#${n}`;
+    taken.add(id);
+    return id === c.id ? c : { ...c, id };
+  });
+}
+
 /** Parses "As", "Td", "9c" — handy in tests. */
 export function parseCard(code: string): StdCard {
   const r = code[0].toUpperCase();

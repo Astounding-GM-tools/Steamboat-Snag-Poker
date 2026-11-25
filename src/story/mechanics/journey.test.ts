@@ -30,6 +30,7 @@ import {
   mySeatAt,
   myMoveOwed,
   newJourney,
+  mended,
   playEncounter,
   proceed,
   chooseLane,
@@ -147,6 +148,23 @@ describe('the voyage', () => {
       s = playEncounter(s, chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
     }
     expect(turnIn(s, story).encounter?.outcome).toBe('solved');
+  });
+
+  it('tells two copies of one snag apart, aboard and at the table (their ids are list keys)', () => {
+    const story: StoryDef = { days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'caption', lines: [] }] }], stuckNight: [] };
+    const rudder = TROUBLE.fouledRudder;
+    const aboard = { ...newJourney(1, story, RIVER_START), snags: [jokerCard(rudder), jokerCard(rudder)] };
+    const s = jumpTo(aboard, story, [{ type: 'encounter', solved: [], encounter: { id: 'sawyer', stake: 'strength', rivals: [{ id: 'sawyer', ai: 'snagger', money: 30, jokers: [rudder], obstacle: true }], goal: { type: 'winPot' }, hands: 1 } }]);
+    const cards = s.encounter!.session.seats.flatMap((p) => p.jokers);
+    expect(cards.map((j) => j.index)).toEqual([rudder, rudder, rudder]);
+    expect(new Set(cards.map((j) => j.id)).size).toBe(3);
+    // An old save with the same id twice aboard, and at its table: told apart, and the table sat down again.
+    const old = { ...s, snags: [jokerCard(rudder), jokerCard(rudder)] };
+    old.encounter = { ...old.encounter!, session: { ...old.encounter!.session, seats: old.encounter!.session.seats.map((p) => ({ ...p, jokers: p.jokers.map(() => jokerCard(rudder)) })) } };
+    const fixed = mended(old, story);
+    expect(new Set(fixed.snags.map((j) => j.id)).size).toBe(2);
+    const ids = fixed.encounter!.session.seats.flatMap((p) => p.jokers.map((j) => j.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('adds the buttons the Captain turns in with to tomorrow’s Power and Control', () => {
