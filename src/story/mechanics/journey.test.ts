@@ -685,6 +685,19 @@ describe('the Tri-Cities', () => {
     expect(ids(3)).toEqual(ids(3));
   });
 
+  it('has Willie write down the tale of The River Marshall once, the second night at anchor', () => {
+    const legend = (s: JourneyState) => {
+      let st = goTo(s, RIVER, 'anchor');
+      st = proceed(st, RIVER);
+      const step = currentStep(st, RIVER);
+      return step?.type === 'caption' && step.log?.some((e) => e.text.includes('The River Marshall')) ? step : null;
+    };
+    expect(legend(at('evening'))).toBeNull();
+    const told = legend(at('evening', ['met:deckIntel']));
+    expect(told?.lines[0].text).toBe('Willie is intently updating the First Mate’s log.');
+    expect(legend(at('evening', ['met:deckIntel', 'told:riverMarshall']))).toBeNull();
+  });
+
   it('reports only when asked at the deck game: a chip for each of the crew not asked tonight, or Deal', () => {
     const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
     const ctx = (snags: number[], flags: string[] = []) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities', ...flags]), snags: snags.map(jokerCard) } });

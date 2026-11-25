@@ -15,6 +15,15 @@ import { depot, depotTalks } from './depot';
 
 const DAYTIME: Slot[] = ['morning', 'afternoon'];
 
+/** The legend of The River Marshall, as Willie wrote down Mr. Klemm's telling (the author's text). */
+const RIVER_MARSHALL = 'I asked Mr. Klemm why we solve everything with poker games, and he told me about The River Marshall. I think it’s best to note down what he told me, in his own words, or as close to them as I can remember.\n\nOnce, not that long ago and pretty close by, violence ruled the river as it did the plains and the cities. Men would shoot each other up over petty squabbles: the price of a horse, some gossip they’d heard. Blood soaked the streets, and those who were fearful drank whisky and bourbon until they were not, and then went out to shoot up their neighbors or get themselves shot. The river didn’t quite run red with blood, but some say it had a tint.\n\nThen came the man they called The River Marshall. He was no lawman, just a steamboat captain who resolved to sort out differences over cards, not bullets. Poker, he said, and Snag Poker in particular were a better measure of a man than guns or knives. Poker requires wit and cunning, to think ahead and keep your temper. No quarrel exists that can’t be solved with cards, and at the end of it, everyone is still alive.\n\nAnd so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike.';
+
+/** Once, the second night at anchor (they've played cards together by then): Willie writes down the tale. */
+const riverMarshall = (state: JourneyState): Step[] =>
+  state.flags.includes('met:deckIntel') && !state.flags.includes(FLAG.riverMarshall)
+    ? [{ type: 'caption', lines: [{ text: 'Willie is intently updating the First Mate’s log.' }], log: [{ text: RIVER_MARSHALL, kind: 'musing' }], effects: { flag: FLAG.riverMarshall } }]
+    : [];
+
 /** A job: it fills the slot, burns its coal and pays. */
 const job = (id: string, text: string, pays: number, flag?: string): HubOption => ({
   id: `job:${id}`,
@@ -52,8 +61,9 @@ export const triCities: Hub = {
     {
       id: 'anchor',
       times: ['evening'],
-      steps: [
+      steps: (state) => [
         { type: 'caption', lines: [], log: [{ text: 'Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence.', kind: 'record' }], effects: { flag: FLAG.jobFound } },
+        ...riverMarshall(state),
         { ...deckLines, encounter: { ...deckGame, id: 'deckIntel' } } as Step,
         { type: 'dawn' },
       ],
