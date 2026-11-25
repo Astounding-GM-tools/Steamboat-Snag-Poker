@@ -36,9 +36,7 @@ He's proud and evasive, but he never lies. At level 0 it should be plain that no
 - "Captain, she purrs. New bearings, a true shaft. I could weep."
 - "Listen to that. Just listen."
 
-**The confession** (yours to write). It's asked at level 0, and he breaks on the third time, or whatever count you like. He's at his wit's end: the engine needs more than he can give it, and he doesn't know what to do. A flag is set; after that his level-0 answers can be plainer, and his portrait shows less strain once something's done about it.
-
-**Portrait:** the more often he's asked at level 0, the more often he shows nervous. A new mood just for him: *repressed anguish*, for the confession and the evenings before it. (Portraits backlog: three moods each, so this would be Gus's fourth.)
+No confession scene: the Captain can ask, and Gus answers with pathos. That's enough.
 
 ## Willie: news and work
 
