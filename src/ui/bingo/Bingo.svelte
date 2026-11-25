@@ -77,16 +77,17 @@
 </script>
 
 <div class="bingo">
-  <!-- The auntie's call: the number just drawn, and the few before it. -->
+  <!-- The call: the pace on the left (the Captain's to ask), Ellie gleeful by the number just drawn, the ones before it on the right. -->
   <div class="caller">
-    <span class="sign">{#if hasFace(caller)}<span class="caller-face"><Portrait id={caller} /></span>{/if}{names[caller] ?? caller} calls</span>
-    <!-- How fast she calls: the Captain's to ask. -->
     <div class="pace" role="group" aria-label="Pace">
       {#each PACES as p (p.ms)}<button class="ghost" class:on={pace === p.ms} onclick={() => (pace = p.ms)}>{p.label}</button>{/each}
     </div>
-    {#key call}
-      <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
-    {/key}
+    <div class="calling">
+      {#if hasFace(caller)}<span class="caller-face" aria-label="{names[caller] ?? caller} calls"><Portrait id={caller} mood="confident" /></span>{/if}
+      {#key call}
+        <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
+      {/key}
+    </div>
     <span class="recent">{#each recent as n (n)}<span>{letterOf(n)}&nbsp;{n}</span>{/each}</span>
     <!-- (Drafts, for the author.) -->
     <span class="cry">{#if falseCry}{falseCry === me.id ? 'Not so, Captain. Mind your sheet.' : `${names[falseCry] ?? falseCry} cries Bingo! Not so.`}{/if}</span>
@@ -143,23 +144,23 @@
   }
   .caller {
     display: grid;
-    justify-items: center;
-    gap: 0.2rem;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
   }
-  .sign {
+  .calling {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: var(--title-font);
-    color: var(--grey);
-    font-size: 0.9rem;
   }
   .caller-face {
-    width: 2rem;
-    height: 2rem;
+    width: 2.8rem;
+    height: 2.8rem;
   }
   /* A false Bingo!, heard across the table: room kept for it, so nothing moves. */
   .cry {
+    grid-column: 1 / -1;
+    justify-self: center;
     min-height: 1.2em;
     font-size: 0.8rem;
     font-style: italic;
@@ -198,10 +199,13 @@
       opacity: 0;
     }
   }
+  /* The numbers before, newest first, down the right. */
   .recent {
+    justify-self: end;
     display: flex;
-    gap: 0.6rem;
-    min-height: 1.2em;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
     font-size: 0.8rem;
     color: var(--grey);
   }
@@ -309,9 +313,10 @@
     gap: 0.4rem;
   }
   .pace {
+    justify-self: start;
     display: flex;
-    justify-content: center;
-    gap: 0.4rem;
+    flex-direction: column;
+    gap: 0.3rem;
   }
   .pace button {
     padding: 0.15rem 0.6rem;

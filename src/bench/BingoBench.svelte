@@ -18,10 +18,10 @@
 {/key}
 
 <style>
-  /* (In the top-left corner, clear of Ellie's sign: the table keeps the whole screen.) */
+  /* (In the bottom-left corner, clear of the table.) */
   .bar {
     position: fixed;
-    top: 0.3rem;
+    bottom: 0.3rem;
     left: 0.3rem;
     z-index: 5;
     display: flex;
