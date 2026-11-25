@@ -36,12 +36,8 @@
   // svelte-ignore state_referenced_locally
   let game = $state<BingoGame>(newBingo(seed, players));
   const me = $derived(game.players.find((p) => p.human)!);
-  const called = $derived(new Set(calledNumbers(game)));
   const recent = $derived(calledNumbers(game).slice(-6, -1).reverse());
   const call = $derived(lastCall(game));
-  /** A square just tapped that hasn't been called: it shakes its head. */
-  let refused = $state<number | null>(null);
-  let refuseTimer: ReturnType<typeof setTimeout>;
 
   // The auntie calls, at her pace, till somebody wins.
   let timer: ReturnType<typeof setTimeout>;
@@ -52,16 +48,11 @@
   };
   // svelte-ignore state_referenced_locally
   timer = setTimeout(next, Math.min(1200, pace));
-  onDestroy(() => (clearTimeout(timer), clearTimeout(refuseTimer)));
+  onDestroy(() => clearTimeout(timer));
 
+  /** A tap marks the square, called or not: a wrong mark is the Captain's own (Bingo! checks). */
   function tap(square: number) {
     if (square === FREE || game.winner) return;
-    if (!called.has(me.sheet[square])) {
-      refused = square;
-      clearTimeout(refuseTimer);
-      refuseTimer = setTimeout(() => (refused = null), 400);
-      return;
-    }
     game = mark(game, me.id, square);
   }
   function bingo() {
@@ -72,6 +63,8 @@
     }
   }
   const locked = $derived(!game.winner && !canClaim(game, me.id));
+  /** Five in a row, any row: the button's circles fill toward the Captain's best line (by their marks). */
+  const filled = $derived(5 - squaresToGo(me));
   /** Someone's just cried a false Bingo! (heard for a call or two). */
   const falseCry = $derived(game.falseCall && game.calls - game.falseCall.at <= 1 ? game.falseCall.id : null);
 </script>
@@ -105,7 +98,7 @@
     {/each}
   </div>
 
-  <!-- Your sheet: tap a called number to mark it. -->
+  <!-- Your sheet: tap a number to mark it (right or wrong: Bingo! checks). -->
   <div class="sheet" role="grid" aria-label="Your bingo sheet">
     {#each COLUMNS as letter (letter)}<span class="head">{letter}</span>{/each}
     {#each me.sheet as n, square (square)}
@@ -113,7 +106,6 @@
         class="square"
         class:free={square === FREE}
         class:marked={square !== FREE && me.marks.includes(square)}
-        class:refused={refused === square}
         disabled={!!game.winner}
         onclick={() => tap(square)}
         aria-label={square === FREE ? 'Free' : `${letterOf(n)} ${n}`}>{square === FREE ? '★' : n}</button
@@ -125,7 +117,10 @@
     {#if game.winner}
       <p class="verdict">{game.winner === me.id ? 'Bingo! The pilot is yours.' : `Bingo! ${names[game.winner] ?? game.winner} takes it.`}</p>
     {:else}
-      <button class="claim" disabled={locked} onclick={bingo}>{locked ? `Bingo! (wait ${me.lockedUntil - game.calls})` : 'Bingo!'}</button>
+      <button class="claim" disabled={locked || filled < 5} onclick={bingo}>
+        <span class="row" aria-label="{filled} of 5 in a row">{#each Array.from({ length: 5 }, (_, k) => k) as k (k)}<i class:on={k < filled}></i>{/each}</span>
+        {locked ? `Bingo! (wait ${me.lockedUntil - game.calls})` : 'Bingo!'}
+      </button>
     {/if}
   </div>
 </div>
@@ -308,17 +303,6 @@
     background: rgba(17, 17, 17, 0.15);
   }
   /* (The number just called isn't pointed out on your sheet: finding it is the game.) */
-  .square.refused {
-    animation: shake 0.3s;
-  }
-  @keyframes shake {
-    25% {
-      translate: -3px 0;
-    }
-    75% {
-      translate: 3px 0;
-    }
-  }
   .dock {
     display: grid;
     gap: 0.4rem;
@@ -338,9 +322,27 @@
     color: var(--ink);
   }
   .claim {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
     font-family: var(--title-font);
     font-size: 1.4rem;
     padding: 0.7rem;
+  }
+  /* What you're after: five in a row, any row (not the whole sheet). They fill as your best line does. */
+  .row {
+    display: flex;
+    gap: 4px;
+  }
+  .row i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+  }
+  .row i.on {
+    background: currentColor;
   }
   .verdict {
     margin: 0;

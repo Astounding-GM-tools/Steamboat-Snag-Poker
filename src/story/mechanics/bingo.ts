@@ -148,11 +148,11 @@ export function callNext(prev: BingoGame): BingoGame {
   return { ...prev, calls, players, rng: rng.state };
 }
 
-/** The Captain marks a square: only one whose number has been called (tapped again, it's unmarked). */
+/** The Captain marks a square, called or not (a wrong mark is theirs to make; Bingo! checks); tapped again, it's unmarked. */
 export function mark(prev: BingoGame, id: string, square: number): BingoGame {
   if (prev.winner || square === FREE) return prev;
   const p = prev.players.find((x) => x.id === id);
-  if (!p || !calledNumbers(prev).includes(p.sheet[square])) return prev;
+  if (!p) return prev;
   const marks = p.marks.includes(square) ? p.marks.filter((s) => s !== square) : [...p.marks, square];
   return { ...prev, players: prev.players.map((x) => (x === p ? { ...x, marks } : x)) };
 }

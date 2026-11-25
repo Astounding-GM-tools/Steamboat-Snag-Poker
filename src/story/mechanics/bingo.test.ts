@@ -35,18 +35,16 @@ describe('bingo', () => {
     expect(hasLine([10, 11, 13, 14])).toBe(false);
   });
 
-  it('lets the Captain mark only what’s been called, and unmark it again', () => {
+  it('lets the Captain mark any square, right or wrong, and unmark it again; Bingo! checks', () => {
     let g = callNext(table());
-    const you = g.players[0];
-    const called = calledNumbers(g)[0];
-    const uncalled = you.sheet.findIndex((n, sq) => sq !== FREE && !calledNumbers(g).includes(n));
-    expect(mark(g, 'you', uncalled).players[0].marks).toEqual([FREE]);
-    const at = you.sheet.indexOf(called);
-    if (at >= 0) {
-      g = mark(g, 'you', at);
-      expect(g.players[0].marks).toContain(at);
-      expect(mark(g, 'you', at).players[0].marks).not.toContain(at);
-    }
+    g = mark(g, 'you', 0);
+    expect(g.players[0].marks).toContain(0);
+    expect(mark(g, 'you', 0).players[0].marks).not.toContain(0);
+    // A full top row marked, numbers called or not: a false Bingo! (it wasn't all called).
+    for (const sq of [1, 2, 3, 4]) g = mark(g, 'you', sq);
+    expect(hasLine(g.players[0].marks)).toBe(true);
+    expect(claim(g, 'you').winner).toBeNull();
+    expect(claim(g, 'you').players[0].falseCalls).toBe(1);
   });
 
   it('locks the Captain’s Bingo! for a few calls after a false one', () => {

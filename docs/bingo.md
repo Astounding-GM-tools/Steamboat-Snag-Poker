@@ -15,7 +15,7 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 - **Classic numbered bingo:** 75 numbers; a sheet of 5 × 5 under B I N G O (B 1–15, I 16–30, N 31–45, G 46–60, O 61–75), with a free square in the middle.
 - **Four at the table:** the Captain, Gaylord, and two big, manly captains from the mornings (it's funnier that way). **Ellie calls the numbers** herself.
 - **The calls:** Ellie draws a number every few seconds and calls it. **The pace is the Captain's to ask for:** Slow (5 s, to start with), Steady (3.5 s) or Brisk (2 s).
-- **Marking:** the Captain taps the square with the called number. A number that hasn't been called can't be marked.
+- **Marking:** the Captain taps a square to mark it, called or not: a wrong mark is theirs to make, and Bingo! checks.
 - **Bingo!:** a full row, column or diagonal of marked squares (the free square counts). The Captain presses **Bingo!** to claim it. The rivals mark as the numbers come, and claim theirs when they notice.
 - **Gaylord is bad at it:** he misses calls, now and then marks a square that wasn't called, and so cries a false Bingo! from time to time. He's **always nervous** at a bingo sheet, never confident.
 - **A false call:** claiming without a true line has a price, for anyone. That player is locked out for the next three calls (and a rival rubs out what they marked wrong). This is tunable.
