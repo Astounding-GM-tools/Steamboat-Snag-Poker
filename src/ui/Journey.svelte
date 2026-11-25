@@ -68,6 +68,7 @@
   import Diner from './shops/Diner.svelte';
   import Chandlery from './shops/Chandlery.svelte';
   import FrontPage from './shops/FrontPage.svelte';
+  import JobBoard from './shops/JobBoard.svelte';
   import { CHOICE_RECORDS, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
   import { DOCK_FEE_AMOUNT } from '../story/numbers';
   import { islandKey, pointAlong, route, sides, type Island, type Pt, type TravelSidecar } from './map/route';
@@ -861,7 +862,9 @@
   let shopPage = $state<string | undefined>(undefined);
   const shopOpen = $derived(step?.type === 'council' && shop ? (step.shops?.find((x) => x.id === shop) ?? null) : null);
   /** A council with shops (the Mercantile): its front page, the local paper, or a shop's own. */
-  const shopping = $derived(step?.type === 'council' && !!step.shops);
+  /** Odd jobs open at the hub: the paper's Help Wanted column, a page of its own. */
+  const jobBoard = $derived(step?.type === 'hub' && journey.submenu === 'jobs');
+  const shopping = $derived((step?.type === 'council' && !!step.shops) || jobBoard);
   $effect(() => {
     if (step?.type !== 'council') shop = null;
   });
@@ -1027,7 +1030,15 @@
       </button>
     </div>
 
-    {#if shopping && step.type === 'council'}
+    {#if jobBoard}
+      <div class="shopping">
+        <JobBoard
+          jobs={hubOptions(journey, RIVER).map(({ option, open }) => ({ id: option.id, open, coal: option.coal }))}
+          onjob={(id) => (journey = goTo(journey, RIVER, id))}
+          onback={() => (journey = closeMenu(journey))}
+        />
+      </div>
+    {:else if shopping && step.type === 'council'}
       {@const owned = (id: string) => journey.upgrades.includes(id)}
       <div class="shopping">
       {#if !shopOpen}

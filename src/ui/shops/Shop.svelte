@@ -9,7 +9,8 @@
   interface Props {
     /** What the pick does, in the game's words (room kept for two lines, so a pick moves nothing). */
     effect?: string;
-    action: { label: string; disabled?: boolean; onclick: () => void };
+    /** The white button (none: Back alone, the width of the page). */
+    action?: { label: string; disabled?: boolean; onclick: () => void };
     onback: () => void;
     /** The black button's word (default: Back, to the Mercantile). */
     back?: string;
@@ -21,9 +22,9 @@
 <div class="shop">
   <div class="page">{@render children()}</div>
   {#if effect !== undefined}<p class="effect">{effect}</p>{/if}
-  <div class="dock">
+  <div class="dock" class:alone={!action}>
     <button class="ghost" onclick={onback}>{back ?? t('shop.back')}</button>
-    <button disabled={action.disabled} onclick={action.onclick}>{action.label}</button>
+    {#if action}<button disabled={action.disabled} onclick={action.onclick}>{action.label}</button>{/if}
   </div>
 </div>
 
@@ -54,6 +55,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
+  }
+  .dock.alone {
+    grid-template-columns: 1fr;
   }
   /* One line each, however long the deal's balance. */
   .dock button {

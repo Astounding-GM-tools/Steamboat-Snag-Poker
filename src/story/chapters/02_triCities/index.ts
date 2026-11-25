@@ -42,7 +42,6 @@ const salvageCamp = (state: JourneyState): Step[] => [
 
 export const triCities: Hub = {
   advice: (state) => {
-    if (state.submenu === 'jobs') return { who: 'willie', text: 'At these coal prices the mail runs don’t really pay, Captain.' };
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
     if (troubled && state.time === 'evening') return { who: 'gus', text: `${capital(t(`joker.${troubled.index}`))} wants seeing to, Captain. A night at anchor would do it.` };
     if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re a hop and a skip from broke, Captain. I could wade ashore and ask around.' };
