@@ -187,7 +187,8 @@
   .ball small {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 1.2rem;
+    line-height: 1;
     text-align: center;
   }
   .ball.empty {
