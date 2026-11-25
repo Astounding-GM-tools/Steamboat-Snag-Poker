@@ -81,7 +81,7 @@
         <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
       {/key}
     </div>
-    <span class="recent">{#each recent as n (n)}<span><small>{letterOf(n)}</small>{n}</span>{/each}</span>
+    <span class="recent">{#each recent as n (n)}<span><small>{letterOf(n)}</small><b>{n}</b></span>{/each}</span>
     <!-- (Drafts, for the author.) -->
     <span class="cry">{#if falseCry}{falseCry === me.id ? 'Not so, Captain. Mind your sheet.' : `${names[falseCry] ?? falseCry} cries Bingo! Not so.`}{/if}</span>
   </div>
@@ -209,11 +209,20 @@
     line-height: 1.15;
     color: var(--paper);
   }
-  /* The letter a shade back: the number's what you look for. */
+  /* Letter and number in columns of their own, so the letters line up; the letter a shade back of the number. */
+  .recent > span {
+    display: flex;
+    align-items: baseline;
+  }
   .recent small {
-    margin-right: 0.25em;
+    width: 1.1em;
     font-size: 0.75em;
-    color: var(--grey);
+    color: var(--paper);
+    opacity: 0.8;
+  }
+  .recent b {
+    min-width: 2ch;
+    text-align: right;
   }
   .rivals {
     display: grid;
@@ -257,10 +266,8 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
     padding: 8px;
+    /* (No border round it: the sheet's own edge, the width of the button under it.) */
     background: var(--news);
-    border: 3px double var(--ink);
-    outline: 1px solid var(--news);
-    outline-offset: 3px;
   }
   /* (The paper's bold serif, not Limelight: its G reads as a C, and BINCO won't do.) */
   .head {
@@ -306,6 +313,7 @@
   .dock {
     display: grid;
     gap: 0.4rem;
+    margin-top: 0.4rem;
   }
   .pace {
     justify-self: start;
