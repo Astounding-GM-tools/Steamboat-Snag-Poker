@@ -88,7 +88,7 @@
         <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
       {/key}
     </div>
-    <span class="recent">{#each recent as n (n)}<span>{letterOf(n)}&nbsp;{n}</span>{/each}</span>
+    <span class="recent">{#each recent as n (n)}<span><small>{letterOf(n)}</small>{n}</span>{/each}</span>
     <!-- (Drafts, for the author.) -->
     <span class="cry">{#if falseCry}{falseCry === me.id ? 'Not so, Captain. Mind your sheet.' : `${names[falseCry] ?? falseCry} cries Bingo! Not so.`}{/if}</span>
   </div>
@@ -206,8 +206,17 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.1rem;
-    font-size: 0.8rem;
+    gap: 0.05rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1.15;
+    color: var(--paper);
+  }
+  /* The letter a shade back: the number's what you look for. */
+  .recent small {
+    margin-right: 0.25em;
+    font-size: 0.75em;
     color: var(--grey);
   }
   .rivals {
