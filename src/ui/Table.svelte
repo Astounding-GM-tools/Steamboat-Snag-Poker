@@ -1370,9 +1370,32 @@
   .mine {
     row-gap: calc(0.4 * var(--u, 1rem));
   }
+  /*
+   * The purse's row: your coins and, while you make your hand, its name (the callout) over the left two
+   * thirds; your snags and discards (MyCards) on the right, the callout covering the discards, never the
+   * snags you may tap. (A row of their own put the short phones' buttons off the screen.)
+   */
   .my-purse {
     position: relative;
+    z-index: 2;
+    grid-row: 1;
+    grid-column: 1 / 9 !important;
     min-height: 72px;
+    pointer-events: none;
+  }
+  .my-purse > * {
+    pointer-events: auto;
+  }
+  .mine > :global(.side-row) {
+    grid-row: 1;
+  }
+  /* No snags to tap: the callout has the row's whole width, as it always had. */
+  .mine:not(:has(:global(.snag-fan))) .my-purse {
+    grid-column: 1 / -1 !important;
+  }
+  /* The callout up: the discards wait under it (the snags stay to be tapped). */
+  .mine:has(.callout) :global(.discard-cell) {
+    visibility: hidden;
   }
   :global(.short) .my-purse {
     min-height: 56px;
