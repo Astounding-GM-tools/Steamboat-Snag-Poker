@@ -954,11 +954,8 @@ function spared(state: JourneyState): number[] {
 }
 
 /** Sits the encounter down: you, and whoever you're playing. */
-/** What each of the crew brings to the deck game. */
+/** What each at the deck game brings, the Captain too (not the day's Power: what's turned in with goes to tomorrow's). */
 const DECK_STACK = 12;
-
-/** The least you bring to the deck game. */
-export const DECK_GAME_LEAST = 3;
 
 /** The other tables are played out unseen, for real: AIs against AIs, to the last one with money. */
 function drawTables(state: JourneyState, step: Extract<Step, { type: 'draw' }>) {
@@ -1027,9 +1024,8 @@ function seat(state: JourneyState, def: EncounterDef) {
   const iou = goodForIt(state, def);
   state.purse += iou - (def.proxy ? 0 : (def.entry ?? 0));
   const seed = rng.int(2 ** 31);
-  // At the deck game everyone finds a button or two, however hard the day.
   const helm = def.helm ? HELM_STEADY * Math.max(0, state.parts.rudder - 1) : 0;
-  const money = (def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? Math.max(state.strength, DECK_GAME_LEAST) : state.strength) + helm;
+  const money = (def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? DECK_STACK : state.strength) + helm;
   // What the crew can see to: brought to the deck game (the rest stays aside there).
   const fixable = state.snags.filter((j) => FIXABLE.includes(j.index));
   // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
@@ -1180,12 +1176,16 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   if (marked && mine.money > marked.money && !state.flags.includes(e.def.marks!.flag)) state.flags.push(e.def.marks!.flag);
   if (e.def.entry) state.purse += mine.money;
   else if (e.def.stake === 'purse') state.purse = mine.money;
-  else state.strength = Math.max(0, mine.money - (e.helm ?? 0));
+  // (The deck game's buttons are its own: they go to tomorrow, below, and leave the day's Power as it was.)
+  else if (e.def.rivals !== 'crew') state.strength = Math.max(0, mine.money - (e.helm ?? 0));
   // The house's loan, repaid as far as the purse goes; the rest is settled off-screen.
   if (e.iou) state.purse -= Math.min(e.iou, Math.max(0, state.purse));
   const obstacle = e.def.rivals !== 'crew' && e.def.rivals.some((r) => r.obstacle);
   // (What you hold when it's over is what you have: yours brought to the table, and whatever came your way.)
   if (e.def.rivals === 'crew') state.snags = [...state.snags.filter((j) => !FIXABLE.includes(j.index)), ...mine.jokers];
+  // The buttons the Captain turns in with go to tomorrow's Power and Control, on top of what the crew and the
+  // boat make: a captain who runs the table, the crew trust the orders (docs/playtest_feedback.md).
+  if (e.def.rivals === 'crew') state.tomorrow += Math.max(0, mine.money);
   else state.snags = mine.jokers;
   e.outcome = outcome;
   return state;

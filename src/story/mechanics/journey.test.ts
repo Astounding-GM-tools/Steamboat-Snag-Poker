@@ -21,6 +21,7 @@ import {
   castOff,
   controlToday,
   morningControl,
+  morningStrength,
   choose,
   closingLines,
   currentStep,
@@ -146,6 +147,26 @@ describe('the voyage', () => {
       s = playEncounter(s, chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
     }
     expect(turnIn(s, story).encounter?.outcome).toBe('solved');
+  });
+
+  it('adds the buttons the Captain turns in with to tomorrow’s Power and Control', () => {
+    const story: StoryDef = {
+      days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'encounter', solved: [], encounter: { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 } }] }],
+      stuckNight: [],
+    };
+    let s = newJourney(3, story, RIVER_START);
+    const before = { power: morningStrength(s), control: morningControl(s) };
+    const rng = new Rng(3);
+    while (s.encounter!.session.phase === 'hand') {
+      const c = s.encounter!;
+      s = playEncounter(s, chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
+    }
+    const buttons = s.encounter!.session.seats[0].money;
+    const after = turnIn(s, story);
+    expect(buttons).toBeGreaterThan(0);
+    expect(after.tomorrow).toBe(s.tomorrow + buttons);
+    expect(morningStrength(after)).toBe(before.power + buttons);
+    expect(morningControl(after)).toBe(before.control + buttons);
   });
 });
 
