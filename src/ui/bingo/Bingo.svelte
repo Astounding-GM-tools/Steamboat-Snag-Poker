@@ -1,0 +1,292 @@
+<script lang="ts">
+  /**
+   * Bingo at the Pilot Games' noon (docs/bingo.md): the auntie calls a number every few seconds; the
+   * Captain taps it on their sheet, and claims Bingo! with a line. The rivals mark theirs as the numbers
+   * come, and claim when they notice: how close each one is shows under their face.
+   */
+  import { onDestroy } from 'svelte';
+  import { COLUMNS, FREE, callNext, calledNumbers, canClaim, claim, lastCall, letterOf, mark, newBingo, squaresToGo, type BingoGame } from '../../story/mechanics/bingo';
+  import Portrait from '../portrait/Portrait.svelte';
+  import { hasFace } from '../portrait/faces';
+
+  interface Props {
+    seed: number;
+    /** Who's at the table, the Captain first; a rival's delay is how many calls they take to notice their bingo. */
+    players: { id: string; human?: boolean; delay?: number }[];
+    names: Record<string, string>;
+    /** Milliseconds between calls. */
+    pace?: number;
+    /** Who called it, as the auntie's sign says. */
+    caller?: string;
+    onend?: (winner: string) => void;
+  }
+  let { seed, players, names, pace = 3500, caller = 'The Auntie', onend }: Props = $props();
+
+  // (The table, once: the props are how it starts.)
+  // svelte-ignore state_referenced_locally
+  let game = $state<BingoGame>(newBingo(seed, players));
+  const me = $derived(game.players.find((p) => p.human)!);
+  const called = $derived(new Set(calledNumbers(game)));
+  const recent = $derived(calledNumbers(game).slice(-6, -1).reverse());
+  const call = $derived(lastCall(game));
+  /** A square just tapped that hasn't been called: it shakes its head. */
+  let refused = $state<number | null>(null);
+  let refuseTimer: ReturnType<typeof setTimeout>;
+
+  // The auntie calls, at her pace, till somebody wins.
+  let timer: ReturnType<typeof setTimeout>;
+  const next = () => {
+    game = callNext(game);
+    if (game.winner) onend?.(game.winner);
+    else timer = setTimeout(next, pace);
+  };
+  // svelte-ignore state_referenced_locally
+  timer = setTimeout(next, Math.min(1200, pace));
+  onDestroy(() => (clearTimeout(timer), clearTimeout(refuseTimer)));
+
+  function tap(square: number) {
+    if (square === FREE || game.winner) return;
+    if (!called.has(me.sheet[square])) {
+      refused = square;
+      clearTimeout(refuseTimer);
+      refuseTimer = setTimeout(() => (refused = null), 400);
+      return;
+    }
+    game = mark(game, me.id, square);
+  }
+  function bingo() {
+    game = claim(game, me.id);
+    if (game.winner) {
+      clearTimeout(timer);
+      onend?.(game.winner);
+    }
+  }
+  const locked = $derived(!game.winner && !canClaim(game));
+</script>
+
+<div class="bingo">
+  <!-- The auntie's call: the number just drawn, and the few before it. -->
+  <div class="caller">
+    <span class="sign">{caller} calls</span>
+    {#key call}
+      <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
+    {/key}
+    <span class="recent">{#each recent as n (n)}<span>{letterOf(n)}&nbsp;{n}</span>{/each}</span>
+  </div>
+
+  <!-- The rivals, and how close they are: the fewer to go, the more it shows. -->
+  <div class="rivals">
+    {#each game.players.filter((p) => !p.human) as p (p.id)}
+      {@const togo = squaresToGo(game, p)}
+      <div class="rival" class:won={game.winner === p.id}>
+        {#if hasFace(p.id)}<span class="face"><Portrait id={p.id} mood={togo <= 1 ? 'confident' : togo >= 4 ? 'nervous' : 'neutral'} /></span>{/if}
+        <span class="name">{names[p.id] ?? p.id}</span>
+        <span class="togo" aria-label="{togo} to go">{#each Array.from({ length: 5 }, (_, k) => k) as k (k)}<i class:on={k >= togo}></i>{/each}</span>
+      </div>
+    {/each}
+  </div>
+
+  <!-- Your sheet: tap a called number to mark it. -->
+  <div class="sheet" role="grid" aria-label="Your bingo sheet">
+    {#each COLUMNS as letter (letter)}<span class="head">{letter}</span>{/each}
+    {#each me.sheet as n, square (square)}
+      <button
+        class="square"
+        class:free={square === FREE}
+        class:marked={square !== FREE && me.marks.includes(square)}
+        class:refused={refused === square}
+        disabled={!!game.winner}
+        onclick={() => tap(square)}
+        aria-label={square === FREE ? 'Free' : `${letterOf(n)} ${n}`}>{square === FREE ? '★' : n}</button
+      >
+    {/each}
+  </div>
+
+  <div class="dock">
+    {#if game.winner}
+      <p class="verdict">{game.winner === me.id ? 'Bingo! The pilot is yours.' : `Bingo! ${names[game.winner] ?? game.winner} takes it.`}</p>
+    {:else}
+      <button class="claim" disabled={locked} onclick={bingo}>{locked ? `Bingo! (wait ${game.lockedUntil - game.calls})` : 'Bingo!'}</button>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .bingo {
+    --news: #e9e3d2;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.8rem;
+    max-width: 480px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 1rem 1rem 0.75rem;
+    text-wrap: balance;
+  }
+  .caller {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+  }
+  .sign {
+    font-family: var(--title-font);
+    color: var(--grey);
+    font-size: 0.9rem;
+  }
+  /* The number, on its ball: it lands with each call. */
+  .ball {
+    display: grid;
+    place-content: center;
+    width: 5.2rem;
+    height: 5.2rem;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--title-font);
+    font-size: 2.1rem;
+    line-height: 1;
+    box-shadow:
+      0 0 0 3px var(--screen),
+      0 0 0 5px var(--paper);
+    animation: drop 0.35s ease-out;
+  }
+  .ball small {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .ball.empty {
+    opacity: 0.25;
+    animation: none;
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-30%) scale(0.8);
+      opacity: 0;
+    }
+  }
+  .recent {
+    display: flex;
+    gap: 0.6rem;
+    min-height: 1.2em;
+    font-size: 0.8rem;
+    color: var(--grey);
+  }
+  .rivals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .rival {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+  }
+  .face {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .name {
+    font-family: var(--title-font);
+    font-size: 0.85rem;
+  }
+  /* How close they are: a pip lit for each square of their best line already called. */
+  .togo {
+    display: flex;
+    gap: 3px;
+  }
+  .togo i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    border: 1px solid var(--grey);
+  }
+  .togo i.on {
+    background: var(--paper);
+    border-color: var(--paper);
+  }
+  .rival.won .name {
+    text-decoration: underline;
+  }
+  /* The sheet: newsprint, ruled, B I N G O across the top. */
+  /* Down by the button, in the thumb's reach. */
+  .sheet {
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 8px;
+    background: var(--news);
+    border: 3px double var(--ink);
+    outline: 1px solid var(--news);
+    outline-offset: 3px;
+  }
+  /* (The paper's bold serif, not Limelight: its G reads as a C, and BINCO won't do.) */
+  .head {
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .square {
+    all: unset;
+    position: relative;
+    display: grid;
+    place-content: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1.35rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .square.free {
+    font-size: 1.6rem;
+    cursor: default;
+  }
+  /* Marked: a dab of ink over the number, as a dauber leaves it. */
+  .square.marked::after,
+  .square.free::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.38);
+    mix-blend-mode: multiply;
+  }
+  .square.free::after {
+    background: rgba(17, 17, 17, 0.15);
+  }
+  /* (The number just called isn't pointed out on your sheet: finding it is the game.) */
+  .square.refused {
+    animation: shake 0.3s;
+  }
+  @keyframes shake {
+    25% {
+      translate: -3px 0;
+    }
+    75% {
+      translate: 3px 0;
+    }
+  }
+  .dock {
+    display: grid;
+  }
+  .claim {
+    font-family: var(--title-font);
+    font-size: 1.4rem;
+    padding: 0.7rem;
+  }
+  .verdict {
+    margin: 0;
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    padding: 0.7rem;
+  }
+</style>
