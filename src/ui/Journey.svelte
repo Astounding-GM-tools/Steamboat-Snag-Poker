@@ -304,10 +304,15 @@
   }
   function skipShot() {
     if (step?.type !== 'shot') return;
-    // Its line typed out, it's read (the ticker's pause to read it is the shot's own beat): else, gone to the
-    // table before the pause ended, he'd type it again at the next shot.
+    // The shot's line is the shot's: moved on from, typed out or not, it's read (it's in the log). Else he'd
+    // pick it up again at the next shot (the opening's line, on the walk to the harbour office).
+    // (Anything older still waiting goes by with it: it's all in the log.)
     const st = step;
-    if (st.log && freshEntry && lastEntry === st.log.text && typedLines >= st.log.text.split('\n').length) typed();
+    const at = st.log ? ticker.map((e) => e.text).lastIndexOf(st.log.text) : -1;
+    if (at >= seenLog) {
+      seenLog = at + 1;
+      typedLines = 0;
+    }
     journey = proceed(journey, RIVER);
   }
   // Casting off from Muscatine: Willie writes how the dock fee went, as the view comes back to her.
