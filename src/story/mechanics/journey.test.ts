@@ -150,6 +150,16 @@ describe('the voyage', () => {
     expect(turnIn(s, story).encounter?.outcome).toBe('solved');
   });
 
+  it('knocks the engine back to nothing off The Sandbar, unless it has been overhauled', () => {
+    const story: StoryDef = { days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'caption', lines: [], effects: { damage: 'engine' } }, { type: 'caption', lines: [] }] }], stuckNight: [] };
+    const s = newJourney(1, story, RIVER_START);
+    expect(s.parts.engine).toBe(1);
+    expect(proceed(s, story).parts.engine).toBe(0);
+    expect(proceed({ ...s, parts: { ...s.parts, engine: 2 } }, story).parts.engine).toBe(2);
+    const sandbarStep = RIVER.days.flatMap((d) => d.steps).flatMap((st) => (st.type === 'steam' && st.main ? st.main.steps : [st])).find((st) => st.type === 'encounter' && st.encounter.id === 'sandbar');
+    expect(sandbarStep?.effects?.damage).toBe('engine');
+  });
+
   it('tells two copies of one snag apart, aboard and at the table (their ids are list keys)', () => {
     const story: StoryDef = { days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'caption', lines: [] }] }], stuckNight: [] };
     const rudder = TROUBLE.fouledRudder;

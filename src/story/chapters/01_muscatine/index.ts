@@ -98,6 +98,8 @@ export const muscatine: Step[] = [
           encounter: sandbar,
           solved: [],
           failed: [],
+          // Off the bar at last, the engine's the worse for it: nothing to give till it's mended (docs/crew_questions.md).
+          effects: { damage: 'engine' },
           stuck: true,
           stuckLog: AGROUND_NIGHT,
         },

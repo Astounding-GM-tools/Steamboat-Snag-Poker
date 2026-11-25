@@ -103,6 +103,8 @@ export interface Effects {
   settle?: { snag: number; amount: number };
   /** A crate fished out of the river: into the hold (if there's room). */
   crate?: GoodId;
+  /** A part knocked back to nothing (tier 0), unless it's been overhauled: tier 2 stands up to it. */
+  damage?: keyof BoatParts;
 }
 
 /** An answer in the talk at the table that decides what happens: these effects, and `end` ends the scene there. */
@@ -585,6 +587,7 @@ function applyEffects(state: JourneyState, effects: Effects | undefined) {
   // (A second of a snag already aboard is a card of its own.)
   if (effects.snag !== undefined) state.snags = distinctSnags([...state.snags, jokerCard(effects.snag)]);
   if (effects.crate) state.cargo = stow(state, effects.crate);
+  if (effects.damage && state.parts[effects.damage] === 1) state.parts = { ...state.parts, [effects.damage]: 0 };
   if (effects.settle) {
     const { snag, amount } = effects.settle;
     const k = state.snags.findIndex((j) => j.index === snag);
