@@ -1,8 +1,8 @@
 /**
  * Debris on the river (docs/map.md, "The syncopated event stream"): what's in the water, met one item
  * at a time and settled with one hand of Snag. A crate is salvage, worth its ante at the Mercantile if
- * the hand is won, soggy cotton if it isn't; anything else is trouble looking for a hull, carrying one
- * snag it means to leave her with. Round an island there's always something in each passage, and no
+ * the hand is won, soggy cotton if it isn't; anything else is trouble looking for a hull. Each carries one
+ * snag it means to leave her with, and plays it, whatever it holds (crates too: salvage is risky). Round an island there's always something in each passage, and no
  * telling which from the wheelhouse: a coin flip, played for either way.
  *
  * Every piece is drawn from the voyage's seed and where it lies, so a reload finds the same thing there.
@@ -13,7 +13,7 @@ import { Rng } from '../../engine/rng';
 import { t } from '../../i18n';
 
 /** What's in the water: salvage, or trouble with a snag to give. */
-export type Debris = { kind: 'crate'; good?: GoodId; worth?: number } | { kind: 'obstacle'; id: Hazard; snag: number };
+export type Debris = { kind: 'crate'; good?: GoodId; worth?: number; snag?: number } | { kind: 'obstacle'; id: Hazard; snag: number };
 
 /** Where a crate's worth is reckoned: the Tri-Cities' Exchange ($8 to $12, whatever the good; its ante is only the price of playing for it). */
 const RECKONED_AT = 'triCities';
@@ -46,7 +46,9 @@ const hash = (seed: number, key: string) => {
 export function crateAt(seed: number, key: string): Debris {
   const rng = new Rng(hash(seed, `${key}:worth`));
   const good = SALVAGE_GOODS[rng.int(SALVAGE_GOODS.length)];
-  return { kind: 'crate', good, worth: sellPrice(RECKONED_AT, good) };
+  // Salvage is a risky business: there's a snag in every crate, and it means to get it aboard.
+  const snag = DEBRIS_TROUBLES[rng.int(DEBRIS_TROUBLES.length)];
+  return { kind: 'crate', good, worth: sellPrice(RECKONED_AT, good), snag };
 }
 
 /** What lies at `key` (a spot on the river, or a passage round an island), on this voyage: a coin flip. */
@@ -82,7 +84,8 @@ export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 
     encounter: {
       id,
       stake: 'strength',
-      rivals: [{ id, ai: debris.kind === 'crate' ? 'loose' : 'stubborn', money: DEBRIS_PILE, jokers: debris.kind === 'obstacle' ? [debris.snag] : [], obstacle: true }],
+      // (Whatever it holds, its snag goes in: a high card or a pair will do to carry it.)
+      rivals: [{ id, ai: 'snagger', money: DEBRIS_PILE, jokers: debris.snag !== undefined ? [debris.snag] : [], obstacle: true }],
       goal: { type: 'winPot' },
       hands: 1,
       helm: true,

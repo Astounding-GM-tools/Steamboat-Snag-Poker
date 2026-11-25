@@ -113,6 +113,7 @@ function drawAction(ai: AiId, view: SeatView, config: RulesConfig, rng: Rng): Ac
       // Keeps his big cards, throws away anything below a ten.
       return discard(view.hand.filter((c) => isStd(c) && c.rank < 10));
     case 'stubborn':
+    case 'snagger':
       // Stands pat on anything that isn't truly hopeless.
       return discard(view.hand.filter((c) => isStd(c) && c.rank <= 4));
     case 'anarchist': {
@@ -264,6 +265,11 @@ function composeAction(ai: AiId, view: SeatView, config: RulesConfig, rng: Rng):
     case 'griefer':
       // Gleefully puts snags in play, whatever the cost.
       return smartCompose(view, config, rng, options, 100, 2.5);
+    case 'snagger': {
+      // Debris: every snag it has goes in, with the best it can carry them on, a high card if that's all.
+      const most = Math.max(...options.map((o) => o.jokers));
+      return asAction(strongest(options.filter((o) => o.jokers === most)));
+    }
   }
 }
 

@@ -16,6 +16,7 @@ export type AiId =
   | 'careful' // Morag: tight, patient, punishing
   | 'gambler' // Gaylord: calculates everything
   | 'predator' // Eliza: patient, then ruthless with snags
+  | 'snagger' // the river's debris: whatever it holds, its snag goes in
   // Retired styles, kept so older saved games keep playing.
   | 'clueless'
   | 'prankster';
