@@ -2,7 +2,7 @@
  * The crew of the Best Intentions: the deck game round the lantern, Lars's
  * songs, and what they have to say about the boat.
  */
-import { Rng, snagDef, type EncounterDef, type RoundScript, type Step, type StoryLine, type TalkContext } from '../mechanics';
+import { Rng, snagDef, type EncounterDef, type RoundScript, type Step, type StoryLine, type TalkContext, FIXABLE } from '../mechanics';
 import { t } from '../../i18n';
 import type { SpeechLine } from '../../ui/Speech.svelte';
 import { aside, called, capital, say, you } from '../lines';
@@ -29,15 +29,6 @@ export const deckLines: Step = {
 /** Stranded, or anchored: the deck game (its entry in the log says the evening). */
 export const stuckNight: Step[] = [deckLines];
 
-/** What Gus has been saying all along, and Willie's apologies: each till what it's about is aboard (`unless`, an upgrade). */
-export const NAGS: { who: string; text: string; unless?: string }[] = [
-  { who: 'gus', text: 'A boiler overhaul would get us the steam for the rapids, Captain.', unless: 'boilerOverhaul' },
-  { who: 'willie', text: 'Beans again, Captain. I’m sorry. I’m no real cook, and there’s no stove.', unless: 'stove' },
-  { who: 'gus', text: 'A real cook in a real galley would double our strength, Captain. No offence to the boy’s beans.', unless: 'stove' },
-  { who: 'gus', text: 'We should upgrade the boiler before even thinking about those rapids, Captain.', unless: 'boilerOverhaul' },
-];
-/** What's still worth nagging about, as things stand: nothing at all once the boiler's done (he's had his way). */
-export const nagsFor = (upgrades: string[]) => (upgrades.includes('boilerOverhaul') ? [] : NAGS.filter((n) => !n.unless || !upgrades.includes(n.unless)));
 
 /**
  * Lars sings: the language is beyond him, and his own is half a tune anyway,
@@ -47,7 +38,8 @@ const larsSays = (day: number, tune: string, word: string) => (day > A_WEEK ? wo
 
 /** Round the lantern, after supper. */
 const deckQuips = (day: number) => [
-  aside('gus', 'The engine does not care much for sand, Captain. Needs an overhaul.'),
+  // (Gus doesn't ask for things: it's his engine, and he's at a loss with it.)
+  aside('gus', 'The engine does not care much for sand.'),
   aside('willie', 'Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove.'),
   aside('willie', 'Burnt beans today, Captain. Tried cooking on the furnace. Won’t try that again.'),
   aside('lars', larsSays(day, '♪ ♪ ♫', 'Sjekk.')),
@@ -134,13 +126,14 @@ export function gossip({ journey, day }: TalkContext): string {
 /** The evening Willie comes back from ashore: the pilot, the first time. */
 export const deckIntelTalk = (context: TalkContext): RoundScript => ({
     ...deckTalk(context),
-    // The news about Ellie the first night; after that, the same town, the same work going.
+    // One voice as the cards come round: something broken aboard, Gus says where it goes; else Willie's
+    // one piece of news. (Two or three of them, one after another, is a barrage.)
     ...(context.hand === 1 && context.met
       ? {
           deal: [
-            say('willie', gossip(context)),
-            say('willie', 'There’s work ashore, too: a timber raft to herd off the bridge piers, cattle to ferry across, and the mail to Moline, up Rock River. And there’s salvage coming down the rapids, for anyone with a boat hook.'),
-            say('gus', 'Anything broken? Play it on the table.'),
+            context.journey.snags.some((j) => FIXABLE.includes(j.index))
+              ? say('gus', 'Anything broken? Play it on the table.')
+              : say('willie', gossip(context)),
           ],
         }
       : {}),
@@ -150,7 +143,6 @@ export const deckIntelTalk = (context: TalkContext): RoundScript => ({
             { ...say('willie', 'I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day.'), replies: [{ label: 'One?' }] },
             you('One boat? With half the river lined up at Davenport?'),
             say('willie', 'They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings.'),
-            say('gus', 'Anything broken, Captain, play it on the table. We’ll see to it.'),
           ],
         }
       : {}),

@@ -2,13 +2,13 @@
  * The Rock Island Rapids: the Pilot Games at Davenport, Ellie Sawyer, and the
  * climb to LeClaire. See docs/story.md, "The Pilot's Tournament".
  */
-import { Rng, TROUBLE, morningStrength, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
+import { Rng, TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
 import { AT_LECLAIRE } from '../../log';
 import { hiredTalk, quarrel } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
 import { say, you } from '../../lines';
-import { CLIMB_HANDS, GAYLORD_LAST_DAY, MORNING_ENTRY, NOON_ENTRY, READY_STRENGTH, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_LAST_DAY, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
 
 /** Where a day lost at the Games goes on from. */
@@ -245,10 +245,8 @@ const climbLines = (): Record<string, { first: SpeechLine[]; marks: string[]; cl
 function climbTalk(id: string) {
   return ({ hand, seed, attempt, journey }: TalkContext): RoundScript => {
     const { coal } = journey;
-    const warned: SpeechLine[] =
-      id === 'molineChain' && morningStrength(journey) < READY_STRENGTH
-        ? [{ ...say('gus', 'She hasn’t the strength for this, Captain.'), replies: [{ label: 'Full steam' }] }, you('Just give me all she’s got, Mr. Klemm.'), say('gus', 'It does not work like that, Captain.')]
-        : [];
+    // (No warning: Gus doesn't press the Captain. The river tells her soon enough.)
+    const warned: SpeechLine[] = [];
     const { first, marks, cleared } = climbLines()[id];
     // Each mark once a push, in the order she passes them going up (every other hand); then quiet.
     const mark = hand % 2 === 0 ? marks[hand / 2 - 1] : undefined;

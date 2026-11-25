@@ -60,7 +60,7 @@ import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
-import { GOSSIP, gossip, nagsFor } from '../characters/crew';
+import { GOSSIP, gossip } from '../characters/crew';
 import { levee } from '../chapters/02_triCities/gazette';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
@@ -636,9 +636,12 @@ describe('the Tri-Cities', () => {
     expect(ids(3)).toEqual(ids(3));
   });
 
-  it('has Gus nag only about what isn\'t done yet: no more boiler, once it\'s overhauled', () => {
-    expect(nagsFor([]).some((n) => /boiler/i.test(n.text))).toBe(true);
-    expect(nagsFor(['boilerOverhaul']).some((n) => /boiler/i.test(n.text))).toBe(false);
+  it('says one thing as the deck game\'s cards come round: Gus, if something\'s broken; else Willie\'s news', () => {
+    const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
+    const ctx = (snags: number[]) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities']), snags: snags.map(jokerCard) } });
+    const broken = talk(ctx([TROUBLE.bustedBoiler])).deal!;
+    expect(broken.map((l) => l.who)).toEqual(['gus']);
+    expect(talk(ctx([])).deal!.map((l) => l.who)).toEqual(['willie']);
   });
 
   it('has Willie bring back gossip that’s true just now, a different line each night', () => {
@@ -779,9 +782,9 @@ describe('the climb', () => {
     expect(currentStep(s, story)).toMatchObject({ type: 'caption', lines: [{ text: 'Swept back.' }] });
   });
 
-  it('nags until she\'s ready, and an overhaul doubles the work', () => {
-    const s = { ...newJourney(1, RIVER, RIVER_START), step: RIVER.days[0].steps.findIndex((x) => x.type === 'hub'), encounter: null, flags: ['met:deckIntel'], mornings: 2 };
-    expect(RIVER.hubs!.triCities.advice(s)?.who).toBeTruthy();
+  it('doesn\'t nag about her strength (Gus doesn\'t press), and an overhaul doubles the work', () => {
+    const s = { ...newJourney(1, RIVER, RIVER_START), step: RIVER.days[0].steps.findIndex((x) => x.type === 'hub'), encounter: null, flags: ['met:deckIntel'], mornings: 2, purse: 30 };
+    expect(RIVER.hubs!.triCities.advice(s)?.who).not.toBe('gus');
     expect(shipStrength(['gus', 'lars', 'willie'], s.stations, { ...BOAT.parts, boiler: 2, engine: 2 })).toBe(30);
   });
 

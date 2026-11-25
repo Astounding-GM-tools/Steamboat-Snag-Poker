@@ -46,7 +46,6 @@ export const triCities: Hub = {
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
     if (troubled && state.time === 'evening') return { who: 'gus', text: `${capital(t(`joker.${troubled.index}`))} wants seeing to, Captain. A night at anchor would do it.` };
     if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re a hop and a skip from broke, Captain. I could wade ashore and ask around.' };
-    if (state.flags.includes(FLAG.heardOfPilot) && state.coal < CLIMB_COAL) return { who: 'gus', text: 'She’ll want a full bunker for the rapids, Captain.' };
     if (state.time === 'evening') return { who: 'willie', text: 'At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it.' };
     return null;
   },
@@ -68,7 +67,7 @@ export const triCities: Hub = {
         {
           type: 'council',
           title: 'hub.mercantile.name',
-          advice: [{ who: 'gus', text: 'A boiler overhaul would get us twice the work from the same coal.' }],
+          advice: [],
           trader: ['coal', 'sellCoal', 'repair', 'food', 'boilerOverhaul', 'engineOverhaul', 'helmOverhaul'],
           // The Exchange's goods: salvage sold off, farm goods bought (dearer upriver, in chapter two).
           market: 'triCities',
