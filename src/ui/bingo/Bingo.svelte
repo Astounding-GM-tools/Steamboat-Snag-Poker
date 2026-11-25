@@ -153,9 +153,10 @@
     align-items: center;
     gap: 0.4rem;
   }
+  /* Ellie as big as the ball she's calling. */
   .caller-face {
-    width: 2.8rem;
-    height: 2.8rem;
+    width: 4rem;
+    height: 4rem;
   }
   /* A false Bingo!, heard across the table: room kept for it, so nothing moves. */
   .cry {
