@@ -151,12 +151,12 @@
   .calling {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 1rem;
   }
-  /* Ellie as big as the ball she's calling. */
+  /* Ellie as big as the ball she's calling, to its outer ring (the ball's 4rem and its two rings, 5px). */
   .caller-face {
-    width: 4rem;
-    height: 4rem;
+    width: calc(4rem + 10px);
+    height: calc(4rem + 10px);
   }
   /* A false Bingo!, heard across the table: room kept for it, so nothing moves. */
   .cry {
