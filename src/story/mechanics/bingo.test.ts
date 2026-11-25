@@ -52,10 +52,10 @@ describe('bingo', () => {
   it('locks the Captain’s Bingo! for a few calls after a false one', () => {
     let g = claim(callNext(table()), 'you');
     expect(g.winner).toBeNull();
-    expect(g.falseCalls).toBe(1);
-    expect(canClaim(g)).toBe(false);
+    expect(g.players[0].falseCalls).toBe(1);
+    expect(canClaim(g, 'you')).toBe(false);
     for (let k = 0; k < FALSE_CALL_LOCK; k++) g = callNext(g);
-    expect(canClaim(g)).toBe(true);
+    expect(canClaim(g, 'you')).toBe(true);
   });
 
   it('gives the Captain the win on a true line', () => {
@@ -76,7 +76,25 @@ describe('bingo', () => {
     const winner = g.players.find((p) => p.id === g.winner)!;
     expect(hasLine(winner.marks)).toBe(true);
     expect(g.calls - winner.since!).toBeGreaterThanOrEqual(winner.delay);
-    expect(squaresToGo(g, winner)).toBe(0);
+    expect(squaresToGo(winner)).toBe(0);
+  });
+
+  it('has Gaylord miss calls and mark the wrong square, and shout a false Bingo! now and then', () => {
+    const clumsy = (seed: number) => newBingo(seed, [{ id: 'you', human: true }, { id: 'gaylord', delay: 2, miss: 0.25, wrong: 0.06 }, { id: 'crabb', delay: 1 }, { id: 'dunn', delay: 2 }]);
+    let falseCalls = 0;
+    let gaylordWins = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const g = playOut(clumsy(seed));
+      falseCalls += g.players[1].falseCalls;
+      if (g.winner === 'gaylord') gaylordWins++;
+      // Whoever wins, wins true: every square of a line marked, and called.
+      const w = g.players.find((p) => p.id === g.winner)!;
+      const called = new Set(calledNumbers(g));
+      expect(LINES.some((line) => line.every((sq) => sq === FREE || (w.marks.includes(sq) && called.has(w.sheet[sq]))))).toBe(true);
+    }
+    expect(falseCalls).toBeGreaterThan(0);
+    expect(gaylordWins).toBeGreaterThan(0);
+    expect(gaylordWins).toBeLessThan(200 / 3);
   });
 
   it('lets a slow rival lose to a quick one: Gaylord, at three calls, wins less than his share', () => {

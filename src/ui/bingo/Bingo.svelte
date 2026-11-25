@@ -1,26 +1,36 @@
 <script lang="ts">
   /**
-   * Bingo at the Pilot Games' noon (docs/bingo.md): the auntie calls a number every few seconds; the
-   * Captain taps it on their sheet, and claims Bingo! with a line. The rivals mark theirs as the numbers
-   * come, and claim when they notice: how close each one is shows under their face.
+   * Bingo at the Pilot Games' noon (docs/bingo.md): Ellie calls a number every few seconds, at the pace
+   * the Captain picks; the Captain taps it on their sheet, and claims Bingo! with a line. The rivals
+   * mark theirs as the numbers come (Gaylord, badly), and claim when they notice: how close each one
+   * thinks they are shows under their face.
    */
   import { onDestroy } from 'svelte';
   import { COLUMNS, FREE, callNext, calledNumbers, canClaim, claim, lastCall, letterOf, mark, newBingo, squaresToGo, type BingoGame } from '../../story/mechanics/bingo';
   import Portrait from '../portrait/Portrait.svelte';
   import { hasFace } from '../portrait/faces';
+  import type { Mood } from '../portrait/rig';
 
   interface Props {
     seed: number;
     /** Who's at the table, the Captain first; a rival's delay is how many calls they take to notice their bingo. */
-    players: { id: string; human?: boolean; delay?: number }[];
+    players: { id: string; human?: boolean; delay?: number; miss?: number; wrong?: number }[];
     names: Record<string, string>;
-    /** Milliseconds between calls. */
-    pace?: number;
-    /** Who called it, as the auntie's sign says. */
+    /** Who calls the numbers (her face by the ball). */
     caller?: string;
+    /** A face that keeps one mood all game, whatever the pips say (Gaylord: nervous, always). */
+    moods?: Record<string, Mood>;
     onend?: (winner: string) => void;
   }
-  let { seed, players, names, pace = 3500, caller = 'The Auntie', onend }: Props = $props();
+  let { seed, players, names, caller = 'ellie', moods = {}, onend }: Props = $props();
+
+  /** The pace is the Captain's to ask for: slow to start with (it's hard enough). */
+  const PACES = [
+    { label: 'Slow', ms: 5000 },
+    { label: 'Steady', ms: 3500 },
+    { label: 'Brisk', ms: 2000 },
+  ];
+  let pace = $state(5000);
 
   // (The table, once: the props are how it starts.)
   // svelte-ignore state_referenced_locally
@@ -61,25 +71,33 @@
       onend?.(game.winner);
     }
   }
-  const locked = $derived(!game.winner && !canClaim(game));
+  const locked = $derived(!game.winner && !canClaim(game, me.id));
+  /** Someone's just cried a false Bingo! (heard for a call or two). */
+  const falseCry = $derived(game.falseCall && game.calls - game.falseCall.at <= 1 ? game.falseCall.id : null);
 </script>
 
 <div class="bingo">
   <!-- The auntie's call: the number just drawn, and the few before it. -->
   <div class="caller">
-    <span class="sign">{caller} calls</span>
+    <span class="sign">{#if hasFace(caller)}<span class="caller-face"><Portrait id={caller} /></span>{/if}{names[caller] ?? caller} calls</span>
+    <!-- How fast she calls: the Captain's to ask. -->
+    <div class="pace" role="group" aria-label="Pace">
+      {#each PACES as p (p.ms)}<button class="ghost" class:on={pace === p.ms} onclick={() => (pace = p.ms)}>{p.label}</button>{/each}
+    </div>
     {#key call}
       <span class="ball" class:empty={!call}>{#if call}<small>{letterOf(call)}</small>{call}{/if}</span>
     {/key}
     <span class="recent">{#each recent as n (n)}<span>{letterOf(n)}&nbsp;{n}</span>{/each}</span>
+    <!-- (Drafts, for the author.) -->
+    <span class="cry">{#if falseCry}{falseCry === me.id ? 'Not so, Captain. Mind your sheet.' : `${names[falseCry] ?? falseCry} cries Bingo! Not so.`}{/if}</span>
   </div>
 
   <!-- The rivals, and how close they are: the fewer to go, the more it shows. -->
   <div class="rivals">
     {#each game.players.filter((p) => !p.human) as p (p.id)}
-      {@const togo = squaresToGo(game, p)}
+      {@const togo = squaresToGo(p)}
       <div class="rival" class:won={game.winner === p.id}>
-        {#if hasFace(p.id)}<span class="face"><Portrait id={p.id} mood={togo <= 1 ? 'confident' : togo >= 4 ? 'nervous' : 'neutral'} /></span>{/if}
+        {#if hasFace(p.id)}<span class="face"><Portrait id={p.id} mood={moods[p.id] ?? (togo <= 1 ? 'confident' : togo >= 4 ? 'nervous' : 'neutral')} /></span>{/if}
         <span class="name">{names[p.id] ?? p.id}</span>
         <span class="togo" aria-label="{togo} to go">{#each Array.from({ length: 5 }, (_, k) => k) as k (k)}<i class:on={k >= togo}></i>{/each}</span>
       </div>
@@ -106,7 +124,7 @@
     {#if game.winner}
       <p class="verdict">{game.winner === me.id ? 'Bingo! The pilot is yours.' : `Bingo! ${names[game.winner] ?? game.winner} takes it.`}</p>
     {:else}
-      <button class="claim" disabled={locked} onclick={bingo}>{locked ? `Bingo! (wait ${game.lockedUntil - game.calls})` : 'Bingo!'}</button>
+      <button class="claim" disabled={locked} onclick={bingo}>{locked ? `Bingo! (wait ${me.lockedUntil - game.calls})` : 'Bingo!'}</button>
     {/if}
   </div>
 </div>
@@ -129,9 +147,23 @@
     gap: 0.3rem;
   }
   .sign {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--title-font);
     color: var(--grey);
     font-size: 0.9rem;
+  }
+  .caller-face {
+    width: 2rem;
+    height: 2rem;
+  }
+  /* A false Bingo!, heard across the table: room kept for it, so nothing moves. */
+  .cry {
+    min-height: 1.2em;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--paper);
   }
   /* The number, on its ball: it lands with each call. */
   .ball {
@@ -276,6 +308,20 @@
   }
   .dock {
     display: grid;
+    gap: 0.4rem;
+  }
+  .pace {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .pace button {
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .pace button.on {
+    background: var(--paper);
+    color: var(--ink);
   }
   .claim {
     font-family: var(--title-font);
