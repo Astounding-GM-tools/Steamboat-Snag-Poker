@@ -6,7 +6,7 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 
 - From the Captain's **first visit** to the Pilot Games, Gaylord is there, representing the Thierry Belle's captain.
 - At noon, when Ellie sits in and Gaylord is there, she switches to bingo.
-- Gaylord **never wins at bingo**: he'll be there all season, the poor, miserable wretch, unless someone helps him out of his contract. So the Captain either wins a bingo game, or gets Gaylord out of his contract (the quest).
+- Gaylord is there from the **Captain's first noon at the Pilot Games**, whatever day that is, so the switch to bingo always plays on screen. He loses for ten days; on the tenth he **wins at last** (unless the Captain beats him to it), and from the next day it's Snag again. Taking his client's in-laws up (the Thierry Belle) frees him sooner.
 - The mornings stay Snag: three tables of four, and the winners go on to noon.
 - The option of Gaylord playing the Captain's seat is removed; at Bettendorf he can still quip about it.
 

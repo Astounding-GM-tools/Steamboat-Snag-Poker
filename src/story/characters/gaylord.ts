@@ -4,7 +4,7 @@
  */
 import { type RoundScript, type TalkContext } from '../mechanics';
 import type { SpeechLine } from '../../ui/Speech.svelte';
-import { FLAG } from '../flags';
+import { FLAG, isGaylordFree } from '../flags';
 import { say, you } from '../lines';
 import { GAYLORD_FIRST_HIRE, LOAN } from '../numbers';
 
@@ -60,7 +60,7 @@ export function breakfastTalk({ journey }: TalkContext): RoundScript {
 export function gaylordAtTheSaloon(day: number, flags: string[], known = false): SpeechLine[] {
   if (day < GAYLORD_FIRST_HIRE) return [];
   // Out of his contract: thanks, the once (a draft), and after that his old self.
-  if (flags.includes(FLAG.gaylordFree))
+  if (isGaylordFree(flags))
     return flags.includes('said:gaylordThanks')
       ? [say('gaylord', ['My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.', 'They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.'])]
       : [{ ...say('gaylord', 'I am in your debt, Captain. It’s not a sentence I say often.'), once: 'gaylordThanks' }];

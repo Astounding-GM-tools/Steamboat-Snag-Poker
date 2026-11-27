@@ -8,7 +8,7 @@ import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
 import { say, you } from '../../lines';
-import { CLIMB_HANDS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
 
 /** Where a day lost at the Games goes on from. */
@@ -149,7 +149,7 @@ export const tournament: Step[] = [
   toDavenport,
   atDavenport,
   // Gaylord at noon besides the two winners, every day he's bound to the Thierry Belle's captain (docs/bingo.md).
-  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', unless: FLAG.gaylordFree } },
+  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', unless: [FLAG.gaylordFree, FLAG.inLaws] } },
   {
     type: 'encounter',
     encounter: {
@@ -183,7 +183,7 @@ export const tournament: Step[] = [
     failed: [{ who: 'ellie', text: 'Not today, Captain. Same time tomorrow.' }],
     onFail: DAY_OVER,
     // Gaylord at the table: the talk ends in Ellie's other game, and the Snag table is snatched away for it.
-    choices: { bingo: { then: [{ type: 'bingo', entry: NOON_ENTRY, onFail: DAY_OVER }] } },
+    choices: { bingo: { then: [{ type: 'bingo', entry: NOON_ENTRY, onFail: DAY_OVER, regular: { id: 'gaylord', days: GAYLORD_BINGO_DAYS, frees: FLAG.gaylordFree } }] } },
   },
   // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
   // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.

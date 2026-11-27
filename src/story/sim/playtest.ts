@@ -720,9 +720,9 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         case 'bingo': {
           // The Captain plays like a decent bingo player: marks most calls as they come, and shouts at once.
           clock += 120;
-          let g = newBingo((s.seed + s.mornings * 7919) >>> 0, bingoTable(s).map((p) => (p.human ? { id: PLAYER_ID, miss: 0.1 } : p)));
+          let g = newBingo((s.seed + s.mornings * 7919) >>> 0, bingoTable(s, step).map((p) => (p.human ? { id: PLAYER_ID, miss: 0.1 } : p)));
           for (let guard = 0; !g.winner && guard < 200; guard++) g = callNext(g);
-          s = bingoOver(s, story, g.winner === PLAYER_ID);
+          s = bingoOver(s, story, g.winner ?? '');
           break;
         }
         case 'shot':

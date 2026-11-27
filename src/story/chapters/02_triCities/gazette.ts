@@ -6,7 +6,7 @@
  */
 import { Rng } from '../../../engine/rng';
 import type { JourneyState } from '../../mechanics';
-import { FLAG } from '../../flags';
+import { FLAG, isGaylordFree } from '../../flags';
 
 export interface NewsItem {
   head: string;
@@ -35,12 +35,12 @@ const STORIES: Story[] = [
     head: 'Card Sharp Enters Pilot Games',
     deck: 'Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games.',
     // (News is news: he's at noon for the Thierry Belle from the Captain's first day there, till he's out of it.)
-    when: (s) => s.flags.includes(FLAG.heardOfPilot) && !s.flags.includes(FLAG.gaylordFree),
+    when: (s) => s.flags.includes(FLAG.heardOfPilot) && !isGaylordFree(s.flags),
   },
   {
     head: 'Card Sharp Curses Pilot Games',
     deck: '"Bingo is vile, despicable", says Gaylord Montague, Esq.',
-    when: (s) => s.flags.includes(FLAG.bingo) && !s.flags.includes(FLAG.gaylordFree),
+    when: (s) => s.flags.includes(FLAG.bingo) && !isGaylordFree(s.flags),
   },
 ];
 

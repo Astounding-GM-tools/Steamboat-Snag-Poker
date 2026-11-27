@@ -15,6 +15,9 @@ export const FLAG = {
   inLawsTip: 'said:inLaws',
   /** Captain Voss's in-laws, Finlay and Morag, aboard as passengers for Dubuque (they chip in, from chapter two). */
   inLaws: 'passengers:inLaws',
-  /** Gaylord's out of his contract with Captain Voss: once someone else takes the in-laws up, Voss has no need of him. Noon is Snag again. */
-  gaylordFree: 'passengers:inLaws',
+  /** Gaylord's won at bingo at last (his tenth day at it, unless the Captain beat him to it): out of his contract. */
+  gaylordFree: 'gaylordFree',
 } as const;
+
+/** Gaylord's out of his contract with Captain Voss: he's won at last, or someone else is taking the in-laws up. Noon is Snag again. */
+export const isGaylordFree = (flags: string[]) => flags.includes(FLAG.gaylordFree) || flags.includes(FLAG.inLaws);

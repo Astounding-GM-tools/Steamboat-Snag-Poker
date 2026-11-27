@@ -925,18 +925,32 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     const paid = s.purse;
     s = choose(s, RIVER, 'bingo');
     expect(currentStep(s, RIVER)?.type).toBe('bingo');
-    expect(bingoTable(s).map((p) => p.id)).toEqual(['captain', ...s.finalists.map((f) => f.id)]);
-    expect(bingoTable(s).find((p) => p.id === 'gaylord')?.hopeless).toBe(true);
-    // Won: everyone's entry (four of them), met at bingo, and on up the rapids.
-    const won = bingoOver(s, RIVER, true);
+    const step = currentStep(s, RIVER);
+    expect(bingoTable(s, step).map((p) => p.id)).toEqual(['captain', ...s.finalists.map((f) => f.id)]);
+    expect(bingoTable(s, step).find((p) => p.id === 'gaylord')?.hopeless).toBe(true);
+    // Won: everyone's entry (four of them), met at bingo (and the day it began), and on up the rapids.
+    const won = bingoOver(s, RIVER, 'captain');
     expect(won.purse).toBe(paid + 4 * 20);
     expect(won.flags).toContain('met:bingo');
+    expect(won.flags).toContain('bingoFrom:4');
     expect(currentStep(won, RIVER)?.type).not.toBe('bingo');
     expect(won.pending.some((x) => x.type === 'encounter' && x.encounter.id === 'molineChain')).toBe(true);
     // Lost: the day's over (the climb passed by).
-    const lost = bingoOver(s, RIVER, false);
+    const other = s.finalists.find((f) => f.id !== 'gaylord')!.id;
+    const lost = bingoOver(s, RIVER, other);
     expect(lost.purse).toBe(paid);
     expect(lost.pending.some((x) => x.type === 'encounter' && x.encounter.id === 'molineChain')).toBe(false);
+    expect(lost.flags).not.toContain('gaylordFree');
+    // His tenth day at it: he marks every call, the others can't win; and when he does, he's free, and noon's Snag again.
+    const tenth = { ...s, mornings: 13, flags: [...s.flags, 'met:bingo', 'bingoFrom:4'] };
+    const table = bingoTable(tenth, currentStep(tenth, RIVER));
+    expect(table.find((p) => p.id === 'gaylord')).toEqual({ id: 'gaylord' });
+    expect(table.filter((p) => p.id !== 'gaylord' && p.id !== 'captain').every((p) => p.hopeless)).toBe(true);
+    const free = bingoOver(tenth, RIVER, 'gaylord');
+    expect(free.flags).toContain('gaylordFree');
+    expect(fromDraw(at(14, 'morning', free.flags)).finalists.map((f) => f.id)).not.toContain('gaylord');
+    // The first visit, whatever the day: he's there.
+    expect(fromDraw(at(15)).finalists.map((f) => f.id)).toContain('gaylord');
   });
 
   it('opens the Thierry Belle of an evening once Gaylord has let slip about the in-laws, till they’re aboard', () => {

@@ -5,7 +5,6 @@
     BOAT,
     DOCK_FEE,
     ITEMS,
-    PLAYER_ID,
     bingoOver,
     bingoTable,
     holdSize,
@@ -983,7 +982,7 @@
   {/key}
 {:else if step.type === 'bingo'}
   <!-- Noon, Gaylord at the table: Ellie's other game, set down where the Snag table was (docs/bingo.md). -->
-  {@const table = bingoTable(journey)}
+  {@const table = bingoTable(journey, step)}
   <div class="page bingo-page">
     {#key journey.mornings}
       <Bingo
@@ -991,7 +990,7 @@
         players={table}
         names={Object.fromEntries([...table.map((p) => [p.id, p.human ? t('character.captain.you') : tagName(p.id)]), ['ellie', tagName('ellie')]])}
         moods={{ gaylord: 'nervous' }}
-        onend={(winner) => (journey = bingoOver(journey, RIVER, winner === PLAYER_ID))}
+        onend={(winner) => (journey = bingoOver(journey, RIVER, winner))}
       />
     {/key}
   </div>
