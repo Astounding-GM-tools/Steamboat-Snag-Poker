@@ -503,6 +503,43 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Tri-City Times <sub>paper · gazette.ts:71</sub>
 - Moline, Ill. · Day {day} · One Cent <sub>dateline · gazette.ts:72</sub>
 
+### src/story/chapters/02_triCities/thierryBelle.ts
+
+
+**thierryBelle**
+
+- Rowed across to the Thierry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · thierryBelle.ts:37</sub>
+- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · thierryBelle.ts:49</sub>
+- Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · thierryBelle.ts:50</sub>
+
+**deal**
+
+- **Voss:** Captain! Jack Voss, of the Belle. Come aboard. <sub>[1][1] · thierryBelle.ts:79</sub>
+- **Voss:** These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally. <sub>[1][2] · thierryBelle.ts:79</sub>
+- **Morag:** Finlay is staying in tonight. <sub>[1] · thierryBelle.ts:80</sub>
+- **Finlay:** I am staying in tonight. <sub>[2][2] · thierryBelle.ts:80</sub>
+- **Morag:** Finlay has gone to bed early. He tells me. <sub>[1] · thierryBelle.ts:80</sub>
+- **Voss:** Back again, Captain? Deal her in, Morag. <sub>[1] · thierryBelle.ts:82</sub>
+- **Morag:** Finlay has gone to bed early. Again. <sub>[1] · thierryBelle.ts:82</sub>
+
+**asked**
+
+- belle:{day} <sub> · thierryBelle.ts:85</sub>
+
+**belleTalk**
+
+- **Morag:** You’re good company, Captain. Better than some. <sub>verdict[1] · thierryBelle.ts:89</sub>
+- *button* Good night <sub>verdict[1].replies[1].label · thierryBelle.ts:89</sub>
+- *button* Passengers <sub>verdict[1].replies[2].label · thierryBelle.ts:89</sub>
+- **You:** Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal. <sub>verdict[2] · thierryBelle.ts:91</sub>
+- **Morag:** Do you really mean that, Captain? <sub>verdict[3] · thierryBelle.ts:96</sub>
+- *button* No <sub>verdict[3].replies[1].label · thierryBelle.ts:96</sub>
+- *button* Yes <sub>verdict[3].replies[2].label · thierryBelle.ts:96</sub>
+- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>verdict[4] · thierryBelle.ts:97</sub>
+- **Voss:** That’s the evening, Captain. <sub>verdict[1] · thierryBelle.ts:105</sub>
+- *button* Good night <sub>verdict[1].replies[1].label · thierryBelle.ts:105</sub>
+- *button* Well played <sub>verdict[1].replies[2].label · thierryBelle.ts:105</sub>
+
 ## The crew, aboard (the deck game, advice, chatter)
 
 ### src/story/characters/crew.ts
