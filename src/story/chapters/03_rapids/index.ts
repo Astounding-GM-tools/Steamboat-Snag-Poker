@@ -4,11 +4,11 @@
  */
 import { Rng, TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
 import { AT_LECLAIRE } from '../../log';
-import { hiredTalk, quarrel } from '../../characters/gaylord';
+import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
 import { say, you } from '../../lines';
-import { CLIMB_HANDS, GAYLORD_LAST_DAY, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
 
 /** Where a day lost at the Games goes on from. */
@@ -148,7 +148,8 @@ const atDavenport: Step = {
 export const tournament: Step[] = [
   toDavenport,
   atDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', until: GAYLORD_LAST_DAY, engaged: FLAG.gaylordsClient } },
+  // Gaylord at noon besides the two winners, every day he's bound to the Thierry Belle's captain (docs/bingo.md).
+  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', unless: FLAG.gaylordFree } },
   {
     type: 'encounter',
     encounter: {
@@ -181,6 +182,8 @@ export const tournament: Step[] = [
     solved: [{ who: 'ellie', text: 'That’s you, Captain. Get your hat.' }],
     failed: [{ who: 'ellie', text: 'Not today, Captain. Same time tomorrow.' }],
     onFail: DAY_OVER,
+    // Gaylord at the table: the talk ends in Ellie's other game, and the Snag table is snatched away for it.
+    choices: { bingo: { then: [{ type: 'bingo', entry: NOON_ENTRY, onFail: DAY_OVER }] } },
   },
   // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
   // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.
@@ -199,17 +202,6 @@ export const tournament: Step[] = [
   { type: 'nightfall' },
 ];
 
-/** Lost at noon, the day's over; won, the climb. In your seat, Gaylord. */
-const noon = tournament.find((s) => s.type === 'encounter' && s.encounter.id === 'noon') as Extract<Step, { type: 'encounter' }>;
-const climb = tournament.slice(tournament.indexOf(noon) + 1);
-export const gaylordPlaysYourSeat: Step[] = [
-  toDavenport,
-  atDavenport,
-  { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2 },
-  { ...noon, encounter: { ...noon.encounter, id: 'hired', proxy: 'gambler' } },
-  ...climb,
-];
-
 /** The queue at Davenport. */
 // (Each said before the first hand only: the deal comes every hand, and so would they.)
 // (Willie's said his piece at the landing, before the tables: the Games begin with the deal.)
@@ -217,10 +209,12 @@ function morningTalk(_: TalkContext): RoundScript {
   return {};
 }
 
-function noonTalk({ met, day, hand }: TalkContext): RoundScript {
+function noonTalk(context: TalkContext): RoundScript {
+  const { met, hand, journey } = context;
   if (hand > 1) return {};
   const intro = [say('ellie', ['Ellie Sawyer, out of Cordova. I take one boat up the rapids today.', 'Whoever wins this table. Or if I win it myself, the runner-up.']), say('willie', 'They say you’re crazy, taking boats up on the thaw.'), say('ellie', 'Crazy is going up without me.')];
-  return { deal: [...(met ? [] : intro), ...quarrel(day)] };
+  const bingo = journey.finalists.some((f) => f.id === 'gaylord') ? bingoTalk(journey.flags.includes(FLAG.bingo)) : {};
+  return { ...bingo, deal: [...(met ? [] : intro), ...(bingo.deal ?? [])] };
 }
 
 /** The climb: Ellie calling the marks, the chains named for what they sank, and nobody joking. */
@@ -280,7 +274,6 @@ export function pushReading(taken: number): StoryLine {
 export const rapidsTalk: Record<string, Talk> = {
   morning: morningTalk,
   noon: noonTalk,
-  hired: hiredTalk,
   molineChain: climbTalk('molineChain'),
   campbellsChain: climbTalk('campbellsChain'),
   longReach: climbTalk('longReach'),

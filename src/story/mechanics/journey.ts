@@ -178,9 +178,14 @@ export type Step =
       /** Your own table's size, if not the others' (the Pilot Games' morning: you and three). */
       ownTable?: number;
       finalists: number;
-      /** Someone who comes through their table every day until the day given (that last day only if the flag isn't up: they've someone else to play for). */
-      regular?: { id: string; ai: AiId; until: number; engaged?: string };
+      /** Someone at noon every day, besides the tables' winners, until the flag's up (Gaylord, bound to the Thierry Belle). */
+      regular?: { id: string; ai: AiId; unless: string };
     }
+  /**
+   * Bingo, at the Pilot Games' noon (docs/bingo.md): the Captain and the noon's finalists, Ellie calling. The
+   * entry's paid already (at the Snag table it was switched from); the winner takes them all. Lost, on from `onFail`.
+   */
+  | { type: 'bingo'; entry: number; onFail?: string }
   /** Under way: it burns the coal, and you arrive. */
   | { type: 'travel'; coal: number; to: string; label?: string }
   /** Steaming up a leg of the river on the map (`leg`), to `to` (0 the leg's start, 1 its end): the felt lifts and the boat goes on until she gets there, or something stops her. The crew's `chatter` comes up along the way, evenly spaced, each line closing a little before the next. */
@@ -996,8 +1001,8 @@ function drawTables(state: JourneyState, step: Extract<Step, { type: 'draw' }>) 
     for (let guard = 0; s.phase !== 'over' && guard < 400; guard++) s = s.phase === 'hand' ? playOn(s) : nextSessionHand(s);
     return table.find((r) => !s.seats.find((p) => p.id === r.id)?.out) ?? table[0];
   });
-  const engaged = step.regular?.engaged && state.mornings === step.regular.until && state.flags.includes(step.regular.engaged);
-  if (step.regular && state.mornings <= step.regular.until && !engaged) state.finalists[0] = { id: step.regular.id, ai: step.regular.ai };
+  // (Besides the winners, not in place of one: four at noon's bingo, the Captain and three.)
+  if (step.regular && !state.flags.includes(step.regular.unless)) state.finalists = [{ id: step.regular.id, ai: step.regular.ai }, ...state.finalists];
   state.rngState = rng.state;
 }
 
@@ -1265,6 +1270,30 @@ export function choose(prev: JourneyState, story: StoryDef, key: string): Journe
   }
   return advance(state, story);
 }
+
+/** Who plays bingo at this noon: the Captain, and the finalists (Gaylord first, hopeless and always will be). */
+export function bingoTable(state: JourneyState): { id: string; human?: boolean; miss?: number; wrong?: number; hopeless?: boolean }[] {
+  return [
+    { id: PLAYER_ID, human: true },
+    ...state.finalists.map((f) => (f.id === 'gaylord' ? { id: f.id, miss: 0.3, wrong: 0.06, hopeless: true } : { id: f.id, miss: 0.12 })),
+  ];
+}
+
+/** Bingo's over: won, the pot's the Captain's (everyone's entry) and on up the rapids; lost, the day's done. */
+export function bingoOver(prev: JourneyState, story: StoryDef, won: boolean): JourneyState {
+  const step = currentStep(prev, story);
+  if (step?.type !== 'bingo') throw new Error('No bingo to finish');
+  const state = clone(prev);
+  if (!state.flags.includes(FLAG_BINGO)) state.flags.push(FLAG_BINGO);
+  if (won) state.purse += step.entry * bingoTable(prev).length;
+  else if (step.onFail) {
+    const on = state.pending.findIndex((p) => (p.type === 'nightfall' || p.type === 'travel') && p.label === step.onFail);
+    if (on > 1) state.pending.splice(1, on - 1);
+  }
+  return advance(state, story);
+}
+/** (The flag's own name, as story/flags.ts has it: mechanics don't import the story.) */
+const FLAG_BINGO = 'met:bingo';
 
 /** The encounter's lines read: on (or, stuck, into the night aboard and at it again in the morning). */
 export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyState {

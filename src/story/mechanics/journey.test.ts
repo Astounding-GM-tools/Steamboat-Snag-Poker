@@ -23,6 +23,8 @@ import {
   morningControl,
   morningStrength,
   choose,
+  bingoOver,
+  bingoTable,
   closingLines,
   currentStep,
   handDone,
@@ -882,27 +884,65 @@ describe('the climb', () => {
   });
 });
 
-describe('Gaylord\'s week', () => {
+describe('Gaylord, the Pilot Games and bingo', () => {
   const hub = RIVER.days[0].steps.findIndex((x) => x.type === 'hub');
   const at = (day: number, time: Slot = 'morning', flags = ['met:deckIntel']): JourneyState => ({ ...newJourney(4, RIVER, RIVER_START), step: hub, encounter: null, time, flags, mornings: day, coal: 6, purse: 60 });
   const ids = (s: JourneyState) => hubOptions(s, RIVER).map((o) => o.option.id);
 
-  it('sits at the final on his own calendar, then doesn\'t', () => {
-    const noon = (day: number) => {
-      const steps = hubOptions(at(day), RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[];
-      // (From the draw: the stretch up to the Davenport landing comes before it.)
-      const [draw, , ...rest] = steps.slice(steps.findIndex((x) => x.type === 'draw'));
-      return jumpTo(at(day), RIVER, [draw, ...rest]).encounter!.session.seats.map((p) => p.id);
-    };
-    expect(noon(4)).toContain('gaylord');
-    expect(noon(8)).toContain('gaylord');
-    expect(noon(9)).not.toContain('gaylord');
+  /** The Pilot Games from the draw, on a given day (the stretch up to the landing passed by). */
+  const fromDraw = (s: JourneyState) => {
+    const steps = hubOptions(s, RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[];
+    const [draw, , ...rest] = steps.slice(steps.findIndex((x) => x.type === 'draw'));
+    return jumpTo(s, RIVER, [draw, ...rest]);
+  };
+
+  it('sits at noon for the Thierry Belle every day from the first, besides the two winners, till he’s out of his contract', () => {
+    for (const day of [2, 4, 20]) {
+      const s = fromDraw(at(day));
+      expect(s.finalists.map((f) => f.id)).toContain('gaylord');
+      expect(s.finalists).toHaveLength(3);
+    }
+    const free = fromDraw(at(4, 'morning', ['met:deckIntel', 'gaylordFree']));
+    expect(free.finalists.map((f) => f.id)).not.toContain('gaylord');
+    expect(free.finalists).toHaveLength(2);
+  });
+
+  it('switches noon to bingo with Gaylord there: the talk’s answer sets the table, the winner takes the entries', () => {
+    const talk = RIVER_TALK.noon as unknown as (c: object) => RoundScript;
+    const ctx = (flags: string[]) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at(4, 'morning', flags), finalists: [{ id: 'gaylord', ai: 'gambler' }] } });
+    // The first day, over the Flop (your hand's dealt, the Turn never comes); after, before the deal.
+    const first = talk(ctx(['met:deckIntel']));
+    expect(first.flop?.at(-1)?.replies?.[0].effect).toBe('bingo');
+    expect(first.flop?.at(-1)?.mood).toBe('nervous');
+    const later = talk(ctx(['met:deckIntel', 'met:bingo']));
+    expect(later.flop).toBeUndefined();
+    expect(later.deal?.at(-1)?.replies?.[0].effect).toBe('bingo');
+    // To noon: the morning passed by, at Ellie's table, Gaylord at it; then her other game.
+    let s = fromDraw(at(4));
+    const steps = s.pending;
+    s = jumpTo(s, RIVER, steps.slice(steps.findIndex((x) => x.type === 'encounter' && x.encounter.id === 'noon')));
+    expect(s.encounter?.def.id).toBe('noon');
+    const paid = s.purse;
+    s = choose(s, RIVER, 'bingo');
+    expect(currentStep(s, RIVER)?.type).toBe('bingo');
+    expect(bingoTable(s).map((p) => p.id)).toEqual(['captain', ...s.finalists.map((f) => f.id)]);
+    expect(bingoTable(s).find((p) => p.id === 'gaylord')?.hopeless).toBe(true);
+    // Won: everyone's entry (four of them), met at bingo, and on up the rapids.
+    const won = bingoOver(s, RIVER, true);
+    expect(won.purse).toBe(paid + 4 * 20);
+    expect(won.flags).toContain('met:bingo');
+    expect(currentStep(won, RIVER)?.type).not.toBe('bingo');
+    expect(won.pending.some((x) => x.type === 'encounter' && x.encounter.id === 'molineChain')).toBe(true);
+    // Lost: the day's over (the climb passed by).
+    const lost = bingoOver(s, RIVER, false);
+    expect(lost.purse).toBe(paid);
+    expect(lost.pending.some((x) => x.type === 'encounter' && x.encounter.id === 'molineChain')).toBe(false);
   });
 
   const breakfast = (day: number, flags = ['met:deckIntel']) => proceed(goTo(at(day, 'morning', flags), RIVER, 'breakfast'), RIVER);
   const talk = RIVER_TALK.breakfast as unknown as (c: { day: number; journey: JourneyState }) => RoundScript;
-  const offered = (o: { day?: number; client?: boolean; flags?: string[] }) => {
-    const flags = [...(o.flags ?? ['met:deckIntel']), ...(o.client ? ['hiredGaylord'] : [])];
+  const offered = (o: { day?: number; flags?: string[] }) => {
+    const flags = o.flags ?? ['met:deckIntel'];
     return talk({ day: o.day ?? 4, journey: { ...newJourney(1, RIVER, RIVER_START), flags, purse: 40 } }).deal![0].replies!.map((r) => r.effect);
   };
 
@@ -915,40 +955,18 @@ describe('Gaylord\'s week', () => {
     expect(s.tomorrow).toBe(4);
   });
 
-  it('offers to play your seat on days 3 to 5, if you could use it', () => {
-    expect(offered({ day: 3 })).toContain('hire');
-    expect(offered({ day: 6 })).not.toContain('hire');
-    expect(offered({ client: true })).not.toContain('hire');
-    expect(offered({ flags: ['met:deckIntel', 'owesGaylord'] })).not.toContain('hire');
+  it('no longer offers to play your seat: he’s at noon for the Thierry Belle', () => {
+    for (const day of [3, 4, 5, 6]) expect(offered({ day })).not.toContain('hire');
   });
 
-  it('only brings up a loan with someone who has beaten him, once, and never with a client', () => {
+  it('only brings up a loan with someone who has beaten him, once', () => {
     const beaten = ['met:deckIntel', 'beatGaylord'];
     expect(offered({ day: 7 })).not.toContain('take');
     expect(offered({ day: 7, flags: beaten })).toContain('take');
     expect(offered({ day: 7, flags: [...beaten, 'owesGaylord'] })).not.toContain('take');
-    expect(offered({ day: 7, flags: beaten, client: true })).not.toContain('take');
     const after = choose(breakfast(7, beaten), RIVER, 'take');
     expect(after.purse).toBe(106);
     expect(after.time).toBe('afternoon');
-  });
-
-  it('signs you for the last day of his week: you pay at breakfast, he decides, and his winnings are his', () => {
-    const signed = choose(breakfast(3), RIVER, 'hire');
-    expect(signed.purse).toBe(46);
-    expect(signed.flags).toContain('hiredGaylord');
-    expect(signed.time).toBe('afternoon');
-    expect(ids({ ...signed, time: 'morning', mornings: 7 })).not.toContain('seat');
-    // Up to the Davenport landing, and he sits down in your seat.
-    let s = proceed(goTo({ ...signed, time: 'morning', mornings: 8 }, RIVER, 'seat'), RIVER);
-    expect(s.encounter?.def.proxy).toBe('gambler');
-    expect(s.encounter?.session.seats.map((p) => p.id)).not.toContain('gaylord');
-    for (let k = 0; k < 400 && !s.encounter?.outcome; k++) {
-      const e = s.encounter!;
-      if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? { type: 'fold' } : null);
-      else s = handDone(s, RIVER);
-    }
-    expect(s.purse).toBe(46);
   });
 
   it('has her made fast at the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
@@ -963,10 +981,10 @@ describe('Gaylord\'s week', () => {
     expect(currentStep(s, RIVER)?.type).toBe('shot');
     s = proceed(s, RIVER);
     expect(s.encounter?.def.id).toBe('morning');
-    // Three tables of four: you and three at yours; the other two send their winners to noon.
+    // Three tables of four: you and three at yours; the other two send their winners to noon (Gaylord besides).
     expect(s.mates).toHaveLength(3);
     expect(s.encounter?.session.seats).toHaveLength(4);
-    expect(s.finalists).toHaveLength(2);
+    expect(s.finalists).toHaveLength(3);
     expect(s.finalists.filter((f) => s.mates.some((m) => m.id === f.id))).toEqual([]);
     for (let k = 0; k < 600 && !s.encounter?.outcome; k++) {
       const e = s.encounter!;

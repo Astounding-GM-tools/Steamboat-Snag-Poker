@@ -39,6 +39,8 @@ export interface BingoPlayer {
   miss?: number;
   /** A rival's chance, each call, of marking a square that wasn't called (Gaylord, who hates the game). */
   wrong?: number;
+  /** Never wins: whatever would make him a true line, he misses (Gaylord, all season). His false ones he cries. */
+  hopeless?: boolean;
   /** The call a rival's marks made a line at: they shout before the next is called (the Captain has the same time). */
   since?: number;
   /** May not claim until this many calls have been made (after a false Bingo!). */
@@ -71,7 +73,7 @@ export function dealSheet(rng: Rng): Sheet {
 }
 
 /** A game: a sheet each, the numbers shuffled. */
-export function newBingo(seed: number, players: { id: string; human?: boolean; miss?: number; wrong?: number }[]): BingoGame {
+export function newBingo(seed: number, players: { id: string; human?: boolean; miss?: number; wrong?: number; hopeless?: boolean }[]): BingoGame {
   const rng = new Rng(seed >>> 0);
   return {
     order: rng.shuffle(Array.from({ length: 75 }, (_, k) => k + 1)),
@@ -83,6 +85,7 @@ export function newBingo(seed: number, players: { id: string; human?: boolean; m
       ...(p.human ? { human: true } : {}),
       ...(p.miss ? { miss: p.miss } : {}),
       ...(p.wrong ? { wrong: p.wrong } : {}),
+      ...(p.hopeless ? { hopeless: true } : {}),
       lockedUntil: 0,
       falseCalls: 0,
     })),
@@ -138,6 +141,8 @@ export function callNext(prev: BingoGame): BingoGame {
     if (p.human) return p;
     const at = p.sheet.indexOf(n);
     let marks = at >= 0 && !(p.miss && rng.next() < p.miss) ? [...p.marks, at] : p.marks;
+    // The hopeless miss exactly the one that would have won it.
+    if (p.hopeless && marks !== p.marks && trueLine({ ...prev, calls }, { ...p, marks })) marks = p.marks;
     // Now and then, a square marked that wasn't called at all.
     if (p.wrong && rng.next() < p.wrong) {
       const open = p.sheet.map((_, sq) => sq).filter((sq) => !marks.includes(sq));

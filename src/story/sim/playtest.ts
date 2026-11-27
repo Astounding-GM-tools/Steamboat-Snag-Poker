@@ -51,11 +51,12 @@ import {
   type JourneyState,
   type HubOption,
   type Step,
-  type StoryDef, canSellCargo, holdWorth, sellCargo } from '../mechanics';
+  type StoryDef, canSellCargo, holdWorth, sellCargo, bingoOver, bingoTable, PLAYER_ID } from '../mechanics';
+import { callNext, newBingo } from '../mechanics/bingo';
 import { nextOnRiver, creepRoom, type Fork } from '../mechanics/stream';
 import { DEBRIS_FLOOR, crateAnteFor, debrisAt, debrisStep, type Debris } from '../characters/debris';
 import { FLAG } from '../flags';
-import { CLIMB_COAL, GAYLORD_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LAST_HIRE, MORNING_ENTRY, READY_STRENGTH } from '../numbers';
+import { CLIMB_COAL, MORNING_ENTRY, READY_STRENGTH } from '../numbers';
 import { CHOICE_RECORDS, DOCK_FEE_FLAG, LEAVING_MUSCATINE, SMOOTH_RUN, UNDER_WAY_AGAIN, ENCOUNTER_RECORDS, firstCrateRecord, islandRecord, leftMuscatine, castOffRecord } from '../log';
 import { DOCK_FEE_AMOUNT } from '../numbers';
 import { BOAT, shipStrength } from '../mechanics/boat';
@@ -131,7 +132,7 @@ export interface Persona {
   /** Evenings at the Bettendorf saloon when the purse is at least this (Infinity: never). */
   saloonAt: number;
   /** Gaylord at breakfast: hire him, take his loan, or neither. */
-  gaylord: 'hire' | 'loan' | 'pass';
+  gaylord: 'loan' | 'pass';
   /** Runs coal: the depot's for a dozen dollars lost, sold at the Mercantile at $8 a load (while saving up). */
   sellsCoal?: boolean;
   /** A hand's seconds on the river (APPROX: a person reading the talk and choosing). */
@@ -143,7 +144,7 @@ const quickHands = (rng: Rng) => 12 + rng.int(20);
 
 export const PERSONAS: Record<PersonaId, Persona> = {
   careful: { id: 'careful', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: 30, gaylord: 'pass', handSeconds: normalHands },
-  loose: { id: 'loose', table: 'loose', dockFee: 'snag', depot: 'learn', ready: 26, upgrades: true, saloonAt: 15, gaylord: 'hire', handSeconds: quickHands },
+  loose: { id: 'loose', table: 'loose', dockFee: 'snag', depot: 'learn', ready: 26, upgrades: true, saloonAt: 15, gaylord: 'pass', handSeconds: quickHands },
   novice: { id: 'novice', table: 'stubborn', standPat: true, dockFee: 'pay', depot: 'play', ready: 0, upgrades: true, saloonAt: Infinity, gaylord: 'pass', handSeconds: normalHands },
   savvy: { id: 'savvy', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: Infinity, gaylord: 'pass', sellsCoal: true, handSeconds: normalHands },
   reckless: { id: 'reckless', table: 'swashbuckler', dockFee: 'snag', depot: 'play', ready: 0, upgrades: false, saloonAt: 0, gaylord: 'loan', handSeconds: quickHands },
@@ -492,12 +493,9 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     const budget = (persona.depot === 'learn' ? 12 : 0) + (persona.upgrades ? 3 + firemanPrice + ITEMS.food.price : 0) + MORNING_ENTRY;
     const nearly = ready || (persona.upgrades && s.upgrades.includes('boilerOverhaul') && could >= persona.ready);
     if (s.time === 'morning') {
-      if (open('seat')) return go('seat');
       if (open('tournament') && ready) return go('tournament');
-      // Gaylord's at breakfast: the hire or the loan, if that's this captain's way.
-      const canHire = s.mornings >= GAYLORD_FIRST_HIRE && s.mornings <= GAYLORD_LAST_HIRE && s.flags.includes(FLAG.heardOfPilot) && s.purse >= GAYLORD_FEE + 4;
-      const canLoan = s.flags.includes(FLAG.beatGaylord);
-      const want = !s.flags.includes(FLAG.owesGaylord) && !s.flags.includes(FLAG.gaylordsClient) && ((persona.gaylord === 'hire' && canHire) || (persona.gaylord === 'loan' && canLoan));
+      // Gaylord's at breakfast: the loan, if that's this captain's way.
+      const want = !s.flags.includes(FLAG.owesGaylord) && persona.gaylord === 'loan' && s.flags.includes(FLAG.beatGaylord);
       if (want && open('breakfast')) return go('breakfast');
     }
     // Daytime: coal first (the climb wants a full bunker), then the boat, then money.
@@ -635,6 +633,12 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       }
       return;
     }
+    // Noon with Gaylord at it: Ellie switches the game to bingo, as the talk ends (the UI's answer to it).
+    if (step.choices?.bingo && s.finalists.some((f) => f.id === 'gaylord')) {
+      tally(id, 'played');
+      s = choose(s, story, 'bingo');
+      return;
+    }
     // (Choices before play only at a talk-only table: the depot's come after it, at the tipple.)
     if (step.choices && step.encounter.rules?.pot === false) {
       const pick = (): string => {
@@ -642,10 +646,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         if (id === 'harbourTalk') return persona.dockFee;
         if (id === 'depotTalk') return 'snag';
         if (id === 'breakfast') {
-          const client = s.flags.includes(FLAG.gaylordsClient), owes = s.flags.includes(FLAG.owesGaylord);
-          const canHire = s.mornings >= GAYLORD_FIRST_HIRE && s.mornings <= GAYLORD_LAST_HIRE && !owes && !client && s.flags.includes(FLAG.heardOfPilot) && s.purse >= GAYLORD_FEE;
-          if (canHire) return persona.gaylord === 'hire' ? 'hire' : 'pass';
-          if (s.flags.includes(FLAG.beatGaylord) && !owes && !client) return persona.gaylord === 'loan' ? 'take' : 'pass';
+          const owes = s.flags.includes(FLAG.owesGaylord);
+          if (s.flags.includes(FLAG.beatGaylord) && !owes) return persona.gaylord === 'loan' ? 'take' : 'pass';
           return 'pass';
         }
         return keys.at(-1)!;
@@ -715,6 +717,14 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
           clock += 5;
           s = proceed(s, story);
           break;
+        case 'bingo': {
+          // The Captain plays like a decent bingo player: marks most calls as they come, and shouts at once.
+          clock += 120;
+          let g = newBingo((s.seed + s.mornings * 7919) >>> 0, bingoTable(s).map((p) => (p.human ? { id: PLAYER_ID, miss: 0.1 } : p)));
+          for (let guard = 0; !g.winner && guard < 200; guard++) g = callNext(g);
+          s = bingoOver(s, story, g.winner === PLAYER_ID);
+          break;
+        }
         case 'shot':
           // A moment on the map at the landing: on when Willie's typed it (the log line's written as it comes up).
           if (step.log) pen.write(step.log.text, clock);

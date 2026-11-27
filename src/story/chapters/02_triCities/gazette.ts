@@ -1,12 +1,12 @@
 /**
  * Tri-City Times: the Tri-Cities' paper, the Mercantile's front page. A headline a day from the
- * stories that fit (what's known by then, the week Gaylord's in town), two more below it, and the
+ * stories that fit (what's known by then, Gaylord at the Pilot Games), two more below it, and the
  * rapids report: how many boats tried the chains yesterday, and how many came back down (this
  * voyage's own, the same for a reload). All the copy is a draft for the author to rewrite.
  */
 import { Rng } from '../../../engine/rng';
 import type { JourneyState } from '../../mechanics';
-import { GAYLORD_FIRST_HIRE, GAYLORD_LEAVES } from '../../numbers';
+import { FLAG } from '../../flags';
 
 export interface NewsItem {
   head: string;
@@ -34,12 +34,13 @@ const STORIES: Story[] = [
   {
     head: 'Card Sharp Enters Pilot Games',
     deck: 'Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games.',
-    when: (s) => s.mornings >= GAYLORD_FIRST_HIRE && s.mornings < GAYLORD_LEAVES,
+    // (News is news: he's at noon for the Thierry Belle from the Captain's first day there, till he's out of it.)
+    when: (s) => s.flags.includes(FLAG.heardOfPilot) && !s.flags.includes(FLAG.gaylordFree),
   },
   {
     head: 'Card Sharp Curses Pilot Games',
     deck: '"Bingo is vile, despicable", says Gaylord Montague, Esq.',
-    when: (s) => s.mornings === GAYLORD_LEAVES,
+    when: (s) => s.flags.includes(FLAG.bingo) && !s.flags.includes(FLAG.gaylordFree),
   },
 ];
 

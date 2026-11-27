@@ -20,6 +20,7 @@
     caller?: string;
     /** A face that keeps one mood all game, whatever the pips say (Gaylord: nervous, always). */
     moods?: Record<string, Mood>;
+    /** The game's over and seen: Continue, with who won. */
     onend?: (winner: string) => void;
   }
   let { seed, players, names, caller = 'ellie', moods = {}, onend }: Props = $props();
@@ -43,8 +44,7 @@
   let timer: ReturnType<typeof setTimeout>;
   const next = () => {
     game = callNext(game);
-    if (game.winner) onend?.(game.winner);
-    else timer = setTimeout(next, pace);
+    if (!game.winner) timer = setTimeout(next, pace);
   };
   // svelte-ignore state_referenced_locally
   timer = setTimeout(next, Math.min(1200, pace));
@@ -57,10 +57,7 @@
   }
   function bingo() {
     game = claim(game, me.id);
-    if (game.winner) {
-      clearTimeout(timer);
-      onend?.(game.winner);
-    }
+    if (game.winner) clearTimeout(timer);
   }
   const locked = $derived(!game.winner && !canClaim(game, me.id));
   /** Five in a row, any row: the button's circles fill toward the Captain's best line (by their marks). */
@@ -115,7 +112,9 @@
 
   <div class="dock">
     {#if game.winner}
-      <p class="verdict">{game.winner === me.id ? 'Bingo! The pilot is yours.' : `Bingo! ${names[game.winner] ?? game.winner} takes it.`}</p>
+      <!-- (Ellie's words at noon's end, as at the Snag table.) -->
+      <p class="verdict">{game.winner === me.id ? 'That’s you, Captain. Get your hat.' : `Bingo, ${names[game.winner] ?? game.winner}. Not today, Captain.`}</p>
+      <button onclick={() => onend?.(game.winner!)}>Continue</button>
     {:else}
       <button class="claim" disabled={locked || filled < 5} onclick={bingo}>
         <span class="row" aria-label="{filled} of 5 in a row">{#each Array.from({ length: 5 }, (_, k) => k) as k (k)}<i class:on={k < filled}></i>{/each}</span>
@@ -127,7 +126,9 @@
 
 <style>
   /* Compact: everything stacked close from the top (the host decides where it sits on the screen). */
+  /* Set down on the table, the Snag game swept off it. */
   .bingo {
+    animation: set-down 0.5s ease-out;
     --news: #e9e3d2;
     display: grid;
     align-content: start;
@@ -351,6 +352,12 @@
   }
   .row i.on {
     background: currentColor;
+  }
+  @keyframes set-down {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
   }
   .verdict {
     margin: 0;

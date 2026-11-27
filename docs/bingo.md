@@ -6,7 +6,7 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 
 - From the Captain's **first visit** to the Pilot Games, Gaylord is there, representing the Thierry Belle's captain.
 - At noon, when Ellie sits in and Gaylord is there, she switches to bingo.
-- Gaylord attends **until he wins**: the poor, miserable wretch gave his word, and the Thierry Belle's captain holds him to it. He has about a one-in-four chance each day, and he hates every minute of it.
+- Gaylord **never wins at bingo**: he'll be there all season, the poor, miserable wretch, unless someone helps him out of his contract. So the Captain either wins a bingo game, or gets Gaylord out of his contract (the quest).
 - The mornings stay Snag: three tables of four, and the winners go on to noon.
 - The option of Gaylord playing the Captain's seat is removed; at Bettendorf he can still quip about it.
 
@@ -19,11 +19,13 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 - **Bingo!:** a full row, column or diagonal of marked squares (the free square counts). The Captain presses **Bingo!** to claim it. The rivals mark as the numbers come, and claim theirs when they notice.
 - **Gaylord is bad at it:** he misses calls, now and then marks a square that wasn't called, and so cries a false Bingo! from time to time. He's **always nervous** at a bingo sheet, never confident.
 - **A false call:** claiming without a true line has a price, for anyone. That player is locked out for the next three calls (and a rival rubs out what they marked wrong). This is tunable.
-- **The winner** gets the pilot, as with Snag at noon. If Gaylord wins, the Thierry Belle goes up, and he's free at last.
+- **The winner** gets the pilot, and everyone's entry. Gaylord never does: whatever would make him a true line, he misses (his false ones he cries).
 
 ## Story
 
-- **At noon:** Gaylord tells Ellie he gave his word, and the Thierry Belle's captain holds him to it. That's how the player learns it.
+- **The first day:** the Snag noon is set as usual and dealt, the Captain's hand and all. Over the Flop, Ellie and Gaylord (the author's lines): he represents the Thierry Belle's captain; the Code is silent on representation, and on the name of the game too. "I do hope you like Bingo." The Turn never comes: the Snag table is snatched away, and the bingo table set.
+- **Every day after:** a word before the deal ("Back for more bingo, Mr. Montague?" / "That does not change the nature of my contract. Hand me that cursed card."), and it's bingo again.
+- Gaylord is nervous throughout, never confident.
 - **Bettendorf, evening**, while Gaylord is still playing bingo: the Captain can sit with him and talk about the game, in place of the betting-odds joke. He can't go back on his word, but if the Captain were to play that obligation on the Thierry Belle's captain, that's another matter.
 
 ### The quest (optional)

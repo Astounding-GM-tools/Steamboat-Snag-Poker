@@ -14,7 +14,7 @@
   <span class="tally">{Object.entries(tally).map(([id, n]) => `${names[id as keyof typeof names]} ${n}`).join(' · ')}</span>
 </div>
 {#key seed}
-  <Bingo {seed} {players} {names} moods={{ gaylord: 'nervous' }} onend={(w) => (tally = { ...tally, [w]: (tally[w] ?? 0) + 1 })} />
+  <Bingo {seed} {players} {names} moods={{ gaylord: 'nervous' }} onend={(w) => ((tally = { ...tally, [w]: (tally[w] ?? 0) + 1 }), (seed = Date.now() >>> 0))} />
 {/key}
 
 <style>

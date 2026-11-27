@@ -6,7 +6,7 @@ import { Rng, type RoundScript, type Step, type TalkContext } from '../../mechan
 import { breakfastTalk, gaylordAtTheSaloon } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { say, you } from '../../lines';
-import { BREAKFAST_STRENGTH, GAYLORD_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LEAVES, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
+import { BREAKFAST_STRENGTH, GAYLORD_FIRST_HIRE, GAYLORD_LEAVES, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
 
 export const saloon: Step[] = [
   {
@@ -42,7 +42,6 @@ export const breakfast: Step[] = [
     encounter: { id: 'breakfast', stake: 'purse', rivals: [{ id: 'gaylord', ai: 'gambler', money: 40 }], goal: { type: 'evening' }, hands: 1, rules: { pot: false } },
     solved: [],
     choices: {
-      hire: { effects: { purse: -GAYLORD_FEE, flag: FLAG.gaylordsClient } },
       take: { effects: { purse: LOAN, flag: FLAG.owesGaylord } },
       pass: {},
     },
@@ -55,14 +54,13 @@ const ODDS = ['Anyone care to bet who the next president will be?', 'Pay up, Ber
 
 /** The Tri-Cities: how many cities there are is a matter of opinion, and so is what settles a game. */
 export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkContext): RoundScript {
-  const client = journey.flags.includes(FLAG.gaylordsClient);
   return {
     // Back again: Tripp (when he's at the table) remembers you, and Gaylord needn't introduce himself twice.
     ...(hand === 1 && met
       ? {
           deal: [
             ...(day < GAYLORD_FIRST_HIRE || day > GAYLORD_LEAVES ? [say('tripp', 'Welcome back, Captain. Same house rule: three of a kind ends the game.')] : []),
-            ...gaylordAtTheSaloon(day, client, journey.flags.includes('met:gaylord')),
+            ...gaylordAtTheSaloon(day, journey.flags, journey.flags.includes('met:gaylord')),
           ],
         }
       : {}),
@@ -73,7 +71,7 @@ export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkCont
             { ...say('tripp', 'House rule: we play till somebody wins with three of a kind. Three cities, three of a kind.'), replies: [{ label: 'Three?' }] },
             you('I counted four cities on the way in.'),
             say('odds', ['Only if you count us, here in Bettendorf.', 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.']),
-            ...gaylordAtTheSaloon(day, client),
+            ...gaylordAtTheSaloon(day, journey.flags),
           ],
         }
       : hand === 3

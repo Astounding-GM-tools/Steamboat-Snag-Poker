@@ -5,6 +5,9 @@
     BOAT,
     DOCK_FEE,
     ITEMS,
+    PLAYER_ID,
+    bingoOver,
+    bingoTable,
     holdSize,
     canDeal,
     closeDeal,
@@ -79,7 +82,8 @@
   import ShipPage from './ShipPage.svelte';
   import Speech, { autoMs, type SpeechLine } from './Speech.svelte';
   import Table, { type TableView } from './Table.svelte';
-  import { called, snagTitle } from './format';
+  import { called, snagTitle, tagName } from './format';
+  import Bingo from './bingo/Bingo.svelte';
   import { loadJourney, saveJourney } from './storage';
   import { musicAt } from './music/playlist';
   import { playHere } from './music/player.svelte';
@@ -977,6 +981,20 @@
       <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} />
     </div>
   {/key}
+{:else if step.type === 'bingo'}
+  <!-- Noon, Gaylord at the table: Ellie's other game, set down where the Snag table was (docs/bingo.md). -->
+  {@const table = bingoTable(journey)}
+  <div class="page bingo-page">
+    {#key journey.mornings}
+      <Bingo
+        seed={(journey.seed + journey.mornings * 7919) >>> 0}
+        players={table}
+        names={Object.fromEntries([...table.map((p) => [p.id, p.human ? t('character.captain.you') : tagName(p.id)]), ['ellie', tagName('ellie')]])}
+        moods={{ gaylord: 'nervous' }}
+        onend={(winner) => (journey = bingoOver(journey, RIVER, winner === PLAYER_ID))}
+      />
+    {/key}
+  </div>
 {:else if step.type === 'steam' || step.type === 'shot'}
   <!-- Under way: the map is the picture; Pause for the menu, or hold Skip to race on. (A shot at the landing too: Skip moves it on.) -->
   <div class="page steaming">

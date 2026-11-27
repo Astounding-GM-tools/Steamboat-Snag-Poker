@@ -48,10 +48,7 @@ export const READY_STRENGTH = 34;
 
 /** Gaylord's week, by Days gone, whatever you do. */
 export const GAYLORD_FIRST_HIRE = 3;
-export const GAYLORD_LAST_HIRE = 5;
-export const GAYLORD_LAST_DAY = 8;
 export const GAYLORD_LEAVES = 21;
-export const GAYLORD_FEE = 10;
 export const GAYLORD_PURSE = 60;
 export const LOAN = 50;
 

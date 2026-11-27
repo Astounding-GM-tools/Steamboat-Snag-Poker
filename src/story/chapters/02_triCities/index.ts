@@ -7,9 +7,9 @@ import { t } from '../../../i18n';
 import { deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
 import { capital } from '../../lines';
-import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LAST_DAY, GAYLORD_LEAVES, JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
+import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LEAVES, JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
 import { debrisAt, debrisStep } from '../../characters/debris';
-import { gaylordPlaysYourSeat, tournament } from '../03_rapids';
+import { tournament } from '../03_rapids';
 import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
 import { depot, depotTalks } from './depot';
 
@@ -105,7 +105,6 @@ export const triCities: Hub = {
     },
     { id: 'bettendorf', times: ['evening'], steps: saloon },
     { id: 'tournament', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
-    { id: 'seat', times: ['morning'], flag: FLAG.gaylordsClient, from: GAYLORD_LAST_DAY, to: GAYLORD_LAST_DAY, coal: CLIMB_COAL, steps: gaylordPlaysYourSeat },
     { id: 'breakfast', times: ['morning'], cost: BREAKFAST_COST, from: GAYLORD_FIRST_HIRE, to: GAYLORD_LEAVES, steps: breakfast },
     {
       id: 'jobs',
