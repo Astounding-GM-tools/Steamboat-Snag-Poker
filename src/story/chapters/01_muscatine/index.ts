@@ -78,8 +78,6 @@ export const muscatine: Step[] = [
     landing: [26639, 76467],
     // Out of Muscatine, a crate first, always: the new Captain's first salvage (then the river's own coin flips).
     fills: ['crate'],
-    // Past The Sandbar, a crate in the starboard passage round each island (Horse Island), there to be spotted.
-    laneCrates: { side: 'starboard', afterMain: true },
     // The Sandbar, around two thirds of the way (sandbars shift from season to season), after Willie's had his say: the event stream picks the moment.
     main: {
       window: [0.55, 0.75],

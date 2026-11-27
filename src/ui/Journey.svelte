@@ -624,7 +624,8 @@
   /** That island, its way not yet chosen and the fork still ahead: the call goes up. */
   const forkAhead = $derived.by(() => {
     const near = islandNear;
-    if (!near || racing || lanes[near.key]) return null;
+    // (No calls at all in chapter one: she keeps her course round the islands.)
+    if (!RIVER.laneCalls || !near || racing || lanes[near.key]) return null;
     return (near.up ? near.island.from_t > boatT : near.island.to_t < boatT) ? near : null;
   });
   /** Willie's call, made once per island (a new one every frame would start its words over). */

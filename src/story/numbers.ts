@@ -46,11 +46,9 @@ export const CLIMB_HANDS = 60;
 /** The strength Gus would call ready. */
 export const READY_STRENGTH = 34;
 
-/** Gaylord's week, by Days gone, whatever you do. */
-export const GAYLORD_FIRST_HIRE = 3;
+/** Gaylord in the Tri-Cities: his purse at the saloon, the loan he offers. */
 /** Days Gaylord's at bingo, from the Captain's first noon at the Pilot Games: on the last, he wins at last (unless the Captain does). */
 export const GAYLORD_BINGO_DAYS = 10;
-export const GAYLORD_LEAVES = 21;
 export const GAYLORD_PURSE = 60;
 export const LOAN = 50;
 

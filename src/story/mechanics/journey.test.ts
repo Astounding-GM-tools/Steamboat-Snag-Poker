@@ -984,17 +984,21 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(fromDraw(at(5, 'morning', s.flags)).finalists.map((f) => f.id)).not.toContain('gaylord');
   });
 
-  const breakfast = (day: number, flags = ['met:deckIntel']) => proceed(goTo(at(day, 'morning', flags), RIVER, 'breakfast'), RIVER);
+  /** In town: his ten days from the first bingo noon (day 3, here). */
+  const inTown = ['met:deckIntel', 'bingoFrom:3'];
+  const breakfast = (day: number, flags = inTown) => proceed(goTo(at(day, 'morning', flags), RIVER, 'breakfast'), RIVER);
   const talk = RIVER_TALK.breakfast as unknown as (c: { day: number; journey: JourneyState }) => RoundScript;
   const offered = (o: { day?: number; flags?: string[] }) => {
     const flags = o.flags ?? ['met:deckIntel'];
     return talk({ day: o.day ?? 4, journey: { ...newJourney(1, RIVER, RIVER_START), flags, purse: 40 } }).deal![0].replies!.map((r) => r.effect);
   };
 
-  it('has breakfast on the menu every morning he\'s here, for the crew\'s sake', () => {
-    expect(ids(at(2))).not.toContain('breakfast');
-    expect(ids(at(10))).toContain('breakfast');
-    expect(ids(at(3, 'afternoon'))).not.toContain('breakfast');
+  it('has breakfast on the menu every morning of his ten days in town, for the crew\'s sake', () => {
+    expect(ids(at(4))).not.toContain('breakfast');
+    expect(ids(at(3, 'morning', inTown))).toContain('breakfast');
+    expect(ids(at(12, 'morning', inTown))).toContain('breakfast');
+    expect(ids(at(13, 'morning', inTown))).not.toContain('breakfast');
+    expect(ids(at(4, 'afternoon', inTown))).not.toContain('breakfast');
     const s = breakfast(4);
     expect(s.purse).toBe(56);
     expect(s.tomorrow).toBe(4);
@@ -1005,7 +1009,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
   });
 
   it('only brings up a loan with someone who has beaten him, once', () => {
-    const beaten = ['met:deckIntel', 'beatGaylord'];
+    const beaten = [...inTown, 'beatGaylord'];
     expect(offered({ day: 7 })).not.toContain('take');
     expect(offered({ day: 7, flags: beaten })).toContain('take');
     expect(offered({ day: 7, flags: [...beaten, 'owesGaylord'] })).not.toContain('take');
@@ -1050,7 +1054,9 @@ describe('Gaylord, the Pilot Games and bingo', () => {
   });
 
   it('counts finishing a table ahead of him as beating him', () => {
-    const s = goTo(at(4, 'evening'), RIVER, 'bettendorf');
+    const s = goTo(at(4, 'evening', inTown), RIVER, 'bettendorf');
+    expect(s.encounter?.session.seats.map((p) => p.id)).toContain('gaylord');
+    expect(goTo(at(13, 'evening', inTown), RIVER, 'bettendorf').encounter?.session.seats.map((p) => p.id)).toEqual(expect.arrayContaining(['tripp']));
     const end = (mine: number, his: number) => {
       const rng = new Rng(1);
       let g = s;

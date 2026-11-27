@@ -2,11 +2,16 @@
  * Gaylord Montague, Esquire. At Davenport's noon for the Thierry Belle's captain, bound by his word and
  * stuck at bingo till someone gets him out of it (docs/bingo.md); Bettendorf of an evening, and breakfast.
  */
-import { type RoundScript, type TalkContext } from '../mechanics';
+import { staying, type JourneyState, type RoundScript, type Stay, type TalkContext } from '../mechanics';
 import type { SpeechLine } from '../../ui/Speech.svelte';
 import { FLAG, isGaylordFree } from '../flags';
 import { say, you } from '../lines';
-import { GAYLORD_FIRST_HIRE, LOAN } from '../numbers';
+import { GAYLORD_BINGO_DAYS, LOAN } from '../numbers';
+
+/** His ten days in the Tri-Cities: from the Captain's first noon at the Pilot Games (bingo at noon, Bettendorf of an evening, breakfast). */
+export const GAYLORD_STAY: Stay = { since: 'bingoFrom', days: GAYLORD_BINGO_DAYS };
+/** He's in town (at the saloon's table, at breakfast). */
+export const gaylordInTown = (state: JourneyState) => staying(state, GAYLORD_STAY);
 
 /**
  * Gaylord at the Pilot Games' noon, for the Thierry Belle's captain (docs/bingo.md): the day Ellie finds him
@@ -57,8 +62,9 @@ export function breakfastTalk({ journey }: TalkContext): RoundScript {
  * Gaylord at the saloon of an evening, by how things stand at noon; `known`: he's sat at a table with you
  * before. (Placeholders, till Bettendorf's turn in docs/bingo.md: the talk about his contract, the quest.)
  */
-export function gaylordAtTheSaloon(day: number, flags: string[], known = false): SpeechLine[] {
-  if (day < GAYLORD_FIRST_HIRE) return [];
+export function gaylordAtTheSaloon(journey: JourneyState, known = false): SpeechLine[] {
+  if (!gaylordInTown(journey)) return [];
+  const { flags } = journey;
   // Out of his contract: thanks, the once (a draft), and after that his old self.
   if (isGaylordFree(flags))
     return flags.includes('said:gaylordThanks')

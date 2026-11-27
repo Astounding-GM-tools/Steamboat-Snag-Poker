@@ -7,10 +7,11 @@ import { t } from '../../../i18n';
 import { deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
 import { capital } from '../../lines';
-import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE, GAYLORD_FIRST_HIRE, GAYLORD_LEAVES, JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
+import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE,  JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
 import { debrisAt, debrisStep } from '../../characters/debris';
 import { tournament } from '../03_rapids';
 import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
+import { GAYLORD_STAY } from '../../characters/gaylord';
 import { depot, depotTalks } from './depot';
 import { belleTalk, thierryBelle } from './thierryBelle';
 
@@ -108,7 +109,7 @@ export const triCities: Hub = {
     // Once Gaylord's let slip why Voss holds him to his contract; till the in-laws are aboard.
     { id: 'thierryBelle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: thierryBelle },
     { id: 'tournament', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
-    { id: 'breakfast', times: ['morning'], cost: BREAKFAST_COST, from: GAYLORD_FIRST_HIRE, to: GAYLORD_LEAVES, steps: breakfast },
+    { id: 'breakfast', times: ['morning'], cost: BREAKFAST_COST, during: GAYLORD_STAY, steps: breakfast },
     {
       id: 'jobs',
       times: DAYTIME,

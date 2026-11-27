@@ -79,7 +79,7 @@ export interface EncounterDef {
   /** The Captain's buttons for this table, not the day's Power (and it leaves the Power as it was): an evening's game aboard someone else's boat. */
   stack?: number;
   /** Who else may be here, by the day of the voyage (they keep to their calendar, whatever you do). */
-  guests?: { rival: Rival; from?: number; to?: number }[];
+  guests?: { rival: Rival; from?: number; to?: number; during?: Stay; outside?: Stay }[];
   /** Finish this table ahead of this rival, and this flag goes up. */
   marks?: { rival: string; flag: string };
   /** Someone else plays your seat, this way; you pay no entry and take no winnings. */
@@ -294,6 +294,8 @@ export interface HubOption {
   /** Only from this day of the voyage, and until this one. */
   from?: number;
   to?: number;
+  /** Only for these days, counted from a day the voyage remembers (Gaylord's ten at bingo). */
+  during?: Stay;
   /** Only with this much coal aboard. */
   coal?: number;
   /** Only while you hold this snag (the strikers' pamphlets, to hand out). */
@@ -320,6 +322,8 @@ export interface DayDef {
 
 export interface StoryDef {
   days: DayDef[];
+  /** Willie calls each island ahead, and the Captain picks the passage (off in chapter one: not engaging; maybe later). Off, she keeps her course. */
+  laneCalls?: boolean;
   /** The deck game aboard, played when you're stuck for the night. */
   stuckNight: Step[];
   hubs?: Record<string, Hub>;
@@ -736,6 +740,7 @@ export function hubOptions(state: JourneyState, story: StoryDef): { option: HubO
         !option.notFlag?.some((f) => state.flags.includes(f)) &&
         state.mornings >= (option.from ?? 0) &&
         state.mornings <= (option.to ?? Infinity) &&
+        (!option.during || staying(state, option.during)) &&
         (option.holding === undefined || state.snags.some((j) => j.index === option.holding)),
     )
     .map((option) => ({ option, open: state.purse >= (option.cost ?? 0) && state.coal >= (option.coal ?? 0) }));
@@ -1081,7 +1086,9 @@ function seat(state: JourneyState, def: EncounterDef) {
     ...(obstacle ? { cover: coveredHands(state.snags, def.hands, randomHand) } : {}),
   };
   const joined = (def.joined === 'mates' ? state.mates : def.joined === 'finalists' ? state.finalists : []).map((r) => ({ ...r, money: def.entry ?? 0 }));
-  const guests = (def.guests ?? []).filter((g) => state.mornings >= (g.from ?? 0) && state.mornings <= (g.to ?? Infinity)).map((g) => g.rival);
+  const guests = (def.guests ?? [])
+    .filter((g) => state.mornings >= (g.from ?? 0) && state.mornings <= (g.to ?? Infinity) && (!g.during || staying(state, g.during)) && (!g.outside || !staying(state, g.outside)))
+    .map((g) => g.rival);
   // (Each copy of a snag at the table its own card: the Captain may hold one the obstacle brings too.)
   const taken = new Set(me.jokers.map((j) => j.id));
   const rivals =
@@ -1280,6 +1287,21 @@ export function choose(prev: JourneyState, story: StoryDef, key: string): Journe
     return arrive(state, story);
   }
   return advance(state, story);
+}
+
+/**
+ * A stretch of days, from a day the voyage remembers (a `<since>:<day>` flag): Gaylord's ten at the
+ * Pilot Games' bingo, from the Captain's first noon there. Not begun yet, it's not on.
+ */
+export interface Stay {
+  since: string;
+  days: number;
+}
+export function staying(state: JourneyState, stay: Stay): boolean {
+  const f = state.flags.find((x) => x.startsWith(`${stay.since}:`));
+  if (!f) return false;
+  const from = Number(f.slice(stay.since.length + 1));
+  return state.mornings >= from && state.mornings < from + stay.days;
 }
 
 /** The day of the first bingo noon (`bingoFrom:<day>`), if there's been one. */

@@ -3,10 +3,10 @@
  * wins with three of a kind; and breakfast, where Gaylord is staying.
  */
 import { Rng, type RoundScript, type Step, type TalkContext } from '../../mechanics';
-import { breakfastTalk, gaylordAtTheSaloon } from '../../characters/gaylord';
+import { GAYLORD_STAY, breakfastTalk, gaylordAtTheSaloon, gaylordInTown } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { say, you } from '../../lines';
-import { BREAKFAST_STRENGTH, GAYLORD_FIRST_HIRE, GAYLORD_LEAVES, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
+import { BREAKFAST_STRENGTH, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
 
 export const saloon: Step[] = [
   {
@@ -19,9 +19,9 @@ export const saloon: Step[] = [
         { id: 'finlay', ai: 'loose', money: TRI_CITIES_PURSE },
       ],
       guests: [
-        { rival: { id: 'tripp', ai: 'careful', money: TRI_CITIES_PURSE }, to: GAYLORD_FIRST_HIRE - 1 },
-        { rival: { id: 'gaylord', ai: 'gambler', money: GAYLORD_PURSE }, from: GAYLORD_FIRST_HIRE, to: GAYLORD_LEAVES },
-        { rival: { id: 'tripp', ai: 'careful', money: TRI_CITIES_PURSE }, from: GAYLORD_LEAVES + 1 },
+        // Gaylord in his ten days in town (from the Captain's first noon at the Pilot Games); Tripp the rest of the time.
+        { rival: { id: 'gaylord', ai: 'gambler', money: GAYLORD_PURSE }, during: GAYLORD_STAY },
+        { rival: { id: 'tripp', ai: 'careful', money: TRI_CITIES_PURSE }, outside: GAYLORD_STAY },
       ],
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'trips' },
@@ -59,8 +59,8 @@ export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkCont
     ...(hand === 1 && met
       ? {
           deal: [
-            ...(day < GAYLORD_FIRST_HIRE || day > GAYLORD_LEAVES ? [say('tripp', 'Welcome back, Captain. Same house rule: three of a kind ends the game.')] : []),
-            ...gaylordAtTheSaloon(day, journey.flags, journey.flags.includes('met:gaylord')),
+            ...(!gaylordInTown(journey) ? [say('tripp', 'Welcome back, Captain. Same house rule: three of a kind ends the game.')] : []),
+            ...gaylordAtTheSaloon(journey, journey.flags.includes('met:gaylord')),
           ],
         }
       : {}),
@@ -71,7 +71,7 @@ export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkCont
             { ...say('tripp', 'House rule: we play till somebody wins with three of a kind. Three cities, three of a kind.'), replies: [{ label: 'Three?' }] },
             you('I counted four cities on the way in.'),
             say('odds', ['Only if you count us, here in Bettendorf.', 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.']),
-            ...gaylordAtTheSaloon(day, journey.flags),
+            ...gaylordAtTheSaloon(journey),
           ],
         }
       : hand === 3
