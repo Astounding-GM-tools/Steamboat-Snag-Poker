@@ -842,8 +842,24 @@ const dunn: Face = {
   ],
 };
 
+/**
+ * Captain Jack Voss of the Thierry Belle: the harbour master's square build under a plain captain's cap (no
+ * badge), a short, trimmed beard along the jaw, and an easier mouth: an OK player, not Gaylord's level.
+ */
+const voss: Face = {
+  ...harbourMaster,
+  parts: [
+    ...(harbourMaster.parts ?? []).filter((p) => p.layer === 'back'),
+    // A short beard, trimmed close along the jaw and chin.
+    { layer: 'face', spill: true, d: 'M21 60 C21 80 32 95 50 96 C68 95 79 80 79 60 C74 76 64 84 50 84 C36 84 26 76 21 60 Z', fill: 'grey', stroke: 'ink', width: 2 },
+    ...hat(harbourMasterHead, { kind: 'officer', band: 34 }),
+  ],
+  rest: { eyeOpen: 0.8, mouthCurve: 0.05, browTilt: 0.2 },
+  tic: undefined,
+};
+
 /** By the id they go by at the table and in the story. */
-export const FACES = { gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, quist, dunn, finlay, crate, sawyer, deadhead, driftPile };
+export const FACES = { voss, gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, quist, dunn, finlay, crate, sawyer, deadhead, driftPile };
 export type FaceId = keyof typeof FACES;
 
 export const hasFace = (id: string): id is FaceId => id in FACES;

@@ -1,6 +1,6 @@
 # Manuscript: every word the player sees
 
-Generated from the source by `node scripts/manuscript.mjs` (2026-11-25): don't edit it here, edit the
+Generated from the source by `node scripts/manuscript.mjs` (2026-11-27): don't edit it here, edit the
 source (each line says where: the declaration, and file:line), then run it again.
 
 How to read it: **Speaker:** the line; **You** is the player (the Captain, or Bill's First Mate before
@@ -276,28 +276,28 @@ descriptions, the river's calls and the log's labels) is at the end.
 >   
 > Then came the man they called The River Marshall. He was no lawman, just a steamboat captain who resolved to sort out differences over cards, not bullets. Poker, he said, and Snag Poker in particular were a better measure of a man than guns or knives. Poker requires wit and cunning, to think ahead and keep your temper. No quarrel exists that can’t be solved with cards, and at the end of it, everyone is still alive.  
 >   
-> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub> · index.ts:19</sub>
+> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub> · index.ts:20</sub>
 
 **riverMarshall**
 
-- Willie is intently updating the First Mate’s log. <sub>[1].lines[1].text · index.ts:24</sub>
+- Willie is intently updating the First Mate’s log. <sub>[1].lines[1].text · index.ts:25</sub>
 
 **salvageCamp**
 
-- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:45</sub>
-- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:46</sub>
+- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:46</sub>
+- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:47</sub>
 
 **triCities**
 
-- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:55</sub>
-- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:56</sub>
-- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>advice.text · index.ts:57</sub>
-- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:65</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:90</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:102</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:115</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:116</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:117</sub>
+- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:56</sub>
+- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:57</sub>
+- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>advice.text · index.ts:58</sub>
+- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:66</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:91</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:103</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:117</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:118</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:119</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -370,93 +370,87 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **ODDS**
 
-- Anyone care to bet who the next president will be? <sub>[1] · bettendorf.ts:54</sub>
-- Pay up, Bertram. A bet’s a bet. <sub>[2] · bettendorf.ts:54</sub>
-- Eleven to four it’ll rain tomorrow. <sub>[3] · bettendorf.ts:54</sub>
-- Out of general interest... when will you be going up the rapids? <sub>[4] · bettendorf.ts:54</sub>
-- Are you, by any chance, a Sagittarius? <sub>[5] · bettendorf.ts:54</sub>
-- Help me settle a bet... were you born on a Sunday? <sub>[6] · bettendorf.ts:54</sub>
+- Anyone care to bet who the next president will be? <sub>[1] · bettendorf.ts:53</sub>
+- Pay up, Bertram. A bet’s a bet. <sub>[2] · bettendorf.ts:53</sub>
+- Eleven to four it’ll rain tomorrow. <sub>[3] · bettendorf.ts:53</sub>
+- Out of general interest... when will you be going up the rapids? <sub>[4] · bettendorf.ts:53</sub>
+- Are you, by any chance, a Sagittarius? <sub>[5] · bettendorf.ts:53</sub>
+- Help me settle a bet... were you born on a Sunday? <sub>[6] · bettendorf.ts:53</sub>
 
 **triCitiesTalk**
 
-- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>deal[1][1] · bettendorf.ts:64</sub>
-- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>deal[1] · bettendorf.ts:72</sub>
-- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>deal[2] · bettendorf.ts:73</sub>
-- *button* Three? <sub>deal[2].replies[1].label · bettendorf.ts:73</sub>
-- **You:** I counted four cities on the way in. <sub>deal[3] · bettendorf.ts:74</sub>
-- **Odds:** Only if you count us, here in Bettendorf. <sub>deal[4][1] · bettendorf.ts:75</sub>
-- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>deal[4][2] · bettendorf.ts:75</sub>
-- **Lenny King:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>flop[1].text · bettendorf.ts:80</sub>
-- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>verdict[1] · bettendorf.ts:83</sub>
-- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>verdict[1] · bettendorf.ts:85</sub>
+- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>deal[1][1] · bettendorf.ts:62</sub>
+- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>deal[1] · bettendorf.ts:70</sub>
+- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>deal[2] · bettendorf.ts:71</sub>
+- *button* Three? <sub>deal[2].replies[1].label · bettendorf.ts:71</sub>
+- **You:** I counted four cities on the way in. <sub>deal[3] · bettendorf.ts:72</sub>
+- **Odds:** Only if you count us, here in Bettendorf. <sub>deal[4][1] · bettendorf.ts:73</sub>
+- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>deal[4][2] · bettendorf.ts:73</sub>
+- **Lenny King:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>flop[1].text · bettendorf.ts:78</sub>
+- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>verdict[1] · bettendorf.ts:81</sub>
+- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>verdict[1] · bettendorf.ts:83</sub>
 
 ### src/story/characters/gaylord.ts
 
 
-**quarrel**
+**eyesDown**
 
-- **Ellie:** You’re an odd-looking captain, Mr. Montague. <sub>[1] · gaylord.ts:16</sub>
-- **Gaylord:** Not a captain at all, I am afraid. I represent the Thierry Belle. <sub>[2] · gaylord.ts:17</sub>
-- **Ellie:** And where is the captain of the Thierry Belle? <sub>[3] · gaylord.ts:18</sub>
-- **Gaylord:** At the Davenport Lunch Room, treating his crew to a splendid meal. He has every confidence in my abilities. <sub>[4] · gaylord.ts:19</sub>
-- **Ellie:** You again, Mr. Montague. Representing another captain, I see. <sub>[1] · gaylord.ts:23</sub>
-- **Gaylord:** River Code, Miss Sawyer, is silent on the matter of representation. <sub>[2] · gaylord.ts:24</sub>
-- **Ellie:** It’s silent on the name of the game, as well. We play poker because we like poker. But I am growing weary of this game, seeing you at this table every day now. <sub>[3] · gaylord.ts:25</sub>
-- **Ellie:** That’s enough. You’re finished at this table. <sub>[1] · gaylord.ts:29</sub>
-- **Gaylord:** I signed those captains in good faith, Miss Sawyer. Their companies have lawyers. <sub>[2] · gaylord.ts:30</sub>
-- **Ellie:** How many more contracts have you signed? <sub>[3] · gaylord.ts:31</sub>
-- **Gaylord:** Three more. <sub>[4] · gaylord.ts:32</sub>
-- **Ellie:** This week only. Bring me a new client next week and the game is bingo. <sub>[5][1] · gaylord.ts:33</sub>
-- **Ellie:** The Code says we play games, Montague, to avoid bloodshed. It does not specify Snag. My auntie in Cordova is a cracking bingoist. I can name the game and have my auntie represent me. <sub>[5][2] · gaylord.ts:33</sub>
-- **Gaylord:** Bingo? You would do that? <sub>[6] · gaylord.ts:34</sub>
-- **Ellie:** Last one, Montague. <sub>[1] · gaylord.ts:38</sub>
-- **Gaylord:** And a pleasure, as ever. <sub>[2] · gaylord.ts:38</sub>
-- **Ellie:** I’ve told my auntie to stand down. <sub>[3] · gaylord.ts:38</sub>
-- **Ellie:** {day} more, Montague. <sub>[1] · gaylord.ts:39</sub>
-- **Gaylord:** I can count, Miss Sawyer. It’s rather what I do. <sub>[2] · gaylord.ts:39</sub>
-- **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>[1] · gaylord.ts:40</sub>
+- *button* Bingo <sub>label · gaylord.ts:18</sub>
+
+**bingoTalk**
+
+- **Ellie:** A renowned player graces our table! <sub>flop[1][1] · gaylord.ts:22</sub>
+- **Ellie:** Have you acquired a riverboat in a particularly rich pot, Mr. Montague? <sub>flop[1][2] · gaylord.ts:22</sub>
+- **Gaylord:** Not quite. I represent the captain of the Thierry Belle. <sub>flop[2] · gaylord.ts:23</sub>
+- **Ellie:** I see. Not how I interpret the River Code, exactly. <sub>flop[3] · gaylord.ts:24</sub>
+- **Gaylord:** The code is silent on the matter of representation, ma’am. <sub>flop[4] · gaylord.ts:25</sub>
+- **Ellie:** It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions. <sub>flop[5][1] · gaylord.ts:26</sub>
+- **Ellie:** I do hope you like Bingo. <sub>flop[5][2] · gaylord.ts:26</sub>
+- **Gaylord:** Bingo? <sub>flop[6] · gaylord.ts:27</sub>
+- **Ellie:** Back for more bingo, Mr. Montague? I think this is not your game. <sub>deal[1] · gaylord.ts:32</sub>
+- **Gaylord:** That does not change the nature of my contract. <sub>deal[1] · gaylord.ts:33</sub>
+- **Gaylord:** Hand me that cursed card. <sub>deal[2][2] · gaylord.ts:33</sub>
 
 **pass**
 
-- *button* Good day <sub>label · gaylord.ts:47</sub>
+- *button* Good day <sub>label · gaylord.ts:42</sub>
 
 **breakfastTalk**
 
-- **Gaylord:** I’m all but booked this week, Captain: I’ve the last day left, and no other. <sub>deal[1][1] · gaylord.ts:54</sub>
-- **Gaylord:** Ten dollars covers my breakfast, my room and the morning’s entry. The winnings are mine; the boat up the rapids is yours. Watch and learn. <sub>deal[1][2] · gaylord.ts:54</sub>
-- *button* Done <sub>deal[1].replies[2].label · gaylord.ts:55</sub>
-- **Gaylord:** Fearless and audacious. I do see myself in you, Captain. <sub>deal[1][1] · gaylord.ts:63</sub>
-- **Gaylord:** {LOAN} dollars now, twice that back in two weeks. Should a third week begin, twice that again. <sub>deal[1][2] · gaylord.ts:63</sub>
-- *button* Done <sub>deal[1].replies[2].label · gaylord.ts:64</sub>
-- **Gaylord:** The eggs are adequate, Captain. Good morning. <sub>deal[1] · gaylord.ts:68</sub>
-
-**SHOPTALK**
-
-- Never fall in love with a pair, Captain. <sub>flop[1] · gaylord.ts:73</sub>
-- Note who stands pat. It’s the only honest thing a man does at this table. <sub>flop[2] · gaylord.ts:73</sub>
-- I don’t play the cards, I play the price of the cards. <sub>flop[3] · gaylord.ts:73</sub>
-- Now we see who came to play and who came to pay. <sub>turn[1] · gaylord.ts:74</sub>
-- A fee to see the River. Cheap, for what it tells me. <sub>turn[2] · gaylord.ts:74</sub>
-- Patience, now. Patience is an edge that doesn’t wear dull. <sub>turn[3] · gaylord.ts:74</sub>
-- Lay it down gently. You want them to think you’re sorry. <sub>river[1] · gaylord.ts:75</sub>
-- There. Never show more than you must. <sub>river[2] · gaylord.ts:75</sub>
-- The best hand is the one they believe. <sub>river[3] · gaylord.ts:75</sub>
-
-**hiredTalk**
-
-- **Gaylord:** Here to watch and learn, I see. Well, wish me luck. <sub>deal[1] · gaylord.ts:80</sub>
-- **Ellie:** Can’t be bothered to play your own seat, Captain? Lovely. <sub>deal[2] · gaylord.ts:80</sub>
+- **Gaylord:** Fearless and audacious. I do see myself in you, Captain. <sub>deal[1][1] · gaylord.ts:48</sub>
+- **Gaylord:** {LOAN} dollars now, twice that back in two weeks. Should a third week begin, twice that again. <sub>deal[1][2] · gaylord.ts:48</sub>
+- *button* Done <sub>deal[1].replies[2].label · gaylord.ts:49</sub>
+- **Gaylord:** The eggs are adequate, Captain. Good morning. <sub>deal[1] · gaylord.ts:53</sub>
 
 **gaylordAtTheSaloon**
 
-- **Gaylord:** Still afloat, Captain? Somebody must be playing your hand for you. <sub>[1] · gaylord.ts:91</sub>
-- **Gaylord:** Captain. Breakfast is still served, and I am still at it. <sub>[1] · gaylord.ts:92</sub>
-- **Gaylord:** Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast. <sub>[1] · gaylord.ts:94</sub>
-- **Gaylord:** Bingo, Captain. She said bingo. To me. <sub>[1] · gaylord.ts:95</sub>
-- **Gaylord:** You missed a fine week at Davenport. She threatened me with her aunt, you know. <sub>[1][1] · gaylord.ts:97</sub>
-- **Gaylord:** A cracking bingoist, I’m told. I shan’t be going back. <sub>[1][2] · gaylord.ts:97</sub>
-- **Gaylord:** My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance. <sub>[1] · gaylord.ts:98</sub>
-- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites. <sub>[2][2] · gaylord.ts:98</sub>
+- **Gaylord:** My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance. <sub>[1][1] · gaylord.ts:65</sub>
+- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites. <sub>[1][2] · gaylord.ts:65</sub>
+- **Gaylord:** I am in your debt, Captain. It’s not a sentence I say often. <sub>[1] · gaylord.ts:66</sub>
+- **Gaylord:** Bingo, Captain. She said bingo. To me. <sub>[1] · gaylord.ts:67</sub>
+- **Gaylord:** Captain. Breakfast is still served, and I am still at it. <sub>[1] · gaylord.ts:68</sub>
+- **Gaylord:** Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast. <sub>[1] · gaylord.ts:69</sub>
+
+**contractTalk**
+
+- **Gaylord:** Ah, finally! A proper game, at last. <sub>[1] · gaylord.ts:79</sub>
+- *button* Bingo <sub>[1].replies[1].label · gaylord.ts:79</sub>
+- *button* Contract <sub>[1].replies[2].label · gaylord.ts:79</sub>
+- **You:** Sure beats bingo, that’s for sure. <sub>[2] · gaylord.ts:80</sub>
+- **You:** Yet you are under contract to continue the travesty tomorrow? <sub>[3] · gaylord.ts:81</sub>
+- **Gaylord:** Ugh, don’t mention that vile game. My contract with Captain Voss stands. <sub>[4][1] · gaylord.ts:83</sub>
+- **Gaylord:** For now, let’s enjoy our respite. <sub>[4][2] · gaylord.ts:83</sub>
+- *button* Snag <sub>[4].replies[1].label · gaylord.ts:86</sub>
+- *button* Deal <sub>[4].replies[2].label · gaylord.ts:86</sub>
+- **You:** Well said. Let’s play. <sub>[5] · gaylord.ts:88</sub>
+- **You:** No way out of that contract? <sub>[6] · gaylord.ts:89</sub>
+- **Gaylord:** Can’t wiggle out of it, I’m afraid. <sub>[7][1] · gaylord.ts:91</sub>
+- **Gaylord:** But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally. <sub>[7][2] · gaylord.ts:91</sub>
+- *button* Deal <sub>[7].replies[1].label · gaylord.ts:94</sub>
+- *button* Teddy <sub>[7].replies[2].label · gaylord.ts:94</sub>
+- **You:** Hm. Deal the cards, Mr. Montague. <sub>[8] · gaylord.ts:96</sub>
+- **You:** President Roosevelt? In Dubuque? <sub>[9] · gaylord.ts:97</sub>
+- **Gaylord:** That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract. <sub>[10] · gaylord.ts:99</sub>
 
 ### src/story/chapters/02_triCities/gazette.ts
 
@@ -475,39 +469,39 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Crates fished out below the chains fetch good money at the Exchange. <sub>[5].deck · gazette.ts:33</sub>
 - Card Sharp Enters Pilot Games <sub>[6].head · gazette.ts:35</sub>
 - Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games. <sub>[6].deck · gazette.ts:36</sub>
-- Card Sharp Curses Pilot Games <sub>[7].head · gazette.ts:40</sub>
-- "Bingo is vile, despicable", says Gaylord Montague, Esq. <sub>[7].deck · gazette.ts:41</sub>
+- Card Sharp Curses Pilot Games <sub>[7].head · gazette.ts:41</sub>
+- "Bingo is vile, despicable", says Gaylord Montague, Esq. <sub>[7].deck · gazette.ts:42</sub>
 
 **NUMBERS**
 
-- No <sub>[1] · gazette.ts:46</sub>
-- One <sub>[2] · gazette.ts:46</sub>
-- Two <sub>[3] · gazette.ts:46</sub>
-- Three <sub>[4] · gazette.ts:46</sub>
-- Four <sub>[5] · gazette.ts:46</sub>
-- Five <sub>[6] · gazette.ts:46</sub>
+- No <sub>[1] · gazette.ts:47</sub>
+- One <sub>[2] · gazette.ts:47</sub>
+- Two <sub>[3] · gazette.ts:47</sub>
+- Three <sub>[4] · gazette.ts:47</sub>
+- Four <sub>[5] · gazette.ts:47</sub>
+- Five <sub>[6] · gazette.ts:47</sub>
 
 **braved**
 
-- {tried} {boats} braved the chains. <sub> · gazette.ts:59</sub>
+- {tried} {boats} braved the chains. <sub> · gazette.ts:60</sub>
 
 **news**
 
-- She didn’t make it. <sub> · gazette.ts:60</sub>
-- None made it. <sub> · gazette.ts:60</sub>
-- The good news: she made it. <sub> · gazette.ts:60</sub>
-- The good news: all made it. <sub> · gazette.ts:60</sub>
-- The good news: {made} made it. <sub> · gazette.ts:60</sub>
+- She didn’t make it. <sub> · gazette.ts:61</sub>
+- None made it. <sub> · gazette.ts:61</sub>
+- The good news: she made it. <sub> · gazette.ts:61</sub>
+- The good news: all made it. <sub> · gazette.ts:61</sub>
+- The good news: {made} made it. <sub> · gazette.ts:61</sub>
 
 **rapidsReport**
 
-- Spring Flow Wreckage <sub>head · gazette.ts:61</sub>
-- {braved} {news} <sub>deck · gazette.ts:61</sub>
+- Spring Flow Wreckage <sub>head · gazette.ts:62</sub>
+- {braved} {news} <sub>deck · gazette.ts:62</sub>
 
 **levee**
 
-- Tri-City Times <sub>paper · gazette.ts:70</sub>
-- Moline, Ill. · Day {day} · One Cent <sub>dateline · gazette.ts:71</sub>
+- Tri-City Times <sub>paper · gazette.ts:71</sub>
+- Moline, Ill. · Day {day} · One Cent <sub>dateline · gazette.ts:72</sub>
 
 ## The crew, aboard (the deck game, advice, chatter)
 
@@ -630,55 +624,59 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:181</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:182</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:192</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:192</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:182</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:183</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:195</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:195</sub>
 
 **intro**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:222</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:222</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:222</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:222</sub>
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:215</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:215</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:215</sub>
+- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:215</sub>
+
+**snagAgain**
+
+- **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>[1] · index.ts:219</sub>
 
 **climbLines**
 
-- **Ellie:** Mr. Klemm, every pound of steam you have, if you please. <sub>molineChain.first[1] · index.ts:229</sub>
-- **Gus:** Every push burns a load, Captain. We’ve got six, and far to go to get more. <sub>molineChain.first[2] · index.ts:229</sub>
-- Jackstaff on the white house. Hold the line. <sub>molineChain.marks[1] · index.ts:230</sub>
-- See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:230</sub>
-- Mason’s Rock to port. Steady, now. <sub>molineChain.marks[3] · index.ts:230</sub>
-- Duck Creek chain. The War Eagle sat here a week, once. <sub>molineChain.marks[4] · index.ts:230</sub>
-- And that’s the Moline chain passed. That was the easy one. <sub>molineChain.cleared · index.ts:231</sub>
-- **Ellie:** Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island. <sub>campbellsChain.first[1] · index.ts:234</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:235</sub>
-- Hold... Hold... Now! Full steam! <sub>campbellsChain.marks[2] · index.ts:235</sub>
-- The Danube ended her journey right here. <sub>campbellsChain.marks[3] · index.ts:235</sub>
-- Next mark’s the church. Steady on. <sub>campbellsChain.marks[4] · index.ts:235</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:236</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:239</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:240</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:240</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:240</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:240</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. We made it. <sub>longReach.cleared · index.ts:241</sub>
+- **Ellie:** Mr. Klemm, every pound of steam you have, if you please. <sub>molineChain.first[1] · index.ts:226</sub>
+- **Gus:** Every push burns a load, Captain. We’ve got six, and far to go to get more. <sub>molineChain.first[2] · index.ts:226</sub>
+- Jackstaff on the white house. Hold the line. <sub>molineChain.marks[1] · index.ts:227</sub>
+- See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:227</sub>
+- Mason’s Rock to port. Steady, now. <sub>molineChain.marks[3] · index.ts:227</sub>
+- Duck Creek chain. The War Eagle sat here a week, once. <sub>molineChain.marks[4] · index.ts:227</sub>
+- And that’s the Moline chain passed. That was the easy one. <sub>molineChain.cleared · index.ts:228</sub>
+- **Ellie:** Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island. <sub>campbellsChain.first[1] · index.ts:231</sub>
+- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:232</sub>
+- Hold... Hold... Now! Full steam! <sub>campbellsChain.marks[2] · index.ts:232</sub>
+- The Danube ended her journey right here. <sub>campbellsChain.marks[3] · index.ts:232</sub>
+- Next mark’s the church. Steady on. <sub>campbellsChain.marks[4] · index.ts:232</sub>
+- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:233</sub>
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:236</sub>
+- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:237</sub>
+- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:237</sub>
+- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:237</sub>
+- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:237</sub>
+- That’s the top. That’s LeClaire. You can breathe, Captain. We made it. <sub>longReach.cleared · index.ts:238</sub>
 
 **spent**
 
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:253</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:253</sub>
+- That’s a load gone, Captain. {coal} left. <sub> · index.ts:250</sub>
+- That’s the last of the coal, Captain. <sub> · index.ts:250</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:271</sub>
-- **Gus:** We made a dent, Captain, but no more. <sub>text · index.ts:273</sub>
-- **Gus:** Halfway up, Captain. <sub>text · index.ts:275</sub>
-- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>text · index.ts:276</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:268</sub>
+- **Gus:** We made a dent, Captain, but no more. <sub>text · index.ts:270</sub>
+- **Gus:** Halfway up, Captain. <sub>text · index.ts:272</sub>
+- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>text · index.ts:273</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:293</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:289</sub>
 
 ## The tutorial (League mode)
 
@@ -1335,6 +1333,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `character.walrus.name`: The Walrus
 - `character.walrus.boat`: Captain of the Cacophony
 - `character.walrus.blurb`: An old sea dog with a mighty moustache, forever at cards with his friend the Carpenter.
+- `character.voss.name`: Jack Voss
+- `character.voss.called`: Voss
+- `character.voss.nick`: Voss
+- `character.voss.boat`: Captain of the Thierry Belle
+- `character.voss.blurb`: A fair hand at Snag, but the Belle’s owners like a specialist for the Pilot Games. Didn’t work out, this time.
 - `character.pruitt.name`: Amos Pruitt
 - `character.pruitt.nick`: Old Packet
 - `character.pruitt.boat`: Captain of the Prudence
@@ -1482,6 +1485,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - `hub.anchor.name`: Anchor downstream
 - `hub.anchor.desc`: Free. Willie wades ashore.
+- `hub.thierryBelle.name`: The Thierry Belle
+- `hub.thierryBelle.desc`: Captain Voss and his in-laws, at cards for buttons
 - `hub.bettendorf.name`: Bettendorf Saloon
 - `hub.bettendorf.desc`: Cards till someone makes three of a kind
 - `hub.mercantile.name`: Moline Mercantile
@@ -1871,3 +1876,5 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `joker.26`: the Fouled Wheel
 - `joker.27`: the Sprung Plank
 - `joker.28`: Scraped Paint
+- `joker.29`: Trust
+- `joker.30`: Charm

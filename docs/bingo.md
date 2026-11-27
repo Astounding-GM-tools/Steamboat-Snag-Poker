@@ -26,19 +26,27 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 - **The first day:** the Snag noon is set as usual and dealt, the Captain's hand and all. Over the Flop, Ellie and Gaylord (the author's lines): he represents the Thierry Belle's captain; the Code is silent on representation, and on the name of the game too. "I do hope you like Bingo." The Turn never comes: the Snag table is snatched away, and the bingo table set.
 - **Every day after:** a word before the deal ("Back for more bingo, Mr. Montague?" / "That does not change the nature of my contract. Hand me that cursed card."), and it's bingo again.
 - Gaylord is nervous throughout, never confident.
-- **Bettendorf, evening**, while Gaylord is still playing bingo: the Captain can sit with him and talk about the game, in place of the betting-odds joke. He can't go back on his word, but if the Captain were to play that obligation on the Thierry Belle's captain, that's another matter.
+- **Bettendorf, evening**, while Gaylord's bound: the author's conversation. "Ah, finally! A proper game, at last." His contract with Captain Voss stands; but Voss is only going up the rapids to take his In-Laws to Dubuque, for the President's rally. "If someone were to take them up, he'd have no reason to hold me to the contract." Said to the end (the *Teddy* answer), and the Thierry Belle opens of an evening.
 
-### The quest (optional)
+### The Thierry Belle (the way out)
 
-- **The obligation is a snag:** *Gaylord's Contract*. The Captain takes it on, and plays Snag against the Thierry Belle's captain. That's ordinary Snag Poker: the loser takes the snags the winner played.
-- **Captain wins:** the contract goes to the Belle's captain, Gaylord is released, and noon goes back to Snag.
-- **Captain loses:** the Captain is left with the Belle captain's snag, the **In-Laws**, to be delivered to Dubuque, which is a chapter 3 matter. It's a big snag.
-- **Still to settle:** under the rules a snag you hold can be passed to whoever loses to you. Do the In-Laws pass (and Dubuque only pays off if they're still aboard), or do they come back aboard the next morning? Either way the table's rules stay as they are.
-- **The Thierry Belle's captain** gets a face: the chapter's Belle, in person.
+- **Captain Jack Voss** of the Thierry Belle: a fair hand at Snag, not Gaylord's level, but the Belle's owners like a specialist for the Pilot Games. Didn't work out, this time.
+- **His in-laws, Finlay and Morag**, bound for Dubuque. Morag keeps her husband on a tight leash; Finlay still slips off to Bettendorf now and then (every third evening he's not at the Belle's table).
+- **An evening aboard:** Snag for buttons, six hands, twelve buttons each (the Captain's own stack, not the day's Power).
+- **Trust and Charm:** snags of that table only, dealt to the Captain each visit; whoever holds them when it's over, they stay there. Both on the in-laws (either of them), and Morag warms to the Captain: *Good night* or *Passengers*. "Matter of fact, I am going up to Dubuque myself…" / "Do you really mean that, Captain?" / *No*: "Forget I said anything…" or *Yes*: "I would be honored to take you up. No charge."
+- **Otherwise**, a good night all the same, and the Captain can try again any evening.
+- **Yes:** Finlay and Morag come aboard as passengers, bound for Dubuque, and Voss has no need of Gaylord: from the next noon it's Snag again ("Captains only, today…"), and Gaylord thanks the Captain at Bettendorf.
+
+### Chapter two (notes)
+
+- **The in-laws aren't a snag:** they're passengers, and they pay their way, chipping in buttons (Power and Control) and a few dollars a day, gradually becoming part of the crew.
+- **If the Captain didn't take them on** in the Tri-Cities, find a way for them to come aboard from LeClaire.
+- **Locked snags** (an idea, set aside): snags that can't be played, only raise the ante. Too heavy for the rapids; maybe for the strike pamphlets, or later.
 
 ## Build order
 
-1. The bingo table: sheets, the auntie calling, tapping to mark, Bingo! to claim, the rivals' claims. (A dev page first: /bingo.html.)
-2. Noon on Gaylord's days: bingo in place of Snag; his lines, Ellie's, the auntie's.
-3. Bettendorf's exposition; the Gaylord-plays-your-seat option removed.
-4. The quest: the Contract snag, the game against the Belle's captain, the In-Laws.
+1. The bingo table: sheets, Ellie calling, tapping to mark, Bingo! to claim, the rivals' claims (/bingo.html to play it alone). (Done.)
+2. Noon on Gaylord's days: bingo in place of Snag, the author's lines. (Done.)
+3. Bettendorf's conversation; the Gaylord-plays-your-seat option removed. (Done.)
+4. The Thierry Belle: Trust and Charm, the in-laws aboard, Gaylord freed. (Done.)
+5. Chapter two: the in-laws chip in; aboard from LeClaire otherwise.

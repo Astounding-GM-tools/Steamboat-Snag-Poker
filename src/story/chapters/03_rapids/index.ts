@@ -213,8 +213,11 @@ function noonTalk(context: TalkContext): RoundScript {
   const { met, hand, journey } = context;
   if (hand > 1) return {};
   const intro = [say('ellie', ['Ellie Sawyer, out of Cordova. I take one boat up the rapids today.', 'Whoever wins this table. Or if I win it myself, the runner-up.']), say('willie', 'They say you’re crazy, taking boats up on the thaw.'), say('ellie', 'Crazy is going up without me.')];
-  const bingo = journey.finalists.some((f) => f.id === 'gaylord') ? bingoTalk(journey.flags.includes(FLAG.bingo)) : {};
-  return { ...bingo, deal: [...(met ? [] : intro), ...(bingo.deal ?? [])] };
+  const gaylord = journey.finalists.some((f) => f.id === 'gaylord');
+  const bingo = gaylord ? bingoTalk(journey.flags.includes(FLAG.bingo)) : {};
+  // Gaylord out of it: Snag again, and Ellie glad of it (the once: a draft).
+  const snagAgain = !gaylord && journey.flags.includes(FLAG.bingo) ? [{ ...say('ellie', 'Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then.'), once: 'snagAgain' }] : [];
+  return { ...bingo, deal: [...(met ? [] : intro), ...snagAgain, ...(bingo.deal ?? [])] };
 }
 
 /** The climb: Ellie calling the marks, the chains named for what they sank, and nobody joking. */

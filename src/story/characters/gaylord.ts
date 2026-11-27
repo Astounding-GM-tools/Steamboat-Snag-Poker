@@ -5,7 +5,7 @@
 import { type RoundScript, type TalkContext } from '../mechanics';
 import type { SpeechLine } from '../../ui/Speech.svelte';
 import { FLAG } from '../flags';
-import { say } from '../lines';
+import { say, you } from '../lines';
 import { GAYLORD_FIRST_HIRE, LOAN } from '../numbers';
 
 /**
@@ -59,9 +59,47 @@ export function breakfastTalk({ journey }: TalkContext): RoundScript {
  */
 export function gaylordAtTheSaloon(day: number, flags: string[], known = false): SpeechLine[] {
   if (day < GAYLORD_FIRST_HIRE) return [];
+  // Out of his contract: thanks, the once (a draft), and after that his old self.
   if (flags.includes(FLAG.gaylordFree))
-    return [say('gaylord', ['My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.', 'They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.'])];
-  if (flags.includes(FLAG.bingo)) return [say('gaylord', 'Bingo, Captain. She said bingo. To me.')];
+    return flags.includes('said:gaylordThanks')
+      ? [say('gaylord', ['My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.', 'They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.'])]
+      : [{ ...say('gaylord', 'I am in your debt, Captain. It’s not a sentence I say often.'), once: 'gaylordThanks' }];
+  if (flags.includes(FLAG.bingo)) return flags.includes(FLAG.inLawsTip) ? [say('gaylord', 'Bingo, Captain. She said bingo. To me.')] : contractTalk();
   if (known) return [say('gaylord', 'Captain. Breakfast is still served, and I am still at it.')];
   return [say('gaylord', 'Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast.')];
+}
+
+/**
+ * Bettendorf, of an evening, while he's bound to the bingo table: the author's conversation. He can't get
+ * out of his contract; but Voss is only going up for his in-laws, and the President's rally at Dubuque. Said
+ * to the end ("Teddy"), it's remembered (`said:inLaws`), and the Thierry Belle's open of an evening.
+ */
+function contractTalk(): SpeechLine[] {
+  return [
+    { ...say('gaylord', 'Ah, finally! A proper game, at last.'), replies: [{ label: 'Bingo', go: 'beats' }, { label: 'Contract', go: 'travesty' }] },
+    { ...you('Sure beats bingo, that’s for sure.'), id: 'beats', branch: true, next: 'vile' },
+    { ...you('Yet you are under contract to continue the travesty tomorrow?'), id: 'travesty', branch: true, next: 'vile' },
+    {
+      ...say('gaylord', ['Ugh, don’t mention that vile game. My contract with Captain Voss stands.', 'For now, let’s enjoy our respite.']),
+      id: 'vile',
+      branch: true,
+      replies: [{ label: 'Snag', go: 'wayOut' }, { label: 'Deal', go: 'wellSaid' }],
+    },
+    { ...you('Well said. Let’s play.'), id: 'wellSaid', branch: true },
+    { ...you('No way out of that contract?'), id: 'wayOut', branch: true, next: 'wiggle' },
+    {
+      ...say('gaylord', ['Can’t wiggle out of it, I’m afraid.', 'But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally.']),
+      id: 'wiggle',
+      branch: true,
+      replies: [{ label: 'Deal', go: 'hm' }, { label: 'Teddy', go: 'teddy' }],
+    },
+    { ...you('Hm. Deal the cards, Mr. Montague.'), id: 'hm', branch: true },
+    { ...you('President Roosevelt? In Dubuque?'), id: 'teddy', branch: true, next: 'rally' },
+    {
+      ...say('gaylord', 'That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract.'),
+      id: 'rally',
+      branch: true,
+      once: 'inLaws',
+    },
+  ];
 }

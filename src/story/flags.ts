@@ -11,6 +11,10 @@ export const FLAG = {
   beatGaylord: 'beatGaylord',
   /** You've played bingo at the Pilot Games' noon: Ellie switched the game the day she found Gaylord there. */
   bingo: 'met:bingo',
-  /** Gaylord's out of his contract with the Thierry Belle's captain (the quest): noon is Snag again. */
-  gaylordFree: 'gaylordFree',
+  /** Gaylord's let slip at Bettendorf why Voss holds him to it (his in-laws, Dubuque): the Thierry Belle's open of an evening. */
+  inLawsTip: 'said:inLaws',
+  /** Captain Voss's in-laws, Finlay and Morag, aboard as passengers for Dubuque (they chip in, from chapter two). */
+  inLaws: 'passengers:inLaws',
+  /** Gaylord's out of his contract with Captain Voss: once someone else takes the in-laws up, Voss has no need of him. Noon is Snag again. */
+  gaylordFree: 'passengers:inLaws',
 } as const;
