@@ -896,7 +896,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     return jumpTo(s, RIVER, [draw, ...rest]);
   };
 
-  it('sits at noon for the Thierry Belle every day from the first, besides the two winners, till he’s out of his contract', () => {
+  it('sits at noon for the Derry Belle every day from the first, besides the two winners, till he’s out of his contract', () => {
     for (const day of [2, 4, 20]) {
       const s = fromDraw(at(day));
       expect(s.finalists.map((f) => f.id)).toContain('gaylord');
@@ -953,22 +953,22 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(fromDraw(at(15)).finalists.map((f) => f.id)).toContain('gaylord');
   });
 
-  it('opens the Thierry Belle of an evening once Gaylord has let slip about the in-laws, till they’re aboard', () => {
-    expect(ids(at(4, 'evening', ['met:deckIntel', 'met:bingo']))).not.toContain('thierryBelle');
-    expect(ids(at(4, 'evening', ['met:deckIntel', 'met:bingo', 'said:inLaws']))).toContain('thierryBelle');
-    expect(ids(at(4, 'morning', ['met:deckIntel', 'met:bingo', 'said:inLaws']))).not.toContain('thierryBelle');
-    expect(ids(at(4, 'evening', ['met:deckIntel', 'said:inLaws', 'passengers:inLaws']))).not.toContain('thierryBelle');
+  it('opens the Derry Belle of an evening once Gaylord has let slip about the in-laws, till they’re aboard', () => {
+    expect(ids(at(4, 'evening', ['met:deckIntel', 'met:bingo']))).not.toContain('derryBelle');
+    expect(ids(at(4, 'evening', ['met:deckIntel', 'met:bingo', 'said:inLaws']))).toContain('derryBelle');
+    expect(ids(at(4, 'morning', ['met:deckIntel', 'met:bingo', 'said:inLaws']))).not.toContain('derryBelle');
+    expect(ids(at(4, 'evening', ['met:deckIntel', 'said:inLaws', 'passengers:inLaws']))).not.toContain('derryBelle');
   });
 
   it('deals Trust and Charm aboard the Belle, for that table only, on a stack of its own; both on the in-laws, and the question’s put', () => {
-    let s = proceed(goTo(at(4, 'evening', ['met:deckIntel', 'met:bingo', 'said:inLaws']), RIVER, 'thierryBelle'), RIVER);
-    expect(s.encounter?.def.id).toBe('thierryBelle');
+    let s = proceed(goTo(at(4, 'evening', ['met:deckIntel', 'met:bingo', 'said:inLaws']), RIVER, 'derryBelle'), RIVER);
+    expect(s.encounter?.def.id).toBe('derryBelle');
     const me = s.encounter!.session.seats[0];
     expect(me.money).toBe(12);
     expect(me.jokers.map((j) => j.index).sort()).toEqual([29, 30]);
     const power = s.strength;
     // Both on the in-laws (as if lost to them): the question comes at the verdict, Passengers among the answers.
-    const talk = RIVER_TALK.thierryBelle as unknown as (c: object) => RoundScript;
+    const talk = RIVER_TALK.derryBelle as unknown as (c: object) => RoundScript;
     const seats = s.encounter!.session.seats.map((p) => (p.id === 'morag' ? { ...p, jokers: [jokerCard(29), jokerCard(30)] } : p.id === 'captain' ? { ...p, jokers: [] } : p));
     const warmed = { ...s, encounter: { ...s.encounter!, session: { ...s.encounter!.session, seats } } };
     const verdict = talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: warmed }).verdict!;
@@ -1004,7 +1004,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(s.tomorrow).toBe(4);
   });
 
-  it('no longer offers to play your seat: he’s at noon for the Thierry Belle', () => {
+  it('no longer offers to play your seat: he’s at noon for the Derry Belle', () => {
     for (const day of [3, 4, 5, 6]) expect(offered({ day })).not.toContain('hire');
   });
 

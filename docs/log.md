@@ -29,7 +29,7 @@ and the joke is never on him: it's on the captain, which means the player, and u
   - The map: "The Captain stares at the river as if from a great height."
   - Forks: (the passages are empty now: an oddity here would need the lanes to matter, by time saved)
 - Later: the song "Steamboat Bill" whistled six years before it's written; Pretty Patty; the
-  Thierry Belle; the bands' race; whatever else the voyage turns up.
+  Derry Belle; the bands' race; whatever else the voyage turns up.
 
 **He takes it up with the Captain**, who offers explanations that make no sense inside the game
 and perfect sense outside it. Willie writes them down faithfully, and worries.

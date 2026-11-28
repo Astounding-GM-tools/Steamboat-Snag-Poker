@@ -46,7 +46,7 @@ const deckQuips = (day: number) => [
   aside('gus', 'She’s a good boat, the Best Intentions.'),
   aside('willie', 'I think he liked us, Captain. That Sandy.'),
   aside('willie', 'The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost.'),
-  aside('willie', 'They say the Thierry Belle is queued up at Davenport.'),
+  aside('willie', 'They say the Derry Belle is queued up at Davenport.'),
   aside('gus', 'Bit too early on the thaw to go up. Current’s too strong for our boiler.'),
   aside('lars', larsSays(day, '♫ ♪ ♫ ♪', 'Fåld.')),
 ];

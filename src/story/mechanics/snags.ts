@@ -74,7 +74,7 @@ export const SNAGS: SnagDef[] = [
   { index: 26, kind: 'trouble', fixer: 'lars' }, // a Fouled Wheel: the paddlewheel, choked with brush
   { index: 27, kind: 'trouble', fixer: 'gus' }, // a Sprung Plank: Gus caulks it, grumbling
   { index: 28, kind: 'trouble', fixer: 'willie' }, // Scraped Paint: Willie and a brush
-  // The Thierry Belle's table only (the Captain's, dealt there; they stay there): getting through to the in-laws.
+  // The Derry Belle's table only (the Captain's, dealt there; they stay there): getting through to the in-laws.
   { index: 29, kind: 'duty' }, // Trust
   { index: 30, kind: 'duty' }, // Charm
 ];
@@ -94,7 +94,7 @@ export const TROUBLE = {
   scrapedPaint: 28,
 } as const;
 
-/** The Thierry Belle's table's own: dealt to the Captain there, and left there. Both on the in-laws, and they'll listen. */
+/** The Derry Belle's table's own: dealt to the Captain there, and left there. Both on the in-laws, and they'll listen. */
 export const BELLE_SNAGS = { trust: 29, charm: 30 } as const;
 
 /** What a piece of debris can do to her: one of these, if it gets the better of the hand. */

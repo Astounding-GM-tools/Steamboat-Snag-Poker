@@ -28,7 +28,7 @@ const PARTS = [
   },
   {
     title: 'The Tri-Cities',
-    files: ['src/story/chapters/02_triCities/index.ts', 'src/story/chapters/02_triCities/depot.ts', 'src/story/chapters/02_triCities/bettendorf.ts', 'src/story/characters/gaylord.ts', 'src/story/chapters/02_triCities/gazette.ts', 'src/story/chapters/02_triCities/thierryBelle.ts'],
+    files: ['src/story/chapters/02_triCities/index.ts', 'src/story/chapters/02_triCities/depot.ts', 'src/story/chapters/02_triCities/bettendorf.ts', 'src/story/characters/gaylord.ts', 'src/story/chapters/02_triCities/gazette.ts', 'src/story/chapters/02_triCities/derryBelle.ts'],
   },
   { title: 'The crew, aboard (the deck game, advice, chatter)', files: ['src/story/characters/crew.ts'] },
   { title: 'Davenport, the rapids, LeClaire', files: ['src/story/chapters/03_rapids/index.ts'] },

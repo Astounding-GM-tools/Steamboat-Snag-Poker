@@ -74,7 +74,7 @@ export interface EncounterDef {
   counted?: boolean;
   /** One push: it burns a load of coal, and the crew come to it fresh. */
   push?: boolean;
-  /** Snags dealt to the Captain at this table only: whoever holds them when it's over, they stay here (the Thierry Belle's Trust and Charm). */
+  /** Snags dealt to the Captain at this table only: whoever holds them when it's over, they stay here (the Derry Belle's Trust and Charm). */
   dealt?: number[];
   /** The Captain's buttons for this table, not the day's Power (and it leaves the Power as it was): an evening's game aboard someone else's boat. */
   stack?: number;
@@ -182,7 +182,7 @@ export type Step =
       /** Your own table's size, if not the others' (the Pilot Games' morning: you and three). */
       ownTable?: number;
       finalists: number;
-      /** Someone at noon every day, besides the tables' winners, until the flag's up (Gaylord, bound to the Thierry Belle). */
+      /** Someone at noon every day, besides the tables' winners, until the flag's up (Gaylord, bound to the Derry Belle). */
       regular?: { id: string; ai: AiId; unless: string[] };
     }
   /**

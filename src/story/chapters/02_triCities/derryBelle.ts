@@ -1,5 +1,5 @@
 /**
- * The Thierry Belle, of an evening (docs/bingo.md): Captain Jack Voss and his in-laws, Finlay and Morag,
+ * The Derry Belle, of an evening (docs/bingo.md): Captain Jack Voss and his in-laws, Finlay and Morag,
  * bound for Dubuque and the President's rally, at Snag for buttons. Open once Gaylord's let slip why Voss
  * holds him to his contract. The Captain's dealt Trust and Charm (this table's own): both on the in-laws,
  * and they'll listen. Take them up to Dubuque, and Voss has no need of Gaylord: noon is Snag again.
@@ -20,7 +20,7 @@ const BELLE_STACK = 12;
 const finlayAboard = (state: JourneyState) => state.mornings % 3 !== 0;
 
 export const belleGame = (state: JourneyState): EncounterDef => ({
-  id: 'thierryBelle',
+  id: 'derryBelle',
   stake: 'strength',
   rivals: [
     { id: 'voss', ai: 'careful', money: BELLE_STACK },
@@ -33,8 +33,8 @@ export const belleGame = (state: JourneyState): EncounterDef => ({
   dealt: [BELLE_SNAGS.trust, BELLE_SNAGS.charm],
 });
 
-export const thierryBelle = (state: JourneyState): Step[] => [
-  { type: 'caption', lines: [], log: [{ text: 'Rowed across to the Thierry Belle, for cards with Captain Voss and his in-laws.', kind: 'record' }] },
+export const derryBelle = (state: JourneyState): Step[] => [
+  { type: 'caption', lines: [], log: [{ text: 'Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws.', kind: 'record' }] },
   {
     type: 'encounter',
     encounter: belleGame(state),

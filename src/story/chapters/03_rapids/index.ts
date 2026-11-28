@@ -148,7 +148,7 @@ const atDavenport: Step = {
 export const tournament: Step[] = [
   toDavenport,
   atDavenport,
-  // Gaylord at noon besides the two winners, every day he's bound to the Thierry Belle's captain (docs/bingo.md).
+  // Gaylord at noon besides the two winners, every day he's bound to the Derry Belle's captain (docs/bingo.md).
   { type: 'draw', entrants: ENTRANTS, tableSize: 4, finalists: 2, regular: { id: 'gaylord', ai: 'gambler', unless: [FLAG.gaylordFree, FLAG.inLaws] } },
   {
     type: 'encounter',

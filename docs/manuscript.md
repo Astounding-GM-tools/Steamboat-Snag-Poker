@@ -1,6 +1,6 @@
 # Manuscript: every word the player sees
 
-Generated from the source by `node scripts/manuscript.mjs` (2026-11-27): don't edit it here, edit the
+Generated from the source by `node scripts/manuscript.mjs` (2026-11-28): don't edit it here, edit the
 source (each line says where: the declaration, and file:line), then run it again.
 
 How to read it: **Speaker:** the line; **You** is the player (the Captain, or Bill's First Mate before
@@ -401,7 +401,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - **Ellie:** A renowned player graces our table! <sub>flop[1][1] · gaylord.ts:27</sub>
 - **Ellie:** Have you acquired a riverboat in a particularly rich pot, Mr. Montague? <sub>flop[1][2] · gaylord.ts:27</sub>
-- **Gaylord:** Not quite. I represent the captain of the Thierry Belle. <sub>flop[2] · gaylord.ts:28</sub>
+- **Gaylord:** Not quite. I represent the captain of the Derry Belle. <sub>flop[2] · gaylord.ts:28</sub>
 - **Ellie:** I see. Not how I interpret the River Code, exactly. <sub>flop[3] · gaylord.ts:29</sub>
 - **Gaylord:** The code is silent on the matter of representation, ma’am. <sub>flop[4] · gaylord.ts:30</sub>
 - **Ellie:** It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions. <sub>flop[5][1] · gaylord.ts:31</sub>
@@ -503,42 +503,42 @@ descriptions, the river's calls and the log's labels) is at the end.
 - Tri-City Times <sub>paper · gazette.ts:72</sub>
 - Moline, Ill. · Day {day} · One Cent <sub>dateline · gazette.ts:73</sub>
 
-### src/story/chapters/02_triCities/thierryBelle.ts
+### src/story/chapters/02_triCities/derryBelle.ts
 
 
-**thierryBelle**
+**derryBelle**
 
-- Rowed across to the Thierry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · thierryBelle.ts:37</sub>
-- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · thierryBelle.ts:49</sub>
-- Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · thierryBelle.ts:50</sub>
+- Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · derryBelle.ts:37</sub>
+- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · derryBelle.ts:49</sub>
+- Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · derryBelle.ts:50</sub>
 
 **deal**
 
-- **Voss:** Captain! Jack Voss, of the Belle. Come aboard. <sub>[1][1] · thierryBelle.ts:79</sub>
-- **Voss:** These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally. <sub>[1][2] · thierryBelle.ts:79</sub>
-- **Morag:** Finlay is staying in tonight. <sub>[1] · thierryBelle.ts:80</sub>
-- **Finlay:** I am staying in tonight. <sub>[2][2] · thierryBelle.ts:80</sub>
-- **Morag:** Finlay has gone to bed early. He tells me. <sub>[1] · thierryBelle.ts:80</sub>
-- **Voss:** Back again, Captain? Deal her in, Morag. <sub>[1] · thierryBelle.ts:82</sub>
-- **Morag:** Finlay has gone to bed early. Again. <sub>[1] · thierryBelle.ts:82</sub>
+- **Voss:** Captain! Jack Voss, of the Belle. Come aboard. <sub>[1][1] · derryBelle.ts:79</sub>
+- **Voss:** These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally. <sub>[1][2] · derryBelle.ts:79</sub>
+- **Morag:** Finlay is staying in tonight. <sub>[1] · derryBelle.ts:80</sub>
+- **Finlay:** I am staying in tonight. <sub>[2][2] · derryBelle.ts:80</sub>
+- **Morag:** Finlay has gone to bed early. He tells me. <sub>[1] · derryBelle.ts:80</sub>
+- **Voss:** Back again, Captain? Deal her in, Morag. <sub>[1] · derryBelle.ts:82</sub>
+- **Morag:** Finlay has gone to bed early. Again. <sub>[1] · derryBelle.ts:82</sub>
 
 **asked**
 
-- belle:{day} <sub> · thierryBelle.ts:85</sub>
+- belle:{day} <sub> · derryBelle.ts:85</sub>
 
 **belleTalk**
 
-- **Morag:** You’re good company, Captain. Better than some. <sub>verdict[1] · thierryBelle.ts:89</sub>
-- *button* Good night <sub>verdict[1].replies[1].label · thierryBelle.ts:89</sub>
-- *button* Passengers <sub>verdict[1].replies[2].label · thierryBelle.ts:89</sub>
-- **You:** Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal. <sub>verdict[2] · thierryBelle.ts:91</sub>
-- **Morag:** Do you really mean that, Captain? <sub>verdict[3] · thierryBelle.ts:96</sub>
-- *button* No <sub>verdict[3].replies[1].label · thierryBelle.ts:96</sub>
-- *button* Yes <sub>verdict[3].replies[2].label · thierryBelle.ts:96</sub>
-- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>verdict[4] · thierryBelle.ts:97</sub>
-- **Voss:** That’s the evening, Captain. <sub>verdict[1] · thierryBelle.ts:105</sub>
-- *button* Good night <sub>verdict[1].replies[1].label · thierryBelle.ts:105</sub>
-- *button* Well played <sub>verdict[1].replies[2].label · thierryBelle.ts:105</sub>
+- **Morag:** You’re good company, Captain. Better than some. <sub>verdict[1] · derryBelle.ts:89</sub>
+- *button* Good night <sub>verdict[1].replies[1].label · derryBelle.ts:89</sub>
+- *button* Passengers <sub>verdict[1].replies[2].label · derryBelle.ts:89</sub>
+- **You:** Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal. <sub>verdict[2] · derryBelle.ts:91</sub>
+- **Morag:** Do you really mean that, Captain? <sub>verdict[3] · derryBelle.ts:96</sub>
+- *button* No <sub>verdict[3].replies[1].label · derryBelle.ts:96</sub>
+- *button* Yes <sub>verdict[3].replies[2].label · derryBelle.ts:96</sub>
+- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>verdict[4] · derryBelle.ts:97</sub>
+- **Voss:** That’s the evening, Captain. <sub>verdict[1] · derryBelle.ts:105</sub>
+- *button* Good night <sub>verdict[1].replies[1].label · derryBelle.ts:105</sub>
+- *button* Well played <sub>verdict[1].replies[2].label · derryBelle.ts:105</sub>
 
 ## The crew, aboard (the deck game, advice, chatter)
 
@@ -561,7 +561,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Gus:** She’s a good boat, the Best Intentions. <sub>[5] · crew.ts:46</sub>
 - **Willie:** I think he liked us, Captain. That Sandy. <sub>[6] · crew.ts:47</sub>
 - **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[7] · crew.ts:48</sub>
-- **Willie:** They say the Thierry Belle is queued up at Davenport. <sub>[8] · crew.ts:49</sub>
+- **Willie:** They say the Derry Belle is queued up at Davenport. <sub>[8] · crew.ts:49</sub>
 - **Gus:** Bit too early on the thaw to go up. Current’s too strong for our boiler. <sub>[9] · crew.ts:50</sub>
 - **Lars:** Fåld. <sub>[10] · crew.ts:51</sub>
 
@@ -1373,7 +1373,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - `character.voss.name`: Jack Voss
 - `character.voss.called`: Voss
 - `character.voss.nick`: Voss
-- `character.voss.boat`: Captain of the Thierry Belle
+- `character.voss.boat`: Captain of the Derry Belle
 - `character.voss.blurb`: A fair hand at Snag, but the Belle’s owners like a specialist for the Pilot Games. Didn’t work out, this time.
 - `character.pruitt.name`: Amos Pruitt
 - `character.pruitt.nick`: Old Packet
@@ -1522,8 +1522,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 - `hub.anchor.name`: Anchor downstream
 - `hub.anchor.desc`: Free. Willie wades ashore.
-- `hub.thierryBelle.name`: The Thierry Belle
-- `hub.thierryBelle.desc`: Captain Voss and his in-laws, at cards for buttons
+- `hub.derryBelle.name`: The Derry Belle
+- `hub.derryBelle.desc`: Captain Voss and his in-laws, at cards for buttons
 - `hub.bettendorf.name`: Bettendorf Saloon
 - `hub.bettendorf.desc`: Cards till someone makes three of a kind
 - `hub.mercantile.name`: Moline Mercantile

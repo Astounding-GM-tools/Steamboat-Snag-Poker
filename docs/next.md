@@ -5,7 +5,7 @@ What's left after the bingo day (2026-11-27), roughly in order.
 ## Play it through
 
 - **A bingo noon on the phone,** from the first visit: the Snag table dealt, the talk over the Flop, the table swept off, bingo set. And a later day's short version.
-- **Bettendorf with Gaylord bound:** the conversation to *Teddy*, then **the Thierry Belle** in the evening menu.
+- **Bettendorf with Gaylord bound:** the conversation to *Teddy*, then **the Derry Belle** in the evening menu.
 - **Aboard the Belle:** try to land Trust and Charm on the in-laws (I've only tested the Passengers question in code, not played it by hand). Six hands: is that enough to get both across? Too easy?
 - **Gaylord's tenth day:** he wins at last (only covered by the tests).
 - **Chapter one without the lane calls:** steam past Horse Island and the rest; she should just keep her course, debris still coming in the passages.
@@ -14,7 +14,7 @@ What's left after the bingo day (2026-11-27), roughly in order.
 
 All of these are in `docs/manuscript.md`:
 
-- **The Thierry Belle:**
+- **The Derry Belle:**
   - Voss's welcome.
   - Morag and Finlay's "staying in tonight", and "Finlay has gone to bed early".
   - Morag's "You're good company, Captain. Better than some."

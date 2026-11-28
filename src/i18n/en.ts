@@ -313,11 +313,11 @@ export const en = {
   'character.walrus.name': 'The Walrus',
   'character.walrus.boat': 'Captain of the Cacophony',
   'character.walrus.blurb': 'An old sea dog with a mighty moustache, forever at cards with his friend the Carpenter.',
-  // Captain Jack Voss of the Thierry Belle (docs/bingo.md). Drafts, for the author.
+  // Captain Jack Voss of the Derry Belle (docs/bingo.md). Drafts, for the author.
   'character.voss.name': 'Jack Voss',
   'character.voss.called': 'Voss',
   'character.voss.nick': 'Voss',
-  'character.voss.boat': 'Captain of the Thierry Belle',
+  'character.voss.boat': 'Captain of the Derry Belle',
   'character.voss.blurb': 'A fair hand at Snag, but the Belle’s owners like a specialist for the Pilot Games. Didn’t work out, this time.',
   'character.pruitt.name': 'Amos Pruitt',
   'character.pruitt.nick': 'Old Packet',
@@ -457,8 +457,8 @@ export const en = {
   'river.anchored': 'anchored',
   'hub.anchor.name': 'Anchor downstream',
   'hub.anchor.desc': 'Free. Willie wades ashore.',
-  'hub.thierryBelle.name': 'The Thierry Belle',
-  'hub.thierryBelle.desc': 'Captain Voss and his in-laws, at cards for buttons',
+  'hub.derryBelle.name': 'The Derry Belle',
+  'hub.derryBelle.desc': 'Captain Voss and his in-laws, at cards for buttons',
   'hub.bettendorf.name': 'Bettendorf Saloon',
   'hub.bettendorf.desc': 'Cards till someone makes three of a kind',
   'hub.mercantile.name': 'Moline Mercantile',
@@ -808,7 +808,7 @@ export const en = {
   'joker.26': 'the Fouled Wheel',
   'joker.27': 'the Sprung Plank',
   'joker.28': 'Scraped Paint',
-  // The Thierry Belle's table only: what it takes to win over Captain Voss's in-laws.
+  // The Derry Belle's table only: what it takes to win over Captain Voss's in-laws.
   'joker.29': 'Trust',
   'joker.30': 'Charm',
 

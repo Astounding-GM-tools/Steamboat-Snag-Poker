@@ -574,7 +574,7 @@ careful captain, through in six loads: strength 18, 22%; 26, 34%; 34, 58%; 44, 8
 complaining: *"We can't climb the rapids with a single fireman, Captain, even one as
 strong as Lars."* An engine overhaul, another fireman, a professional cook.
 Willie apologises for the beans. Rumours on the deck: the *Mathilda* came back
-down by evening, cargo lost; the *Thierry Belle* (the rival, later) is back in the queue. Lenny sings
+down by evening, cargo lost; the *Derry Belle* (the rival, later) is back in the queue. Lenny sings
 it at Bettendorf: *everybody knows the thaw's too strong.* Then, at the foot of the
 rapids, *"Just give me all she's got, Mr. Klemm." "It does not work like that,
 Captain."* The Mercantile sells a boiler and an engine overhaul, each doubling that
@@ -996,30 +996,30 @@ background at The Sandbar and the Bettendorf saloon, and can ship in December 20
 bandstand, in chapter two, unlocks the Victor sessions as the full playlist: the band, earned, at its
 best.
 
-**The Thierry Belle.** The rival boat (say it aloud: "terribly"; a French name with roots on this
+**The Derry Belle.** The rival boat (say it aloud: "terribly"; a French name with roots on this
 river). A captain and crew still to be named, met at poker tables all the way up and back down
 again: a running rivalry, not a one-off.
 
 **A Belle a chapter.** A running joke, not a rule for every boat (other captains and boats keep
-their names): one Belle per chapter, about. The Thierry Belle is introduced in chapter one (a boat
+their names): one Belle per chapter, about. The Derry Belle is introduced in chapter one (a boat
 in the Davenport queue: chapter one has enough going on), and the race and the rivalry grow in
 chapter two; the d'Or Belle met on the way down; a near collision with the Un Croyeux Belle at the
 mouth of the Missouri (chapter five, probably). Lots of Belles, but not too many. (The Mathilda of
 Willie's quip became the Mathilda Belle; the real wrecks the rapids' chains are named for stay as
 they are.)
 
-**The Belle Line:** the Thierry Belle has sisters, all said aloud for the joke: the
+**The Belle Line:** the Derry Belle has sisters, all said aloud for the joke: the
 **L'Orly Belle**, the **Unintellie Belle**, and the **Credie Belle** ("Incroyable, c'est un Credie
 Belle!"). A whole French packet line of them, passed on the river, tied up at landings, or named
 on a bill of lading.
 
 - **Chapter one** has no rival. They might be glimpsed on the river.
 - The *Best Intentions* spends a day or two at the Tri-Cities (refuelling, upgrading, Ellie's
-  pilot games), and the Thierry Belle steams past. **At LeClaire** she's tied up ahead of us,
+  pilot games), and the Derry Belle steams past. **At LeClaire** she's tied up ahead of us,
   and the challenge is made: **a race to Dubuque**. It's on whether the player accepts or not.
 - **Willie's first line needs rewording.** "First boat up the river this year, Captain, and not
   a soul ahead of us!" is punctured at LeClaire; or reword it before then.
-- The Thierry Belle hits obstacles too (The Sandbar's kin, the Ice Jam): simulate her tries, and
+- The Derry Belle hits obstacles too (The Sandbar's kin, the Ice Jam): simulate her tries, and
   arrive to see her still poling, or her wake already gone.
 - **The houseboats.** Taking the floating village in tow is the race lost, and the right thing:
   the *Best Intentions* living up to her name. Let the player feel it rather than be told (the
@@ -1040,7 +1040,7 @@ real river captain. Four chairs:
 - **Theodore Roosevelt:** the grin, "Bully!", delighted by everything.
 - **Mark Twain:** a real Mississippi pilot (the pen name is the leadsman's call, as in the
   soundings), from Hannibal, and he couldn't stand Roosevelt. He needles him all evening. Perhaps
-  he's a passenger on the Thierry Belle, which would give the rival real prestige.
+  he's a passenger on the Derry Belle, which would give the rival real prestige.
 - **Annie Oakley:** she shot playing cards (free passes punched with holes were called "Annie
   Oakleys" after them), she once offered to raise fifty women sharpshooters for the war with
   Spain, and in 1904 she was suing newspapers for a false story about her, and winning. She reads

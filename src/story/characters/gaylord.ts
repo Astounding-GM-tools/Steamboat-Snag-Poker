@@ -1,5 +1,5 @@
 /**
- * Gaylord Montague, Esquire. At Davenport's noon for the Thierry Belle's captain, bound by his word and
+ * Gaylord Montague, Esquire. At Davenport's noon for the Derry Belle's captain, bound by his word and
  * stuck at bingo till someone gets him out of it (docs/bingo.md); Bettendorf of an evening, and breakfast.
  */
 import { staying, type JourneyState, type RoundScript, type Stay, type TalkContext } from '../mechanics';
@@ -14,7 +14,7 @@ export const GAYLORD_STAY: Stay = { since: 'bingoFrom', days: GAYLORD_BINGO_DAYS
 export const gaylordInTown = (state: JourneyState) => staying(state, GAYLORD_STAY);
 
 /**
- * Gaylord at the Pilot Games' noon, for the Thierry Belle's captain (docs/bingo.md): the day Ellie finds him
+ * Gaylord at the Pilot Games' noon, for the Derry Belle's captain (docs/bingo.md): the day Ellie finds him
  * there, she switches the game to bingo, the Snag table dealt (your hand and all) and the Turn never coming;
  * every day after, a word before the deal and it's bingo again. He's no good at it, and nervous with it.
  * The last line's answer sets the bingo table (the `bingo` choice). The author's lines.
@@ -25,7 +25,7 @@ export function bingoTalk(met: boolean): RoundScript {
     return {
       flop: [
         say('ellie', ['A renowned player graces our table!', 'Have you acquired a riverboat in a particularly rich pot, Mr. Montague?']),
-        say('gaylord', 'Not quite. I represent the captain of the Thierry Belle.'),
+        say('gaylord', 'Not quite. I represent the captain of the Derry Belle.'),
         say('ellie', 'I see. Not how I interpret the River Code, exactly.'),
         say('gaylord', 'The code is silent on the matter of representation, ma’am.'),
         say('ellie', ['It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions.', 'I do hope you like Bingo.']),
@@ -43,7 +43,7 @@ export function bingoTalk(met: boolean): RoundScript {
 /** Over breakfast: he only brings up what he'd offer you. */
 export function breakfastTalk({ journey }: TalkContext): RoundScript {
   const { flags } = journey;
-  // (He no longer plays your seat for you: he's at noon for the Thierry Belle, at bingo.)
+  // (He no longer plays your seat for you: he's at noon for the Derry Belle, at bingo.)
   const pass = { label: 'Good day', effect: 'pass', end: true };
   const owes = flags.includes(FLAG.owesGaylord);
   if (flags.includes(FLAG.beatGaylord) && !owes)
@@ -78,7 +78,7 @@ export function gaylordAtTheSaloon(journey: JourneyState, known = false): Speech
 /**
  * Bettendorf, of an evening, while he's bound to the bingo table: the author's conversation. He can't get
  * out of his contract; but Voss is only going up for his in-laws, and the President's rally at Dubuque. Said
- * to the end ("Teddy"), it's remembered (`said:inLaws`), and the Thierry Belle's open of an evening.
+ * to the end ("Teddy"), it's remembered (`said:inLaws`), and the Derry Belle's open of an evening.
  */
 function contractTalk(): SpeechLine[] {
   return [

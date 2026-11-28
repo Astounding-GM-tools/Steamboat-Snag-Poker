@@ -61,7 +61,7 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'Pilot Games, noon: bingo, the first day', state: () => tournament(1) },
   { label: 'Pilot Games, noon: bingo again', state: () => tournament(1, 5, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo] })) },
   { label: 'Bettendorf, Gaylord bound to bingo', state: () => goTo(hub('evening', [FLAG.heardOfPilot, FLAG.bingo, 'met:triCities', 'met:gaylord'], 6), RIVER, 'bettendorf') },
-  { label: 'The Thierry Belle', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, FLAG.bingo, FLAG.inLawsTip], 6), mornings: 4 }, RIVER, 'thierryBelle') },
+  { label: 'The Derry Belle', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, FLAG.bingo, FLAG.inLawsTip], 6), mornings: 4 }, RIVER, 'derryBelle') },
   { label: 'Pilot Games, noon: Gaylord freed (Snag)', state: () => tournament(1, 9, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo, FLAG.gaylordFree] })) },
   { label: 'The Rapids: Moline Chain', state: () => tournament(2) },
   // A crew fit for the rapids: boiler and engine overhauled, a good supper last night (34, against the Chain's 35).

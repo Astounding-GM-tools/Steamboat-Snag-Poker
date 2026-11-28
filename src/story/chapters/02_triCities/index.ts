@@ -13,7 +13,7 @@ import { tournament } from '../03_rapids';
 import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
 import { GAYLORD_STAY } from '../../characters/gaylord';
 import { depot, depotTalks } from './depot';
-import { belleTalk, thierryBelle } from './thierryBelle';
+import { belleTalk, derryBelle } from './derryBelle';
 
 const DAYTIME: Slot[] = ['morning', 'afternoon'];
 
@@ -107,7 +107,7 @@ export const triCities: Hub = {
     },
     { id: 'bettendorf', times: ['evening'], steps: saloon },
     // Once Gaylord's let slip why Voss holds him to his contract; till the in-laws are aboard.
-    { id: 'thierryBelle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: thierryBelle },
+    { id: 'derryBelle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: derryBelle },
     { id: 'tournament', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
     { id: 'breakfast', times: ['morning'], cost: BREAKFAST_COST, during: GAYLORD_STAY, steps: breakfast },
     {
@@ -127,6 +127,6 @@ export const triCities: Hub = {
 export const triCitiesTalks: Record<string, Talk> = {
   triCities: triCitiesTalk,
   breakfast: breakfastTalk,
-  thierryBelle: belleTalk,
+  derryBelle: belleTalk,
   ...depotTalks,
 };

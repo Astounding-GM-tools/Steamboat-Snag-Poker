@@ -35,7 +35,7 @@ const STORIES: Story[] = [
   {
     head: 'Card Sharp Enters Pilot Games',
     deck: 'Gaylord Montague, Esq. represents captains lacking game in Davenport’s Pilot Games.',
-    // (News is news: he's at noon for the Thierry Belle from the Captain's first day there, till he's out of it.)
+    // (News is news: he's at noon for the Derry Belle from the Captain's first day there, till he's out of it.)
     when: (s) => gaylordInTown(s) && !isGaylordFree(s.flags),
   },
   {

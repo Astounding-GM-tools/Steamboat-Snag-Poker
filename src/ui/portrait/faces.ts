@@ -843,7 +843,7 @@ const dunn: Face = {
 };
 
 /**
- * Captain Jack Voss of the Thierry Belle: the harbour master's square build under a plain captain's cap (no
+ * Captain Jack Voss of the Derry Belle: the harbour master's square build under a plain captain's cap (no
  * badge), a short, trimmed beard along the jaw, and an easier mouth: an OK player, not Gaylord's level.
  */
 const voss: Face = {
