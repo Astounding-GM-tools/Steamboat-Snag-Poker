@@ -251,7 +251,6 @@ export const tutorialScript: Script = {
           size: 'aside',
           who: M,
           text: ['Well. We can’t have that.', 'I’ll show you.'],
-          at: 'band',
           dealing: true,
           auto: false,
         },
@@ -262,14 +261,12 @@ export const tutorialScript: Script = {
           who: M,
           // The Flop: a name, said with reverence.
           text: ['Three cards each, and three in the middle.', 'This is The Flop.'],
-          at: 'band',
           replies: [{ label: 'Flop?' }],
         },
         {
           // A teaching game: her cards are face up from the start, so the pickle builds where you can see it.
           size: 'aside',
           who: M,
-          at: 'band',
           show: true,
           text: ['Since you are learning, I’ll show you my cards from the start.', 'See what I have?'],
           replies: [{ label: 'Aces!' }],
@@ -277,7 +274,6 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           // She leans over to look at your cards; the "… ah." is her reading them.
           text: ['Indeed. Let me see your cards… ah.', 'My aces beat your ladies.\nSo how can you make your hand stronger?'],
           replies: [{ label: 'Swap?' }],
@@ -285,7 +281,6 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: 'Not yet. Keep what you have, and see what comes.',
           require: [],
         },
@@ -294,7 +289,6 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           // The Turn arrives: it has come for something.
           text: ['A fourth card arrives.', 'This is The Turn.'],
           replies: [{ label: 'Turn?' }],
@@ -302,7 +296,6 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: 'This is where the game is won and lost: the point of no return.',
           replies: [{ label: '…lost?' }],
         },
@@ -310,13 +303,12 @@ export const tutorialScript: Script = {
           // The boys (jack and king) go; no word of what might come, so the ducks arrive as luck, not prophecy.
           size: 'aside',
           who: M,
-          at: 'band',
           text: ['Not lost, not yet. Now you swap.', 'Ditch the boys, keep the queen.'],
           replies: [{ label: 'Both?' }],
           // Tap them straight away and you may swap at once: no need to ask.
           require: ['J', 'K'],
         },
-        { size: 'aside', who: M, at: 'band', text: 'Both.', require: ['J', 'K'] },
+        { size: 'aside', who: M, text: 'Both.', require: ['J', 'K'] },
       ],
       // Her cards are face up now: her River lines sit in the pot area too.
       river: [
@@ -324,21 +316,18 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: ['Numbers win battles, not kings and queens.', 'Look at the ducks.'],
           replies: [{ label: 'Ducks?' }],
         },
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: ['Hush. This is The River.', 'Pick cards to go with the ones in the middle.'],
           replies: [{ label: 'Five?' }],
         },
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: 'Five make a hand. Tap your queen and your deuce.',
           require: ['Q', '2'],
         },
@@ -379,7 +368,6 @@ export const tutorialScript: Script = {
           size: 'aside',
           who: M,
           text: 'Swap a card, or keep them and see what comes?',
-          at: 'band',
           require: [],
         },
       ],
@@ -387,18 +375,16 @@ export const tutorialScript: Script = {
         {
           size: 'aside',
           who: M,
-          at: 'band',
           text: ['When there is no cost to stay in the game, that is a check.', 'You should always check.'],
         },
         {
           // She looks at your cards first: everything she says is true from what she can see.
           size: 'aside',
           who: M,
-          at: 'band',
           text: ['Let me see your cards…', 'Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand.'],
           replies: [{ label: 'Fold?' }],
         },
-        { size: 'aside', who: M, at: 'band', text: 'A big part of the game is knowing when to quit.', require: 'fold' },
+        { size: 'aside', who: M, text: 'A big part of the game is knowing when to quit.', require: 'fold' },
       ],
       verdict: [
         {

@@ -27,7 +27,7 @@ export const handsDeal: ArrangedHand = {
 
 const M = 'morag';
 /** Her lines sit between her cards and the board: both in view, and yours below. Room for four rows or so: one thought a line. */
-const say = (line: Omit<SpeechLine, 'who' | 'size'> & Partial<SpeechLine>): SpeechLine => ({ size: 'scene', who: M, at: 'band', ...line });
+const say = (line: Omit<SpeechLine, 'who' | 'size'> & Partial<SpeechLine>): SpeechLine => ({ size: 'scene', who: M, ...line });
 
 /**
  * The lesson's lines. Where the answer is a card, you tap it and the button
@@ -74,7 +74,7 @@ export function handsRound(after: SpeechLine[]): RoundScript {
       say({ text: 'Quite so. Four alike, also called quads, is the strongest hand on this board.', replies: [{ label: 'Strongest?' }] }),
       say({ text: 'Well, there are also straight flushes: all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.' }),
       // How it works has them all, best first: she points at the "?" (over your side, so it stays in view), and the lesson goes on once it's been opened and closed.
-      say({ at: 'low', text: 'And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see.', require: 'help' }),
+      say({ text: 'And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see.', require: 'help' }),
       say({ size: 'aside', text: 'Now play your four threes.', require: ['3', '3'] }),
     ],
     verdict: [say({ text: 'Four threes beat my full house. Now you know your hands.', replies: [{ label: 'Thank you, ma’am' }] }), ...after],

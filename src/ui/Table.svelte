@@ -496,10 +496,10 @@
   /** A rival speaking: their lines come from their side of the table. */
   const rivalSpeaks = (who: string) => table.ids.some((id, s) => s !== me && id === who);
   /** Your lines come from your side of the table, theirs from theirs. */
+  /** Lines before the deal are being said (the preamble), or the table's only just up: on the river, the board waits off the screen till the round begins. */
+  let preamble = $state(true);
   /** What kind of caption the line is (captions.ts): a rival's quip or longer line, yours, anyone else's. */
-  const kind = $derived(line ? captionKind(line, { rival: rivalSpeaks(line.who), you: line.who === 'you' }, line.at === 'mid') : null);
-  const quip = $derived(kind === 'quip');
-  const lowLine = $derived(kind === 'ours');
+  const kind = $derived(line ? captionKind(line, { rival: rivalSpeaks(line.who), you: line.who === 'you' }, preamble) : null);
   let feltEl = $state<HTMLElement>();
   let boardEl = $state<HTMLElement>();
   let myPurseEl = $state<HTMLElement>();
@@ -532,7 +532,6 @@
             },
       board: boardEl.getBoundingClientRect(),
       heading: (feltEl.querySelector('.river-head') ?? feltEl).getBoundingClientRect().top,
-      yourName: myPurseEl.querySelector('.my-hand')?.getBoundingClientRect().bottom ?? purse.top,
       yourPurse: purse.bottom,
     });
   }
@@ -572,7 +571,7 @@
     if (view === 'verdict' && verdictSaid === table.hand) onnext();
   }
   const speakerName = (who: string) => (who === 'you' ? t('character.captain.you') : who === 'willie' ? t('willie.name') : called(who));
-  const lineMs = $derived(line ? autoMs(line, quip) : null);
+  const lineMs = $derived(line ? autoMs(line, kind === 'quip') : null);
   // A line that closes by itself: the countdown runs on the speaker's portrait, and the table keeps the time.
   $effect(() => {
     if (!lineMs) return;
@@ -649,16 +648,11 @@
     fired.add(key);
     for (const l of lines) if (l.once) onsaid?.(l.once);
     if (trigger === 'verdict') verdictSaid = table.hand;
-    // After the hand, their lines sit on their half between their cards and the board (anyone else's low, over your side);
-    // before the deal, over the empty board, so their snags stay in view.
-    const place = (l: SpeechLine) => (trigger === 'verdict' ? (rivalSpeaks(l.who) ? 'band' : 'low') : trigger === 'deal' ? 'mid' : undefined);
-    say(lines.map((l) => (l.size === 'full' || l.at || !place(l) ? l : { ...l, at: place(l) })));
+    say(lines);
     return true;
   }
   /** The hand whose cards are all dealt: its street's lines may come. */
   let dealtHand = $state(-1);
-  /** Lines before the deal are being said (the preamble), or the table's only just up: on the river, the board waits off the screen till the round begins. */
-  let preamble = $state(true);
   /** How long the felt takes to slide back in after the lines before a deal (its transition: 0.8s). */
   const FELT_BACK_MS = 800;
   // A street's lines once its cards are on the table and the moves before them have played out.
@@ -667,9 +661,9 @@
     const trigger: Trigger = round.street === 0 ? 'flop' : round.street === 1 ? 'turn' : 'river';
     untrack(() => fire(trigger));
   });
-  // Nothing covers the table while the cards turn: anything still up goes (the lines after the verdict come later, low).
+  // Nothing covers the table while the cards turn: anything still up goes (the lines after the verdict come later).
   $effect(() => {
-    if (view === 'reveal' && line && line.at !== 'low') untrack(() => (talk = null));
+    if (view === 'reveal' && line) untrack(() => (talk = null));
   });
   // A hand that ends in folds has no showdown: its closing lines come as it ends (with none, a lesson moves on after a beat).
   $effect(() => {
@@ -1091,18 +1085,16 @@
     <!-- Each line slides in from the right, and out the way it went (swiped, or left on a button). (Its way out
          is local: when the whole table goes, a voyage started afresh say, it goes with it, not 220 ms later.) -->
     {#key line}
-    <div class="speech-slot" class:over-buttons={lowLine} in:fly|global={{ x: 70, duration: 260, opacity: 0 }} out:fly={{ x: 90 * exitDir, duration: 220, opacity: 0 }}>
+    <div class="speech-slot" class:over-buttons={kind === 'ours'} in:fly|global={{ x: 70, duration: 260, opacity: 0 }} out:fly={{ x: 90 * exitDir, duration: 220, opacity: 0 }}>
     <Speech
       {line}
       name={speakerName(line.who)}
-      opponent={kind === 'quip' || kind === 'long'}
+      kind={kind ?? 'centre'}
       top={speechAt.top}
       bottom={speechAt.bottom}
       left={speechAt.left}
       right={speechAt.right}
       notch={speechAt.notch}
-      {quip}
-      grow={lowLine ? 'up' : undefined}
       onnext={line.replies || line.require ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
     />
     </div>
@@ -1136,7 +1128,7 @@
           folded={s.folded}
           onselect={onseat ? () => onseat(seat) : undefined}
         >
-          {#snippet portrait()}{#if line && lineMs && line.who === chair.id && line.size !== 'full' && line.at !== 'low'}{#key line}<Countdown ms={lineMs} />{/key}{/if}{/snippet}
+          {#snippet portrait()}{#if line && lineMs && line.who === chair.id && (kind === 'quip' || kind === 'long')}{#key line}<Countdown ms={lineMs} />{/key}{/if}{/snippet}
         </OpponentSeat>
       {/if}
     {/each}

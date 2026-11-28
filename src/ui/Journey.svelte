@@ -1006,16 +1006,16 @@
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
     {#if step.type === 'shot' && step.say && !logOpen}
       <!-- A word over the map, held there till the player goes on (Willie at the Davenport landing). -->
-      <div class="chatter"><Speech line={step.say as SpeechLine} name={called(step.say.who)} opponent={false} top={0} bottom={0} /></div>
+      <div class="chatter"><Speech line={step.say as SpeechLine} name={called(step.say.who)} kind="centre" top={0} bottom={0} /></div>
     {:else if forkLine && !logOpen}
       <!-- An island ahead: the call goes up, and the two buttons are the helm till she's chosen (or she keeps to the main channel). -->
       {#key forkLine}
-        <div class="chatter"><Speech line={forkLine} name={called('willie')} opponent={false} top={0} bottom={0} /></div>
+        <div class="chatter"><Speech line={forkLine} name={called('willie')} kind="centre" top={0} bottom={0} /></div>
       {/key}
     {:else if chatterNow && !logOpen}
       <!-- The crew passing the time as she steams: it closes by itself before the next, or with a tap. -->
       {#key chatterIndex}
-        <div class="chatter"><Speech line={chatterNow} name={called(chatterNow.who)} opponent={false} top={0} bottom={0} onnext={() => (hushed = [...hushed, chatterIndex])} /></div>
+        <div class="chatter"><Speech line={chatterNow} name={called(chatterNow.who)} kind="centre" top={0} bottom={0} onnext={() => (hushed = [...hushed, chatterIndex])} /></div>
       {/key}
     {/if}
     <div class="dock" use:heavy>
@@ -1121,7 +1121,7 @@
       <div class="scene">
         <div class="boat"><BoatScene /></div>
         <!-- A word from the crew pops in over her, and goes by itself (or at a tap). -->
-        {#if popped}<Speech line={popped} name={called(popped.who)} opponent={false} top={24} bottom={24} onnext={() => (popped = null)} />{/if}
+        {#if popped}<Speech line={popped} name={called(popped.who)} kind="centre" top={24} bottom={24} onnext={() => (popped = null)} />{/if}
       </div>
     {/if}
 

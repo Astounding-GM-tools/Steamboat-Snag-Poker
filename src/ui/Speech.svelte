@@ -73,13 +73,6 @@
     once?: string;
     /** Only while these snags (by number) are where it says: with `you`, or with `them`. Snags outlive the game. */
     holding?: { snag: number; by: 'you' | 'them' }[];
-    /**
-     * Where the table puts it, if not by size: `low` over your side, `band`
-     * between their cards and the board (their lines after a hand, so both
-     * stay in view), `mid` over the empty board (lines before the deal, so
-     * their snags stay in view).
-     */
-    at?: 'low' | 'band' | 'mid';
   }
 
   /**
@@ -110,58 +103,49 @@
   import Portrait from './portrait/Portrait.svelte';
   import { hasFace } from './portrait/faces';
   import Countdown from './Countdown.svelte';
+  import type { CaptionKind } from './captions';
 
   /**
-   * A captain speaking at the table, as a silent-film caption laid over it.
-   * Three sizes, by how much of the table the line needs:
+   * A captain speaking at the table, as a silent-film caption laid over it. Where it goes is the
+   * table's (captions.ts, by its kind); how it looks is this. Two sizes of words: an `aside` (a remark)
+   * and a `scene` (a line worth stopping for); and `full`, everything but the buttons.
    *
-   * - `aside`: over the opponent's cards, the portrait still in view above it.
-   *   Play goes on underneath.
-   * - `scene`: from their cards down to the board, for a line worth stopping for.
-   * - `full`: everything but the buttons, for an introduction or a lesson.
-   *
-   * The opponent's lines have a notch pointing up at their portrait on the
-   * table, and need no name (but the full size, covering the portrait, has
-   * both). Anyone else (Willie, a passer-by, you) has their name over the
-   * line and their portrait in the caption's corner, where the countdown runs.
-   * The table places it (`top`, `bottom` in px within the table).
+   * A rival's lines (a quip, or longer) have a notch pointing up at their face on the table, and need no
+   * name. Anyone else (Willie, a passer-by, you) has their name over the line and their portrait in the
+   * caption's corner, where the countdown runs. A quip on a timer is said a sentence at a time.
+   * The table places it (`top`, `bottom` in px within its layer).
    */
   let {
     line,
     name,
-    opponent,
+    kind,
     top,
     bottom,
     left,
     right,
-    grow,
-    quip = false,
     notch,
     onnext,
   }: {
     line: SpeechLine;
     /** The speaker's name, shown unless they are the opponent at the table. */
     name: string;
-    /** The speaker is the opponent: the notch, no name, the countdown on the table portrait. */
-    opponent: boolean;
+    /** What kind of caption it is (captions.ts): a rival's (`quip`, `long`) has the notch, no name, the countdown on their portrait. */
+    kind: CaptionKind;
     top: number;
     bottom: number;
     /** Its sides, in px from the table's (over one rival's seat); else the table's width. */
     left?: number;
     right?: number;
-    /** Grows past its edge when the words need more room: `up` past `top`, `down` past `bottom`. */
-    grow?: 'up' | 'down';
-    /** A rival's quip: said a sentence at a time (when it closes by itself), and gone when its time's up. */
-    quip?: boolean;
     /** Where the notch points up from, in px from the caption's layer's left edge: the middle of the speaker's portrait. */
     notch?: number;
     /** Tapping the caption: absent while the line waits for an answer or a move. */
     onnext?: (dir?: number) => void;
   } = $props();
 
-  const ms = $derived(autoMs(line, quip));
+  const opponent = $derived(kind === 'quip' || kind === 'long');
+  const ms = $derived(autoMs(line, kind === 'quip'));
   /** A quip on a timer: its sentences, and the one up now. */
-  const parts = $derived(quip && ms ? sentences(line) : null);
+  const parts = $derived(kind === 'quip' && ms ? sentences(line) : null);
   let part = $state(0);
   $effect(() => {
     const said = parts;
@@ -213,20 +197,13 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <div
-  class="speech {line.size}"
-  class:low={line.at === 'low'}
-  class:band={line.at === 'band'}
+  class="speech {line.size} {kind}"
   class:after-show={line.show}
-  class:notch={opponent && line.size !== 'full'}
-  class:quip
+  class:notch={opponent}
   class:seat={left !== undefined}
   class:you={line.who === 'you'}
   class:waits={!onnext}
-  style={grow === 'up'
-    ? `bottom: ${bottom}px; min-height: calc(100% - ${top + bottom}px)`
-    : grow === 'down'
-      ? `top: ${top}px; min-height: calc(100% - ${top + bottom}px)`
-      : `top: ${top}px; min-height: calc(100% - ${top + bottom}px)`}
+  style="top: {top}px; min-height: calc(100% - {top + bottom}px)"
   onclick={(e) => (e.stopPropagation(), dragged ? (dragged = false) : onnext?.())}
   onpointerdown={down}
   onpointermove={move}
@@ -242,14 +219,14 @@
   aria-live="polite"
 >
   {#key line}
-    {#if !opponent || line.size === 'full'}
+    {#if !opponent}
       <span class="face" aria-hidden="true">
         {#if hasFace(line.who)}<span class="likeness"><Portrait id={line.who} mood={line.mood} /></span>{:else if line.who === 'you'}<span class="you-name">{name}</span>{:else}{name[0]}{/if}
         {#if ms}<Countdown {ms} />{/if}
       </span>
     {/if}
     <div class="words">
-      {#if !opponent || line.size === 'full'}<span class="who">{name}</span>{/if}
+      {#if !opponent && line.who !== 'you'}<span class="who">{name}</span>{/if}
       <p>
         {#if parts}
           {#key part}<span class="beat">{parts[part]}</span>{/key}
@@ -411,7 +388,7 @@
   .beat + .beat {
     margin-top: 0.9em;
   }
-  .aside:not(.band) .beat + .beat {
+  .aside .beat + .beat {
     margin-top: 0.2em;
   }
   .aside p {
@@ -421,12 +398,11 @@
   .scene p {
     font-size: 1.2em;
   }
-  /* Over your side, or between their cards and the board, there's a little less room. */
-  .low p,
-  .band p {
+  /* Over your side there's a little less room. */
+  .ours p {
     font-size: 1.05em;
   }
-  .low .who {
+  .ours .who {
     margin-bottom: 0.35em;
   }
   .full p {

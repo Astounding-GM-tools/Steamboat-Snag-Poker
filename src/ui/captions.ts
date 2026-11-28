@@ -8,7 +8,7 @@
  * - `long`: anything else a rival says (longer, or to be answered). From the same top down to under the board.
  * - `centre`: anyone not at the table (a crew member with news, a tip). From over the heading down to
  *   under your purse; your cards stay in view. Their portrait sits in its corner.
- * - `ours`: your own lines. Your side, from under your hand's name down to the buttons.
+ * - `ours`: your own lines. Your side, from under the board down to the buttons.
  * - `full`: everything but the buttons.
  *
  * An edge always lands in a gap, never across something halfway.
@@ -46,8 +46,7 @@ export interface Anchors {
   board: { top: number; bottom: number };
   /** The top of the heading over the board (which hand, which street). */
   heading: number;
-  /** Your side: the foot of your hand's name, and of your purse. */
-  yourName: number;
+  /** The foot of your purse. */
   yourPurse: number;
 }
 
@@ -86,7 +85,7 @@ export function placeCaption(kind: CaptionKind, a: Anchors): CaptionBox {
     case 'full':
       return box(a.top, a.buttons - out);
     case 'ours':
-      return box(a.yourName + 8, a.buttons - out);
+      return box(a.board.bottom + out, a.buttons - out);
     case 'centre':
       return box(a.heading - out, a.yourPurse + out);
     case 'quip': {
