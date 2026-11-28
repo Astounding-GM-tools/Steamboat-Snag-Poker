@@ -16,7 +16,6 @@ All of these are in `docs/manuscript.md`:
 
 - **The Derry Belle:**
   - Voss's welcome.
-  - Morag and Finlay's "staying in tonight", and "Finlay has gone to bed early".
   - Morag's "You're good company, Captain. Better than some."
   - Voss's "That's the evening, Captain."
   - Voss's blurb.
@@ -31,6 +30,8 @@ All of these are in `docs/manuscript.md`:
 - **Your own edits** you mentioned making today: nothing was uncommitted when I looked, so check they're saved.
 
 ## Small things
+
+- **Before the launch:** take out the title screen's "Reload game (dev)" (it's in every build for now).
 
 - **Limelight's G:** "Gaylord" reads as "Caylord" in names on the table. Fixed for B I N G O and the paper's heads; the names still have it.
 - **The header figures** run under the paddle wheel on docked pages with a one-line heading (left alone: minor).

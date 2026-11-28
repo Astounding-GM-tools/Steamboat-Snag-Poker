@@ -17,62 +17,95 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **NEW_FIRST_MATE**
 
-- First Mate made Captain, and I am the new First Mate now. <sub> · index.ts:20</sub>
+- First Mate made Captain, and I am the new First Mate now. <sub>index.ts:21</sub>
 
-**muscatineTalk**
+### src/story/chapters/01_muscatine/bill.cue
 
-- **Bill:** Landed a big job. <sub>bill.rounds[1].deal[1][1] · index.ts:122</sub>
-- **Bill:** Horseless carriage, up in Dubuque, bound for the World’s Fair in St. Louis. <sub>bill.rounds[1].deal[1][2] · index.ts:122</sub>
-- *button* Bad <sub>bill.rounds[1].deal[1].replies[1].label · index.ts:124</sub>
-- *button* Good <sub>bill.rounds[1].deal[1].replies[2].label · index.ts:125</sub>
-- **You:** This is good news, isn’t it, Captain? <sub>bill.rounds[1].deal[2] · index.ts:128</sub>
-- **Bill:** Good money. And the worst timing of my life. <sub>bill.rounds[1].deal[3] · index.ts:129</sub>
-- *button* How so? <sub>bill.rounds[1].deal[3].replies[1].label · index.ts:129</sub>
-- **You:** You say that like it’s bad news, Captain? <sub>bill.rounds[1].deal[4] · index.ts:130</sub>
-- **Bill:** It is good news. Just the timing that’s bad. <sub>bill.rounds[1].deal[5][1] · index.ts:131</sub>
-- **Bill:** Because I can’t come with. <sub>bill.rounds[1].deal[5][2] · index.ts:131</sub>
-- *button* Captain? <sub>bill.rounds[1].deal[5].replies[1].label · index.ts:131</sub>
-- **Bill:** Wife’s taken ill. Needs me here. So do the little ones. <sub>bill.rounds[1].flop[1] · index.ts:134</sub>
-- *button* Bring them? <sub>bill.rounds[1].flop[1].replies[1].label · index.ts:134</sub>
-- **You:** Can’t they come with us, on the river? <sub>bill.rounds[1].flop[2] · index.ts:135</sub>
-- **Bill:** River’s no place for little ones, and she needs the doctor’s care. <sub>bill.rounds[1].flop[3][1] · index.ts:136</sub>
-- **Bill:** So I’m making you captain. <sub>bill.rounds[1].flop[2] · index.ts:136</sub>
-- **You:** Me, Captain? I’m only the first mate. <sub>bill.rounds[2].deal[1] · index.ts:141</sub>
-- **Bill:** That’s what a first mate is for. <sub>bill.rounds[2].deal[2] · index.ts:142</sub>
-- *button* Gus? <sub>bill.rounds[2].deal[2].replies[1].label · index.ts:142</sub>
-- **You:** Why not Mr. Klemm? No one knows the boat better. <sub>bill.rounds[2].deal[3] · index.ts:143</sub>
-- **Bill:** Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could. <sub>bill.rounds[2].deal[4] · index.ts:144</sub>
-- **Bill:** Anything else on your mind? <sub>bill.rounds[2].flop[1] · index.ts:147</sub>
-- *button* Lars? <sub>bill.rounds[2].flop[1].replies[1].label · index.ts:147</sub>
-- **You:** Lars, then. He’s a grown man, and stronger than anyone. <sub>bill.rounds[2].flop[2] · index.ts:148</sub>
-- **Bill:** Lars don’t speak the language. We’re not even sure that’s his name. <sub>bill.rounds[2].flop[3][1] · index.ts:149</sub>
-- **Bill:** And he’s a hopeless Snag player. <sub>bill.rounds[2].flop[2] · index.ts:149</sub>
-- *button* Snag? <sub>bill.rounds[2].flop[3].replies[1].label · index.ts:149</sub>
-- **You:** What has Snag got to do with captaining? <sub>bill.rounds[2].flop[4] · index.ts:150</sub>
-- **Bill:** Everything. Poker is what makes the river run. <sub>bill.rounds[2].flop[5][1] · index.ts:151</sub>
-- **Bill:** Every decision on the river is made over a hand of cards. Just as we’re doing now. <sub>bill.rounds[2].flop[5][2] · index.ts:151</sub>
-- **Bill:** Well? <sub>bill.rounds[3].deal[1] · index.ts:156</sub>
-- *button* Willie? <sub>bill.rounds[3].deal[1].replies[1].label · index.ts:156</sub>
-- **You:** Willie, then. He’s a great player, and everyone likes him. <sub>bill.rounds[3].deal[2] · index.ts:157</sub>
-- **Bill:** Too young, and too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.rounds[3].deal[3] · index.ts:158</sub>
-- **Bill:** Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo. <sub>bill.rounds[3].verdict[1][1] · index.ts:161</sub>
-- **Bill:** Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers. <sub>bill.rounds[3].verdict[1][2] · index.ts:161</sub>
-- **The harbour master:** Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money. <sub>harbourTalk.rounds[1].deal[1] · index.ts:171</sub>
-- *button* Pay <sub>harbourTalk.rounds[1].deal[1].replies[1].label · index.ts:173</sub>
-- *button* Snag <sub>harbourTalk.rounds[1].deal[1].replies[2].label · index.ts:174</sub>
-- **The harbour master:** Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbourTalk.rounds[1].deal[2] · index.ts:178</sub>
-- *button* Pay <sub>harbourTalk.rounds[1].deal[2].replies[1].label · index.ts:182</sub>
-- *button* Deal <sub>harbourTalk.rounds[1].deal[2].replies[2].label · index.ts:183</sub>
-- **Willie:** It’s a fine day on the river, Captain! <sub>underway.rounds[1].deal[1].text[1] · index.ts:197</sub>
-- **Willie:** Clear water up to the Tri-Cities, Mr. Klemm says, and not a single sn— <sub>underway.rounds[1].deal[1].text[2] · index.ts:197</sub>
-- *button* Single what? <sub>underway.rounds[1].deal[1].replies[1].label · index.ts:198</sub>
-- **Willie:** Snag! We are aground, Captain! <sub>underway.rounds[1].deal[2].text[1] · index.ts:201</sub>
-- **Willie:** Stuck fast! <sub>underway.rounds[1].deal[2].text[2] · index.ts:201</sub>
-- **Gus:** We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles. <sub>underway.rounds[1].deal[3].text[1] · index.ts:206</sub>
-- **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.rounds[1].deal[3].text[2] · index.ts:206</sub>
-- *button* Next <sub>underway.rounds[1].deal[3].replies[1].label · index.ts:207</sub>
-- **The harbour master:** Thirty-seven dollars, Captain. Pleasure doing business. <sub>harbourMaster.rounds[5].verdict[1] · index.ts:222</sub>
-- **The harbour master:** Hrmpf. Mine to settle, then. Off with you. <sub>harbourMaster.rounds[5].verdict[2] · index.ts:223</sub>
+
+**On the deal: first hand**
+
+- **Bill:** Landed a big job. <sub>bill.cue:9</sub>
+- **Bill:** Horseless carriage, up in Dubuque, bound for the World’s Fair in St. Louis. <sub>bill.cue:11</sub>
+- *button* Bad <sub>bill.cue:12</sub>
+- *button* Good <sub>bill.cue:13</sub>
+- **You:** This is good news, isn’t it, Captain? <sub>bill.cue:17</sub>
+- **Bill:** Good money. And the worst timing of my life. <sub>bill.cue:20</sub>
+- *button* How so? <sub>bill.cue:21</sub>
+- **You:** You say that like it’s bad news, Captain? <sub>bill.cue:25</sub>
+- **Bill:** It is good news. Just the timing that’s bad. <sub>bill.cue:28</sub>
+- **Bill:** Because I can’t come with. <sub>bill.cue:30</sub>
+- *button* Captain? <sub>bill.cue:31</sub>
+
+**On the Flop: first hand**
+
+- **Bill:** Wife’s taken ill. Needs me here. So do the little ones. <sub>bill.cue:36</sub>
+- *button* Bring them? <sub>bill.cue:37</sub>
+- **You:** Can’t they come with us, on the river? <sub>bill.cue:40</sub>
+- **Bill:** River’s no place for little ones, and she needs the doctor’s care. <sub>bill.cue:43</sub>
+- **Bill:** So I’m making you captain. <sub>bill.cue:45</sub>
+
+**On the deal: second hand**
+
+- **You:** Me, Captain? I’m only the first mate. <sub>bill.cue:50</sub>
+- **Bill:** That’s what a first mate is for. <sub>bill.cue:53</sub>
+- *button* Gus? <sub>bill.cue:54</sub>
+- **You:** Why not Mr. Klemm? No one knows the boat better. <sub>bill.cue:57</sub>
+- **Bill:** Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could. <sub>bill.cue:60</sub>
+
+**On the Flop: second hand**
+
+- **Bill:** Anything else on your mind? <sub>bill.cue:65</sub>
+- *button* Lars? <sub>bill.cue:66</sub>
+- **You:** Lars, then. He’s a grown man, and stronger than anyone. <sub>bill.cue:69</sub>
+- **Bill:** Lars don’t speak the language. We’re not even sure that’s his name. <sub>bill.cue:72</sub>
+- **Bill:** And he’s a hopeless Snag player. <sub>bill.cue:74</sub>
+- *button* Snag? <sub>bill.cue:75</sub>
+- **You:** What has Snag got to do with captaining? <sub>bill.cue:78</sub>
+- **Bill:** Everything. Poker is what makes the river run. <sub>bill.cue:81</sub>
+- **Bill:** Every decision on the river is made over a hand of cards. Just as we’re doing now. <sub>bill.cue:83</sub>
+
+**On the deal: third hand**
+
+- **Bill:** Well? <sub>bill.cue:88</sub>
+- *button* Willie? <sub>bill.cue:89</sub>
+- **You:** Willie, then. He’s a great player, and everyone likes him. <sub>bill.cue:92</sub>
+- **Bill:** Too young, and too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.cue:95</sub>
+
+**After the hand: third hand**
+
+- **Bill:** Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo. <sub>bill.cue:100</sub>
+- **Bill:** Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers. <sub>bill.cue:102</sub>
+
+### src/story/chapters/01_muscatine/harbour.cue
+
+
+**On the deal: at the door**
+
+- **Harbour Master:** Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money. <sub>harbour.cue:9</sub>
+- *button* Pay <sub>harbour.cue:10</sub>
+- *button* Snag <sub>harbour.cue:11</sub>
+- **Harbour Master:** Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbour.cue:15</sub>
+- *button* Pay <sub>harbour.cue:16</sub>
+- *button* Deal <sub>harbour.cue:17</sub>
+
+**After the hand: not at the door, last hand**
+
+- **Harbour Master:** Thirty-seven dollars, Captain. Pleasure doing business. <sub>harbour.cue:23</sub>
+- **Harbour Master:** Hrmpf. Mine to settle, then. Off with you. <sub>harbour.cue:26</sub>
+
+### src/story/chapters/01_muscatine/underway.cue
+
+
+**On the deal**
+
+- **Willie:** It’s a fine day on the river, Captain! <sub>underway.cue:7</sub>
+- **Willie:** Clear water up to the Tri-Cities, Mr. Klemm says, and not a single sn— <sub>underway.cue:9</sub>
+- *button* Single what? <sub>underway.cue:10</sub>
+- **Willie:** Snag! We are aground, Captain! <sub>underway.cue:15</sub>
+- **Willie:** Stuck fast! <sub>underway.cue:17</sub>
+- **Gus:** We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles. <sub>underway.cue:21</sub>
+- **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.cue:23</sub>
+- *button* Next <sub>underway.cue:24</sub>
 
 ### src/story/characters/sandy.ts
 
@@ -160,10 +193,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **debrisRecord**
 
-- Salvaged goods, worth ${worth} at the Mercantile. <sub> · debris.ts:144</sub>
-- Fished out a crate. Soggy cotton. <sub> · debris.ts:144</sub>
-- Struck a {what}: {snag}. <sub> · debris.ts:146</sub>
-- Steered clear of a {what}. <sub> · debris.ts:146</sub>
+- Salvaged goods, worth ${worth} at the Mercantile. <sub>debris.ts:144</sub>
+- Fished out a crate. Soggy cotton. <sub>debris.ts:144</sub>
+- Struck a {what}: {snag}. <sub>debris.ts:146</sub>
+- Steered clear of a {what}. <sub>debris.ts:146</sub>
 
 ### src/story/log.ts
 
@@ -176,7 +209,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **outOfTheGames**
 
-- Out of the Pilot Games. {entry} dollars gone, and the day gone with it. <sub> · log.ts:11</sub>
+- Out of the Pilot Games. {entry} dollars gone, and the day gone with it. <sub>log.ts:11</sub>
 
 **ENCOUNTER_RECORDS**
 
@@ -193,11 +226,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **castOffRecord**
 
-- Cast off from {place}, {bound}. <sub> · log.ts:32</sub>
+- Cast off from {place}, {bound}. <sub>log.ts:32</sub>
 
 **UNDER_WAY_AGAIN**
 
-- Under way again. <sub> · log.ts:33</sub>
+- Under way again. <sub>log.ts:33</sub>
 
 **LEAVING_MUSCATINE**
 
@@ -234,7 +267,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 **firstCrateRecord**
 
 - {line}  
-> Worth ${worth} at the Mercantile. <sub> · log.ts:90</sub>
+> Worth ${worth} at the Mercantile. <sub>log.ts:90</sub>
 
 **CHART_MARKS**
 
@@ -248,20 +281,20 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **STRUCK_SANDBAR**
 
-- Stuck on a sandbar a few miles west of Tri-Cities. <sub> · log.ts:126</sub>
+- Stuck on a sandbar a few miles west of Tri-Cities. <sub>log.ts:126</sub>
 
 **AGROUND_NIGHT**
 
-- Aground. We stay the night on the river. <sub> · log.ts:128</sub>
+- Aground. We stay the night on the river. <sub>log.ts:128</sub>
 
 **islandRecord**
 
-- Kept to {way} of {island}. <sub> · log.ts:131</sub>
+- Kept to {way} of {island}. <sub>log.ts:131</sub>
 
 **tradeRecord**
 
-- Sold {name}, ${price}. <sub> · log.ts:134</sub>
-- Bought {name}, ${price}. <sub> · log.ts:134</sub>
+- Sold {name}, ${price}. <sub>log.ts:134</sub>
+- Bought {name}, ${price}. <sub>log.ts:134</sub>
 
 ## The Tri-Cities
 
@@ -276,7 +309,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 >   
 > Then came the man they called The River Marshall. He was no lawman, just a steamboat captain who resolved to sort out differences over cards, not bullets. Poker, he said, and Snag Poker in particular were a better measure of a man than guns or knives. Poker requires wit and cunning, to think ahead and keep your temper. No quarrel exists that can’t be solved with cards, and at the end of it, everyone is still alive.  
 >   
-> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub> · index.ts:21</sub>
+> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub>index.ts:21</sub>
 
 **riverMarshall**
 
@@ -304,91 +337,115 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **depot**
 
-- Helped the depot crew clean up a coal spill. Bunker full. <sub>[2].choices.take.then[1].log[1].text · depot.ts:38</sub>
-
-**CHEST_UP**
-
-- Funds for the strike chest! That should last us another day or two. <sub>[1] · depot.ts:46</sub>
-- That’s the week’s bread and beans. Much obliged, Captain. <sub>[2] · depot.ts:46</sub>
-- The union thanks you, Captain. <sub>[3] · depot.ts:46</sub>
-
-**CHEST_DOWN**
-
-- Well played, Captain. <sub>[1] · depot.ts:47</sub>
-- Ah. You win some, you lose some. <sub>[2] · depot.ts:47</sub>
-- Easy come, easy go. <sub>[3] · depot.ts:47</sub>
-
-**RIVER_LIFE**
-
-- **Mick:** You load sixteen tons, and what do you get? <sub>[1].text · depot.ts:49</sub>
-- **Tommy:** How do I look, Captain? <sub>[2].text · depot.ts:51</sub>
-- *button* Good <sub>[2].replies[1].label · depot.ts:51</sub>
-- *button* Striking <sub>[2].replies[2].label · depot.ts:51</sub>
-- **Tommy:** Coal’s getting expensive, I hear. No better upriver. <sub>[3].text · depot.ts:52</sub>
-
-**FOLDED**
-
-- Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub> · depot.ts:54</sub>
+- Helped the depot crew clean up a coal spill. Bunker full. <sub>[2].choices.take.then[1].log[1].text · depot.ts:39</sub>
 
 **sorted**
 
-- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:60</sub>
+- I’ll sort out {snag}, Captain. Got nothing better to do. <sub>text · depot.ts:58</sub>
 
-**depotTalk**
+### src/story/chapters/02_triCities/depot.cue
 
-- **Mick:** What do you know. Coal’s spilling over down by the tipple. Big mess. <sub>verdict[1] · depot.ts:67</sub>
-- **Tommy:** Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it. <sub>verdict[2][2] · depot.ts:68</sub>
-- *button* Leave <sub>verdict[2][2].replies[1].label · depot.ts:68</sub>
-- *button* Take <sub>verdict[2][2].replies[2].label · depot.ts:68</sub>
-- **Mick:** Good game, Captain. Any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:71</sub>
-- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>verdict[1] · depot.ts:71</sub>
 
-**depotTalks**
+**On the deal: at the gate, first visit**
 
-- **Mick:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depotTalk.deal[1] · depot.ts:87</sub>
-- *button* Leave <sub>depotTalk.deal[1].replies[1].label · depot.ts:89</sub>
-- *button* Snag? <sub>depotTalk.deal[1].replies[2].label · depot.ts:90</sub>
-- **Mick:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depotTalk.deal[1] · depot.ts:95</sub>
-- *button* Family <sub>depotTalk.deal[1].replies[1].label · depot.ts:95</sub>
-- **You:** Family business. <sub>depotTalk.deal[2] · depot.ts:96</sub>
-- **Mick:** Left you in charge, did he? Wise man. Ain’t got no coal to sell you, though. Strike’s on, see. <sub>depotTalk.deal[3] · depot.ts:98</sub>
-- *button* Leave <sub>depotTalk.deal[3].replies[1].label · depot.ts:100</sub>
-- *button* Snag? <sub>depotTalk.deal[3].replies[2].label · depot.ts:101</sub>
-- **Mick:** Can’t decline a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depotTalk.deal[4] · depot.ts:105</sub>
-- *button* Deal <sub>depotTalk.deal[4].replies[1].label · depot.ts:108</sub>
+- **Mick:** Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill? <sub>depot.cue:11</sub>
+- *button* Family <sub>depot.cue:12</sub>
+- **You:** Family business. <sub>depot.cue:15</sub>
+- **Mick:** Left you in charge, did he? Wise man. Ain’t got no coal to sell you, though. Strike’s on, see. <sub>depot.cue:18</sub>
+- *button* Leave <sub>depot.cue:19</sub>
+- *button* Snag? <sub>depot.cue:20</sub>
+- **Mick:** Can’t decline a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business. <sub>depot.cue:24</sub>
+- *button* Deal <sub>depot.cue:25</sub>
+
+**On the deal: at the gate, not first visit**
+
+- **Mick:** Welcome back, Captain. Strike’s still on. Fancy a game to pass the time? <sub>depot.cue:30</sub>
+- *button* Leave <sub>depot.cue:31</sub>
+- *button* Snag? <sub>depot.cue:32</sub>
+
+**On the Flop: not at the gate, even hand**
+
+- **Mick:** You load sixteen tons, and what do you get? <sub>depot.cue:37</sub>
+- **Tommy:** How do I look, Captain? <sub>depot.cue:41</sub>
+- *button* Good <sub>depot.cue:42</sub>
+- *button* Striking <sub>depot.cue:43</sub>
+- **Tommy:** Coal’s getting expensive, I hear. No better upriver. <sub>depot.cue:46</sub>
+
+**After the hand: not at the gate, paid**
+
+- **Mick:** What do you know. Coal’s spilling over down by the tipple. Big mess. <sub>depot.cue:51</sub>
+- **Tommy:** Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it. <sub>depot.cue:54</sub>
+- *button* Leave <sub>depot.cue:55</sub>
+- *button* Take <sub>depot.cue:56</sub>
+
+**After the hand: not at the gate, not paid, last hand, first visit**
+
+- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>depot.cue:61</sub>
+
+**After the hand: not at the gate, not paid, last hand, not first visit**
+
+- **Mick:** Good game, Captain. Any time. We’re not going anywhere. <sub>depot.cue:66</sub>
+
+**After the hand: not at the gate, not paid, not last hand, folded**
+
+- **Mick:** Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub>depot.cue:71</sub>
+
+**After the hand: not at the gate, not paid, not last hand, not folded**
+
+- **Tommy:** Funds for the strike chest! That should last us another day or two. <sub>depot.cue:77</sub>
+- **Tommy:** That’s the week’s bread and beans. Much obliged, Captain. <sub>depot.cue:80</sub>
+- **Tommy:** The union thanks you, Captain. <sub>depot.cue:83</sub>
+- **Mick:** Well played, Captain. <sub>depot.cue:89</sub>
+- **Mick:** Ah. You win some, you lose some. <sub>depot.cue:92</sub>
+- **Mick:** Easy come, easy go. <sub>depot.cue:95</sub>
 
 ### src/story/chapters/02_triCities/bettendorf.ts
 
 
 **saloon**
 
-- The crew stayed aboard, playing Snag for buttons. Lars sang. <sub>[2].log[1].text · bettendorf.ts:32</sub>
+- The crew stayed aboard, playing Snag for buttons. Lars sang. <sub>[2].log[1].text · bettendorf.ts:33</sub>
 
 **breakfast**
 
-- Captain treated the crew to breakfast at the Bettendorf saloon. <sub>[1].log[1].text · bettendorf.ts:38</sub>
+- Captain treated the crew to breakfast at the Bettendorf saloon. <sub>[1].log[1].text · bettendorf.ts:39</sub>
 
-**ODDS**
+### src/story/chapters/02_triCities/bettendorf.cue
 
-- Anyone care to bet who the next president will be? <sub>[1] · bettendorf.ts:53</sub>
-- Pay up, Bertram. A bet’s a bet. <sub>[2] · bettendorf.ts:53</sub>
-- Eleven to four it’ll rain tomorrow. <sub>[3] · bettendorf.ts:53</sub>
-- Out of general interest... when will you be going up the rapids? <sub>[4] · bettendorf.ts:53</sub>
-- Are you, by any chance, a Sagittarius? <sub>[5] · bettendorf.ts:53</sub>
-- Help me settle a bet... were you born on a Sunday? <sub>[6] · bettendorf.ts:53</sub>
 
-**triCitiesTalk**
+**On the deal: introductions**
 
-- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>deal[1][1] · bettendorf.ts:62</sub>
-- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>deal[1] · bettendorf.ts:70</sub>
-- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>deal[2] · bettendorf.ts:71</sub>
-- *button* Three? <sub>deal[2].replies[1].label · bettendorf.ts:71</sub>
-- **You:** I counted four cities on the way in. <sub>deal[3] · bettendorf.ts:72</sub>
-- **Odds:** Only if you count us, here in Bettendorf. <sub>deal[4][1] · bettendorf.ts:73</sub>
-- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>deal[4][2] · bettendorf.ts:73</sub>
-- **Lenny King:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>flop[1].text · bettendorf.ts:78</sub>
-- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>verdict[1] · bettendorf.ts:81</sub>
-- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>verdict[1] · bettendorf.ts:83</sub>
+- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>bettendorf.cue:10</sub>
+- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>bettendorf.cue:13</sub>
+- *button* Three? <sub>bettendorf.cue:14</sub>
+- **You:** I counted four cities on the way in. <sub>bettendorf.cue:17</sub>
+- **Odds:** Only if you count us, here in Bettendorf. <sub>bettendorf.cue:20</sub>
+- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>bettendorf.cue:22</sub>
+
+**On the deal: first hand, not first visit, not gaylord in town**
+
+- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>bettendorf.cue:27</sub>
+
+**On the Flop: third hand**
+
+- **Lenny:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>bettendorf.cue:32</sub>
+
+**On the Flop: not third hand, not introductions**
+
+- **Odds:** Anyone care to bet who the next president will be? <sub>bettendorf.cue:38</sub>
+- **Odds:** Pay up, Bertram. A bet’s a bet. <sub>bettendorf.cue:41</sub>
+- **Odds:** Eleven to four it’ll rain tomorrow. <sub>bettendorf.cue:44</sub>
+- **Odds:** Out of general interest... when will you be going up the rapids? <sub>bettendorf.cue:47</sub>
+- **Odds:** Are you, by any chance, a Sagittarius? <sub>bettendorf.cue:50</sub>
+- **Odds:** Help me settle a bet... were you born on a Sunday? <sub>bettendorf.cue:53</sub>
+
+**After the hand: trips**
+
+- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>bettendorf.cue:58</sub>
+
+**After the hand: last hand, not trips**
+
+- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>bettendorf.cue:63</sub>
 
 ### src/story/characters/gaylord.ts
 
@@ -483,15 +540,15 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **braved**
 
-- {tried} {boats} braved the chains. <sub> · gazette.ts:61</sub>
+- {tried} {boats} braved the chains. <sub>gazette.ts:61</sub>
 
 **news**
 
-- She didn’t make it. <sub> · gazette.ts:62</sub>
-- None made it. <sub> · gazette.ts:62</sub>
-- The good news: she made it. <sub> · gazette.ts:62</sub>
-- The good news: all made it. <sub> · gazette.ts:62</sub>
-- The good news: {made} made it. <sub> · gazette.ts:62</sub>
+- She didn’t make it. <sub>gazette.ts:62</sub>
+- None made it. <sub>gazette.ts:62</sub>
+- The good news: she made it. <sub>gazette.ts:62</sub>
+- The good news: all made it. <sub>gazette.ts:62</sub>
+- The good news: {made} made it. <sub>gazette.ts:62</sub>
 
 **rapidsReport**
 
@@ -508,37 +565,38 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **derryBelle**
 
-- Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · derryBelle.ts:37</sub>
-- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · derryBelle.ts:49</sub>
-- Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · derryBelle.ts:50</sub>
+- Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · derryBelle.ts:34</sub>
+- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · derryBelle.ts:46</sub>
+- Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · derryBelle.ts:47</sub>
 
-**deal**
+### src/story/chapters/02_triCities/derryBelle.cue
 
-- **Voss:** Captain! Jack Voss, of the Belle. Come aboard. <sub>[1][1] · derryBelle.ts:79</sub>
-- **Voss:** These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally. <sub>[1][2] · derryBelle.ts:79</sub>
-- **Morag:** Finlay is staying in tonight. <sub>[1] · derryBelle.ts:80</sub>
-- **Finlay:** I am staying in tonight. <sub>[2][2] · derryBelle.ts:80</sub>
-- **Morag:** Finlay has gone to bed early. He tells me. <sub>[1] · derryBelle.ts:80</sub>
-- **Voss:** Back again, Captain? Deal her in, Morag. <sub>[1] · derryBelle.ts:82</sub>
-- **Morag:** Finlay has gone to bed early. Again. <sub>[1] · derryBelle.ts:82</sub>
 
-**asked**
+**On the deal: first hand, first visit**
 
-- belle:{day} <sub> · derryBelle.ts:85</sub>
+- **Voss:** Captain! Jack Voss, of the Belle. Come aboard. <sub>derryBelle.cue:9</sub>
+- **Voss:** These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally. <sub>derryBelle.cue:11</sub>
 
-**belleTalk**
+**On the deal: first hand, not first visit**
 
-- **Morag:** You’re good company, Captain. Better than some. <sub>verdict[1] · derryBelle.ts:89</sub>
-- *button* Good night <sub>verdict[1].replies[1].label · derryBelle.ts:89</sub>
-- *button* Passengers <sub>verdict[1].replies[2].label · derryBelle.ts:89</sub>
-- **You:** Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal. <sub>verdict[2] · derryBelle.ts:91</sub>
-- **Morag:** Do you really mean that, Captain? <sub>verdict[3] · derryBelle.ts:96</sub>
-- *button* No <sub>verdict[3].replies[1].label · derryBelle.ts:96</sub>
-- *button* Yes <sub>verdict[3].replies[2].label · derryBelle.ts:96</sub>
-- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>verdict[4] · derryBelle.ts:97</sub>
-- **Voss:** That’s the evening, Captain. <sub>verdict[1] · derryBelle.ts:105</sub>
-- *button* Good night <sub>verdict[1].replies[1].label · derryBelle.ts:105</sub>
-- *button* Well played <sub>verdict[1].replies[2].label · derryBelle.ts:105</sub>
+- **Voss:** Back again, Captain? Deal her in, Morag. <sub>derryBelle.cue:16</sub>
+
+**After the hand: in-laws won**
+
+- **Morag:** You’re good company, Captain. Better than some. <sub>derryBelle.cue:21</sub>
+- *button* Good night <sub>derryBelle.cue:22</sub>
+- *button* Passengers <sub>derryBelle.cue:23</sub>
+- **You:** Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal. <sub>derryBelle.cue:27</sub>
+- **Morag:** Do you really mean that, Captain? <sub>derryBelle.cue:30</sub>
+- *button* No <sub>derryBelle.cue:31</sub>
+- *button* Yes <sub>derryBelle.cue:32</sub>
+- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>derryBelle.cue:36</sub>
+
+**After the hand: last hand, not in-laws won**
+
+- **Voss:** That’s the evening, Captain. <sub>derryBelle.cue:41</sub>
+- *button* Good night <sub>derryBelle.cue:42</sub>
+- *button* Well played <sub>derryBelle.cue:43</sub>
 
 ## The crew, aboard (the deck game, advice, chatter)
 
@@ -666,249 +724,328 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:195</sub>
 - Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:195</sub>
 
-**intro**
+**STAGE_NAMES**
 
-- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>[1][1] · index.ts:215</sub>
-- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>[1][2] · index.ts:215</sub>
-- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>[2] · index.ts:215</sub>
-- **Ellie:** Crazy is going up without me. <sub>[3] · index.ts:215</sub>
-
-**snagAgain**
-
-- **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>[1] · index.ts:219</sub>
-
-**climbLines**
-
-- **Ellie:** Mr. Klemm, every pound of steam you have, if you please. <sub>molineChain.first[1] · index.ts:226</sub>
-- **Gus:** Every push burns a load, Captain. We’ve got six, and far to go to get more. <sub>molineChain.first[2] · index.ts:226</sub>
-- Jackstaff on the white house. Hold the line. <sub>molineChain.marks[1] · index.ts:227</sub>
-- See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil. <sub>molineChain.marks[2] · index.ts:227</sub>
-- Mason’s Rock to port. Steady, now. <sub>molineChain.marks[3] · index.ts:227</sub>
-- Duck Creek chain. The War Eagle sat here a week, once. <sub>molineChain.marks[4] · index.ts:227</sub>
-- And that’s the Moline chain passed. That was the easy one. <sub>molineChain.cleared · index.ts:228</sub>
-- **Ellie:** Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island. <sub>campbellsChain.first[1] · index.ts:231</sub>
-- Take the wave on the bow. On the bow! <sub>campbellsChain.marks[1] · index.ts:232</sub>
-- Hold... Hold... Now! Full steam! <sub>campbellsChain.marks[2] · index.ts:232</sub>
-- The Danube ended her journey right here. <sub>campbellsChain.marks[3] · index.ts:232</sub>
-- Next mark’s the church. Steady on. <sub>campbellsChain.marks[4] · index.ts:232</sub>
-- Campbell’s is behind us. Tell your man to breathe. <sub>campbellsChain.cleared · index.ts:233</sub>
-- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>longReach.first[1] · index.ts:236</sub>
-- St. Louis chain. The St. Louis was the dearest loss on the river. <sub>longReach.marks[1] · index.ts:237</sub>
-- Cabin chain! Mind the Mary C.! <sub>longReach.marks[2] · index.ts:237</sub>
-- Sycamore. Limestone. It doesn’t give. <sub>longReach.marks[3] · index.ts:237</sub>
-- Smith’s. Nearly. Don’t you dare. <sub>longReach.marks[4] · index.ts:237</sub>
-- That’s the top. That’s LeClaire. You can breathe, Captain. We made it. <sub>longReach.cleared · index.ts:238</sub>
-
-**spent**
-
-- That’s a load gone, Captain. {coal} left. <sub> · index.ts:250</sub>
-- That’s the last of the coal, Captain. <sub> · index.ts:250</sub>
+- moline chain <sub>molineChain · index.ts:216</sub>
+- campbell’s chain <sub>campbellsChain · index.ts:216</sub>
+- long reach <sub>longReach · index.ts:216</sub>
 
 **pushReading**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:268</sub>
-- **Gus:** We made a dent, Captain, but no more. <sub>text · index.ts:270</sub>
-- **Gus:** Halfway up, Captain. <sub>text · index.ts:272</sub>
-- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>text · index.ts:273</sub>
+- **Gus:** She barely felt that, Captain. <sub>text · index.ts:246</sub>
+- **Gus:** We made a dent, Captain, but no more. <sub>text · index.ts:248</sub>
+- **Gus:** Halfway up, Captain. <sub>text · index.ts:250</sub>
+- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>text · index.ts:251</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:289</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:267</sub>
+
+### src/story/chapters/03_rapids/noon.cue
+
+
+**On the deal: first hand, first visit**
+
+- **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>noon.cue:9</sub>
+- **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>noon.cue:11</sub>
+- **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>noon.cue:14</sub>
+- **Ellie:** Crazy is going up without me. <sub>noon.cue:17</sub>
+
+**On the deal: first hand, snag again**
+
+- **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>noon.cue:23</sub>
+
+### src/story/chapters/03_rapids/climb.cue
+
+
+**On the deal: moline chain, first push**
+
+- **Ellie:** Mr. Klemm, every pound of steam you have, if you please. <sub>climb.cue:10</sub>
+- **Gus:** Every push burns a load, Captain. We’ve got six, and far to go to get more. <sub>climb.cue:13</sub>
+
+**On the Flop: moline chain**
+
+- **Ellie:** Jackstaff on the white house. Hold the line. <sub>climb.cue:18</sub>
+- **Ellie:** See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil. <sub>climb.cue:21</sub>
+- **Ellie:** Mason’s Rock to port. Steady, now. <sub>climb.cue:24</sub>
+- **Ellie:** Duck Creek chain. The War Eagle sat here a week, once. <sub>climb.cue:27</sub>
+
+**After the hand: moline chain**
+
+- **Ellie:** And that’s the Moline chain passed. That was the easy one. <sub>climb.cue:32</sub>
+
+**On the deal: campbell’s chain, first push**
+
+- **Ellie:** Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island. <sub>climb.cue:37</sub>
+
+**On the Flop: campbell’s chain**
+
+- **Ellie:** Take the wave on the bow. On the bow! <sub>climb.cue:42</sub>
+- **Ellie:** Hold... Hold... Now! Full steam! <sub>climb.cue:45</sub>
+- **Ellie:** The Danube ended her journey right here. <sub>climb.cue:48</sub>
+- **Ellie:** Next mark’s the church. Steady on. <sub>climb.cue:51</sub>
+
+**After the hand: campbell’s chain**
+
+- **Ellie:** Campbell’s is behind us. Tell your man to breathe. <sub>climb.cue:56</sub>
+
+**On the deal: long reach, first push**
+
+- **Ellie:** Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her. <sub>climb.cue:61</sub>
+
+**On the Flop: long reach**
+
+- **Ellie:** St. Louis chain. The St. Louis was the dearest loss on the river. <sub>climb.cue:66</sub>
+- **Ellie:** Cabin chain! Mind the Mary C.! <sub>climb.cue:69</sub>
+- **Ellie:** Sycamore. Limestone. It doesn’t give. <sub>climb.cue:72</sub>
+- **Ellie:** Smith’s. Nearly. Don’t you dare. <sub>climb.cue:75</sub>
+
+**After the hand: long reach**
+
+- **Ellie:** That’s the top. That’s LeClaire. You can breathe, Captain. We made it. <sub>climb.cue:80</sub>
+
+**After the hand: not out of coal**
+
+- **Gus:** That’s a load gone, Captain. {coal} left. <sub>climb.cue:86</sub>
+
+**After the hand: out of coal**
+
+- **Gus:** That’s the last of the coal, Captain. <sub>climb.cue:91</sub>
 
 ## The tutorial (League mode)
 
 ### src/story/chapters/00_tutorial/tutorial.ts
 
 
-**AFTER**
-
-- Cleaned out by a deckhand. <sub>[1].text[1] · tutorial.ts:147</sub>
-- And I do hold a grudging respect for you, it seems. Well done. <sub>[1].text[2] · tutorial.ts:147</sub>
-- *button* Deckhand? <sub>[1].replies[1].label · tutorial.ts:148</sub>
-- *button* Again? <sub>[1].replies[2].label · tutorial.ts:148</sub>
-- *button* Thank you, ma’am <sub>[1].replies[3].label · tutorial.ts:148</sub>
-- Cleaned out by a deckhand. <sub>[2].text[1] · tutorial.ts:155</sub>
-- Yet your snag remains with you. <sub>[2].text[2] · tutorial.ts:155</sub>
-- *button* Deckhand? <sub>[2].replies[1].label · tutorial.ts:156</sub>
-- *button* Again? <sub>[2].replies[2].label · tutorial.ts:156</sub>
-- *button* Thank you, ma’am <sub>[2].replies[3].label · tutorial.ts:156</sub>
-- You are out of buttons. <sub>[3].text[1] · tutorial.ts:163</sub>
-- But I do find myself holding a grudging respect for you. <sub>[3].text[2] · tutorial.ts:163</sub>
-- *button* Again? <sub>[3].replies[1].label · tutorial.ts:164</sub>
-- *button* Thank you, ma’am <sub>[3].replies[2].label · tutorial.ts:164</sub>
-- You are out of buttons. <sub>[4].text[1] · tutorial.ts:172</sub>
-- And your snag remains with you. <sub>[4].text[2] · tutorial.ts:172</sub>
-- *button* Again? <sub>[4].replies[1].label · tutorial.ts:173</sub>
-- *button* Thank you, ma’am <sub>[4].replies[2].label · tutorial.ts:173</sub>
-- **You:** First mate, actually. <sub>[5].text · tutorial.ts:176</sub>
-- I stand corrected. <sub>[6].text[1] · tutorial.ts:181</sub>
-- Cleaned out all the same. <sub>[6].text[2] · tutorial.ts:181</sub>
-- *button* Again? <sub>[6].replies[1].label · tutorial.ts:182</sub>
-- *button* Thank you, ma’am <sub>[6].replies[2].label · tutorial.ts:182</sub>
-- Now you know what Snag Poker is. <sub>[7].text[1] · tutorial.ts:188</sub>
-- Do you swear never to play this game for money? <sub>[7].text[2] · tutorial.ts:188</sub>
-- *button* I swear <sub>[7].replies[1].label · tutorial.ts:189</sub>
-- *button* Yes. I do. <sub>[7].replies[2].label · tutorial.ts:189</sub>
-- Buttons are not money. <sub>[8].text[1] · tutorial.ts:197</sub>
-- My oath is quite safe. Deal. <sub>[8].text[2] · tutorial.ts:197</sub>
-- *button* Deal <sub>[8].replies[1].label · tutorial.ts:198</sub>
-
-**SNAGS**
-
-- And that’s how you dodge snags: you win, or you fold wisely. <sub>[1].text · tutorial.ts:207</sub>
-- *button* Snag? <sub>[1].replies[1].label · tutorial.ts:208</sub>
-- Ah yes, snags. We’d need some stakes for that. Here, have some buttons, so we have something for the pot. <sub>[2].text · tutorial.ts:213</sub>
-- *button* Buttons? <sub>[2].replies[1].label · tutorial.ts:214</sub>
-- You should NEVER play for money! <sub>[3].text · tutorial.ts:219</sub>
-- *button* Yes, ma’am <sub>[3].replies[1].label · tutorial.ts:220</sub>
-
-**tutorialScript**
-
-- You, there! <sub>rounds[1].deal[1].text[1] · tutorial.ts:231</sub>
-- Have you seen my lout of a husband? <sub>rounds[1].deal[1].text[2] · tutorial.ts:231</sub>
-- *button* Lout? <sub>rounds[1].deal[1].replies[1].label · tutorial.ts:232</sub>
-- *button* Who? <sub>rounds[1].deal[1].replies[2].label · tutorial.ts:232</sub>
-- Finlay by name, good‑for‑nothing by nature. <sub>rounds[1].deal[2].text[1] · tutorial.ts:238</sub>
-- Always sneaking off to play Snag Poker. <sub>rounds[1].deal[2].text[2] · tutorial.ts:238</sub>
-- *button* Snag? <sub>rounds[1].deal[2].replies[1].label · tutorial.ts:240</sub>
-- *button* Poker? <sub>rounds[1].deal[2].replies[2].label · tutorial.ts:240</sub>
-- A vile game!  
-> Fit for drunkards, and liars… <sub>rounds[1].deal[3].text[1] · tutorial.ts:246</sub>
-- … do you not know it? <sub>rounds[1].deal[3].text[2] · tutorial.ts:246</sub>
-- *button* No, ma’am <sub>rounds[1].deal[3].replies[1].label · tutorial.ts:247</sub>
-- Well. We can’t have that. <sub>rounds[1].deal[4].text[1] · tutorial.ts:253</sub>
-- I’ll show you. <sub>rounds[1].deal[4].text[2] · tutorial.ts:253</sub>
-- Three cards each, and three in the middle. <sub>rounds[1].flop[1].text[1] · tutorial.ts:264</sub>
-- This is The Flop. <sub>rounds[1].flop[1].text[2] · tutorial.ts:264</sub>
-- *button* Flop? <sub>rounds[1].flop[1].replies[1].label · tutorial.ts:266</sub>
-- Since you are learning, I’ll show you my cards from the start. <sub>rounds[1].flop[2].text[1] · tutorial.ts:274</sub>
-- See what I have? <sub>rounds[1].flop[2].text[2] · tutorial.ts:274</sub>
-- *button* Aces! <sub>rounds[1].flop[2].replies[1].label · tutorial.ts:275</sub>
-- Indeed. Let me see your cards… ah. <sub>rounds[1].flop[3].text[1] · tutorial.ts:282</sub>
-- My aces beat your ladies.  
-> So how can you make your hand stronger? <sub>rounds[1].flop[3].text[2] · tutorial.ts:282</sub>
-- *button* Swap? <sub>rounds[1].flop[3].replies[1].label · tutorial.ts:283</sub>
-- Not yet. Keep what you have, and see what comes. <sub>rounds[1].flop[4].text · tutorial.ts:289</sub>
-- A fourth card arrives. <sub>rounds[1].turn[1].text[1] · tutorial.ts:299</sub>
-- This is The Turn. <sub>rounds[1].turn[1].text[2] · tutorial.ts:299</sub>
-- *button* Turn? <sub>rounds[1].turn[1].replies[1].label · tutorial.ts:300</sub>
-- This is where the game is won and lost: the point of no return. <sub>rounds[1].turn[2].text · tutorial.ts:306</sub>
-- *button* …lost? <sub>rounds[1].turn[2].replies[1].label · tutorial.ts:307</sub>
-- Not lost, not yet. Now you swap. <sub>rounds[1].turn[3].text[1] · tutorial.ts:314</sub>
-- Ditch the boys, keep the queen. <sub>rounds[1].turn[3].text[2] · tutorial.ts:314</sub>
-- *button* Both? <sub>rounds[1].turn[3].replies[1].label · tutorial.ts:315</sub>
-- Both. <sub>rounds[1].turn[4].text · tutorial.ts:319</sub>
-- **You:** Bah. Only number cards. <sub>rounds[1].river[1].text · tutorial.ts:323</sub>
-- Numbers win battles, not kings and queens. <sub>rounds[1].river[2].text[1] · tutorial.ts:328</sub>
-- Look at the ducks. <sub>rounds[1].river[2].text[2] · tutorial.ts:328</sub>
-- *button* Ducks? <sub>rounds[1].river[2].replies[1].label · tutorial.ts:329</sub>
-- Hush. This is The River. <sub>rounds[1].river[3].text[1] · tutorial.ts:335</sub>
-- Pick cards to go with the ones in the middle. <sub>rounds[1].river[3].text[2] · tutorial.ts:335</sub>
-- *button* Five? <sub>rounds[1].river[3].replies[1].label · tutorial.ts:336</sub>
-- Five make a hand. Tap your queen and your deuce. <sub>rounds[1].river[4].text · tutorial.ts:342</sub>
-- There you go: the mighty aces brought low by a flock of ducks. <sub>rounds[1].verdict[1].text · tutorial.ts:350</sub>
-- *button* Ducks?? <sub>rounds[1].verdict[1].replies[1].label · tutorial.ts:351</sub>
-- Deuces, or Ducks, when they come in pairs. <sub>rounds[1].verdict[2].text[1] · tutorial.ts:356</sub>
-- Because they look a bit like ducks, swimming on the river. <sub>rounds[1].verdict[2].text[2] · tutorial.ts:356</sub>
-- *button* Aces, then? <sub>rounds[1].verdict[2].replies[1].label · tutorial.ts:357</sub>
-- A pair of aces are Bullets, and so on. <sub>rounds[1].verdict[3].text[1] · tutorial.ts:363</sub>
-- Knowing how ducks can beat bullets is the same as knowing when to fold and when to call. <sub>rounds[1].verdict[3].text[2] · tutorial.ts:364</sub>
-- *button* Call? <sub>rounds[1].verdict[3].replies[1].label · tutorial.ts:366</sub>
-- *button* Fold? <sub>rounds[1].verdict[3].replies[2].label · tutorial.ts:366</sub>
-- Better shown than told. Another hand. <sub>rounds[1].verdict[4].text · tutorial.ts:371</sub>
-- *button* Next <sub>rounds[1].verdict[4].replies[1].label · tutorial.ts:372</sub>
-- Swap a card, or keep them and see what comes? <sub>rounds[2].flop[1].text · tutorial.ts:381</sub>
-- When there is no cost to stay in the game, that is a check. <sub>rounds[2].turn[1].text[1] · tutorial.ts:391</sub>
-- You should always check. <sub>rounds[2].turn[1].text[2] · tutorial.ts:391</sub>
-- Let me see your cards… <sub>rounds[2].turn[2].text[1] · tutorial.ts:398</sub>
-- Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand. <sub>rounds[2].turn[2].text[2] · tutorial.ts:398</sub>
-- *button* Fold? <sub>rounds[2].turn[2].replies[1].label · tutorial.ts:399</sub>
-- A big part of the game is knowing when to quit. <sub>rounds[2].turn[3].text · tutorial.ts:401</sub>
-- Wise. My queen of hearts made the best flush this board allows. <sub>rounds[2].verdict[1].text · tutorial.ts:407</sub>
-- *button* Best? <sub>rounds[2].verdict[1].replies[1].label · tutorial.ts:409</sub>
-- Your jacks never stood a chance. <sub>rounds[2].verdict[2].text[1] · tutorial.ts:414</sub>
-- Do you know your hands, child? Which beats which? <sub>rounds[2].verdict[2].text[2] · tutorial.ts:414</sub>
-- *button* No, ma’am <sub>rounds[2].verdict[2].replies[1].label · tutorial.ts:416</sub>
-- *button* Of course <sub>rounds[2].verdict[2].replies[2].label · tutorial.ts:416</sub>
-- Here: Grudging Respect, for you. Bestow it on me, if you can. <sub>rounds[4].deal[1].text · tutorial.ts:430</sub>
-- *button* Snag? <sub>rounds[4].deal[1].replies[1].label · tutorial.ts:431</sub>
-- A snag is a burden. Win with it in your hand, and the loser takes it. Lose with it, and it costs you. <sub>rounds[4].deal[2].text · tutorial.ts:436</sub>
-- *button* And yours? <sub>rounds[4].deal[2].replies[1].label · tutorial.ts:437</sub>
-- A Solemn Oath, never to play Snag Poker for money. You’ll be holding that soon enough. <sub>rounds[4].deal[3].text · tutorial.ts:442</sub>
-- *button* We’ll see <sub>rounds[4].deal[3].replies[1].label · tutorial.ts:443</sub>
-- Now it costs a button to see the next card. You can fold, or pay to stay in the game: that’s a call. <sub>rounds[4].flop[1].text · tutorial.ts:450</sub>
-- *button* Call? <sub>rounds[4].flop[1].replies[1].label · tutorial.ts:451</sub>
-- Yes. Call. <sub>rounds[4].flop[2].text · tutorial.ts:453</sub>
-- And again, to see the River. <sub>rounds[4].turn[1].text · tutorial.ts:455</sub>
-- Hmph. Grudging Respect, landed on me. <sub>rounds[4].verdict[1].text[1] · tutorial.ts:462</sub>
-- I suppose you’ve earned it. <sub>rounds[4].verdict[1].text[2] · tutorial.ts:462</sub>
-- *button* Next <sub>rounds[4].verdict[1].replies[1].label · tutorial.ts:463</sub>
-- A full house: a fine hand, with no room for a snag. <sub>rounds[4].verdict[2].text[1] · tutorial.ts:469</sub>
-- The pot is yours. So is your Respect, still. <sub>rounds[4].verdict[2].text[2] · tutorial.ts:469</sub>
-- *button* Next <sub>rounds[4].verdict[2].replies[1].label · tutorial.ts:470</sub>
-- And now you carry my Oath. <sub>rounds[4].verdict[3].text[1] · tutorial.ts:476</sub>
-- Mind your cards. <sub>rounds[4].verdict[3].text[2] · tutorial.ts:476</sub>
-- *button* Next <sub>rounds[4].verdict[3].replies[1].label · tutorial.ts:477</sub>
-
-### src/story/chapters/00_tutorial/hands.ts
+### src/story/chapters/00_tutorial/tutorial.cue
 
 
-**handsRound**
+**On the deal: first lesson**
 
-- Hands it is, then. I’ll rig the deck and we’ll play cards open: you see my cards, I see yours. <sub>flop[1].text · hands.ts:40</sub>
-- *button* Yes, ma’am <sub>flop[1].replies[1].label · hands.ts:40</sub>
-- We share these cards in the middle. See your ace? <sub>flop[2].text · hands.ts:41</sub>
-- *button* High card <sub>flop[2].replies[1].label · hands.ts:41</sub>
-- That’s the high card. If you play that and I play my king, you win. <sub>flop[3].text · hands.ts:42</sub>
-- But I can play my deuce instead, and have a pair. Any pair beats any high card. So what do you do? <sub>flop[4].text · hands.ts:43</sub>
-- *button* Pair <sub>flop[4].replies[1].label · hands.ts:43</sub>
-- Right: you play the four. Your pair of fours beats my pair of deuces. <sub>flop[5].text · hands.ts:44</sub>
-- *button* Ducks! <sub>flop[5].replies[1].label · hands.ts:44</sub>
-- Yes: a pair of deuces is called ducks. Well done. <sub>flop[6].text · hands.ts:45</sub>
-- But I have a four too. And two pair beats one pair. So what do you do? <sub>flop[7].text · hands.ts:46</sub>
-- *button* Swap? <sub>flop[7].replies[1].label · hands.ts:46</sub>
-- That’s right. These are all weak hands. <sub>flop[8].text · hands.ts:47</sub>
-- Let me rifle the deck for something that suits you better. Throw away the seven and the four. <sub>flop[9].text · hands.ts:48</sub>
-- And for me… a five, a six. That will do nicely. <sub>turn[1].text · hands.ts:51</sub>
-- Oh, another deuce. With my deuce, I can count three alike. <sub>turn[2].text · hands.ts:52</sub>
-- We call that three of a kind, or trips, and it beats two pair. <sub>turn[3].text · hands.ts:53</sub>
-- But I can do better. Now I can count from two to six, do you see it? Two, three, four in the middle, and five and six in my hand. <sub>turn[4].text · hands.ts:54</sub>
-- When the cards run in a row like that, it’s called a straight. <sub>turn[5].text · hands.ts:55</sub>
-- *button* Right. <sub>turn[5].replies[1].label · hands.ts:55</sub>
-- And so can you, because an ace can also count as a one and start a run. <sub>turn[6].text · hands.ts:56</sub>
-- *button* Straight <sub>turn[6].replies[1].label · hands.ts:56</sub>
-- Exactly. That straight is called the wheel, and since its highest card is a five, it doesn’t beat my straight. <sub>turn[7].text · hands.ts:57</sub>
-- So you must try something else. <sub>turn[8].text · hands.ts:58</sub>
-- *button* Flush <sub>turn[8].replies[1].label · hands.ts:58</sub>
-- That’s right! Five cards of the same suit are called a flush, and a flush beats any straight. <sub>turn[9].text · hands.ts:59</sub>
-- *button* I win? <sub>turn[9].replies[1].label · hands.ts:59</sub>
-- Not yet. See the pair on the board? <sub>turn[10].text · hands.ts:60</sub>
-- *button* Ducks <sub>turn[10].replies[1].label · hands.ts:60</sub>
-- With a pair in the middle, someone could easily have a full house: a pair and a three of a kind together. <sub>turn[11].text · hands.ts:61</sub>
-- A full house beats every hand we have now, pretty as they are. <sub>turn[12].text · hands.ts:62</sub>
-- *button* I lose? <sub>turn[12].replies[1].label · hands.ts:62</sub>
-- Most likely, unless you give up the hand you’ve got. A flush is a decent hand, but often not good enough with a pair in the middle. <sub>turn[13].text · hands.ts:63</sub>
-- Throw away the five and the six. I’ll find you something better still. <sub>turn[14].text · hands.ts:65</sub>
-- Oh! Two pair on the board now: threes, which we call crabs, and our ducks. Do you see them? <sub>river[1].text · hands.ts:68</sub>
-- *button* Crabs over ducks <sub>river[1].replies[1].label · hands.ts:68</sub>
-- Very good! So everyone at the table has two pair now. Tap one of your threes. What do you have now? <sub>river[2].text · hands.ts:69</sub>
-- *button* Full house! <sub>river[2].replies[1].label · hands.ts:69</sub>
-- Exactly! And so do I: ducks full of crabs. Whose hand is stronger? <sub>river[3].text · hands.ts:70</sub>
-- *button* Yours <sub>river[3].replies[1].label · hands.ts:70</sub>
-- *button* Mine <sub>river[3].replies[2].label · hands.ts:70</sub>
-- No: mine is weaker. Your house has three threes; mine only three deuces. The bigger three wins. <sub>river[4].text · hands.ts:71</sub>
-- *button* I win? <sub>river[4].replies[1].label · hands.ts:71</sub>
-- You are right: your house is stronger. <sub>river[5].text · hands.ts:72</sub>
-- *button* I win? <sub>river[5].replies[1].label · hands.ts:72</sub>
-- You do, but you have an even stronger hand waiting for you. Do you see it? <sub>river[6].text · hands.ts:73</sub>
-- *button* Four of a kind <sub>river[6].replies[1].label · hands.ts:73</sub>
-- Quite so. Four alike, also called quads, is the strongest hand on this board. <sub>river[7].text · hands.ts:74</sub>
-- *button* Strongest? <sub>river[7].replies[1].label · hands.ts:74</sub>
-- Well, there are also straight flushes: all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them. <sub>river[8].text · hands.ts:75</sub>
-- And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see. <sub>river[9].text · hands.ts:77</sub>
-- Now play your four threes. <sub>river[10].text · hands.ts:78</sub>
-- Four threes beat my full house. Now you know your hands. <sub>verdict[1].text · hands.ts:80</sub>
-- *button* Thank you, ma’am <sub>verdict[1].replies[1].label · hands.ts:80</sub>
+- **Morag:** You, there! <sub>tutorial.cue:12</sub>
+- **Morag:** Have you seen my lout of a husband? <sub>tutorial.cue:14</sub>
+- *button* Lout? <sub>tutorial.cue:15</sub>
+- *button* Who? <sub>tutorial.cue:16</sub>
+- **Morag:** Finlay by name, good‑for‑nothing by nature. <sub>tutorial.cue:20</sub>
+- **Morag:** Always sneaking off to play Snag Poker. <sub>tutorial.cue:22</sub>
+- *button* Snag? <sub>tutorial.cue:23</sub>
+- *button* Poker? <sub>tutorial.cue:24</sub>
+- **Morag:** A vile game!  
+> Fit for drunkards, and liars… <sub>tutorial.cue:28</sub>
+- **Morag:** … do you not know it? <sub>tutorial.cue:31</sub>
+- *button* No, ma’am <sub>tutorial.cue:32</sub>
+- **Morag:** Well. We can’t have that. <sub>tutorial.cue:36</sub>
+- **Morag:** I’ll show you. <sub>tutorial.cue:38</sub>
+
+**On the Flop: first lesson**
+
+- **Morag:** Three cards each. And three cards in the middle. This is The Flop. <sub>tutorial.cue:44</sub>
+- **Morag:** Since you are learning, I’ll show you my cards from the start. <sub>tutorial.cue:48</sub>
+- **Morag:** See what I have? <sub>tutorial.cue:50</sub>
+- *button* Aces! <sub>tutorial.cue:51</sub>
+- **Morag:** Indeed. Let me see your cards… ah. <sub>tutorial.cue:55</sub>
+- **Morag:** My aces beat your ladies.  
+> So how can you make your hand stronger? <sub>tutorial.cue:57</sub>
+- *button* Swap? <sub>tutorial.cue:59</sub>
+- **Morag:** Not yet. Keep what you have, and see what comes. <sub>tutorial.cue:62</sub>
+
+**On the Turn: first lesson**
+
+- **Morag:** A fourth card arrives. <sub>tutorial.cue:68</sub>
+- **Morag:** This is The Turn. <sub>tutorial.cue:70</sub>
+- *button* Turn? <sub>tutorial.cue:71</sub>
+- **Morag:** This is where the game is won and lost: the point of no return. <sub>tutorial.cue:74</sub>
+- *button* …lost? <sub>tutorial.cue:75</sub>
+- **Morag:** Not lost, not yet. Now you swap. <sub>tutorial.cue:80</sub>
+- **Morag:** Ditch the boys, keep the queen. <sub>tutorial.cue:82</sub>
+- *button* Both? <sub>tutorial.cue:83</sub>
+- **Morag:** Both. <sub>tutorial.cue:86</sub>
+
+**On the River: first lesson**
+
+- **You:** Bah. Only number cards. <sub>tutorial.cue:91</sub>
+- **Morag:** Numbers win battles, not kings and queens. <sub>tutorial.cue:94</sub>
+- **Morag:** Look at the ducks. <sub>tutorial.cue:96</sub>
+- *button* Ducks? <sub>tutorial.cue:97</sub>
+- **Morag:** Hush. This is The River. <sub>tutorial.cue:100</sub>
+- **Morag:** Pick cards to go with the ones in the middle. <sub>tutorial.cue:102</sub>
+- *button* Five? <sub>tutorial.cue:103</sub>
+- **Morag:** Five make a hand. Tap your queen and your deuce. <sub>tutorial.cue:106</sub>
+
+**After the hand: first lesson**
+
+- **Morag:** There you go: the mighty aces brought low by a flock of ducks. <sub>tutorial.cue:111</sub>
+- *button* Ducks?? <sub>tutorial.cue:112</sub>
+- **Morag:** Deuces, or Ducks, when they come in pairs. <sub>tutorial.cue:115</sub>
+- **Morag:** Because they look a bit like ducks, swimming on the river. <sub>tutorial.cue:117</sub>
+- *button* Aces, then? <sub>tutorial.cue:118</sub>
+- **Morag:** A pair of aces are Bullets, and so on. <sub>tutorial.cue:121</sub>
+- **Morag:** Knowing how ducks can beat bullets is the same as knowing when to fold and when to call. <sub>tutorial.cue:123</sub>
+- *button* Call? <sub>tutorial.cue:124</sub>
+- *button* Fold? <sub>tutorial.cue:125</sub>
+- **Morag:** Better shown than told. Another hand. <sub>tutorial.cue:128</sub>
+- *button* Next <sub>tutorial.cue:129</sub>
+
+**On the Flop: second lesson**
+
+- **Morag:** Swap a card, or keep them and see what comes? <sub>tutorial.cue:134</sub>
+
+**On the Turn: second lesson**
+
+- **Morag:** When there is no cost to stay in the game, that is a check. <sub>tutorial.cue:139</sub>
+- **Morag:** You should always check. <sub>tutorial.cue:141</sub>
+- **Morag:** Let me see your cards… <sub>tutorial.cue:145</sub>
+- **Morag:** Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand. <sub>tutorial.cue:147</sub>
+- *button* Fold? <sub>tutorial.cue:148</sub>
+- **Morag:** A big part of the game is knowing when to quit. <sub>tutorial.cue:151</sub>
+
+**After the hand: second lesson**
+
+- **Morag:** Wise. My queen of hearts made the best flush this board allows. <sub>tutorial.cue:156</sub>
+- *button* Best? <sub>tutorial.cue:157</sub>
+- **Morag:** Your jacks never stood a chance. <sub>tutorial.cue:161</sub>
+- **Morag:** Do you know your hands, child? Which beats which? <sub>tutorial.cue:163</sub>
+- *button* No, ma’am <sub>tutorial.cue:164</sub>
+- *button* Of course <sub>tutorial.cue:165</sub>
+
+**On the Flop: the hands**
+
+- **Morag:** Hands it is, then. I’ll rig the deck and we’ll play cards open: you see my cards, I see yours. <sub>tutorial.cue:172</sub>
+- *button* Yes, ma’am <sub>tutorial.cue:173</sub>
+- **Morag:** We share these cards in the middle. See your ace? <sub>tutorial.cue:176</sub>
+- *button* High card <sub>tutorial.cue:177</sub>
+- **Morag:** That’s the high card. If you play that and I play my king, you win. <sub>tutorial.cue:180</sub>
+- **Morag:** But I can play my deuce instead, and have a pair. Any pair beats any high card. So what do you do? <sub>tutorial.cue:183</sub>
+- *button* Pair <sub>tutorial.cue:184</sub>
+- **Morag:** Right: you play the four. Your pair of fours beats my pair of deuces. <sub>tutorial.cue:187</sub>
+- *button* Ducks! <sub>tutorial.cue:188</sub>
+- **Morag:** Yes: a pair of deuces is called ducks. Well done. <sub>tutorial.cue:191</sub>
+- **Morag:** But I have a four too. And two pair beats one pair. So what do you do? <sub>tutorial.cue:194</sub>
+- *button* Swap? <sub>tutorial.cue:195</sub>
+- **Morag:** That’s right. These are all weak hands. <sub>tutorial.cue:198</sub>
+- **Morag:** Let me rifle the deck for something that suits you better. Throw away the seven and the four. <sub>tutorial.cue:201</sub>
+
+**On the Turn: the hands**
+
+- **Morag:** And for me… a five, a six. That will do nicely. <sub>tutorial.cue:206</sub>
+- **Morag:** Oh, another deuce. With my deuce, I can count three alike. <sub>tutorial.cue:209</sub>
+- **Morag:** We call that three of a kind, or trips, and it beats two pair. <sub>tutorial.cue:212</sub>
+- **Morag:** But I can do better. Now I can count from two to six, do you see it? Two, three, four in the middle, and five and six in my hand. <sub>tutorial.cue:215</sub>
+- **Morag:** When the cards run in a row like that, it’s called a straight. <sub>tutorial.cue:218</sub>
+- *button* Right. <sub>tutorial.cue:219</sub>
+- **Morag:** And so can you, because an ace can also count as a one and start a run. <sub>tutorial.cue:222</sub>
+- *button* Straight <sub>tutorial.cue:223</sub>
+- **Morag:** Exactly. That straight is called the wheel, and since its highest card is a five, it doesn’t beat my straight. <sub>tutorial.cue:226</sub>
+- **Morag:** So you must try something else. <sub>tutorial.cue:229</sub>
+- *button* Flush <sub>tutorial.cue:230</sub>
+- **Morag:** That’s right! Five cards of the same suit are called a flush, and a flush beats any straight. <sub>tutorial.cue:233</sub>
+- *button* I win? <sub>tutorial.cue:234</sub>
+- **Morag:** Not yet. See the pair on the board? <sub>tutorial.cue:237</sub>
+- *button* Ducks <sub>tutorial.cue:238</sub>
+- **Morag:** With a pair in the middle, someone could easily have a full house: a pair and a three of a kind together. <sub>tutorial.cue:241</sub>
+- **Morag:** A full house beats every hand we have now, pretty as they are. <sub>tutorial.cue:244</sub>
+- *button* I lose? <sub>tutorial.cue:245</sub>
+- **Morag:** Most likely, unless you give up the hand you’ve got. A flush is a decent hand, but often not good enough with a pair in the middle. <sub>tutorial.cue:248</sub>
+- **Morag:** Throw away the five and the six. I’ll find you something better still. <sub>tutorial.cue:252</sub>
+
+**On the River: the hands**
+
+- **Morag:** Oh! Two pair on the board now: threes, which we call crabs, and our ducks. Do you see them? <sub>tutorial.cue:257</sub>
+- *button* Crabs over ducks <sub>tutorial.cue:258</sub>
+- **Morag:** Very good! So everyone at the table has two pair now. Tap one of your threes. What do you have now? <sub>tutorial.cue:261</sub>
+- *button* Full house! <sub>tutorial.cue:262</sub>
+- **Morag:** Exactly! And so do I: ducks full of crabs. Whose hand is stronger? <sub>tutorial.cue:265</sub>
+- *button* Yours <sub>tutorial.cue:266</sub>
+- *button* Mine <sub>tutorial.cue:267</sub>
+- **Morag:** No: mine is weaker. Your house has three threes; mine only three deuces. The bigger three wins. <sub>tutorial.cue:271</sub>
+- *button* I win? <sub>tutorial.cue:272</sub>
+- **Morag:** You are right: your house is stronger. <sub>tutorial.cue:276</sub>
+- *button* I win? <sub>tutorial.cue:277</sub>
+- **Morag:** You do, but you have an even stronger hand waiting for you. Do you see it? <sub>tutorial.cue:281</sub>
+- *button* Four of a kind <sub>tutorial.cue:282</sub>
+- **Morag:** Quite so. Four alike, also called quads, is the strongest hand on this board. <sub>tutorial.cue:286</sub>
+- *button* Strongest? <sub>tutorial.cue:287</sub>
+- **Morag:** Well, there are also straight flushes: all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them. <sub>tutorial.cue:290</sub>
+- **Morag:** And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see. <sub>tutorial.cue:294</sub>
+- **Morag:** Now play your four threes. <sub>tutorial.cue:297</sub>
+
+**After the hand: the hands**
+
+- **Morag:** Four threes beat my full house. Now you know your hands. <sub>tutorial.cue:302</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:303</sub>
+
+**After the hand: on to the snags**
+
+- **Morag:** And that’s how you dodge snags: you win, or you fold wisely. <sub>tutorial.cue:309</sub>
+- *button* Snag? <sub>tutorial.cue:310</sub>
+- **Morag:** Ah yes, snags. We’d need some stakes for that. Here, have some buttons, so we have something for the pot. <sub>tutorial.cue:313</sub>
+- *button* Buttons? <sub>tutorial.cue:314</sub>
+- **Morag:** You should NEVER play for money! <sub>tutorial.cue:317</sub>
+- *button* Yes, ma’am <sub>tutorial.cue:318</sub>
+
+**On the deal: snag lesson**
+
+- **Morag:** Here: Grudging Respect, for you. Bestow it on me, if you can. <sub>tutorial.cue:324</sub>
+- *button* Snag? <sub>tutorial.cue:325</sub>
+- **Morag:** A snag is a burden. Win with it in your hand, and the loser takes it. Lose with it, and it costs you. <sub>tutorial.cue:328</sub>
+- *button* And yours? <sub>tutorial.cue:329</sub>
+- **Morag:** A Solemn Oath, never to play Snag Poker for money. You’ll be holding that soon enough. <sub>tutorial.cue:332</sub>
+- *button* We’ll see <sub>tutorial.cue:333</sub>
+
+**On the Flop: snag lesson**
+
+- **Morag:** Now it costs a button to see the next card. You can fold, or pay to stay in the game: that’s a call. <sub>tutorial.cue:338</sub>
+- *button* Call? <sub>tutorial.cue:339</sub>
+- **Morag:** Yes. Call. <sub>tutorial.cue:342</sub>
+
+**On the Turn: snag lesson**
+
+- **Morag:** And again, to see the River. <sub>tutorial.cue:347</sub>
+
+**After the hand: snag lesson**
+
+- **Morag:** Hmph. Grudging Respect, landed on me. <sub>tutorial.cue:353</sub>
+- **Morag:** I suppose you’ve earned it. <sub>tutorial.cue:355</sub>
+- *button* Next <sub>tutorial.cue:356</sub>
+- **Morag:** A full house: a fine hand, with no room for a snag. <sub>tutorial.cue:359</sub>
+- **Morag:** The pot is yours. So is your Respect, still. <sub>tutorial.cue:361</sub>
+- *button* Next <sub>tutorial.cue:362</sub>
+- **Morag:** And now you carry my Oath. <sub>tutorial.cue:365</sub>
+- **Morag:** Mind your cards. <sub>tutorial.cue:367</sub>
+- *button* Next <sub>tutorial.cue:368</sub>
+
+**After the hand: knockout**
+
+- **Morag:** Cleaned out by a deckhand. <sub>tutorial.cue:376</sub>
+- **Morag:** And I do hold a grudging respect for you, it seems. Well done. <sub>tutorial.cue:378</sub>
+- *button* Deckhand? <sub>tutorial.cue:379</sub>
+- *button* Again? <sub>tutorial.cue:380</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:381</sub>
+- **Morag:** Cleaned out by a deckhand. <sub>tutorial.cue:384</sub>
+- **Morag:** Yet your snag remains with you. <sub>tutorial.cue:386</sub>
+- *button* Deckhand? <sub>tutorial.cue:387</sub>
+- *button* Again? <sub>tutorial.cue:388</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:389</sub>
+- **Morag:** You are out of buttons. <sub>tutorial.cue:392</sub>
+- **Morag:** But I do find myself holding a grudging respect for you. <sub>tutorial.cue:394</sub>
+- *button* Again? <sub>tutorial.cue:395</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:396</sub>
+- **Morag:** You are out of buttons. <sub>tutorial.cue:400</sub>
+- **Morag:** And your snag remains with you. <sub>tutorial.cue:402</sub>
+- *button* Again? <sub>tutorial.cue:403</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:404</sub>
+- **You:** First mate, actually. <sub>tutorial.cue:409</sub>
+- **Morag:** I stand corrected. <sub>tutorial.cue:412</sub>
+- **Morag:** Cleaned out all the same. <sub>tutorial.cue:414</sub>
+- *button* Again? <sub>tutorial.cue:415</sub>
+- *button* Thank you, ma’am <sub>tutorial.cue:416</sub>
+- **Morag:** Now you know what Snag Poker is. <sub>tutorial.cue:421</sub>
+- **Morag:** Do you swear never to play this game for money? <sub>tutorial.cue:423</sub>
+- *button* I swear <sub>tutorial.cue:424</sub>
+- *button* Yes. I do. <sub>tutorial.cue:425</sub>
+- **Morag:** Buttons are not money. <sub>tutorial.cue:430</sub>
+- **Morag:** My oath is quite safe. Deal. <sub>tutorial.cue:432</sub>
+- *button* Deal <sub>tutorial.cue:433</sub>
 
 ## The dictionary (src/i18n/en.ts)
 

@@ -8,7 +8,8 @@
  * - `long`: anything else a rival says (longer, or to be answered). From the same top down to under the board.
  * - `centre`: anyone not at the table (a crew member with news, a tip). From over the heading down to
  *   under your purse; your cards stay in view. Their portrait sits in its corner.
- * - `ours`: your own lines. Your side, from under the board down to the buttons.
+ * - `ours`: your own lines. At the buttons: from under your hand's name down to them, the "You" circle
+ *   dipping into the button below.
  * - `full`: everything but the buttons.
  *
  * An edge always lands in a gap, never across something halfway.
@@ -46,7 +47,8 @@ export interface Anchors {
   board: { top: number; bottom: number };
   /** The top of the heading over the board (which hand, which street). */
   heading: number;
-  /** The foot of your purse. */
+  /** Your side: the foot of your hand's name, and of your purse. */
+  yourName: number;
   yourPurse: number;
 }
 
@@ -65,7 +67,8 @@ export function captionKind(line: SpeechLine, who: { rival: boolean; you: boolea
   if (who.you) return 'ours';
   // (Before the deal the board's away: a quip there would have nothing under it. Unless it's said as the cards go out:
   // then it's a quip, over the board, so the deal is seen coming in beneath it.)
-  if (who.rival) return line.size === 'aside' && !line.replies && !line.names && (!beforeDeal || line.dealing) ? 'quip' : 'long';
+  // (And a line the script says is one, answers and all, when what it's about is on the board.)
+  if (who.rival) return line.quip || (line.size === 'aside' && !line.replies && !line.names && (!beforeDeal || line.dealing)) ? 'quip' : 'long';
   return 'centre';
 }
 
@@ -86,7 +89,7 @@ export function placeCaption(kind: CaptionKind, a: Anchors): CaptionBox {
     case 'full':
       return box(a.top, a.buttons - out);
     case 'ours':
-      return box(a.board.bottom + out, a.buttons - out);
+      return box(a.yourName + 8, a.buttons - out);
     case 'centre':
       return box(a.heading - out, a.yourPurse + out);
     case 'quip': {

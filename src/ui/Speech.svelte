@@ -69,6 +69,8 @@
     branch?: boolean;
     /** The line to go on to (by `id`) once this one's said, in place of the next in order: how a branch runs on. */
     next?: string;
+    /** A rival's line said as a quip though it has answers or asks for a move: under their cards, the board in view; its last sentence stays till it's answered. */
+    quip?: boolean;
     /** Said once a voyage (a quip that's only funny once): the key it's remembered by. */
     once?: string;
     /** Only while these snags (by number) are where it says: with `you`, or with `them`. Snags outlive the game. */
@@ -144,8 +146,8 @@
 
   const opponent = $derived(kind === 'quip' || kind === 'long');
   const ms = $derived(autoMs(line, kind === 'quip'));
-  /** A quip on a timer: its sentences, and the one up now. */
-  const parts = $derived(kind === 'quip' && ms ? sentences(line) : null);
+  /** A quip, a sentence at a time; the last stays up till it's done (its time up, or answered, or the move made). */
+  const parts = $derived(kind === 'quip' ? sentences(line) : null);
   let part = $state(0);
   $effect(() => {
     const said = parts;
@@ -199,7 +201,7 @@
 <div
   class="speech {line.size} {kind}"
   class:after-show={line.show}
-  class:notch={opponent}
+  class:notch={opponent && left === undefined}
   class:seat={left !== undefined}
   class:you={line.who === 'you'}
   class:waits={!onnext}

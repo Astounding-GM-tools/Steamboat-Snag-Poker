@@ -24,15 +24,25 @@ const OUT = join(ROOT, 'docs/manuscript.md');
 const PARTS = [
   {
     title: 'Chapter one: Muscatine, The Sandbar, the river',
-    files: ['src/story/chapters/01_muscatine/index.ts', 'src/story/characters/sandy.ts', 'src/story/characters/debris.ts', 'src/story/log.ts'],
+    files: ['src/story/chapters/01_muscatine/index.ts', 'src/story/chapters/01_muscatine/bill.cue', 'src/story/chapters/01_muscatine/harbour.cue', 'src/story/chapters/01_muscatine/underway.cue', 'src/story/characters/sandy.ts', 'src/story/characters/debris.ts', 'src/story/log.ts'],
   },
   {
     title: 'The Tri-Cities',
-    files: ['src/story/chapters/02_triCities/index.ts', 'src/story/chapters/02_triCities/depot.ts', 'src/story/chapters/02_triCities/bettendorf.ts', 'src/story/characters/gaylord.ts', 'src/story/chapters/02_triCities/gazette.ts', 'src/story/chapters/02_triCities/derryBelle.ts'],
+    files: [
+      'src/story/chapters/02_triCities/index.ts',
+      'src/story/chapters/02_triCities/depot.ts',
+      'src/story/chapters/02_triCities/depot.cue',
+      'src/story/chapters/02_triCities/bettendorf.ts',
+      'src/story/chapters/02_triCities/bettendorf.cue',
+      'src/story/characters/gaylord.ts',
+      'src/story/chapters/02_triCities/gazette.ts',
+      'src/story/chapters/02_triCities/derryBelle.ts',
+      'src/story/chapters/02_triCities/derryBelle.cue',
+    ],
   },
   { title: 'The crew, aboard (the deck game, advice, chatter)', files: ['src/story/characters/crew.ts'] },
-  { title: 'Davenport, the rapids, LeClaire', files: ['src/story/chapters/03_rapids/index.ts'] },
-  { title: 'The tutorial (League mode)', files: ['src/story/chapters/00_tutorial/tutorial.ts', 'src/story/chapters/00_tutorial/hands.ts'] },
+  { title: 'Davenport, the rapids, LeClaire', files: ['src/story/chapters/03_rapids/index.ts', 'src/story/chapters/03_rapids/noon.cue', 'src/story/chapters/03_rapids/climb.cue'] },
+  { title: 'The tutorial (League mode)', files: ['src/story/chapters/00_tutorial/tutorial.ts', 'src/story/chapters/00_tutorial/tutorial.cue'] },
 ];
 
 /** Properties whose string values are never shown: ids, kinds, keys, flags. */
@@ -184,7 +194,45 @@ function hidden(node, sf) {
   return false;
 }
 
+/**
+ * A cue file's words (docs/cue-format.md): each speech's paragraphs, its other moods' (directions), the
+ * answers (buttons), and narration, under its section's heading. The speaker as written there.
+ */
+function cueFileLines(file) {
+  const out = [];
+  let where = '(top)';
+  let who = null;
+  let role = null;
+  let para = null;
+  const titled = (name) => (name === 'YOU' ? 'You' : name.toLowerCase().replace(/(^|[\s.'’-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()));
+  readFileSync(join(ROOT, file), 'utf8')
+    .split(/\r?\n/)
+    .forEach((raw, k) => {
+      const line = raw.replace(/\s+\/\/.*$/, '').trim();
+      const n = k + 1;
+      if (!line || line.startsWith('//') || line.startsWith('# ') || line.startsWith('->')) return void (para = null);
+      if (line.startsWith('## ')) return void ((where = line.slice(3).replace(/\s*\[[^\]]*\]$/, '')), (who = null), (para = null));
+      if (line.startsWith('===')) return void ((who = null), (para = null));
+      const choice = /^\+\s*(.+?)\s*(?:\[[^\]]*\])?\s*(?:->\s*\S+)?$/.exec(line);
+      if (choice) return void (out.push({ text: choice[1], who: null, role: 'button', where, line: n }), (para = null));
+      const speaker = /^([A-Z][A-Z0-9 .'’-]*[A-Z0-9.])\s*(?:\[[^\]]*\])?$/.exec(line);
+      if (speaker && /[A-Z]{2}/.test(speaker[1])) return void ((who = titled(speaker[1].trim())), (role = null), (para = null));
+      const direction = /^\(([^)]+)\)\s*(.*)$/.exec(line);
+      if (direction) {
+        if (!direction[2]) return;
+        role = direction[1];
+        para = { text: direction[2], who, role, where, line: n };
+        return void out.push(para);
+      }
+      const words = line.startsWith('!') ? line.slice(1).trim() : line;
+      if (para) para.text += `\n${words}`;
+      else out.push((para = { text: words, who: line.startsWith('!') ? null : who, role, where, line: n }));
+    });
+  return out;
+}
+
 function fileLines(file) {
+  if (file.endsWith('.cue')) return cueFileLines(file);
   const src = readFileSync(join(ROOT, file), 'utf8');
   const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true);
   const helpers = speakerHelpers(sf);
@@ -234,9 +282,9 @@ for (const part of PARTS) {
         lastWhere = where;
       }
       // A reply button is the player's own answer, whoever asked.
-      const who = l.role === 'button' ? null : speakerName(l.who);
+      const who = l.role === 'button' ? null : file.endsWith('.cue') ? l.who : speakerName(l.who);
       const tag = l.role ? `*${l.role}* ` : '';
-      doc += `- ${tag}${who ? `**${who}:** ` : ''}${md(l.text)} <sub>${l.where.split(' › ').slice(1).join(' › ')} · ${file.split('/').pop()}:${l.line}</sub>\n`;
+      doc += `- ${tag}${who ? `**${who}:** ` : ''}${md(l.text)} <sub>${[l.where.split(' › ').slice(1).join(' › '), `${file.split('/').pop()}:${l.line}`].filter(Boolean).join(' · ')}</sub>\n`;
     }
   }
 }

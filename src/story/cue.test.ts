@@ -6,15 +6,15 @@ import HARBOUR_CUE from './chapters/01_muscatine/harbour.cue?raw';
 import UNDERWAY_CUE from './chapters/01_muscatine/underway.cue?raw';
 
 const belle = readCue(CUES.derryBelle.text, 'derryBelle', CUES.derryBelle.conditions);
-const all = { 'first hand': false, 'first visit': false, 'finlay aboard': false, 'in-laws won': false, 'last hand': false };
+const all = { 'first hand': false, 'first visit': false, 'in-laws won': false, 'last hand': false };
 
 describe('cue scripts at the table', () => {
   it('says every section whose conditions hold, in order, by moment', () => {
-    const first = cueRound(belle, 'derryBelle', { ...all, 'first hand': true, 'first visit': true, 'finlay aboard': true });
-    expect(first.deal?.map((l) => l.who)).toEqual(['voss', 'morag', 'finlay']);
+    const first = cueRound(belle, 'derryBelle', { ...all, 'first hand': true, 'first visit': true });
+    expect(first.deal?.map((l) => l.who)).toEqual(['voss']);
     expect(first.verdict).toBeUndefined();
     const again = cueRound(belle, 'derryBelle', { ...all, 'first hand': true });
-    expect(again.deal?.map((l) => l.text)).toEqual(['Finlay has gone to bed early. Again.']);
+    expect(again.deal?.map((l) => l.text)).toEqual(['Back again, Captain? Deal her in, Morag.']);
     expect(cueRound(belle, 'derryBelle', { ...all, 'last hand': true }).verdict?.[0].who).toBe('voss');
   });
 
@@ -82,6 +82,12 @@ describe('cue scripts at the table', () => {
 
   it('knows a speaker by their name', () => {
     expect(speakerId('MORAG')).toBe('morag');
+    expect(speakerId('MICK')).toBe('foreman');
+    expect(speakerId('TOMMY')).toBe('rourke');
+    expect(speakerId('BILL')).toBe('steamboatBill');
+    expect(speakerId('LENNY')).toBe('lenny');
+    expect(speakerId('HARBOUR MASTER')).toBe('harbourMaster');
+    expect(speakerId('WILLIE')).toBe('willie');
     expect(speakerId('STEAMBOAT BILL')).toBe('steamboatBill');
     expect(speakerId('YOU')).toBe('you');
   });
@@ -91,5 +97,6 @@ describe('cue scripts at the table', () => {
     expect(() => readCue('## At dawn\nVOSS\nHello.', 'x', [])).toThrow('x:1: "at dawn" isn\'t a moment');
     expect(() => readCue('## On the deal\nVOSS [loud]\nHello.', 'x', [])).toThrow('x:2: "loud" isn\'t a tag');
     expect(() => readCue('## On the deal\nVOSS\n(drunk) Hello.', 'x', [])).toThrow('x:2: "(drunk)" isn\'t a direction');
+    expect(() => readCue('## On the deal\nMIKC\nHello.', 'x', [])).toThrow('x:2: No one here is called "MIKC"');
   });
 });

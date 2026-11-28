@@ -31,7 +31,7 @@ Ellie threatened it ("Bring me a new client next week and the game is bingo"), a
 ### The Derry Belle (the way out)
 
 - **Captain Jack Voss** of the Derry Belle: a fair hand at Snag, not Gaylord's level, but the Belle's owners like a specialist for the Pilot Games. Didn't work out, this time.
-- **His in-laws, Finlay and Morag**, bound for Dubuque. Morag keeps her husband on a tight leash; Finlay still slips off to Bettendorf now and then (every third evening he's not at the Belle's table).
+- **His in-laws, Finlay and Morag**, bound for Dubuque. Both at the Belle's table every evening.
 - **An evening aboard:** Snag for buttons, six hands, twelve buttons each (the Captain's own stack, not the day's Power).
 - **Trust and Charm:** snags of that table only, dealt to the Captain each visit; whoever holds them when it's over, they stay there. Both on the in-laws (either of them), and Morag warms to the Captain: *Good night* or *Passengers*. "Matter of fact, I am going up to Dubuque myself…" / "Do you really mean that, Captain?" / *No*: "Forget I said anything…" or *Yes*: "I would be honored to take you up. No charge."
 - **Otherwise**, a good night all the same, and the Captain can try again any evening.

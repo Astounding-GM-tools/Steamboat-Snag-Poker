@@ -534,6 +534,7 @@
             },
       board: boardEl.getBoundingClientRect(),
       heading: (feltEl.querySelector('.river-head') ?? feltEl).getBoundingClientRect().top,
+      yourName: myPurseEl.querySelector('.my-hand')?.getBoundingClientRect().bottom ?? purse.top,
       yourPurse: purse.bottom,
     });
   }
@@ -1115,6 +1116,7 @@
           id={chair.id}
           {seat}
           span={12 / table.chairs.length}
+          quipped={kind === 'quip' && table.chairs.length > 1 && line?.who === chair.id}
           cards={rivalCards(seat)}
           {thrown}
           mood={rivalMood(seat)}

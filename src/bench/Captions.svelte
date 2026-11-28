@@ -96,7 +96,7 @@
     {
       key: 'ours',
       name: 'Ours',
-      bounds: 'Under the board (+ 10) → the buttons (− 10). The You circle over the button below.',
+      bounds: 'Under your hand’s name (+ 8) → the buttons (− 10). The You circle dipping into the button below.',
       who: 'Your own lines, asides too.',
       cases: [
         { key: 'duel-you', label: 'Duel, you', rivals: ['walrus'], line: { size: 'scene', who: 'you', text: 'Me, Captain? I’m only the first mate.' } },

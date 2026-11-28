@@ -3,7 +3,7 @@
  * bound for Dubuque and the President's rally, at Snag for buttons. Open once Gaylord's let slip why Voss
  * holds him to his contract. The Captain's dealt Trust and Charm (this table's own): both on the in-laws,
  * and they'll listen. Take them up to Dubuque, and Voss has no need of Gaylord: noon is Snag again.
- * Finlay sneaks off to Bettendorf now and then. What's said is in derryBelle.cue.
+ * What's said is in derryBelle.cue.
  */
 import { BELLE_SNAGS, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { FLAG } from '../../flags';
@@ -16,16 +16,13 @@ const IN_LAWS = ['finlay', 'morag'];
 const BELLE_HANDS = 6;
 const BELLE_STACK = 12;
 
-/** Finlay's at the table, or at Bettendorf again (he slips off every third evening). */
-const finlayAboard = (state: JourneyState) => state.mornings % 3 !== 0;
-
-export const belleGame = (state: JourneyState): EncounterDef => ({
+export const belleGame = (_state?: JourneyState): EncounterDef => ({
   id: 'derryBelle',
   stake: 'strength',
   rivals: [
     { id: 'voss', ai: 'careful', money: BELLE_STACK },
     { id: 'morag', ai: 'careful', money: BELLE_STACK },
-    ...(finlayAboard(state) ? [{ id: 'finlay', ai: 'loose' as const, money: BELLE_STACK }] : []),
+    { id: 'finlay', ai: 'loose', money: BELLE_STACK },
   ],
   goal: { type: 'evening' },
   hands: BELLE_HANDS,
@@ -76,7 +73,6 @@ export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript
   return placeRound(BELLE_TALK, {
     'first hand': hand === 1,
     'first visit': !met,
-    'finlay aboard': !!journey.encounter?.session.seats.some((p) => p.id === 'finlay'),
     // Both of the table's snags on the in-laws: they've warmed to the Captain, and the question can be put.
     'in-laws won': inLawsWon(journey),
     // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.

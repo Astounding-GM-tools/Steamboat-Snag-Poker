@@ -1,7 +1,7 @@
 # The Derry Belle
 // Captain Jack Voss and his in-laws, Finlay and Morag, of an evening (docs/bingo.md).
 // The Captain's lines are the author's; the rest are drafts.
-// Conditions: first hand, first visit, finlay aboard, in-laws won (Trust and Charm both on them), last hand.
+// Conditions: first hand, first visit, in-laws won (Trust and Charm both on them), last hand.
 
 ## On the deal: first hand, first visit
 
@@ -10,28 +10,10 @@ Captain! Jack Voss, of the Belle. Come aboard.
 
 These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.
 
-## On the deal: first hand, first visit, finlay aboard
-
-MORAG
-Finlay is staying in tonight.
-
-FINLAY
-I am staying in tonight.
-
-## On the deal: first hand, first visit, not finlay aboard
-
-MORAG
-Finlay has gone to bed early. He tells me.
-
-## On the deal: first hand, not first visit, finlay aboard
+## On the deal: first hand, not first visit
 
 VOSS
 Back again, Captain? Deal her in, Morag.
-
-## On the deal: first hand, not first visit, not finlay aboard
-
-MORAG
-Finlay has gone to bed early. Again.
 
 ## After the hand: in-laws won
 

@@ -7,6 +7,7 @@
 import { checkJumps, CueError, parseCue, type CueLine, type CueScript, type CueSection } from '../cue/parse';
 import type { Outcome, Reply, SpeechLine } from '../ui/Speech.svelte';
 import { MOODS, type Mood } from '../ui/portrait/rig';
+import { en } from '../i18n/en';
 import type { RoundScript, Trigger } from './mechanics';
 
 /** The moments a section can be said at the table. */
@@ -22,11 +23,12 @@ export const MOMENTS: Record<string, Trigger> = {
  * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`);
  * `when: lost` only after that outcome of the hand (won, lost, dumped, kept, wonAll, lostAll); the rest, as their names say.
  */
-const LINE_TAGS = ['aside', 'once', 'when', 'you hold', 'they hold', 'move', 'show me', 'stays', 'jolt', 'show', 'dealing'] as const;
+const LINE_TAGS = ['aside', 'quip', 'once', 'when', 'you hold', 'they hold', 'move', 'show me', 'stays', 'jolt', 'show', 'dealing'] as const;
 /**
  * `move: J K` waits for those cards tapped and the white button (a rank any suit, `4c` only itself); `move: pat`
  * for standing pat; `move: fold` the black button; `move: help` How it works opened and closed again.
  * `show me: Ah 5h`: tap those to see what they make, without playing them. `stays`: no timer, it waits.
+ * `quip`: a rival's line with answers said as a quip (under their cards, the board in view, its last sentence standing).
  */
 const cards = (value = '') => value.split(/\s+/).filter(Boolean);
 const move = (value = ''): SpeechLine['require'] => (value === 'pat' ? [] : value === 'fold' || value === 'help' ? value : cards(value));
@@ -40,14 +42,46 @@ const SECTION_TAGS = ['one of', 'in turn'] as const;
 const DIRECTIONS = ['nervous', 'confident'] as const;
 const MANNERS: readonly Mood[] = MOODS;
 
-/** `MORAG` is `morag`, `STEAMBOAT BILL` is `steamboatBill`, `YOU` is you. */
-export const speakerId = (name: string): string =>
-  name
+/** A name as a file writes it: capitals, one kind of apostrophe, no "The" in front. */
+const normal = (name: string) => name.toUpperCase().replace(/’/g, "'").replace(/\s+/g, ' ').replace(/^THE /, '').trim();
+/**
+ * Who a name in a file is, by the names the player sees: what a character is called (`MICK`, `BILL`), their
+ * name (`MORAG`), or its first word (`LENNY`); or the game's id. A name two characters could answer to is
+ * no one's (the file says which by another).
+ */
+const NAMES: Map<string, string | null> = (() => {
+  const names = new Map<string, string | null>();
+  const add = (name: string, id: string) => {
+    const key = normal(name);
+    if (!key) return;
+    const had = names.get(key);
+    names.set(key, had === undefined || had === id ? id : null);
+  };
+  for (const [key, value] of Object.entries(en)) {
+    const m = /^character\.(\w+)\.(called|name)$/.exec(key);
+    if (!m) continue;
+    add(value, m[1]);
+    if (m[2] === 'name') add(value.split(' ')[0], m[1]);
+  }
+  add(en['willie.name'], 'willie');
+  names.set('YOU', 'you');
+  return names;
+})();
+
+/** `MICK` is `foreman`, `MORAG` is `morag`, `YOU` is you; and an id written out is that id. */
+export function speakerId(name: string): string {
+  const id = NAMES.get(normal(name));
+  if (id) return id;
+  if (id === null) throw new Error(`"${name}" could be more than one character: write another of their names`);
+  return name
     .toLowerCase()
     .split(/[\s.'’-]+/)
     .filter(Boolean)
     .map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w))
     .join('');
+}
+/** Everyone a file can have speak: the characters, Willie, and you. */
+const SPEAKERS = new Set([...NAMES.values()].filter((id): id is string => !!id));
 
 /** A cue file read and checked: its moments known, its tags this game's, its jumps landing, its conditions the ones its place knows (if it says). */
 export function readCue(text: string, file: string, conditions?: readonly string[]): CueScript {
@@ -61,6 +95,13 @@ export function readCue(text: string, file: string, conditions?: readonly string
     for (const c of s.conditions) if (conditions && !conditions.includes(c.name)) throw new CueError(`"${c.name}" isn't a condition here (${conditions.join(', ')})`, file, s.line);
     for (const l of s.lines) {
       if (!l.speaker) throw new CueError('Narration isn’t said at the table', file, l.line);
+      let who: string;
+      try {
+        who = speakerId(l.speaker);
+      } catch (e) {
+        throw new CueError((e as Error).message, file, l.line);
+      }
+      if (!SPEAKERS.has(who)) throw new CueError(`No one here is called "${l.speaker}"`, file, l.line);
       for (const t of l.tags) if (!(LINE_TAGS as readonly string[]).includes(t.name)) throw new CueError(`"${t.name}" isn't a tag (${LINE_TAGS.join(', ')})`, file, l.line);
       if (l.manner && !MANNERS.includes(l.manner as Mood)) throw new CueError(`"(${l.manner})" isn't how a speech is said (${MANNERS.join(', ')})`, file, l.line);
       const moved = l.tags.find((t) => t.name === 'move');
@@ -137,6 +178,7 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       ...(tag('move') ? { require: move(tag('move')!.value) } : {}),
       ...(tag('show me') ? { names: cards(tag('show me')!.value) } : {}),
       ...(tag('stays') ? { auto: false } : {}),
+      ...(tag('quip') ? { quip: true } : {}),
       ...(holding.length ? { holding } : {}),
       ...(l.manner ? { mood: l.manner as Mood } : {}),
       ...(tag('jolt') ? { jolt: true } : {}),

@@ -79,6 +79,8 @@
           <!-- (No Start again here: it's on the credits, at the end. A voyage gone wrong is sailed on.) -->
           <!-- In development only: throw the story in progress away (the dev server, your phone on it too). -->
           {#if import.meta.env.DEV && storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
+          <!-- Until the launch, in every build (a phone too): the page fetched afresh, new files and all. Out before release (docs/next.md). -->
+          <button class="ghost" onclick={() => location.reload()}>Reload game (dev)</button>
           <button class="ghost" onclick={() => onstory()}>{storySaved ? t('title.storyContinue') : t('title.story')}</button>
           {#if savedMonth}
             <button class="ghost" onclick={newVoyage}>{t('title.league')}</button>

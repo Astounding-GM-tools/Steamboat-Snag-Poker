@@ -62,6 +62,8 @@
     folded?: boolean;
     /** Out of money: still in their chair, watching. */
     broke?: boolean;
+    /** Their quip over their seat (two or three rivals): their discards, which reach up beside their name, kept out of its way. */
+    quipped?: boolean;
     /** Tapping their name or portrait (their details). */
     onselect?: () => void;
     /** Something over the portrait (a line's countdown). */
@@ -89,6 +91,7 @@
     focus = false,
     folded = false,
     broke = false,
+    quipped = false,
     onselect,
     portrait,
     mood = 'neutral',
@@ -133,7 +136,7 @@
   {#if purse}<Purse amount={purse.amount} start={purse.start} {size} showAmount={false} focus={size === 'big' ? 18 : 30} label={name(id)} keep={purse.keep} paid={purse.paid} won={purse.won} neat={purse.neat} rise />{/if}
 {/snippet}
 
-<div class="seat {mode}" class:focus class:folded class:broke style:grid-column={mode === 'full' ? '1 / -1' : `span ${span}`} bind:clientWidth={width}>
+<div class="seat {mode}" class:focus class:folded class:broke class:quipped style:grid-column={mode === 'full' ? '1 / -1' : `span ${span}`} bind:clientWidth={width}>
   {#if mode === 'full'}
     <!-- Name and title over their coins; a tall portrait beside both. -->
     <div class="head">
@@ -387,6 +390,9 @@
   }
   .seat.broke {
     opacity: 0.45;
+  }
+  .seat.quipped > .side {
+    visibility: hidden;
   }
   /* Over their coins, which rise behind it; with no portrait, the name centred and the dealer's dot out of the flow. */
   .tagline {

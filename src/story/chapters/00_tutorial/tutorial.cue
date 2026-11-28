@@ -44,14 +44,14 @@ MORAG [aside]
 Three cards each. And three cards in the middle. This is The Flop.
 
 // A teaching game: her cards are face up from the start, so the pickle builds where you can see it.
-MORAG [aside, show]
+MORAG [aside, show, quip]
 Since you are learning, I’ll show you my cards from the start.
 
 See what I have?
 + Aces!
 
 // She leans over to look at your cards; the “… ah.” is her reading them.
-MORAG [aside]
+MORAG [aside, quip]
 Indeed. Let me see your cards… ah.
 
 My aces beat your ladies.
@@ -64,19 +64,19 @@ Not yet. Keep what you have, and see what comes.
 ## On the Turn: first lesson
 
 // The Turn arrives: it has come for something.
-MORAG [aside]
+MORAG [aside, quip]
 A fourth card arrives.
 
 This is The Turn.
 + Turn?
 
-MORAG [aside]
+MORAG [aside, quip]
 This is where the game is won and lost: the point of no return.
 + …lost?
 
 // The boys (jack and king) go; no word of what might come, so the ducks arrive as luck, not prophecy.
 // Tap them straight away and you may swap at once: no need to ask.
-MORAG [aside, move: J K]
+MORAG [aside, quip, move: J K]
 Not lost, not yet. Now you swap.
 
 Ditch the boys, keep the queen.
@@ -90,13 +90,13 @@ Both.
 YOU [aside]
 Bah. Only number cards.
 
-MORAG [aside]
+MORAG [aside, quip]
 Numbers win battles, not kings and queens.
 
 Look at the ducks.
 + Ducks?
 
-MORAG [aside]
+MORAG [aside, quip]
 Hush. This is The River.
 
 Pick cards to go with the ones in the middle.
@@ -141,7 +141,7 @@ When there is no cost to stay in the game, that is a check.
 You should always check.
 
 // She looks at your cards first: everything she says is true from what she can see.
-MORAG [aside]
+MORAG [aside, quip]
 Let me see your cards…
 
 Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand.
@@ -172,7 +172,7 @@ MORAG [show]
 Hands it is, then. I’ll rig the deck and we’ll play cards open: you see my cards, I see yours.
 + Yes, ma’am
 
-MORAG [show me: Ah]
+MORAG [quip, show me: Ah]
 We share these cards in the middle. See your ace?
 + High card
 
@@ -233,7 +233,7 @@ MORAG
 That’s right! Five cards of the same suit are called a flush, and a flush beats any straight.
 + I win?
 
-MORAG
+MORAG [quip]
 Not yet. See the pair on the board?
 + Ducks
 
@@ -253,11 +253,11 @@ Throw away the five and the six. I’ll find you something better still.
 
 ## On the River: the hands
 
-MORAG
+MORAG [quip]
 Oh! Two pair on the board now: threes, which we call crabs, and our ducks. Do you see them?
 + Crabs over ducks
 
-MORAG [show me: 3]
+MORAG [quip, show me: 3]
 Very good! So everyone at the table has two pair now. Tap one of your threes. What do you have now?
 + Full house!
 

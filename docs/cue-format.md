@@ -46,7 +46,7 @@ with what it does, so a typo is caught when the file is read, with its line numb
 
 Today `derryBelle.ts` mixes the evening's rules (who's aboard, who holds the snags) with what's said.
 As a cue file, what's said is this, and the code keeps only the rules: it tells the reader which
-conditions hold (`first visit`, `finlay aboard`, `in-laws won`, `last hand`).
+conditions hold (`first visit`, `in-laws won`, `last hand`).
 
 ```
 # The Derry Belle
@@ -58,28 +58,10 @@ Captain! Jack Voss, of the Belle. Come aboard.
 
 These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.
 
-## On the deal: first hand, first visit, finlay aboard
-
-MORAG
-Finlay is staying in tonight.
-
-FINLAY
-I am staying in tonight.
-
-## On the deal: first hand, first visit, not finlay aboard
-
-MORAG
-Finlay has gone to bed early. He tells me.
-
-## On the deal: first hand, not first visit, finlay aboard
+## On the deal: first hand, not first visit
 
 VOSS
 Back again, Captain? Deal her in, Morag.
-
-## On the deal: first hand, not first visit, not finlay aboard
-
-MORAG
-Finlay has gone to bed early. Again.
 
 ## After the hand: in-laws won
 
@@ -179,7 +161,7 @@ In the yard, around the stage, for a penny.
 
 - **Moments:** `On the deal`, `On the Flop`, `On the Turn`, `On the River`, `After the hand`.
 - **Conditions:** each place names its own, in its code and in a note at the top of its file (the Derry
-  Belle: `first hand`, `first visit`, `finlay aboard`, `in-laws won`, `last hand`). A section whose
+  Belle: `first hand`, `first visit`, `in-laws won`, `last hand`). A section whose
   conditions all hold is said; several at the same moment, in the file's order.
 - **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
   (said once a voyage; `once: key` to name it, `once tonight` for once a day), `when: lost` (only after
@@ -201,7 +183,9 @@ In the yard, around the stage, for a penny.
   code adds them to what its file says, and its file's notes say so.
 - **Answer tags:** one at most, the thing the answer does at the table (`[passengers]`).
 - **Directions:** `(nervous)` and `(confident)`, the crew's moods. Narration isn't said at the table yet.
-- **Speakers:** `MORAG` is `morag`, `STEAMBOAT BILL` is `steamboatBill`, `YOU` is you.
+- **Speakers:** by the names the player sees: what a character is called (`MICK`, `BILL`), their name
+  (`MORAG`) or its first word (`LENNY`); `WILLIE`; `YOU`. (The game's own id works too: `FOREMAN`.) A name
+  two characters answer to, or one nobody does, is a mistake.
 
 Any other moment, condition, tag or direction is a mistake, reported with its file and line, on the
 bench and in the tests.
@@ -229,8 +213,9 @@ A part's last line ends the talk (unless it jumps on), whatever else is said at 
 
 ## Still open
 
-1. **Sections and their conditions.** The Derry Belle has five deal sections where the code had one
-   nested condition. Readable, or would conditions on single lines (`[if finlay aboard]`) be better?
+1. ~~Sections and their conditions.~~ Settled: a section per moment and conditions, and only the
+   conditions that matter to the story (an overhauled engine, Gaylord bound or free). Side plots that
+   need conditions of their own (who's at the table tonight, and why not) aren't written at all.
 2. **One file per place** (as now) or per chapter?
 3. **Reading mode:** a play or a lesson, tapped through with no table (narration over a plain page,
    a part to play). Not built yet.
