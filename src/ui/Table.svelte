@@ -523,42 +523,46 @@
       }
       return;
     }
+    const board = boardEl.getBoundingClientRect();
+    // (Sides and the notch from the caption's own layer, the table's content box: in from the table's edges by the padding.)
+    const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
+    // A lone rival's portrait reaches down into their cards' row.
+    const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
+    if (rivalSpeaks(line.who) && line.size !== 'full') {
+      const k = table.chairs.findIndex((c) => c.id === line.who);
+      const seatEl = table.chairs.length > 1 ? rivalsEl?.querySelectorAll(':scope > .seat')[k] : undefined;
+      if (quip && seatEl) {
+        // A quip at a table of two or three: over their own seat, all of it but the name and the portrait (which say who's talking).
+        const seatBox = seatEl.getBoundingClientRect();
+        const named = seatEl.querySelector('.tagline')?.getBoundingClientRect().bottom ?? seatBox.top;
+        speechAt = { top: named + 2 - tbl.top, bottom: tbl.bottom - seatBox.bottom, left: seatBox.left - layer.left, right: layer.right - seatBox.right };
+        return;
+      }
+      // Under their cards and portrait (at a table of more, under their seats), its outer line 5px out and a gap: a quip down to the
+      // ▼ marks over the board (the board untouched); anything longer, or to be answered, on down to under the board.
+      // The notch under their face: the portrait, or at a table of more, the speaker's small one (or their name, with none).
+      const face = portrait ?? seatEl?.querySelector('.mini-portrait, .tag')?.getBoundingClientRect();
+      const under = portrait ? Math.max(cards.bottom, portrait.bottom) : (seatEl?.getBoundingClientRect().bottom ?? cards.bottom);
+      speechAt = {
+        top: under + 10 - tbl.top,
+        bottom: tbl.bottom - (quip ? board.top - 20 : board.bottom + 8),
+        ...(face ? { notch: (face.left + face.right) / 2 - layer.left } : {}),
+      };
+      return;
+    }
     const river = feltEl.getBoundingClientRect();
     if (line.at === 'band') {
       // Their half, between their cards and the board: both stay in view.
-      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - (boardEl.getBoundingClientRect().top - 20) }; // clear of the ▼ marks over the board
+      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - (board.top - 20) }; // clear of the ▼ marks over the board
       return;
     }
     if (line.at === 'mid') {
       // Over the empty board, before the deal: their cards row (and their snags) stay in view.
-      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - boardEl.getBoundingClientRect().bottom };
-      return;
-    }
-    // A lone rival's portrait reaches down into their cards' row: what's said there starts below it, so it doesn't cover the face.
-    const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
-    if (quip && portrait) {
-      // A quip: under their cards and their portrait (its outer line 5px out, and a gap), down to the ▼ marks over the board; the notch under the face.
-      const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
-      speechAt = {
-        top: Math.max(cards.bottom, portrait.bottom) + 10 - tbl.top,
-        bottom: tbl.bottom - (boardEl.getBoundingClientRect().top - 20),
-        notch: (portrait.left + portrait.right) / 2 - layer.left,
-      };
+      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - board.bottom };
       return;
     }
     const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : Math.max(cards.top, portrait ? portrait.bottom + 8 : -Infinity);
-    const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? boardEl.getBoundingClientRect().bottom : buttonsTop;
-    // Two or three rivals: a rival's aside over their own seat, all of it but the name and the portrait (which say who's talking).
-    const k = line.size === 'aside' && table.chairs.length > 1 ? table.chairs.findIndex((c) => c.id === line.who) : -1;
-    const seatEl = k >= 0 ? rivalsEl?.querySelectorAll(':scope > .seat')[k] : undefined;
-    if (seatEl) {
-      const seatBox = seatEl.getBoundingClientRect();
-      const named = seatEl.querySelector('.tagline')?.getBoundingClientRect().bottom ?? seatBox.top;
-      // (Its sides from its own layer's, the table's content box: in from the table's edges by the padding.)
-      const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
-      speechAt = { top: named + 2 - tbl.top, bottom: tbl.bottom - seatBox.bottom, left: seatBox.left - layer.left, right: layer.right - seatBox.right };
-      return;
-    }
+    const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? board.bottom : buttonsTop;
     speechAt = { top: from - tbl.top, bottom: tbl.bottom - to };
   }
   $effect(() => {
@@ -1120,7 +1124,7 @@
     <Speech
       {line}
       name={speakerName(line.who)}
-      opponent={rivalSpeaks(line.who) && table.chairs.length === 1 && line.at !== 'low'}
+      opponent={rivalSpeaks(line.who) && line.at !== 'low'}
       top={speechAt.top}
       bottom={speechAt.bottom}
       left={speechAt.left}
