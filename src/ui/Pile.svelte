@@ -84,6 +84,7 @@
   .pile {
     position: relative;
     width: 100%;
+    overflow: visible;
     /* The coins' drawing order stays inside the heap: captions and the like still go over it. */
     isolation: isolate;
   }
@@ -95,6 +96,10 @@
     background: linear-gradient(#fff, #a9a69e);
     border: 1px solid #111;
     transform: translateX(-50%);
+  }
+  /* A short screen: a lower heap's room, for the board's sake (a tall stack rises over whatever's above it). */
+  :global(.short) .pile {
+    height: 48px !important;
   }
   .paid .coin {
     visibility: hidden;

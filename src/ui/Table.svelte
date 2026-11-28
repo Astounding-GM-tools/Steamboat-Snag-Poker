@@ -1570,6 +1570,10 @@
   @keyframes callout-in {
     from { opacity: 0; }
   }
+  /* A short screen: the gaps at their least, the room to the cards. */
+  :global(.short) .table {
+    row-gap: 0.5rem;
+  }
   :global(.short) .river-head {
     height: calc(3.3 * var(--u, 1rem));
   }
