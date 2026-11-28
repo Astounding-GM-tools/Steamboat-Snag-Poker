@@ -438,7 +438,7 @@ const odds: Face = {
   tic: { effect: 'shifty', every: 9 },
 };
 
-/** Lenny King, the troubadour: curly hair, heavy lids, a long nose, the face of a man who has seen it all and can change none of it, and the scroll of a cardboard violin at his shoulder. */
+/** Lenny King, the troubadour: curly hair, heavy lids, a long nose, the face of a man who has seen it all and can change none of it. (His violin's scroll at the portrait's edge read as a squiggle: gone.) */
 const lenny: Face = {
   head: { width: 25, top: 14, jaw: 84, chin: 17, bottom: 92 },
   eyes: { y: 50, gap: 10.5, rx: 3.6, ry: 5.2 },
@@ -450,10 +450,6 @@ const lenny: Face = {
     { layer: 'back', d: 'M75 49 C82 45 82 60 74 60 Z', fill: 'paper', stroke: 'ink', width: 2.4 },
     // Curls.
     { layer: 'front', d: 'M24 44 C16 38 20 28 26 28 C24 20 32 14 38 18 C40 10 50 10 52 16 C56 9 66 11 66 18 C72 14 80 20 76 28 C82 30 84 40 76 44 C74 38 70 34 64 33 C58 31 42 31 36 33 C30 34 26 38 24 44 Z', fill: 'ink' },
-    // The violin's scroll and neck, at his shoulder.
-    { layer: 'over', d: 'M80 104 L90 80', fill: 'none', stroke: 'ink', width: 4 },
-    { layer: 'over', d: 'M86 80 C84 74 90 70 94 73 C97 76 94 80 91 78 C90 76 92 75 93 76', fill: 'sand', stroke: 'ink', width: 2 },
-    { layer: 'over', d: 'M87 84 L93 85 M86 87 L92 88', fill: 'none', stroke: 'ink', width: 1.4 },
   ],
   blink: 5.8,
   temper: 0.9,
