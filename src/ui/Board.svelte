@@ -28,7 +28,12 @@
 </div>
 
 <style>
+  /*
+   * The board across the whole width: five cards and their gaps, a fifth of it each. Short of height, they
+   * shrink with the table's other cards (fitScreen's cap), a little less than them: the board's what's played on.
+   */
   .community {
+    --board-w: min(calc((100cqw - 4 * var(--gap)) / 5), calc(var(--card-cap, 999px) * 1.3));
     grid-column: 1 / -1;
     display: flex;
     justify-content: center;
@@ -38,5 +43,8 @@
   .board-card {
     display: block;
     flex: none;
+  }
+  .community .board-card :global(.card:not(.huge)) {
+    --w: var(--board-w) !important;
   }
 </style>
