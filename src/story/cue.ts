@@ -6,6 +6,7 @@
  */
 import { checkJumps, CueError, parseCue, type CueLine, type CueScript, type CueSection } from '../cue/parse';
 import type { Outcome, Reply, SpeechLine } from '../ui/Speech.svelte';
+import { MOODS, type Mood } from '../ui/portrait/rig';
 import type { RoundScript, Trigger } from './mechanics';
 
 /** The moments a section can be said at the table. */
@@ -21,12 +22,16 @@ export const MOMENTS: Record<string, Trigger> = {
  * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`);
  * `when: lost` only after that outcome of the hand (won, lost, dumped, kept, wonAll, lostAll); the rest, as their names say.
  */
-const LINE_TAGS = ['aside', 'once', 'when', 'jolt', 'show', 'dealing'] as const;
+const LINE_TAGS = ['aside', 'once', 'when', 'you hold', 'they hold', 'jolt', 'show', 'dealing'] as const;
 const OUTCOMES: readonly Outcome[] = ['won', 'dumped', 'kept', 'lost', 'wonAll', 'lostAll'];
-/** What a section's tags do: `one of` says one of its speeches (the game picks which), not all of them. */
-const SECTION_TAGS = ['one of'] as const;
-/** What a direction can be: the same line, said nervous or confident (the crew's moods). */
+/**
+ * What a section's tags do: `one of` says one of its speeches (the game picks which), not all of them;
+ * `in turn` says its first the first time, its second the next, and so on (the game counting), and none past the last.
+ */
+const SECTION_TAGS = ['one of', 'in turn'] as const;
+/** What a direction can be: the same line, said nervous or confident (the crew's moods); and how a whole speech is said, its face. */
 const DIRECTIONS = ['nervous', 'confident'] as const;
+const MANNERS: readonly Mood[] = MOODS;
 
 /** `MORAG` is `morag`, `STEAMBOAT BILL` is `steamboatBill`, `YOU` is you. */
 export const speakerId = (name: string): string =>
@@ -48,6 +53,7 @@ export function readCue(text: string, file: string, conditions?: readonly string
     for (const l of s.lines) {
       if (!l.speaker) throw new CueError('Narration isn’t said at the table', file, l.line);
       for (const t of l.tags) if (!(LINE_TAGS as readonly string[]).includes(t.name)) throw new CueError(`"${t.name}" isn't a tag (${LINE_TAGS.join(', ')})`, file, l.line);
+      if (l.manner && !MANNERS.includes(l.manner as Mood)) throw new CueError(`"(${l.manner})" isn't how a speech is said (${MANNERS.join(', ')})`, file, l.line);
       const when = l.tags.find((t) => t.name === 'when');
       if (when && !OUTCOMES.includes(when.value as Outcome)) throw new CueError(`"when: ${when.value ?? ''}" isn't an outcome (${OUTCOMES.join(', ')})`, file, l.line);
       for (const d of l.directions)
@@ -67,23 +73,41 @@ export type Holds = Record<string, boolean>;
 
 const holds = (s: CueSection, now: Holds) => s.conditions.every((c) => !!now[c.name] !== c.not);
 
-/** A section's lines as the table says them. `day` makes a `once tonight` once a day. */
-export function cueLines(section: CueSection, file: string, day = 0): SpeechLine[] {
+/**
+ * A section's lines as the table says them. `day` makes a `once tonight` once a day; `snags` names the snags a
+ * `you hold:` tag can mean; `values` fills the `{placeholders}` in the words (without them, they're left as written).
+ */
+export function cueLines(section: CueSection, file: string, day = 0, snags?: Record<string, number>, values?: Record<string, string | number>): SpeechLine[] {
   const lines = section.lines;
   // (Ids are the section's own: two sections said together may both have a part called `no`.)
   const own = (name: string | number) => `${file}:${section.line}:${name}`;
   const idOf = (l: CueLine, i: number) => own(l.starts ?? i);
   const to = (target: string) => (target === 'start' ? idOf(lines[0], 0) : own(target));
+  const fill = (text: string, at: number) =>
+    values
+      ? text.replace(/\{(\w+)\}/g, (_, name: string) => {
+          if (!(name in values)) throw new CueError(`Nothing to put in {${name}} here (${Object.keys(values).join(', ') || 'no values'})`, file, at);
+          return String(values[name]);
+        })
+      : text;
+  const words = (beats: string[], at: number) => (beats.length === 1 ? fill(beats[0], at) : beats.map((b) => fill(b, at)));
   return lines.map((l, i): SpeechLine => {
     const tag = (name: string) => l.tags.find((t) => t.name === name);
     const once = tag('once');
     const when = tag('when');
-    const alt = Object.fromEntries(l.directions.map((d) => [d.direction, d.beats.length === 1 ? d.beats[0] : d.beats]));
+    // Said only while a snag is with you, or with them (as the table sees it when the line comes).
+    const holding = (['you', 'they'] as const).flatMap((by) => {
+      const held = tag(`${by} hold`);
+      if (!held || !snags) return [];
+      if (!(held.value! in snags)) throw new CueError(`No snag "${held.value}" here (${Object.keys(snags).join(', ')})`, file, l.line);
+      return [{ snag: snags[held.value!], by: by === 'you' ? ('you' as const) : ('them' as const) }];
+    });
+    const alt = Object.fromEntries(l.directions.map((d) => [d.direction, words(d.beats, l.line)]));
     // In a part, each line runs on to the next in the part (the last ends it), unless it says where.
     const following = l.inPart && lines[i + 1]?.inPart && !lines[i + 1].starts ? idOf(lines[i + 1], i + 1) : undefined;
     const next = l.jump && l.jump !== 'end' ? to(l.jump) : l.jump === 'end' ? undefined : following;
     const replies: Reply[] = l.choices.map((c) => ({
-      label: c.label,
+      label: fill(c.label, c.line),
       ...(c.to === 'end' ? { end: true } : c.to ? { go: to(c.to) } : {}),
       ...(c.tags[0] ? { effect: c.tags[0].name } : {}),
     }));
@@ -91,13 +115,15 @@ export function cueLines(section: CueSection, file: string, day = 0): SpeechLine
       id: idOf(l, i),
       size: tag('aside') ? 'aside' : 'scene',
       who: speakerId(l.speaker!),
-      text: l.beats.length === 1 ? l.beats[0] : l.beats,
+      text: words(l.beats, l.line),
       ...(l.directions.length ? { alt } : {}),
       ...(replies.length ? { replies } : {}),
       ...(l.inPart ? { branch: true } : {}),
       ...(next ? { next } : {}),
       ...(once ? { once: once.value === 'tonight' ? `${file}:${day}` : (once.value ?? own(i)) } : {}),
       ...(when ? { when: when.value as Outcome } : {}),
+      ...(holding.length ? { holding } : {}),
+      ...(l.manner ? { mood: l.manner as Mood } : {}),
       ...(tag('jolt') ? { jolt: true } : {}),
       ...(tag('show') ? { show: true } : {}),
       ...(tag('dealing') ? { dealing: true } : {}),
@@ -108,21 +134,31 @@ export function cueLines(section: CueSection, file: string, day = 0): SpeechLine
 /** How a round's talk is told: the day (for `once tonight`), and which of several a `one of` section says (an index under `n`). */
 export interface CueRoundOptions {
   day?: number;
+  /** The snags a `you hold:` or `they hold:` tag can name, by name. */
+  snags?: Record<string, number>;
+  /** What goes in the words' `{placeholders}`, by name. */
+  values?: Record<string, string | number>;
+  /** How far an `in turn` section has got: its first speech at 0. */
+  turn?: number;
   pick?: (n: number) => number;
 }
 
 /** A round's talk from a cue file: every section whose conditions hold, by its moment, in the file's order. */
-export function cueRound(script: CueScript, file: string, now: Holds, { day = 0, pick = () => 0 }: CueRoundOptions = {}): RoundScript {
+export function cueRound(script: CueScript, file: string, now: Holds, { day = 0, pick = () => 0, snags = {}, values = {}, turn }: CueRoundOptions = {}): RoundScript {
   const round: RoundScript = {};
   for (const s of script.sections) {
     if (!holds(s, now)) continue;
     const trigger = MOMENTS[s.moment];
-    let lines = cueLines(s, file, day);
-    // One of its speeches (the parts it jumps to stay, reached only by a jump).
-    if (s.tags.some((t) => tagName(t) === 'one of')) {
+    let lines = cueLines(s, file, day, snags, values);
+    // One of its speeches, picked or in turn (the parts it jumps to stay, reached only by a jump).
+    const one = s.tags.some((t) => tagName(t) === 'one of');
+    const inTurn = s.tags.some((t) => tagName(t) === 'in turn');
+    if (one || inTurn) {
       const said = lines.filter((l) => !l.branch);
-      const one = said[pick(said.length) % said.length];
-      lines = lines.filter((l) => l === one || l.branch);
+      const k = one ? pick(said.length) % said.length : turn;
+      const chosen = k === undefined ? undefined : said[k];
+      if (!chosen) continue;
+      lines = lines.filter((l) => l === chosen || l.branch);
     }
     round[trigger] = [...(round[trigger] ?? []), ...lines];
   }

@@ -4,6 +4,9 @@ import BELLE_CUE from './chapters/02_triCities/derryBelle.cue?raw';
 import { BELLE_CONDITIONS } from './chapters/02_triCities/derryBelle';
 import DEPOT_CUE from './chapters/02_triCities/depot.cue?raw';
 import { DEPOT_CONDITIONS } from './chapters/02_triCities/depot';
+import CLIMB_CUE from './chapters/03_rapids/climb.cue?raw';
+import HARBOUR_CUE from './chapters/01_muscatine/harbour.cue?raw';
+import UNDERWAY_CUE from './chapters/01_muscatine/underway.cue?raw';
 
 const belle = readCue(BELLE_CUE, 'derryBelle', BELLE_CONDITIONS);
 const all = { 'first hand': false, 'first visit': false, 'finlay aboard': false, 'in-laws won': false, 'last hand': false };
@@ -52,6 +55,30 @@ describe('cue scripts at the table', () => {
       { label: 'Leave', effect: 'leave', end: true },
       { label: 'Snag?', go: expect.stringContaining('friendly') },
     ]);
+  });
+
+  it('says a section in turn, and fills in what the code knows', () => {
+    const climb = readCue(CLIMB_CUE, 'climb');
+    const at = { 'moline chain': true, 'campbell’s chain': false, 'long reach': false, 'first push': false, 'out of coal': false };
+    const mark = (turn?: number) => cueRound(climb, 'climb', at, { turn, values: { coal: 3 } }).flop?.[0]?.text;
+    expect(mark(0)).toBe('Jackstaff on the white house. Hold the line.');
+    expect(mark(3)).toBe('Duck Creek chain. The War Eagle sat here a week, once.');
+    expect(mark(4)).toBeUndefined();
+    expect(mark()).toBeUndefined();
+    const after = cueRound(climb, 'climb', at, { values: { coal: 3 } }).verdict!;
+    expect(after.map((l) => [l.who, l.when, l.text])).toEqual([
+      ['ellie', 'wonAll', 'And that’s the Moline chain passed. That was the easy one.'],
+      ['gus', 'lostAll', 'That’s a load gone, Captain. 3 left.'],
+    ]);
+    expect(() => cueRound(climb, 'climb', at, { values: {} })).toThrow('Nothing to put in {coal} here');
+  });
+
+  it('says how a speech is said, and turns a line on who holds a snag', () => {
+    const [, aground, gus] = cueRound(readCue(UNDERWAY_CUE, 'underway'), 'underway', {}).deal!;
+    expect(aground).toMatchObject({ who: 'willie', mood: 'nervous', jolt: true, text: ['Snag! We are aground, Captain!', 'Stuck fast!'] });
+    expect(gus.mood).toBe('nervous');
+    const settled = cueRound(readCue(HARBOUR_CUE, 'harbour'), 'harbour', { 'at the door': false, 'last hand': true }, { snags: { 'dock fee': 7 } }).verdict!;
+    expect(settled.map((l) => l.holding)).toEqual([[{ snag: 7, by: 'you' }], [{ snag: 7, by: 'them' }]]);
   });
 
   it('knows a speaker by their name', () => {

@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). The Tri-Cities' talk is in cue files: `bettendorf.cue`, `depot.cue`, `derryBelle.cue`.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`). Still in code: the captions over the map between tables, the tutorial, the crew's questions, Gaylord's lines and The Sandbar.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
@@ -29,7 +29,9 @@ It's [Fountain](https://fountain.io), the plain-text screenplay format, for spee
 | `## On the deal: first hand, first visit` | A **section**: said at a moment (before the colon), when its conditions hold (after it, comma-separated; `not` in front for the opposite). The game names its moments and conditions. |
 | `MORAG` | A **speaker**: a name in capitals on a line of its own. The game maps names to its characters (`MORAG` → `morag`, `YOU` → you). |
 | The lines under it | What they say. A blank line between two paragraphs makes them two **beats** (said a moment apart). |
-| `(nervous) She runs. I think.` | A **direction** in brackets at the start of a line. The game decides what it does: here, the line used when the speaker's nervous. In a play, a stage direction. |
+| `(nervous)` alone under the name | How the whole speech is said (Fountain's parenthetical). Here, the speaker's face. |
+| `(nervous) She runs. I think.` | A **direction** with words after it: the game decides what it does. Here, the line used instead when the speaker's nervous. |
+| `{coal}` | A **placeholder**, filled in by the game when the line is said (`3 left`). |
 | A paragraph before a section's first speaker, or one starting `!` anywhere | **Narration** (an action line, in Fountain): a stage direction in a play; the narrator over the map. (After a speech, a blank line and more words are the same speaker's next beat, so narration there needs the `!`.) |
 | `MORAG [once, aside]` | **Tags** after the name: the game's (said once a voyage, a short remark). Unknown tags are an error, not ignored. |
 | `+ Good night` | A **choice**, under the line it answers. `+ Good night -> end`: ends the conversation. `+ Passengers -> offer`: jumps to the part named `offer`. `+ Yes [passengers] -> end`: with a tag the game acts on. |
@@ -182,9 +184,13 @@ In the yard, around the stage, for a penny.
 - **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
   (said once a voyage; `once: key` to name it, `once tonight` for once a day), `when: lost` (only after
   that outcome of the hand: `won`, `lost`, `dumped`, `kept`, `wonAll`, `lostAll`), `jolt`, `show`, `dealing`.
+- **Line tags, snags:** `you hold: dock fee` and `they hold: dock fee`: said only while that snag is
+  with you, or with them. The place's code names its snags, and its file's notes list them.
 - **Section tags:** `[one of]` after the heading: the section says one of its speeches, not all of them,
-  the place's code picking which (by the day's luck, a different one each hand). On the bench, a
-  `one of` section plays all of its speeches in turn, to read them through.
+  the place's code picking which (by the day's luck, a different one each hand). `[in turn]`: its
+  first speech the first time, the next the next, and none past the last (Ellie's marks on the
+  climb). On the bench, both play all of their speeches in turn, to read them through.
+- **Manners:** `(nervous)`, `(confident)` or `(neutral)` alone under the name: the speaker's face.
 - **Lines from the code:** a few are built from the game, not written: Gaylord's at the saloon (his
   own, in `characters/gaylord.ts`) and "I'll sort out (a snag), Captain" at the depot. The place's
   code adds them to what its file says, and its file's notes say so.

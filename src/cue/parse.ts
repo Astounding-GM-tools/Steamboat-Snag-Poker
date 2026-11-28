@@ -5,7 +5,7 @@
  * section's moment and conditions mean, and what a tag does, is the game's.
  */
 
-/** A tag, `[once]` or `[once: inLaws]`: the game's to act on. */
+/** A tag, `[once]`, `[once tonight]` or `[you hold: dock fee]` (its name before a colon, or its first word): the game's to act on. */
 export interface CueTag {
   name: string;
   value?: string;
@@ -26,6 +26,8 @@ export interface CueLine {
   tags: CueTag[];
   /** Paragraphs, said a moment apart; lines within one are kept as line breaks. */
   beats: string[];
+  /** `(nervous)` alone under the name, before the words (Fountain's parenthetical): how the whole speech is said. */
+  manner?: string;
   /** `(nervous) She runs. I think.`: the direction, and its beats. */
   directions: { direction: string; beats: string[] }[];
   choices: CueChoice[];
@@ -76,8 +78,8 @@ const tagsOf = (text?: string): CueTag[] =>
     .map((t) => t.trim())
     .filter(Boolean)
     .map((t) => {
-      const [name, ...rest] = t.split(/[:\s]+/);
-      const value = rest.join(' ').trim();
+      const at = t.includes(':') ? t.indexOf(':') : t.search(/\s/);
+      const [name, value] = at < 0 ? [t, ''] : [t.slice(0, at).trim(), t.slice(at + 1).trim()];
       return value ? { name, value } : { name };
     });
 
@@ -174,6 +176,11 @@ export function parseCue(text: string, file = 'cue'): CueScript {
       return;
     }
     const direction = DIRECTION.exec(line);
+    // Alone under the name, before any words: how it's said.
+    if (direction && !direction[2] && cur && !cur.beats.length && !cur.directions.length && !cur.manner && cur.speaker) {
+      cur.manner = direction[1].trim().toLowerCase();
+      return;
+    }
     if (direction && cur && !cur.choices.length) {
       const d = { direction: direction[1].trim().toLowerCase(), beats: direction[2] ? [direction[2]] : [] };
       cur.directions.push(d);

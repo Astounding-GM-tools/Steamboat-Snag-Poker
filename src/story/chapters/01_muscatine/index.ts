@@ -2,9 +2,12 @@
  * Muscatine: Bill's handover, the Dock Fee, and not a single sn— on the way
  * up to the Tri-Cities.
  */
-import { DOCK_FEE, type Rival, type Step, type Talk } from '../../mechanics';
+import { DOCK_FEE, type Rival, type Step, type Talk, type TalkContext } from '../../mechanics';
 import { sandbar, sandbarTalk } from '../../characters/sandy';
-import { say, you } from '../../lines';
+import { cueRound, readCue } from '../../cue';
+import BILL_CUE from './bill.cue?raw';
+import HARBOUR_CUE from './harbour.cue?raw';
+import UNDERWAY_CUE from './underway.cue?raw';
 import { DOCK_FEE_AMOUNT, HARBOUR_HANDS, HARBOUR_MASTER_PURSE } from '../../numbers';
 import { AGROUND_NIGHT, LEAVING_MUSCATINE, STRUCK_SANDBAR } from '../../log';
 
@@ -109,120 +112,18 @@ export const muscatine: Step[] = [
   { type: 'hub', hub: 'triCities' },
 ];
 
-const said = (text: string | string[]) => say('steamboatBill', text);
-const master = (text: string) => say('harbourMaster', text);
+/** What's said at Muscatine's tables, a file each (bill.cue, harbour.cue, underway.cue), and what it turns on. */
+const BILL = readCue(BILL_CUE, 'bill', ['first hand', 'second hand', 'third hand']);
+const HARBOUR = readCue(HARBOUR_CUE, 'harbour', ['at the door', 'last hand']);
+const UNDERWAY = readCue(UNDERWAY_CUE, 'underway', []);
+
+const harbour = (door: boolean): Talk => (({ hand }: TalkContext) =>
+  cueRound(HARBOUR, 'harbour', { 'at the door': door, 'last hand': hand === HARBOUR_HANDS }, { snags: { 'dock fee': DOCK_FEE } })) as Talk;
 
 export const muscatineTalk: Record<string, Talk> = {
-  bill: {
-    rounds: [
-      {
-        // Good news or bad? Either way it comes to the same thing: you're the captain now.
-        deal: [
-          {
-            ...said(['Landed a big job.', 'Horseless carriage, up in Dubuque, bound for the World’s Fair in St. Louis.']),
-            replies: [
-              { label: 'Bad', go: 'bad' },
-              { label: 'Good', go: 'good' },
-            ],
-          },
-          { ...you('This is good news, isn’t it, Captain?'), id: 'good', branch: true, next: 'timing' },
-          { ...said('Good money. And the worst timing of my life.'), id: 'timing', branch: true, replies: [{ label: 'How so?', end: true }] },
-          { ...you('You say that like it’s bad news, Captain?'), id: 'bad', branch: true, next: 'making' },
-          { ...said(['It is good news. Just the timing that’s bad.', 'Because I can’t come with.']), id: 'making', branch: true, replies: [{ label: 'Captain?', end: true }] },
-        ],
-        flop: [
-          { ...said('Wife’s taken ill. Needs me here. So do the little ones.'), replies: [{ label: 'Bring them?' }] },
-          you('Can’t they come with us, on the river?'),
-          said(['River’s no place for little ones, and she needs the doctor’s care.', 'So I’m making you captain.']),
-        ],
-      },
-      {
-        deal: [
-          you('Me, Captain? I’m only the first mate.'),
-          { ...said('That’s what a first mate is for.'), replies: [{ label: 'Gus?' }] },
-          you('Why not Mr. Klemm? No one knows the boat better.'),
-          said('Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could.'),
-        ],
-        flop: [
-          { ...said('Anything else on your mind?'), replies: [{ label: 'Lars?' }] },
-          you('Lars, then. He’s a grown man, and stronger than anyone.'),
-          { ...said(['Lars don’t speak the language. We’re not even sure that’s his name.', 'And he’s a hopeless Snag player.']), replies: [{ label: 'Snag?' }] },
-          you('What has Snag got to do with captaining?'),
-          said(['Everything. Poker is what makes the river run.', 'Every decision on the river is made over a hand of cards. Just as we’re doing now.']),
-        ],
-      },
-      {
-        deal: [
-          { ...said('Well?'), replies: [{ label: 'Willie?' }] },
-          you('Willie, then. He’s a great player, and everyone likes him.'),
-          said('Too young, and too eager. Maybe in a few seasons. Now, it’s your turn.'),
-        ],
-        verdict: [
-          said(['Here. The dock fee bill for the winter, and fifty dollars. Enough to settle it, with a little over for food and coal. Past that, you’ll find your own cargo.', 'Mind her well, Captain. And stay away from those whiskey-swilling gamblers on the grand steamers.']),
-        ],
-      },
-    ],
-  },
-  harbourTalk: {
-    rounds: [
-      {
-        deal: [
-          {
-            ...master('Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money.'),
-            replies: [
-              { label: 'Pay', effect: 'pay', end: true },
-              { label: 'Snag', go: 'snag' },
-            ],
-          },
-          {
-            ...master('Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed?'),
-            id: 'snag',
-            branch: true,
-            replies: [
-              { label: 'Pay', effect: 'pay', end: true },
-              { label: 'Deal', effect: 'snag', end: true },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  underway: {
-    rounds: [
-      {
-        deal: [
-          {
-            size: 'scene',
-            who: 'willie',
-            text: ['It’s a fine day on the river, Captain!', 'Clear water up to the Tri-Cities, Mr. Klemm says, and not a single sn—'],
-            replies: [{ label: 'Single what?' }],
-          },
-          // She's hit it: Willie first, then Gus; then the sandbar's table comes up.
-          { size: 'scene', who: 'willie', mood: 'nervous', jolt: true, text: ['Snag! We are aground, Captain!', 'Stuck fast!'] },
-          {
-            size: 'scene',
-            who: 'gus',
-            mood: 'nervous',
-            text: ['We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles.', 'Pray that our strength outlasts the work, or we will spend the night right here.'],
-            replies: [{ label: 'Next', effect: 'aground', end: true }],
-          },
-        ],
-      },
-    ],
-  },
+  bill: (({ hand }: TalkContext) => cueRound(BILL, 'bill', { 'first hand': hand === 1, 'second hand': hand === 2, 'third hand': hand === 3 })) as Talk,
+  harbourTalk: harbour(true),
+  underway: (() => cueRound(UNDERWAY, 'underway', {})) as Talk,
   sandbar: sandbarTalk,
-  harbourMaster: {
-    rounds: [
-      {},
-      {},
-      {},
-      {},
-      {
-        verdict: [
-          { ...master('Thirty-seven dollars, Captain. Pleasure doing business.'), holding: [{ snag: DOCK_FEE, by: 'you' }] },
-          { ...master('Hrmpf. Mine to settle, then. Off with you.'), holding: [{ snag: DOCK_FEE, by: 'them' }] },
-        ],
-      },
-    ],
-  },
+  harbourMaster: harbour(false),
 };

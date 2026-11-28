@@ -2,14 +2,15 @@
  * The Rock Island Rapids: the Pilot Games at Davenport, Ellie Sawyer, and the
  * climb to LeClaire. See docs/story.md, "The Pilot's Tournament".
  */
-import { Rng, TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
+import { TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
 import { AT_LECLAIRE } from '../../log';
 import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
-import { say, you } from '../../lines';
+import { cueRound, readCue } from '../../cue';
+import NOON_CUE from './noon.cue?raw';
+import CLIMB_CUE from './climb.cue?raw';
 import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
-import type { SpeechLine } from '../../../ui/Speech.svelte';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -209,53 +210,32 @@ function morningTalk(_: TalkContext): RoundScript {
   return {};
 }
 
-function noonTalk(context: TalkContext): RoundScript {
-  const { met, hand, journey } = context;
+/** What's said at noon (noon.cue) and on the climb (climb.cue), and what it turns on. */
+const NOON = readCue(NOON_CUE, 'noon', ['first hand', 'first visit', 'snag again']);
+const CLIMB = readCue(CLIMB_CUE, 'climb', ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal']);
+/** The stages as the climb's file names them. */
+const STAGE_NAMES: Record<string, string> = { molineChain: 'moline chain', campbellsChain: 'campbell’s chain', longReach: 'long reach' };
+
+function noonTalk({ met, hand, journey }: TalkContext): RoundScript {
   if (hand > 1) return {};
-  const intro = [say('ellie', ['Ellie Sawyer, out of Cordova. I take one boat up the rapids today.', 'Whoever wins this table. Or if I win it myself, the runner-up.']), say('willie', 'They say you’re crazy, taking boats up on the thaw.'), say('ellie', 'Crazy is going up without me.')];
   const gaylord = journey.finalists.some((f) => f.id === 'gaylord');
-  const bingo = gaylord ? bingoTalk(journey.flags.includes(FLAG.bingo)) : {};
-  // Gaylord out of it: Snag again, and Ellie glad of it (the once: a draft).
-  const snagAgain = !gaylord && journey.flags.includes(FLAG.bingo) ? [{ ...say('ellie', 'Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then.'), once: 'snagAgain' }] : [];
-  return { ...bingo, deal: [...(met ? [] : intro), ...snagAgain, ...(bingo.deal ?? [])] };
+  const played = journey.flags.includes(FLAG.bingo);
+  const round = cueRound(NOON, 'noon', { 'first hand': true, 'first visit': !met, 'snag again': !gaylord && played });
+  // Gaylord at the table: his bingo talk, after Ellie's.
+  const bingo = gaylord ? bingoTalk(played) : {};
+  return { ...bingo, deal: [...(round.deal ?? []), ...(bingo.deal ?? [])] };
 }
 
-/** The climb: Ellie calling the marks, the chains named for what they sank, and nobody joking. */
-const climbLines = (): Record<string, { first: SpeechLine[]; marks: string[]; cleared: string }> => ({
-  molineChain: {
-    first: [say('ellie', 'Mr. Klemm, every pound of steam you have, if you please.'), say('gus', 'Every push burns a load, Captain. We’ve got six, and far to go to get more.')],
-    marks: ['Jackstaff on the white house. Hold the line.', 'See that rock? We call it Brazil Rock, now. She was a good boat, the Brazil.', 'Mason’s Rock to port. Steady, now.', 'Duck Creek chain. The War Eagle sat here a week, once.'],
-    cleared: 'And that’s the Moline chain passed. That was the easy one.',
-  },
-  campbellsChain: {
-    first: [say('ellie', 'Campbell’s chain coming up. The Louisville and the Little Eagle, they both broke up on the standing wave there, off the head of that island.')],
-    marks: ['Take the wave on the bow. On the bow!', 'Hold... Hold... Now! Full steam!', 'The Danube ended her journey right here.', 'Next mark’s the church. Steady on.'],
-    cleared: 'Campbell’s is behind us. Tell your man to breathe.',
-  },
-  longReach: {
-    first: [say('ellie', 'Get a line ashore to the ring. Capstan, every hand. We’ll haul her up if we can’t steam her.')],
-    marks: ['St. Louis chain. The St. Louis was the dearest loss on the river.', 'Cabin chain! Mind the Mary C.!', 'Sycamore. Limestone. It doesn’t give.', 'Smith’s. Nearly. Don’t you dare.'],
-    cleared: 'That’s the top. That’s LeClaire. You can breathe, Captain. We made it.',
-  },
-});
-
 function climbTalk(id: string) {
-  return ({ hand, seed, attempt, journey }: TalkContext): RoundScript => {
-    const { coal } = journey;
-    // (No warning: Gus doesn't press the Captain. The river tells her soon enough.)
-    const warned: SpeechLine[] = [];
-    const { first, marks, cleared } = climbLines()[id];
-    // Each mark once a push, in the order she passes them going up (every other hand); then quiet.
-    const mark = hand % 2 === 0 ? marks[hand / 2 - 1] : undefined;
-    const spent = coal > 0 ? `That’s a load gone, Captain. ${coal} left.` : 'That’s the last of the coal, Captain.';
-    return {
-      ...(hand === 1 && attempt === 1 ? { deal: [...warned, ...first] } : {}),
-      ...(mark ? { flop: [{ size: 'aside' as const, who: 'ellie', text: mark }] } : {}),
-      verdict: [
-        { ...say('ellie', cleared), when: 'wonAll' },
-        { ...say('gus', spent), when: 'lostAll' },
-      ],
-    };
+  return ({ hand, attempt, journey }: TalkContext): RoundScript => {
+    const stages = Object.fromEntries(Object.entries(STAGE_NAMES).map(([key, name]) => [name, key === id]));
+    return cueRound(
+      CLIMB,
+      'climb',
+      { ...stages, 'first push': hand === 1 && attempt === 1, 'out of coal': journey.coal <= 0 },
+      // Ellie's marks, one every other hand (the second, fourth...).
+      { values: { coal: journey.coal }, turn: hand % 2 === 0 ? hand / 2 - 1 : undefined },
+    );
   };
 }
 
