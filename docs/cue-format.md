@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`). Still in code: the captions over the map between tables, the tutorial, the crew's questions, Gaylord's lines and The Sandbar.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); and Morag's lessons (`tutorial`). Still in code: the captions over the map between tables, the crew's questions, Gaylord's lines and The Sandbar.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
@@ -35,7 +35,7 @@ It's [Fountain](https://fountain.io), the plain-text screenplay format, for spee
 | A paragraph before a section's first speaker, or one starting `!` anywhere | **Narration** (an action line, in Fountain): a stage direction in a play; the narrator over the map. (After a speech, a blank line and more words are the same speaker's next beat, so narration there needs the `!`.) |
 | `MORAG [once, aside]` | **Tags** after the name: the game's (said once a voyage, a short remark). Unknown tags are an error, not ignored. |
 | `+ Good night` | A **choice**, under the line it answers. `+ Good night -> end`: ends the conversation. `+ Passengers -> offer`: jumps to the part named `offer`. `+ Yes [passengers] -> end`: with a tag the game acts on. |
-| `=== offer` | A **named part**, reached only by jumping to it. Its lines run in turn, and the talk ends after its last one unless it says `-> somewhere`. |
+| `=== offer` | A **named part**, reached only by jumping to it. Its lines run in turn, and the talk ends after its last one unless it says `-> somewhere`. Everything after a section's first part is in a part: to come back to lines after a branch, make them a part too and jump to it (the end of Morag's lesson on the hands, `=== quads`). A jump to a part whose lines aren't said (a `you hold:` that doesn't hold) ends the talk. |
 | `-> really` | Jump, after a line. `-> start` is the section's first line; `-> end` ends the talk (in a part; in the main run of a section, an answer ends it). |
 | `// note` | A note to the author; not read. |
 
@@ -184,6 +184,11 @@ In the yard, around the stage, for a penny.
 - **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
   (said once a voyage; `once: key` to name it, `once tonight` for once a day), `when: lost` (only after
   that outcome of the hand: `won`, `lost`, `dumped`, `kept`, `wonAll`, `lostAll`), `jolt`, `show`, `dealing`.
+- **Line tags, moves:** `move: J K` waits for those cards tapped and the white button (a rank any
+  suit, `4c` only itself); `move: pat` for standing pat, `move: fold` for the black button, `move: help`
+  for How it works opened and closed again. Made early, while the line's answers still stand, the move
+  skips past the line that would have asked for it. `show me: Ah 5h`: tap those to see what they make,
+  without playing them (the answers wait till you have). `stays`: no timer; it waits.
 - **Line tags, snags:** `you hold: dock fee` and `they hold: dock fee`: said only while that snag is
   with you, or with them. The place's code names its snags, and its file's notes list them.
 - **Section tags:** `[one of]` after the heading: the section says one of its speeches, not all of them,

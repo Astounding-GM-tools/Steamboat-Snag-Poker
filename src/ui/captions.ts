@@ -63,8 +63,9 @@ export interface CaptionBox {
 export function captionKind(line: SpeechLine, who: { rival: boolean; you: boolean }, beforeDeal = false): CaptionKind {
   if (line.size === 'full') return 'full';
   if (who.you) return 'ours';
-  // (Before the deal the board's away: a quip there would have nothing under it.)
-  if (who.rival) return line.size === 'aside' && !line.replies && !line.names && !beforeDeal ? 'quip' : 'long';
+  // (Before the deal the board's away: a quip there would have nothing under it. Unless it's said as the cards go out:
+  // then it's a quip, over the board, so the deal is seen coming in beneath it.)
+  if (who.rival) return line.size === 'aside' && !line.replies && !line.names && (!beforeDeal || line.dealing) ? 'quip' : 'long';
   return 'centre';
 }
 

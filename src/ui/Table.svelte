@@ -304,7 +304,9 @@
     // Made while its replies still stood, it skips past the line that would have asked for it.
     const skip = shortcut;
     if (skip) nextLine();
-    if (line?.require || (line && !line.replies && line.size === 'aside')) nextLine();
+    // (The line the talk is at now, not the one up a moment ago: past a skip, the next hasn't landed yet, and it may be the very line asking for this move.)
+    const now = talk ? talk.lines[talk.i] : null;
+    if (now?.require || (now && !now.replies && now.size === 'aside')) nextLine();
     if (answering) play({ type: 'match' });
     else if (composing) play({ type: 'compose', cardIds: tappedCards.map((c) => c.id), jokers: tappedSnags.length, raise });
     else play({ type: 'draw', cardIds: tappedCards.map((c) => c.id) });

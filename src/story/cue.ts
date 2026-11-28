@@ -22,7 +22,14 @@ export const MOMENTS: Record<string, Trigger> = {
  * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`);
  * `when: lost` only after that outcome of the hand (won, lost, dumped, kept, wonAll, lostAll); the rest, as their names say.
  */
-const LINE_TAGS = ['aside', 'once', 'when', 'you hold', 'they hold', 'jolt', 'show', 'dealing'] as const;
+const LINE_TAGS = ['aside', 'once', 'when', 'you hold', 'they hold', 'move', 'show me', 'stays', 'jolt', 'show', 'dealing'] as const;
+/**
+ * `move: J K` waits for those cards tapped and the white button (a rank any suit, `4c` only itself); `move: pat`
+ * for standing pat; `move: fold` the black button; `move: help` How it works opened and closed again.
+ * `show me: Ah 5h`: tap those to see what they make, without playing them. `stays`: no timer, it waits.
+ */
+const cards = (value = '') => value.split(/\s+/).filter(Boolean);
+const move = (value = ''): SpeechLine['require'] => (value === 'pat' ? [] : value === 'fold' || value === 'help' ? value : cards(value));
 const OUTCOMES: readonly Outcome[] = ['won', 'dumped', 'kept', 'lost', 'wonAll', 'lostAll'];
 /**
  * What a section's tags do: `one of` says one of its speeches (the game picks which), not all of them;
@@ -54,6 +61,8 @@ export function readCue(text: string, file: string, conditions?: readonly string
       if (!l.speaker) throw new CueError('Narration isn’t said at the table', file, l.line);
       for (const t of l.tags) if (!(LINE_TAGS as readonly string[]).includes(t.name)) throw new CueError(`"${t.name}" isn't a tag (${LINE_TAGS.join(', ')})`, file, l.line);
       if (l.manner && !MANNERS.includes(l.manner as Mood)) throw new CueError(`"(${l.manner})" isn't how a speech is said (${MANNERS.join(', ')})`, file, l.line);
+      const moved = l.tags.find((t) => t.name === 'move');
+      if (moved && !moved.value) throw new CueError('`move:` says what: cards (J K), pat, fold or help', file, l.line);
       const when = l.tags.find((t) => t.name === 'when');
       if (when && !OUTCOMES.includes(when.value as Outcome)) throw new CueError(`"when: ${when.value ?? ''}" isn't an outcome (${OUTCOMES.join(', ')})`, file, l.line);
       for (const d of l.directions)
@@ -122,6 +131,9 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       ...(next ? { next } : {}),
       ...(once ? { once: once.value === 'tonight' ? `${file}:${day}` : (once.value ?? own(i)) } : {}),
       ...(when ? { when: when.value as Outcome } : {}),
+      ...(tag('move') ? { require: move(tag('move')!.value) } : {}),
+      ...(tag('show me') ? { names: cards(tag('show me')!.value) } : {}),
+      ...(tag('stays') ? { auto: false } : {}),
       ...(holding.length ? { holding } : {}),
       ...(l.manner ? { mood: l.manner as Mood } : {}),
       ...(tag('jolt') ? { jolt: true } : {}),
