@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { cueRound, readCue, speakerId } from './cue';
-import BELLE_CUE from './chapters/02_triCities/derryBelle.cue?raw';
-import { BELLE_CONDITIONS } from './chapters/02_triCities/derryBelle';
-import DEPOT_CUE from './chapters/02_triCities/depot.cue?raw';
-import { DEPOT_CONDITIONS } from './chapters/02_triCities/depot';
+import { CUES } from './cues';
 import CLIMB_CUE from './chapters/03_rapids/climb.cue?raw';
 import HARBOUR_CUE from './chapters/01_muscatine/harbour.cue?raw';
 import UNDERWAY_CUE from './chapters/01_muscatine/underway.cue?raw';
 
-const belle = readCue(BELLE_CUE, 'derryBelle', BELLE_CONDITIONS);
+const belle = readCue(CUES.derryBelle.text, 'derryBelle', CUES.derryBelle.conditions);
 const all = { 'first hand': false, 'first visit': false, 'finlay aboard': false, 'in-laws won': false, 'last hand': false };
 
 describe('cue scripts at the table', () => {
@@ -35,11 +32,13 @@ describe('cue scripts at the table', () => {
       { label: 'Yes', end: true, effect: 'passengers' },
     ]);
     expect(sorry).toMatchObject({ who: 'you', branch: true });
-    expect(sorry.next).toBeUndefined();
+    // Its next is no line at all: the talk ends there, not on into another section's lines.
+    expect(sorry.next).toBeDefined();
+    expect([asked, offer, really, sorry].some((l) => l.id === sorry.next)).toBe(false);
   });
 
   it('says one of a section’s speeches, the one picked; and keeps a line for its outcome', () => {
-    const depot = readCue(DEPOT_CUE, 'depot', DEPOT_CONDITIONS);
+    const depot = readCue(CUES.depot.text, 'depot', CUES.depot.conditions);
     const none = { 'at the gate': false, 'first visit': false, 'even hand': false, paid: false, 'last hand': false, folded: false };
     const chat = (k: number) => cueRound(depot, 'depot', { ...none, 'even hand': true }, { pick: () => k }).flop!;
     expect(chat(0)).toMatchObject([{ who: 'foreman', size: 'aside', once: 'sixteenTons' }]);

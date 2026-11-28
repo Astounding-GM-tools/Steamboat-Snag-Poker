@@ -5,8 +5,8 @@
 import { Rng, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { GAYLORD_STAY, breakfastTalk, gaylordAtTheSaloon, gaylordInTown } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
-import { cueRound, readCue } from '../../cue';
-import TRI_CITIES_CUE from './bettendorf.cue?raw';
+import { placeRound, readPlace } from '../../cue';
+import { CUES } from '../../cues';
 import { BREAKFAST_STRENGTH, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
 
 export const saloon: Step[] = [
@@ -50,15 +50,13 @@ export const breakfast: Step[] = [
   { type: 'slot' },
 ];
 
-/** What's said at the saloon's table (bettendorf.cue), and what it turns on. */
-export const TRI_CITIES_CONDITIONS = ['introductions', 'first hand', 'first visit', 'gaylord in town', 'third hand', 'trips', 'last hand'] as const;
-const TRI_CITIES_TALK = readCue(TRI_CITIES_CUE, 'bettendorf', TRI_CITIES_CONDITIONS);
+/** What's said at the saloon's table (bettendorf.cue; what it turns on, in cues.ts). */
+const TRI_CITIES_TALK = readPlace(CUES.bettendorf);
 
 /** The Tri-Cities: how many cities there are is a matter of opinion, and so is what settles a game. */
 export function triCitiesTalk({ hand, seed, trips, met, journey }: TalkContext): RoundScript {
-  const round = cueRound(
+  const round = placeRound(
     TRI_CITIES_TALK,
-    'bettendorf',
     {
       introductions: hand === 1 && !met,
       'first hand': hand === 1,

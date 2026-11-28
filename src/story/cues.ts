@@ -1,0 +1,56 @@
+/**
+ * Every cue file in the story, and what its place's code gives it: the conditions it says hold, the
+ * effects of its answers it acts on, the snags a line can turn on, the values its words are filled with.
+ * The place's code reads its file through this (so it must say each condition, no more and no fewer:
+ * the compiler checks), and the walk over every conversation (cueWalk.test.ts) checks the files
+ * against it. A cue file not listed here fails that test.
+ */
+import { DOCK_FEE } from './mechanics';
+import { cuePlace } from './cue';
+import BILL from './chapters/01_muscatine/bill.cue?raw';
+import HARBOUR from './chapters/01_muscatine/harbour.cue?raw';
+import UNDERWAY from './chapters/01_muscatine/underway.cue?raw';
+import BETTENDORF from './chapters/02_triCities/bettendorf.cue?raw';
+import DEPOT from './chapters/02_triCities/depot.cue?raw';
+import DERRY_BELLE from './chapters/02_triCities/derryBelle.cue?raw';
+import NOON from './chapters/03_rapids/noon.cue?raw';
+import CLIMB from './chapters/03_rapids/climb.cue?raw';
+import TUTORIAL from './chapters/00_tutorial/tutorial.cue?raw';
+
+/** The tutorial's snags (tutorial.ts): Grudging Respect, yours; the Solemn Oath, hers. */
+export const RESPECT = 12;
+export const OATH = 13;
+
+export const CUES = {
+  // Muscatine.
+  bill: cuePlace({ file: 'bill', text: BILL, conditions: ['first hand', 'second hand', 'third hand'], effects: [] }),
+  // (Effects: the encounter steps' choices, in 01_muscatine: harbourTalk's pay and snag.)
+  harbour: cuePlace({ file: 'harbour', text: HARBOUR, conditions: ['at the door', 'last hand'], effects: ['pay', 'snag'], snags: { 'dock fee': DOCK_FEE } }),
+  underway: cuePlace({ file: 'underway', text: UNDERWAY, conditions: [], effects: ['aground'] }),
+  // The Tri-Cities.
+  bettendorf: cuePlace({
+    file: 'bettendorf',
+    text: BETTENDORF,
+    conditions: ['introductions', 'first hand', 'first visit', 'gaylord in town', 'third hand', 'trips', 'last hand'],
+    effects: [],
+  }),
+  // (depotTalk's leave and snag; depot's take and leave.)
+  depot: cuePlace({ file: 'depot', text: DEPOT, conditions: ['at the gate', 'first visit', 'even hand', 'paid', 'last hand', 'folded'], effects: ['leave', 'snag', 'take'] }),
+  derryBelle: cuePlace({
+    file: 'derryBelle',
+    text: DERRY_BELLE,
+    conditions: ['first hand', 'first visit', 'finlay aboard', 'in-laws won', 'last hand'],
+    effects: ['passengers'],
+  }),
+  // The rapids.
+  noon: cuePlace({ file: 'noon', text: NOON, conditions: ['first hand', 'first visit', 'snag again'], effects: [] }),
+  climb: cuePlace({ file: 'climb', text: CLIMB, conditions: ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal'], effects: [], values: ['coal'] }),
+  // Morag's lessons. (Effects: App.svelte's talkEffect.)
+  tutorial: cuePlace({
+    file: 'tutorial',
+    text: TUTORIAL,
+    conditions: ['first lesson', 'second lesson', 'the hands', 'snag lesson', 'on to the snags', 'knockout'],
+    effects: ['next', 'buttons', 'rematch'],
+    snags: { respect: RESPECT, oath: OATH },
+  }),
+};

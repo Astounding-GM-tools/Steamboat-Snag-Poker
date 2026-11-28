@@ -206,6 +206,27 @@ In the yard, around the stage, for a penny.
 Any other moment, condition, tag or direction is a mistake, reported with its file and line, on the
 bench and in the tests.
 
+## Checking it
+
+Every cue file is listed in `src/story/cues.ts` with what its place's code gives it: the conditions it
+says hold, the effects of answers it acts on, its snags, the values for its `{placeholders}`. The place's
+code reads its file through that list, and must say every one of its conditions, true or false (the
+compiler checks).
+
+`src/story/cueWalk.test.ts` walks every conversation in every file: every way the conditions can fall,
+every outcome of a hand, wherever the snags are, whichever speech a `one of` picks and however far an
+`in turn` has got; and in each, every answer, every move made early or in its time, every tap on. It
+goes the way the table goes, and fails, naming the file and line, on:
+
+- a line never said, whatever happens (a part nobody jumps to, a section whose conditions can't all hold);
+- a conversation you can get into and not out of;
+- an answer whose effect its place doesn't act on (a typo would otherwise do nothing, silently), or an
+  effect its place acts on that no answer can give;
+- a condition or a value its place gives that the file never uses, or a `{placeholder}` it doesn't fill;
+- a cue file not listed in `cues.ts`.
+
+A part's last line ends the talk (unless it jumps on), whatever else is said at that moment.
+
 ## Still open
 
 1. **Sections and their conditions.** The Derry Belle has five deal sections where the code had one

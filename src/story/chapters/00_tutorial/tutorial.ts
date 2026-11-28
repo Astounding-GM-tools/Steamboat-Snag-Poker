@@ -1,8 +1,8 @@
 import { HUMAN_ID, PRESETS, ROSTER, jokerCard, newGame, nextMonth, submitAction, type Action, type ArrangedHand, type GameState, type RulesConfig } from '../../../engine';
 import type { RoundScript, Script } from '../../mechanics/script';
-import { cueRound, readCue } from '../../cue';
+import { placeRound, readPlace } from '../../cue';
+import { CUES, OATH, RESPECT } from '../../cues';
 import { handsDeal } from './hands';
-import TUTORIAL_CUE from './tutorial.cue?raw';
 
 /**
  * Morag's lessons: the First Mate meets Morag and learns Snag Poker
@@ -62,9 +62,8 @@ const roundFour: ArrangedHand = {
   opponent: [STAND_PAT, STAND_PAT, { type: 'compose', cardIds: ['Ac'], jokers: 1 }],
 };
 
-/** The snags the lessons hand out: yours to pawn off on her, hers to pawn off on you. */
-export const RESPECT = 12;
-export const OATH = 13;
+/** The snags the lessons hand out: yours to pawn off on her, hers to pawn off on you (numbered in cues.ts, where her lines turn on them). */
+export { RESPECT, OATH };
 
 /**
  * The buttons come out: from the next round it's a real game, shuffled, for a
@@ -133,9 +132,9 @@ export function newTutorial(seed: number): GameState {
 }
 
 /** What Morag says (tutorial.cue), lesson by lesson; and the knockout after. */
-const LESSONS = readCue(TUTORIAL_CUE, 'tutorial', ['first lesson', 'second lesson', 'the hands', 'snag lesson', 'on to the snags', 'knockout']);
-const lesson = (now: Partial<Record<string, boolean>>): RoundScript =>
-  cueRound(LESSONS, 'tutorial', now as Record<string, boolean>, { snags: { respect: RESPECT, oath: OATH } });
+const LESSONS = readPlace(CUES.tutorial);
+const NONE = { 'first lesson': false, 'second lesson': false, 'the hands': false, 'snag lesson': false, 'on to the snags': false, knockout: false };
+const lesson = (now: Partial<typeof NONE>): RoundScript => placeRound(LESSONS, { ...NONE, ...now });
 
 export const tutorialScript: Script = {
   rounds: [

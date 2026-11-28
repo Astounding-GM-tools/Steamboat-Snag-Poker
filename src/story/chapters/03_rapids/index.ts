@@ -7,9 +7,8 @@ import { AT_LECLAIRE } from '../../log';
 import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
-import { cueRound, readCue } from '../../cue';
-import NOON_CUE from './noon.cue?raw';
-import CLIMB_CUE from './climb.cue?raw';
+import { placeRound, readPlace } from '../../cue';
+import { CUES } from '../../cues';
 import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
@@ -211,16 +210,16 @@ function morningTalk(_: TalkContext): RoundScript {
 }
 
 /** What's said at noon (noon.cue) and on the climb (climb.cue), and what it turns on. */
-const NOON = readCue(NOON_CUE, 'noon', ['first hand', 'first visit', 'snag again']);
-const CLIMB = readCue(CLIMB_CUE, 'climb', ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal']);
+const NOON = readPlace(CUES.noon);
+const CLIMB = readPlace(CUES.climb);
 /** The stages as the climb's file names them. */
-const STAGE_NAMES: Record<string, string> = { molineChain: 'moline chain', campbellsChain: 'campbell’s chain', longReach: 'long reach' };
+const STAGE_NAMES = { molineChain: 'moline chain', campbellsChain: 'campbell’s chain', longReach: 'long reach' } as const;
 
 function noonTalk({ met, hand, journey }: TalkContext): RoundScript {
   if (hand > 1) return {};
   const gaylord = journey.finalists.some((f) => f.id === 'gaylord');
   const played = journey.flags.includes(FLAG.bingo);
-  const round = cueRound(NOON, 'noon', { 'first hand': true, 'first visit': !met, 'snag again': !gaylord && played });
+  const round = placeRound(NOON, { 'first hand': true, 'first visit': !met, 'snag again': !gaylord && played });
   // Gaylord at the table: his bingo talk, after Ellie's.
   const bingo = gaylord ? bingoTalk(played) : {};
   return { ...bingo, deal: [...(round.deal ?? []), ...(bingo.deal ?? [])] };
@@ -228,10 +227,9 @@ function noonTalk({ met, hand, journey }: TalkContext): RoundScript {
 
 function climbTalk(id: string) {
   return ({ hand, attempt, journey }: TalkContext): RoundScript => {
-    const stages = Object.fromEntries(Object.entries(STAGE_NAMES).map(([key, name]) => [name, key === id]));
-    return cueRound(
+    const stages = { 'moline chain': id === 'molineChain', 'campbell’s chain': id === 'campbellsChain', 'long reach': id === 'longReach' } satisfies Record<(typeof STAGE_NAMES)[keyof typeof STAGE_NAMES], boolean>;
+    return placeRound(
       CLIMB,
-      'climb',
       { ...stages, 'first push': hand === 1 && attempt === 1, 'out of coal': journey.coal <= 0 },
       // Ellie's marks, one every other hand (the second, fourth...).
       { values: { coal: journey.coal }, turn: hand % 2 === 0 ? hand / 2 - 1 : undefined },

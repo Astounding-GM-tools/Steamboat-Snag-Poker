@@ -54,6 +54,8 @@ export function readCue(text: string, file: string, conditions?: readonly string
   const script = parseCue(text, file);
   checkJumps(script, file);
   for (const s of script.sections) {
+    if (s.lines[0]?.inPart) throw new CueError('A section starts with what’s said in turn, not a part (=== …)', file, s.line);
+    for (const l of s.lines) if (l.starts === 'start' || l.starts === 'end') throw new CueError(`A part can’t be called "${l.starts}": it’s where a jump already goes`, file, l.line);
     if (!(s.moment in MOMENTS)) throw new CueError(`"${s.moment}" isn't a moment (${Object.keys(MOMENTS).join(', ')})`, file, s.line);
     for (const t of s.tags) if (!(SECTION_TAGS as readonly string[]).includes(tagName(t))) throw new CueError(`"${tagName(t)}" isn't a section's tag (${SECTION_TAGS.join(', ')})`, file, s.line);
     for (const c of s.conditions) if (conditions && !conditions.includes(c.name)) throw new CueError(`"${c.name}" isn't a condition here (${conditions.join(', ')})`, file, s.line);
@@ -112,8 +114,9 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       return [{ snag: snags[held.value!], by: by === 'you' ? ('you' as const) : ('them' as const) }];
     });
     const alt = Object.fromEntries(l.directions.map((d) => [d.direction, words(d.beats, l.line)]));
-    // In a part, each line runs on to the next in the part (the last ends it), unless it says where.
-    const following = l.inPart && lines[i + 1]?.inPart && !lines[i + 1].starts ? idOf(lines[i + 1], i + 1) : undefined;
+    // In a part, each line runs on to the next in the part, unless it says where; the last ends the talk (an id
+    // no line has: without it, the table would go on to whatever's next in order, another section's lines).
+    const following = l.inPart ? (lines[i + 1]?.inPart && !lines[i + 1].starts ? idOf(lines[i + 1], i + 1) : own('end')) : undefined;
     const next = l.jump && l.jump !== 'end' ? to(l.jump) : l.jump === 'end' ? undefined : following;
     const replies: Reply[] = l.choices.map((c) => ({
       label: fill(c.label, c.line),
@@ -141,6 +144,34 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       ...(tag('dealing') ? { dealing: true } : {}),
     };
   });
+}
+
+/**
+ * A place's cue file and what its code gives it (cues.ts): the conditions it says hold (its own names: the
+ * compiler holds the code to them), the effects of answers it acts on, its snags, the values for its words.
+ */
+export interface CuePlace<C extends string = string> {
+  file: string;
+  text: string;
+  conditions: readonly C[];
+  effects: readonly string[];
+  snags?: Record<string, number>;
+  values?: readonly string[];
+}
+export const cuePlace = <const C extends string>(place: CuePlace<C>): CuePlace<C> => place;
+
+/** A place's file, read and checked against what its code gives it. */
+export interface PlaceTalk<C extends string> {
+  place: CuePlace<C>;
+  script: CueScript;
+}
+export function readPlace<C extends string>(place: CuePlace<C>): PlaceTalk<C> {
+  return { place, script: readCue(place.text, place.file, place.conditions) };
+}
+
+/** A round's talk at a place: every one of its conditions said (true or false), its snags known. */
+export function placeRound<C extends string>(talk: PlaceTalk<C>, now: Record<C, boolean>, options: Omit<CueRoundOptions, 'snags'> = {}): RoundScript {
+  return cueRound(talk.script, talk.place.file, now, { ...options, snags: talk.place.snags });
 }
 
 /** How a round's talk is told: the day (for `once tonight`), and which of several a `one of` section says (an index under `n`). */

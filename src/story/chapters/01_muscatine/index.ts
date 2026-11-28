@@ -4,10 +4,8 @@
  */
 import { DOCK_FEE, type Rival, type Step, type Talk, type TalkContext } from '../../mechanics';
 import { sandbar, sandbarTalk } from '../../characters/sandy';
-import { cueRound, readCue } from '../../cue';
-import BILL_CUE from './bill.cue?raw';
-import HARBOUR_CUE from './harbour.cue?raw';
-import UNDERWAY_CUE from './underway.cue?raw';
+import { placeRound, readPlace } from '../../cue';
+import { CUES } from '../../cues';
 import { DOCK_FEE_AMOUNT, HARBOUR_HANDS, HARBOUR_MASTER_PURSE } from '../../numbers';
 import { AGROUND_NIGHT, LEAVING_MUSCATINE, STRUCK_SANDBAR } from '../../log';
 
@@ -113,17 +111,17 @@ export const muscatine: Step[] = [
 ];
 
 /** What's said at Muscatine's tables, a file each (bill.cue, harbour.cue, underway.cue), and what it turns on. */
-const BILL = readCue(BILL_CUE, 'bill', ['first hand', 'second hand', 'third hand']);
-const HARBOUR = readCue(HARBOUR_CUE, 'harbour', ['at the door', 'last hand']);
-const UNDERWAY = readCue(UNDERWAY_CUE, 'underway', []);
+const BILL = readPlace(CUES.bill);
+const HARBOUR = readPlace(CUES.harbour);
+const UNDERWAY = readPlace(CUES.underway);
 
 const harbour = (door: boolean): Talk => (({ hand }: TalkContext) =>
-  cueRound(HARBOUR, 'harbour', { 'at the door': door, 'last hand': hand === HARBOUR_HANDS }, { snags: { 'dock fee': DOCK_FEE } })) as Talk;
+  placeRound(HARBOUR, { 'at the door': door, 'last hand': hand === HARBOUR_HANDS })) as Talk;
 
 export const muscatineTalk: Record<string, Talk> = {
-  bill: (({ hand }: TalkContext) => cueRound(BILL, 'bill', { 'first hand': hand === 1, 'second hand': hand === 2, 'third hand': hand === 3 })) as Talk,
+  bill: (({ hand }: TalkContext) => placeRound(BILL, { 'first hand': hand === 1, 'second hand': hand === 2, 'third hand': hand === 3 })) as Talk,
   harbourTalk: harbour(true),
-  underway: (() => cueRound(UNDERWAY, 'underway', {})) as Talk,
+  underway: (() => placeRound(UNDERWAY, {})) as Talk,
   sandbar: sandbarTalk,
   harbourMaster: harbour(false),
 };

@@ -39,12 +39,9 @@ I’ll show you.
 
 ## On the Flop: first lesson
 
-// The Flop: a name, said with reverence.
+// The Flop: a name, said with reverence. A quip, a sentence at a time: it times itself.
 MORAG [aside]
-Three cards each, and three in the middle.
-
-This is The Flop.
-+ Flop?
+Three cards each. And three cards in the middle. This is The Flop.
 
 // A teaching game: her cards are face up from the start, so the pickle builds where you can see it.
 MORAG [aside, show]

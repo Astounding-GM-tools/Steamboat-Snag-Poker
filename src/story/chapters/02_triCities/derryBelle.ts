@@ -7,8 +7,8 @@
  */
 import { BELLE_SNAGS, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { FLAG } from '../../flags';
-import { cueRound, readCue } from '../../cue';
-import BELLE_CUE from './derryBelle.cue?raw';
+import { placeRound, readPlace } from '../../cue';
+import { CUES } from '../../cues';
 
 /** The in-laws, at the table. */
 const IN_LAWS = ['finlay', 'morag'];
@@ -69,12 +69,11 @@ export function inLawsWon(journey: JourneyState): boolean {
   return [BELLE_SNAGS.trust, BELLE_SNAGS.charm].every((snag) => IN_LAWS.includes(h[snag] ?? ''));
 }
 
-/** What's said aboard (derryBelle.cue), and what it turns on. */
-export const BELLE_CONDITIONS = ['first hand', 'first visit', 'finlay aboard', 'in-laws won', 'last hand'] as const;
-const BELLE_TALK = readCue(BELLE_CUE, 'derryBelle', BELLE_CONDITIONS);
+/** What's said aboard (derryBelle.cue; what it turns on, in cues.ts). */
+const BELLE_TALK = readPlace(CUES.derryBelle);
 
 export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript {
-  return cueRound(BELLE_TALK, 'derryBelle', {
+  return placeRound(BELLE_TALK, {
     'first hand': hand === 1,
     'first visit': !met,
     'finlay aboard': !!journey.encounter?.session.seats.some((p) => p.id === 'finlay'),

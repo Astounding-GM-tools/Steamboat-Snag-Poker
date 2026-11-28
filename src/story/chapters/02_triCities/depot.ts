@@ -5,8 +5,8 @@
 import { PAMPHLETS, Rng, STRIKE_BUTTON, type RoundScript, type Step, type Talk, type TalkContext } from '../../mechanics';
 import { t } from '../../../i18n';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
-import { cueRound, readCue } from '../../cue';
-import DEPOT_CUE from './depot.cue?raw';
+import { placeRound, readPlace } from '../../cue';
+import { CUES } from '../../cues';
 import { DEPOT_COAL, DEPOT_HANDS, DEPOT_LOSS, DEPOT_PURSE } from '../../numbers';
 
 /** The coal depot at Rock Island: friendly, and on strike. */
@@ -43,15 +43,13 @@ export const depot: Step[] = [
   { type: 'slot' },
 ];
 
-/** What's said at the depot (depot.cue), and what it turns on. */
-export const DEPOT_CONDITIONS = ['at the gate', 'first visit', 'even hand', 'paid', 'last hand', 'folded'] as const;
-const DEPOT_TALK = readCue(DEPOT_CUE, 'depot', DEPOT_CONDITIONS);
+/** What's said at the depot (depot.cue; what it turns on, in cues.ts). */
+const DEPOT_TALK = readPlace(CUES.depot);
 
 /** A friendly game with the strike chest on the table. The foreman never says what he wants, and the coal turns up all the same. */
 function depotTalk({ hand, lost, foldedOut, fixed, met, seed }: TalkContext, gate = false): RoundScript {
-  const round = cueRound(
+  const round = placeRound(
     DEPOT_TALK,
-    'depot',
     { 'at the gate': gate, 'first visit': !met, 'even hand': hand % 2 === 0, paid: lost >= DEPOT_LOSS, 'last hand': hand === DEPOT_HANDS, folded: foldedOut },
     { pick: (n) => new Rng(seed + hand).shuffle([...Array(n).keys()])[hand % n] },
   );
