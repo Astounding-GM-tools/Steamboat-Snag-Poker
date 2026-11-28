@@ -25,6 +25,7 @@
   import DeckSnags from './DeckSnags.svelte';
   import HowTo from './HowTo.svelte';
   import Speech, { autoMs, beats, BEAT_MS, type Reply, type SpeechLine } from './Speech.svelte';
+  import { captionKind, placeCaption, type CaptionBox } from './captions';
   import { called, cardLabel, jokerList, name, tagName } from './format';
   import { flight } from './flight.svelte';
   import { fly } from 'svelte/transition';
@@ -494,76 +495,46 @@
   const holding = $derived(!!line && ((!!line.replies && !shortcut) || (line.size !== 'aside' && !line.require)));
   /** A rival speaking: their lines come from their side of the table. */
   const rivalSpeaks = (who: string) => table.ids.some((id, s) => s !== me && id === who);
-  /**
-   * A rival's quip: a short remark of theirs (an aside), with nothing to answer or show; said a sentence at a time
-   * under their cards (or over their seat, at a table of more), gone when its time's up. Not before the deal (the board's away).
-   */
-  const quip = $derived(!!line && rivalSpeaks(line.who) && line.size === 'aside' && !line.replies && !line.names && line.at !== 'low' && line.at !== 'mid');
   /** Your lines come from your side of the table, theirs from theirs. */
-  const lowLine = $derived(!!line && line.size !== 'full' && (line.who === 'you' || line.at === 'low'));
+  /** What kind of caption the line is (captions.ts): a rival's quip or longer line, yours, anyone else's. */
+  const kind = $derived(line ? captionKind(line, { rival: rivalSpeaks(line.who), you: line.who === 'you' }, line.at === 'mid') : null);
+  const quip = $derived(kind === 'quip');
+  const lowLine = $derived(kind === 'ours');
   let feltEl = $state<HTMLElement>();
   let boardEl = $state<HTMLElement>();
   let myPurseEl = $state<HTMLElement>();
-  let speechAt = $state<{ top: number; bottom: number; left?: number; right?: number; notch?: number }>({ top: 0, bottom: 0 });
-  /** Where a caption of each size sits, in px from the table's top and bottom edges. */
+  let speechAt = $state<CaptionBox>({ top: 0, bottom: 0 });
+  /** Where the line goes (captions.ts): the table measures what its place is pinned to, and it says where. */
   function placeSpeech() {
-    if (!line || !rootEl || !actionsEl || !boardEl || !feltEl) return;
+    if (!line || !kind || !rootEl || !actionsEl || !boardEl || !feltEl || !myPurseEl) return;
     const tbl = rootEl.getBoundingClientRect();
     const rivalsEl = rootEl.querySelector('.rivals');
     const cards = (rivalsEl?.querySelector('.cards, .small-cards') ?? rivalsEl)?.getBoundingClientRect() ?? tbl;
-    const buttonsTop = actionsEl.getBoundingClientRect().top - 10;
-    if (lowLine && myPurseEl) {
-      const purse = myPurseEl.getBoundingClientRect();
-      // Your own asides sit over your purse, where your stacks go.
-      if (line.size === 'aside') speechAt = { top: purse.top - tbl.top, bottom: tbl.bottom - purse.bottom };
-      else {
-        // Over your side: below the name of your hand (which stays readable), down to the buttons.
-        const named = myPurseEl.querySelector('.my-hand')?.getBoundingClientRect().bottom;
-        speechAt = { top: (named ?? purse.top) + 8 - tbl.top, bottom: tbl.bottom - buttonsTop };
-      }
-      return;
-    }
-    const board = boardEl.getBoundingClientRect();
-    // (Sides and the notch from the caption's own layer, the table's content box: in from the table's edges by the padding.)
-    const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
-    // A lone rival's portrait reaches down into their cards' row.
+    // The speaker at the table: a lone rival's portrait (it reaches down into their cards' row); at a table of more, their seat,
+    // with their small portrait (or their name, with none) to point at.
+    const k = table.chairs.findIndex((c) => c.id === line!.who);
     const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
-    if (rivalSpeaks(line.who) && line.size !== 'full') {
-      const k = table.chairs.findIndex((c) => c.id === line.who);
-      const seatEl = table.chairs.length > 1 ? rivalsEl?.querySelectorAll(':scope > .seat')[k] : undefined;
-      if (quip && seatEl) {
-        // A quip at a table of two or three: over their own seat, all of it but the name and the portrait (which say who's talking).
-        const seatBox = seatEl.getBoundingClientRect();
-        const named = seatEl.querySelector('.tagline')?.getBoundingClientRect().bottom ?? seatBox.top;
-        speechAt = { top: named + 2 - tbl.top, bottom: tbl.bottom - seatBox.bottom, left: seatBox.left - layer.left, right: layer.right - seatBox.right };
-        return;
-      }
-      // Under their cards and portrait (at a table of more, under their seats), its outer line 5px out and a gap: a quip down to the
-      // ▼ marks over the board (the board untouched); anything longer, or to be answered, on down to under the board.
-      // The notch under their face: the portrait, or at a table of more, the speaker's small one (or their name, with none).
-      const face = portrait ?? seatEl?.querySelector('.mini-portrait, .tag')?.getBoundingClientRect();
-      const under = portrait ? Math.max(cards.bottom, portrait.bottom) : (seatEl?.getBoundingClientRect().bottom ?? cards.bottom);
-      speechAt = {
-        top: under + 10 - tbl.top,
-        bottom: tbl.bottom - (quip ? board.top - 20 : board.bottom + 8),
-        ...(face ? { notch: (face.left + face.right) / 2 - layer.left } : {}),
-      };
-      return;
-    }
-    const river = feltEl.getBoundingClientRect();
-    if (line.at === 'band') {
-      // Their half, between their cards and the board: both stay in view.
-      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - (board.top - 20) }; // clear of the ▼ marks over the board
-      return;
-    }
-    if (line.at === 'mid') {
-      // Over the empty board, before the deal: their cards row (and their snags) stay in view.
-      speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - board.bottom };
-      return;
-    }
-    const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : Math.max(cards.top, portrait ? portrait.bottom + 8 : -Infinity);
-    const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? board.bottom : buttonsTop;
-    speechAt = { top: from - tbl.top, bottom: tbl.bottom - to };
+    const seatEl = k >= 0 && table.chairs.length > 1 ? rivalsEl?.querySelectorAll(':scope > .seat')[k] : undefined;
+    const seat = seatEl?.getBoundingClientRect();
+    const purse = myPurseEl.getBoundingClientRect();
+    speechAt = placeCaption(kind, {
+      layer: rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl,
+      top: tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop),
+      buttons: actionsEl.getBoundingClientRect().top,
+      speaker:
+        k < 0
+          ? undefined
+          : {
+              face: portrait ?? seatEl?.querySelector('.mini-portrait, .tag')?.getBoundingClientRect(),
+              below: portrait ? Math.max(cards.bottom, portrait.bottom) : (seat?.bottom ?? cards.bottom),
+              seat,
+              named: seatEl?.querySelector('.tagline')?.getBoundingClientRect().bottom,
+            },
+      board: boardEl.getBoundingClientRect(),
+      heading: (feltEl.querySelector('.river-head') ?? feltEl).getBoundingClientRect().top,
+      yourName: myPurseEl.querySelector('.my-hand')?.getBoundingClientRect().bottom ?? purse.top,
+      yourPurse: purse.bottom,
+    });
   }
   $effect(() => {
     if (!line) return;
@@ -1120,18 +1091,18 @@
     <!-- Each line slides in from the right, and out the way it went (swiped, or left on a button). (Its way out
          is local: when the whole table goes, a voyage started afresh say, it goes with it, not 220 ms later.) -->
     {#key line}
-    <div class="speech-slot" class:over-buttons={line.who === 'you'} in:fly|global={{ x: 70, duration: 260, opacity: 0 }} out:fly={{ x: 90 * exitDir, duration: 220, opacity: 0 }}>
+    <div class="speech-slot" class:over-buttons={lowLine} in:fly|global={{ x: 70, duration: 260, opacity: 0 }} out:fly={{ x: 90 * exitDir, duration: 220, opacity: 0 }}>
     <Speech
       {line}
       name={speakerName(line.who)}
-      opponent={rivalSpeaks(line.who) && line.at !== 'low'}
+      opponent={kind === 'quip' || kind === 'long'}
       top={speechAt.top}
       bottom={speechAt.bottom}
       left={speechAt.left}
       right={speechAt.right}
       notch={speechAt.notch}
       {quip}
-      grow={line.at === 'band' ? 'down' : lowLine ? 'up' : undefined}
+      grow={lowLine ? 'up' : undefined}
       onnext={line.replies || line.require ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
     />
     </div>

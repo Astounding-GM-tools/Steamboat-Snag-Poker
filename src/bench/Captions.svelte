@@ -2,9 +2,9 @@
   /**
    * The captions bench (development only): what's said at the table, over real tables, one caption to a
    * frame, each frame a phone of its own (an iframe of this page with `?one=…`), so the table's own sizing
-   * and the caption's placing run as they do in play. Grouped by where the table puts them (placeSpeech in
-   * Table.svelte), each placement with its edges: aside, aside over a seat, scene, full, band, mid, your
-   * aside, your side. One, two or three rivals; a rival, you, or someone not at the table; short and long.
+   * and the caption's placing run as they do in play. Grouped by kind (src/ui/captions.ts), each with its
+   * edges: quip (and over a seat), long, centre, ours, full. One, two or three rivals; a rival, you, or
+   * someone not at the table; short and long; on a street, after the verdict, before the deal.
    */
   import { newSession, seatOf, type TableSession } from '../engine';
   import { STORY_CONFIG } from '../story/mechanics';
@@ -42,7 +42,7 @@
   const many = [{ label: 'Bingo' }, { label: 'Contract' }, { label: 'Snag' }];
   const PLACEMENTS: Placement[] = [
     {
-      key: 'aside',
+      key: 'quip',
       name: 'Quip',
       bounds: 'Under their cards and portrait (+ 10) → the board’s top − 20 (clear of the ▼ marks). The notch under the portrait’s middle.',
       who: 'A rival’s aside with nothing to answer: a sentence at a time, the ring on their portrait running down the whole.',
@@ -53,7 +53,7 @@
       ],
     },
     {
-      key: 'aside-seat',
+      key: 'quip-seat',
       name: 'Quip over their seat',
       bounds: 'The speaker’s seat, from just under their name to its foot; one thin line.',
       who: 'A rival’s aside at a table of two or three.',
@@ -82,50 +82,36 @@
       ],
     },
     {
-      key: 'scene',
-      name: 'Scene (to become Centre)',
-      bounds: 'Their cards’ top (one rival: the portrait’s bottom + 8) → the board’s bottom.',
-      who: 'Anyone not at the table (Willie, Gus), on a street.',
+      key: 'centre',
+      name: 'Centre',
+      bounds: 'Over the heading (the street’s name; − 10) → under your purse (+ 10). Your cards stay in view; their portrait in the corner.',
+      who: 'Anyone not at the table: a crew member with news, a tip; on a street, after the verdict, before the deal.',
       cases: [
         { key: 'duel-away', label: 'Duel, Willie (not at the table)', rivals: ['walrus'], line: { size: 'scene', who: 'willie', text: 'Crate in the water, Captain! Let’s fish it out.' } },
         { key: 'three-away', label: 'Three rivals, Gus', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'gus', text: 'Anything broken, Captain, play it on the table.' } },
+        { key: 'duel-mid-long', label: 'Duel, long, Willie, before the deal', rivals: ['walrus'], on: 'deal', line: { size: 'scene', who: 'willie', text: LONG } },
+        { key: 'duel-low-away', label: 'Duel, Willie after the verdict', rivals: ['walrus'], line: { size: 'scene', who: 'willie', at: 'low', text: 'That’s the pot, Captain. Now let’s get her moving.' } },
+      ],
+    },
+    {
+      key: 'ours',
+      name: 'Ours',
+      bounds: 'Under your hand’s name (+ 8) → the buttons (− 10). Grows up.',
+      who: 'Your own lines, asides too.',
+      cases: [
+        { key: 'duel-you', label: 'Duel, you', rivals: ['walrus'], line: { size: 'scene', who: 'you', text: 'Me, Captain? I’m only the first mate.' } },
+        { key: 'duel-you-aside', label: 'Duel, your aside', rivals: ['walrus'], line: { size: 'aside', who: 'you', text: SHORT, auto: false } },
+        { key: 'three-you', label: 'Three rivals, you, two answers', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'you', text: 'Matter of fact, I am going up to Dubuque myself.', replies: two } },
       ],
     },
     {
       key: 'full',
       name: 'Full',
-      bounds: 'The table’s top (under its padding) → the buttons’ top − 10.',
+      bounds: 'The table’s top (under its padding) → the buttons (− 10).',
       who: 'A full-size line, anywhere.',
       cases: [
         { key: 'duel-full', label: 'Duel', rivals: ['steamboatBill'], line: { size: 'full', who: 'steamboatBill', text: LONG } },
         { key: 'three-full', label: 'Three rivals', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'full', who: 'willie', text: LONG } },
-      ],
-    },
-    {
-      key: 'mid',
-      name: 'Mid',
-      bounds: 'The felt’s top → the board’s bottom, over the empty board.',
-      who: 'Anyone but a rival, before the deal.',
-      cases: [
-        { key: 'duel-mid-long', label: 'Duel, long, Willie', rivals: ['walrus'], on: 'deal', line: { size: 'scene', who: 'willie', text: LONG } },
-      ],
-    },
-    {
-      key: 'low-aside',
-      name: 'Your aside',
-      bounds: 'Your purse’s row (its top → its bottom). Grows up.',
-      who: 'Your own aside.',
-      cases: [{ key: 'duel-you-aside', label: 'Duel', rivals: ['walrus'], line: { size: 'aside', who: 'you', text: SHORT, auto: false } }],
-    },
-    {
-      key: 'low',
-      name: 'Your side',
-      bounds: 'Your hand’s name + 8 → the buttons’ top − 10. Grows up.',
-      who: 'Your own scene lines; anyone but a rival after the verdict.',
-      cases: [
-        { key: 'duel-you', label: 'Duel, you', rivals: ['walrus'], line: { size: 'scene', who: 'you', text: 'Me, Captain? I’m only the first mate.' } },
-        { key: 'three-you', label: 'Three rivals, you, two answers', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'you', text: 'Matter of fact, I am going up to Dubuque myself.', replies: two } },
-        { key: 'duel-low-away', label: 'Duel, Willie after the verdict', rivals: ['walrus'], line: { size: 'scene', who: 'willie', at: 'low', text: 'That’s the pot, Captain. Now let’s get her moving.' } },
       ],
     },
   ];
