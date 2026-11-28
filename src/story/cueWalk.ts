@@ -9,7 +9,7 @@
  * condition or a value its place gives that its file never uses, or one its file needs that it doesn't give.
  */
 import type { Outcome, SpeechLine } from '../ui/Speech.svelte';
-import { cueRound, readCue, type CuePlace } from './cue';
+import { OVER_THE_MAP, cueRound, mapLines, readPlace, type CuePlace } from './cue';
 import type { Trigger } from './mechanics';
 
 /** How a hand can end, as the table counts it (fire): the game over either way, or a win (a snag dumped, or kept), or a loss. */
@@ -74,7 +74,12 @@ function walk(lines: SpeechLine[]): { reached: Set<number>; traps: number[] } {
 export function walkPlace(place: CuePlace): string[] {
   const problems: string[] = [];
   const at = (n: number) => `${place.file}.cue:${n}`;
-  const script = readCue(place.text, place.file, place.conditions);
+  let script;
+  try {
+    script = readPlace(place).script;
+  } catch (e) {
+    return [(e as Error).message];
+  }
   // Each line's id as the table knows it, and where it's written.
   const written = new Map<string, number>();
   for (const s of script.sections) s.lines.forEach((l, i) => written.set(`${place.file}:${s.line}:${l.starts ?? i}`, l.line));
@@ -111,6 +116,15 @@ export function walkPlace(place: CuePlace): string[] {
       }
   }
 
+  // Captions over the map: said whenever their place calls for them (and every one it calls for is there: reading checked).
+  for (const s of script.sections.filter((x) => x.moment === OVER_THE_MAP)) {
+    s.lines.forEach((_, i) => reached.add(`${place.file}:${s.line}:${i}`));
+    try {
+      mapLines(readPlace(place), s.conditions[0].name, values);
+    } catch (e) {
+      problems.push((e as Error).message);
+    }
+  }
   for (const [id, n] of written) if (!reached.has(id)) problems.push(`${at(n)}: never said, whatever happens`);
   for (const id of traps) problems.push(`${at(written.get(id) ?? 0)}: a conversation can get stuck here, with no way on`);
   const answered = new Set(script.sections.flatMap((s) => s.lines.flatMap((l) => l.choices.flatMap((c) => c.tags.map((t) => t.name)))));

@@ -89,3 +89,48 @@ That’s a load gone, Captain. {coal} left.
 
 GUS [when: lostAll]
 That’s the last of the coal, Captain.
+
+## Over the map: hampton
+// Hampton: deep water close in to the shore, and the only breather on the way up.
+
+ELLIE
+St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you.
+
+## Over the map: swept back
+// Out of coal on the rapids: back where you started, and the queue again.
+
+ELLIE
+Nobody gets it every time, Captain. Same time tomorrow.
+
+GUS
+You’ll make it up next time, Captain. If you have more power.
+
+## Over the map: turned back
+// Calling it off: the same way down, with the coal you saved, and no shame in it.
+
+ELLIE
+Good. That’s the right call. You know where to find me.
+
+GUS
+We kept the coal, Captain. And the boat. We’ll try again.
+
+## Over the map: barely felt
+// Gus, after a failed push: how much of it you took (under a quarter, under half, under three quarters, more).
+
+GUS
+She barely felt that, Captain.
+
+## Over the map: a dent
+
+GUS
+We made a dent, Captain, but no more.
+
+## Over the map: halfway
+
+GUS
+Halfway up, Captain.
+
+## Over the map: nearly there
+
+GUS
+Nearly there, Captain. Another push like that, and we have it.

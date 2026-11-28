@@ -7,7 +7,7 @@
  */
 import { BELLE_SNAGS, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { FLAG } from '../../flags';
-import { placeRound, readPlace } from '../../cue';
+import { mapLines, placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
 
 /** The in-laws, at the table. */
@@ -43,7 +43,7 @@ export const derryBelle = (state: JourneyState): Step[] => [
         then: [
           {
             type: 'caption',
-            lines: [{ who: 'you', text: 'I would be honored to take you up. No charge.' }],
+            lines: mapLines(BELLE_TALK, 'passengers'),
             log: [{ text: 'Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally.', kind: 'record' }],
           },
         ],

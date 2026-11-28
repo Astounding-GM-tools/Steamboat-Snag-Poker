@@ -1,15 +1,10 @@
 /**
- * Sandy, the Sandbar, keeps bar. Met above Muscatine, and on the way back down.
+ * Sandy, the Sandbar, keeps bar. Met above Muscatine, and on the way back down. What Sandy says is in sandbar.cue.
  */
-import { TROUBLE, morningLine, quipFor, roundLines, type EncounterDef, type RoundScript, type Routine, type TalkContext } from '../mechanics';
-import { aside, say } from '../lines';
+import { Rng, TROUBLE, type EncounterDef, type RoundScript, type TalkContext } from '../mechanics';
+import { placeRound, readPlace } from '../cue';
+import { CUES } from '../cues';
 import { SANDBAR_HANDS, SANDBAR_MORNING_HANDS, SANDBAR_PILE } from '../numbers';
-import type { SpeechLine } from '../../ui/Speech.svelte';
-
-const bar = (text: string | string[]): SpeechLine => say('sandbar', text);
-/** A one-liner, said aside; two parts are a setup and its punchline, a beat apart. */
-const quip = (text: string | string[]): SpeechLine => ({ ...aside('sandbar', ''), text });
-
 
 export const sandbar: EncounterDef = {
   id: 'sandbar',
@@ -22,72 +17,32 @@ export const sandbar: EncounterDef = {
   rules: { antePast: -3, attrition: true },
 };
 
-export const SANDY: Routine = {
-  who: 'sandbar',
-  opening: ['Welcome to The Sandbar! I’ll be your bartender this evening.', 'Today’s specials are the Paddle Split, Crankshaft with a Twist, and Best Intentions, served on the Rocks.'],
-  mornings: ['Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure.'],
-  rounds: [
-    { text: 'Another round, Captain?', answers: [{ label: 'Leave', comeback: 'You wish.' }, { label: 'Deal', comeback: 'Shore thing.' }] },
-    { text: ['Pub quiz, Captain!', 'Name a man-made structure for retaining water.'], answers: [{ label: 'Well' }, { label: 'Dam' }] },
-    { text: ['Pub quiz, Captain!', 'Name a common river sediment.'], answers: [{ label: 'Leaves' }, { label: 'Quartz' }] },
-    {
-      text: ['Pub quiz, Captain!', 'What do bankers raise along a river?'],
-      answers: [{ label: 'Levy' }, { label: 'Levee' }, { label: 'I just want to leave. Please let me leave.' }],
-    },
-  ],
-  quips: [
-    ['Deuce drifts into a sandbar. Orders a beer.', 'Says: “Put it on my bill.”'],
-    ['It wasn’t easy for me, growing up.', 'You see, my mother was a beach.'],
-    'You are a very grounded person, Captain.',
-    'You’ve got true grit, Captain.',
-    ['What’s your poison, Captain? We’ve got a fine selection of silt.', 'Moonshine too, if you stick around.'],
-    'That is a very fine sediment, Captain.',
-    ['The nerve of some people!', 'Calling me shallow!'],
-    'I aspire to be a Beach Club one day.',
-    ['♪ Sand and deliver! ♪', '♪ Your money and your time! ♪'],
-    ['I used to be a mountain, you know.', 'Erosion was a constant grind.'],
-    ['Do you like the impression I made of your hull?', 'Wait until you see my work on the engine!'],
-    ['Do you know what the best thing about sand is?', 'Sand gets everywhere.'],
-    ['♪ Do you like Piña Coladas? ♪', '♪ And being stuck in the sand? ♪'],
-  ],
-  lastCall: 'Last call!',
-  cleared: 'I’ll slink off downstream now. See you later, Captain... if you catch my drift!',
-  beaten: 'I think you’ve had enough. You’re in no shape to navigate, better spend the night.',
-};
+/** What Sandy says (sandbar.cue; what it turns on, in cues.ts). */
+export const SANDY_TALK = readPlace(CUES.sandbar);
+/** How many of each the file has: mornings in order (the last repeats), rounds in rotation, quips from a shuffle. */
+const count = (moment: string, condition: string) =>
+  SANDY_TALK.script.sections.find((s) => s.moment === moment && s.conditions.some((c) => c.name === condition) && s.tags.length)!.lines.filter((l) => !l.inPart).length;
+export const QUIPS = count('after the hand', 'quips left');
 
 export function sandbarTalk({ hand, pile, seed, attempt }: TalkContext): RoundScript {
   const hands = attempt > 1 ? SANDBAR_MORNING_HANDS : SANDBAR_HANDS;
   const first = attempt === 1;
-  // A hand that opens the first day has his welcome after it; from then on, one a hand.
-  const said = first && hand === 1 ? null : quipFor(SANDY, seed, attempt, first ? hand - 2 : hand - 1);
-  const opening: RoundScript = first
-    ? // Willie's and Gus's word on it came as she hit (the underway talk): here, the bar opens.
-      { deal: [bar(SANDY.opening)] }
-    : { deal: [morningLine(SANDY, attempt)] };
-  const scene: RoundScript = hand === 1 ? opening : hand === 3 ? { deal: roundLines(SANDY, attempt - 1) } : hand === hands && SANDY.lastCall ? { deal: [bar(SANDY.lastCall)] } : {};
-  const consolation = pile > 0 && said;
-  return {
-    ...scene,
-    // Stood pat: it says so, twice in a day at most.
-    ...(hand === 1 ? { pat: [quip(first ? 'Going to sand pat, Captain?' : 'Sand pat again? Don’t mind if you do.')] } : hand === 4 ? { pat: [quip(first ? 'Sand pat again? You’ll fit right in.' : 'You’re getting the hang of this. Do nothing.')] } : {}),
-    verdict: [
-      ...(hand === 1 && first
-        ? [
-            { size: 'scene' as const, who: 'gus', when: 'won' as const, text: 'That’s our own sweat won back, Captain, no more. What we lose, the river keeps.' },
-            { ...bar('Your first one’s on the house. So’s your boat.'), when: 'lost' as const },
-          ]
-        : []),
-      ...(consolation ? [{ ...quip(said), when: 'lost' as const }] : []),
-      ...(SANDY.cleared ? [{ ...bar(SANDY.cleared), when: 'wonAll' as const }] : []),
-      { size: 'scene', who: 'willie', when: 'wonAll', text: 'She’s off, Captain! We’re floating!' },
-      ...(SANDY.beaten ? [{ ...bar(SANDY.beaten), when: 'lostAll' as const }] : []),
-      { size: 'scene', who: 'gus', when: 'lostAll', text: 'That’s all they’ve got, Captain. There’s not another shove in them today.' },
-      ...(hand === hands
-        ? [
-            // (Won or lost: not when she's cleared, nor beaten for the day, which say so themselves.)
-            { size: 'scene' as const, who: 'willie', when: ['won', 'lost'] as const, text: 'That’s the light gone. She won’t move tonight.' },
-          ]
-        : []),
-    ],
-  };
+  // The one-liners, a slot a hand (a hand that opens the first day has the welcome after it): from one shuffle
+  // of the voyage, never twice in a day, each day starting somewhere new; none once the day's had them all.
+  const slot = first ? hand - 2 : hand - 1;
+  const quip = new Rng(seed).shuffle([...Array(QUIPS).keys()])[((attempt - 1) * 5 + slot) % QUIPS];
+  return placeRound(
+    SANDY_TALK,
+    {
+      'first day': first,
+      'first hand': hand === 1,
+      'third hand': hand === 3,
+      'fourth hand': hand === 4,
+      'last hand': hand === hands,
+      'still aground': pile > 0,
+      'quips left': slot >= 0 && slot < QUIPS,
+    },
+    // Mornings in order, the last repeating; the day's round in rotation; and the quip.
+    { pick: (n, moment) => (moment === 'verdict' ? quip : hand === 1 ? Math.min(attempt - 2, n - 1) : (attempt - 1) % n) },
+  );
 }

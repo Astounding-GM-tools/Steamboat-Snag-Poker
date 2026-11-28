@@ -8,7 +8,7 @@ import { checkJumps, CueError, parseCue, type CueLine, type CueScript, type CueS
 import type { Outcome, Reply, SpeechLine } from '../ui/Speech.svelte';
 import { MOODS, type Mood } from '../ui/portrait/rig';
 import { en } from '../i18n/en';
-import type { RoundScript, Trigger } from './mechanics';
+import type { RoundScript, StoryLine, Trigger } from './mechanics';
 
 /** The moments a section can be said at the table. */
 export const MOMENTS: Record<string, Trigger> = {
@@ -17,6 +17,7 @@ export const MOMENTS: Record<string, Trigger> = {
   'on the turn': 'turn',
   'on the river': 'river',
   'after the hand': 'verdict',
+  'when you stand pat': 'pat',
 };
 
 /**
@@ -84,30 +85,55 @@ export function speakerId(name: string): string {
 const SPEAKERS = new Set([...NAMES.values()].filter((id): id is string => !!id));
 
 /** A cue file read and checked: its moments known, its tags this game's, its jumps landing, its conditions the ones its place knows (if it says). */
-export function readCue(text: string, file: string, conditions?: readonly string[]): CueScript {
+/** Said over the map, between tables: `## Over the map: swept back`, a caption by its name, its place's code calling for it. */
+export const OVER_THE_MAP = 'over the map';
+const overTheMap = (s: CueSection) => s.moment === OVER_THE_MAP;
+
+/** A caption over the map: its name, and nothing more (no answers, nor anything the table does). */
+function checkCaption(s: CueSection, file: string, captions?: readonly string[]) {
+  const [named, ...more] = s.conditions;
+  if (!named || named.not || more.length) throw new CueError('Over the map, the heading names the caption, and only that ("## Over the map: swept back")', file, s.line);
+  if (captions && !captions.includes(named.name)) throw new CueError(`"${named.name}" isn't a caption here (${captions.join(', ') || 'none'})`, file, s.line);
+  if (s.tags.length) throw new CueError('A caption over the map takes no tags', file, s.line);
+  for (const l of s.lines) {
+    if (l.choices.length || l.jump || l.inPart) throw new CueError('Over the map there’s nothing to answer: no answers, parts or jumps', file, l.line);
+    if (l.tags.length || l.directions.length || l.manner) throw new CueError('Over the map, a line is its words: no tags or directions', file, l.line);
+    if (l.speaker) checkSpeaker(l.speaker, file, l.line);
+  }
+}
+
+function checkSpeaker(name: string, file: string, line: number) {
+  let who: string;
+  try {
+    who = speakerId(name);
+  } catch (e) {
+    throw new CueError((e as Error).message, file, line);
+  }
+  if (!SPEAKERS.has(who)) throw new CueError(`No one here is called "${name}"`, file, line);
+}
+
+export function readCue(text: string, file: string, conditions?: readonly string[], captions?: readonly string[]): CueScript {
   const script = parseCue(text, file);
   checkJumps(script, file);
   for (const s of script.sections) {
+    if (overTheMap(s)) {
+      checkCaption(s, file, captions);
+      continue;
+    }
     if (s.lines[0]?.inPart) throw new CueError('A section starts with what’s said in turn, not a part (=== …)', file, s.line);
     for (const l of s.lines) if (l.starts === 'start' || l.starts === 'end') throw new CueError(`A part can’t be called "${l.starts}": it’s where a jump already goes`, file, l.line);
-    if (!(s.moment in MOMENTS)) throw new CueError(`"${s.moment}" isn't a moment (${Object.keys(MOMENTS).join(', ')})`, file, s.line);
+    if (!(s.moment in MOMENTS)) throw new CueError(`"${s.moment}" isn't a moment (${[...Object.keys(MOMENTS), OVER_THE_MAP].join(', ')})`, file, s.line);
     for (const t of s.tags) if (!(SECTION_TAGS as readonly string[]).includes(tagName(t))) throw new CueError(`"${tagName(t)}" isn't a section's tag (${SECTION_TAGS.join(', ')})`, file, s.line);
     for (const c of s.conditions) if (conditions && !conditions.includes(c.name)) throw new CueError(`"${c.name}" isn't a condition here (${conditions.join(', ')})`, file, s.line);
     for (const l of s.lines) {
-      if (!l.speaker) throw new CueError('Narration isn’t said at the table', file, l.line);
-      let who: string;
-      try {
-        who = speakerId(l.speaker);
-      } catch (e) {
-        throw new CueError((e as Error).message, file, l.line);
-      }
-      if (!SPEAKERS.has(who)) throw new CueError(`No one here is called "${l.speaker}"`, file, l.line);
+      if (!l.speaker) throw new CueError('Narration isn’t said at the table (over the map, it is)', file, l.line);
+      checkSpeaker(l.speaker, file, l.line);
       for (const t of l.tags) if (!(LINE_TAGS as readonly string[]).includes(t.name)) throw new CueError(`"${t.name}" isn't a tag (${LINE_TAGS.join(', ')})`, file, l.line);
       if (l.manner && !MANNERS.includes(l.manner as Mood)) throw new CueError(`"(${l.manner})" isn't how a speech is said (${MANNERS.join(', ')})`, file, l.line);
       const moved = l.tags.find((t) => t.name === 'move');
       if (moved && !moved.value) throw new CueError('`move:` says what: cards (J K), pat, fold or help', file, l.line);
       const when = l.tags.find((t) => t.name === 'when');
-      if (when && !OUTCOMES.includes(when.value as Outcome)) throw new CueError(`"when: ${when.value ?? ''}" isn't an outcome (${OUTCOMES.join(', ')})`, file, l.line);
+      for (const o of outcomesOf(when?.value)) if (!OUTCOMES.includes(o)) throw new CueError(`"when: ${when!.value}" isn't an outcome (${OUTCOMES.join(', ')}; or two, "won or lost")`, file, l.line);
       for (const d of l.directions)
         if (!(DIRECTIONS as readonly string[]).includes(d.direction)) throw new CueError(`"(${d.direction})" isn't a direction (${DIRECTIONS.join(', ')})`, file, l.line);
       for (const c of l.choices) if (c.tags.length > 1) throw new CueError('An answer does one thing at most', file, c.line);
@@ -119,6 +145,8 @@ export function readCue(text: string, file: string, conditions?: readonly string
 
 /** A tag's whole name: `[one of]` is one tag, its name `one`, its value `of`. */
 const tagName = (t: { name: string; value?: string }) => (t.value ? `${t.name} ${t.value}` : t.name);
+/** `when: won or lost`: the outcomes it's said after. */
+const outcomesOf = (value?: string) => (value ?? '').split(/\s+/).filter((w) => w && w !== 'or') as Outcome[];
 
 /** Which of a place's conditions hold right now, by name. */
 export type Holds = Record<string, boolean>;
@@ -174,7 +202,7 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       ...(l.inPart ? { branch: true } : {}),
       ...(next ? { next } : {}),
       ...(once ? { once: once.value === 'tonight' ? `${file}:${day}` : (once.value ?? own(i)) } : {}),
-      ...(when ? { when: when.value as Outcome } : {}),
+      ...(when ? { when: outcomesOf(when.value).length > 1 ? outcomesOf(when.value) : outcomesOf(when.value)[0] } : {}),
       ...(tag('move') ? { require: move(tag('move')!.value) } : {}),
       ...(tag('show me') ? { names: cards(tag('show me')!.value) } : {}),
       ...(tag('stays') ? { auto: false } : {}),
@@ -192,23 +220,50 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
  * A place's cue file and what its code gives it (cues.ts): the conditions it says hold (its own names: the
  * compiler holds the code to them), the effects of answers it acts on, its snags, the values for its words.
  */
-export interface CuePlace<C extends string = string> {
+export interface CuePlace<C extends string = string, K extends string = string> {
   file: string;
   text: string;
   conditions: readonly C[];
   effects: readonly string[];
   snags?: Record<string, number>;
   values?: readonly string[];
+  /** Its captions over the map, by name: each one a section of the file, the code calling for it. */
+  captions?: readonly K[];
 }
-export const cuePlace = <const C extends string>(place: CuePlace<C>): CuePlace<C> => place;
+export const cuePlace = <const C extends string, const K extends string = never>(place: CuePlace<C, K>): CuePlace<C, K> => place;
 
 /** A place's file, read and checked against what its code gives it. */
-export interface PlaceTalk<C extends string> {
-  place: CuePlace<C>;
+export interface PlaceTalk<C extends string, K extends string = string> {
+  place: CuePlace<C, K>;
   script: CueScript;
 }
-export function readPlace<C extends string>(place: CuePlace<C>): PlaceTalk<C> {
-  return { place, script: readCue(place.text, place.file, place.conditions) };
+export function readPlace<C extends string, K extends string>(place: CuePlace<C, K>): PlaceTalk<C, K> {
+  const script = readCue(place.text, place.file, place.conditions, place.captions ?? []);
+  for (const k of place.captions ?? [])
+    if (!script.sections.some((s) => overTheMap(s) && s.conditions[0].name === k)) throw new CueError(`No caption "${k}" over the map, which its place calls for`, place.file, 1);
+  return { place, script };
+}
+
+/** A caption's section, and its words with the `{placeholders}` filled. */
+function caption<C extends string, K extends string>(talk: PlaceTalk<C, K>, name: K, values: Record<string, string | number> = {}) {
+  const s = talk.script.sections.find((x) => overTheMap(x) && x.conditions[0].name === name)!;
+  const fill = (text: string, at: number) =>
+    text.replace(/\{(\w+)\}/g, (_, v: string) => {
+      if (!(v in values)) throw new CueError(`Nothing to put in {${v}} here (${Object.keys(values).join(', ') || 'no values'})`, talk.place.file, at);
+      return String(values[v]);
+    });
+  return s.lines.map((l) => ({ who: l.speaker ? speakerId(l.speaker) : undefined, beats: l.beats.map((b) => fill(b, l.line)) }));
+}
+
+/** A caption over the map, by its name: each paragraph a line (narration, with no one saying it), its `{placeholders}` filled. */
+export function mapLines<C extends string, K extends string>(talk: PlaceTalk<C, K>, name: K, values?: Record<string, string | number>): StoryLine[] {
+  return caption(talk, name, values).flatMap(({ who, beats }) => beats.map((text): StoryLine => (who ? { who, text } : { text })));
+}
+
+/** A caption over the map said as one line, its paragraphs its beats (a word over the map while it waits). */
+export function mapSay<C extends string, K extends string>(talk: PlaceTalk<C, K>, name: K, values?: Record<string, string | number>): SpeechLine {
+  const [{ who, beats }] = caption(talk, name, values);
+  return { size: 'scene', who: who ?? 'willie', text: beats.length === 1 ? beats[0] : beats };
 }
 
 /** A round's talk at a place: every one of its conditions said (true or false), its snags known. */
@@ -216,7 +271,7 @@ export function placeRound<C extends string>(talk: PlaceTalk<C>, now: Record<C, 
   return cueRound(talk.script, talk.place.file, now, { ...options, snags: talk.place.snags });
 }
 
-/** How a round's talk is told: the day (for `once tonight`), and which of several a `one of` section says (an index under `n`). */
+/** How a round's talk is told: the day (for `once tonight`), and which of several a `one of` section says (an index under `n`, for the moment it's said at). */
 export interface CueRoundOptions {
   day?: number;
   /** The snags a `you hold:` or `they hold:` tag can name, by name. */
@@ -225,14 +280,14 @@ export interface CueRoundOptions {
   values?: Record<string, string | number>;
   /** How far an `in turn` section has got: its first speech at 0. */
   turn?: number;
-  pick?: (n: number) => number;
+  pick?: (n: number, moment: Trigger) => number;
 }
 
 /** A round's talk from a cue file: every section whose conditions hold, by its moment, in the file's order. */
 export function cueRound(script: CueScript, file: string, now: Holds, { day = 0, pick = () => 0, snags = {}, values = {}, turn }: CueRoundOptions = {}): RoundScript {
   const round: RoundScript = {};
   for (const s of script.sections) {
-    if (!holds(s, now)) continue;
+    if (overTheMap(s) || !holds(s, now)) continue;
     const trigger = MOMENTS[s.moment];
     let lines = cueLines(s, file, day, snags, values);
     // One of its speeches, picked or in turn (the parts it jumps to stay, reached only by a jump).
@@ -240,7 +295,7 @@ export function cueRound(script: CueScript, file: string, now: Holds, { day = 0,
     const inTurn = s.tags.some((t) => tagName(t) === 'in turn');
     if (one || inTurn) {
       const said = lines.filter((l) => !l.branch);
-      const k = one ? pick(said.length) % said.length : turn;
+      const k = one ? pick(said.length, trigger) % said.length : turn;
       const chosen = k === undefined ? undefined : said[k];
       if (!chosen) continue;
       lines = lines.filter((l) => l === chosen || l.branch);

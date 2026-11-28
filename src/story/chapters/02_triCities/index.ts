@@ -14,6 +14,11 @@ import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
 import { GAYLORD_STAY } from '../../characters/gaylord';
 import { depot, depotTalks } from './depot';
 import { belleTalk, derryBelle } from './derryBelle';
+import { mapLines, readPlace } from '../../cue';
+import { CUES } from '../../cues';
+
+/** What the crew say between the tables here (triCities.cue). */
+const TRI_CITIES = readPlace(CUES.triCities);
 
 const DAYTIME: Slot[] = ['morning', 'afternoon'];
 
@@ -44,7 +49,7 @@ const job = (id: string, text: string, pays: number, flag?: string): HubOption =
 const salvageCamp = (state: JourneyState): Step[] => [
   {
     type: 'caption',
-    lines: [{ who: 'gus', text: 'Don’t need coal for this, Captain. Just patience and a boat hook.' }],
+    lines: mapLines(TRI_CITIES, 'salvage camp'),
     log: [{ text: 'Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up.', kind: 'record' }],
   },
   ...Array.from({ length: SALVAGE_CRATES }, (_, i): Step => debrisStep(debrisAt(state.seed, `camp:${state.mornings}:${state.time}:${i}`), SALVAGE_ANTE)),
@@ -54,9 +59,10 @@ const salvageCamp = (state: JourneyState): Step[] => [
 export const triCities: Hub = {
   advice: (state) => {
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
-    if (troubled && state.time === 'evening') return { who: 'gus', text: `${capital(t(`joker.${troubled.index}`))} wants seeing to, Captain. A night at anchor would do it.` };
-    if (state.purse < MORNING_ENTRY) return { who: 'willie', text: 'We’re a hop and a skip from broke, Captain. I could wade ashore and ask around.' };
-    if (state.time === 'evening') return { who: 'willie', text: 'At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it.' };
+    // The first that fits (triCities.cue).
+    if (troubled && state.time === 'evening') return mapLines(TRI_CITIES, 'trouble aboard', { snag: capital(t(`joker.${troubled.index}`)) })[0];
+    if (state.purse < MORNING_ENTRY) return mapLines(TRI_CITIES, 'nearly broke')[0];
+    if (state.time === 'evening') return mapLines(TRI_CITIES, 'evening bets')[0];
     return null;
   },
   options: [

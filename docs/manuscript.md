@@ -107,69 +107,99 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.cue:23</sub>
 - *button* Next <sub>underway.cue:24</sub>
 
-### src/story/characters/sandy.ts
+### src/story/characters/sandbar.cue
 
 
-**SANDY**
+**On the deal: first hand, first day**
 
-- **Sandy:** Welcome to The Sandbar! I’ll be your bartender this evening. <sub>opening[1] · sandy.ts:27</sub>
-- **Sandy:** Today’s specials are the Paddle Split, Crankshaft with a Twist, and Best Intentions, served on the Rocks. <sub>opening[2] · sandy.ts:27</sub>
-- **Sandy:** Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure. <sub>mornings[1] · sandy.ts:28</sub>
-- **Sandy:** Another round, Captain? <sub>rounds[1].text · sandy.ts:30</sub>
-- *button* Leave <sub>rounds[1].answers[1].label · sandy.ts:30</sub>
-- *comeback* **Sandy:** You wish. <sub>rounds[1].answers[1].comeback · sandy.ts:30</sub>
-- *button* Deal <sub>rounds[1].answers[2].label · sandy.ts:30</sub>
-- *comeback* **Sandy:** Shore thing. <sub>rounds[1].answers[2].comeback · sandy.ts:30</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[2].text[1] · sandy.ts:31</sub>
-- **Sandy:** Name a man-made structure for retaining water. <sub>rounds[2].text[2] · sandy.ts:31</sub>
-- *button* Well <sub>rounds[2].answers[1].label · sandy.ts:31</sub>
-- *button* Dam <sub>rounds[2].answers[2].label · sandy.ts:31</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[3].text[1] · sandy.ts:32</sub>
-- **Sandy:** Name a common river sediment. <sub>rounds[3].text[2] · sandy.ts:32</sub>
-- *button* Leaves <sub>rounds[3].answers[1].label · sandy.ts:32</sub>
-- *button* Quartz <sub>rounds[3].answers[2].label · sandy.ts:32</sub>
-- **Sandy:** Pub quiz, Captain! <sub>rounds[4].text[1] · sandy.ts:34</sub>
-- **Sandy:** What do bankers raise along a river? <sub>rounds[4].text[2] · sandy.ts:34</sub>
-- *button* Levy <sub>rounds[4].answers[1].label · sandy.ts:35</sub>
-- *button* Levee <sub>rounds[4].answers[2].label · sandy.ts:35</sub>
-- *button* I just want to leave. Please let me leave. <sub>rounds[4].answers[3].label · sandy.ts:35</sub>
-- **Sandy:** Deuce drifts into a sandbar. Orders a beer. <sub>quips[1][1] · sandy.ts:39</sub>
-- **Sandy:** Says: “Put it on my bill.” <sub>quips[1][2] · sandy.ts:39</sub>
-- **Sandy:** It wasn’t easy for me, growing up. <sub>quips[1] · sandy.ts:40</sub>
-- **Sandy:** You see, my mother was a beach. <sub>quips[2][2] · sandy.ts:40</sub>
-- **Sandy:** You are a very grounded person, Captain. <sub>quips[3] · sandy.ts:41</sub>
-- **Sandy:** You’ve got true grit, Captain. <sub>quips[4] · sandy.ts:42</sub>
-- **Sandy:** What’s your poison, Captain? We’ve got a fine selection of silt. <sub>quips[5][1] · sandy.ts:43</sub>
-- **Sandy:** Moonshine too, if you stick around. <sub>quips[5][2] · sandy.ts:43</sub>
-- **Sandy:** That is a very fine sediment, Captain. <sub>quips[6] · sandy.ts:44</sub>
-- **Sandy:** The nerve of some people! <sub>quips[7][1] · sandy.ts:45</sub>
-- **Sandy:** Calling me shallow! <sub>quips[7][2] · sandy.ts:45</sub>
-- **Sandy:** I aspire to be a Beach Club one day. <sub>quips[8] · sandy.ts:46</sub>
-- **Sandy:** ♪ Sand and deliver! ♪ <sub>quips[9][1] · sandy.ts:47</sub>
-- **Sandy:** ♪ Your money and your time! ♪ <sub>quips[9][2] · sandy.ts:47</sub>
-- **Sandy:** I used to be a mountain, you know. <sub>quips[10][1] · sandy.ts:48</sub>
-- **Sandy:** Erosion was a constant grind. <sub>quips[10][2] · sandy.ts:48</sub>
-- **Sandy:** Do you like the impression I made of your hull? <sub>quips[11][1] · sandy.ts:49</sub>
-- **Sandy:** Wait until you see my work on the engine! <sub>quips[11][2] · sandy.ts:49</sub>
-- **Sandy:** Do you know what the best thing about sand is? <sub>quips[12][1] · sandy.ts:50</sub>
-- **Sandy:** Sand gets everywhere. <sub>quips[12][2] · sandy.ts:50</sub>
-- **Sandy:** ♪ Do you like Piña Coladas? ♪ <sub>quips[13][1] · sandy.ts:51</sub>
-- **Sandy:** ♪ And being stuck in the sand? ♪ <sub>quips[13][2] · sandy.ts:51</sub>
-- **Sandy:** Last call! <sub>lastCall · sandy.ts:53</sub>
-- **Sandy:** I’ll slink off downstream now. See you later, Captain... if you catch my drift! <sub>cleared · sandy.ts:54</sub>
-- **Sandy:** I think you’ve had enough. You’re in no shape to navigate, better spend the night. <sub>beaten · sandy.ts:55</sub>
+- **Sandy:** Welcome to The Sandbar! I’ll be your bartender this evening. <sub>sandbar.cue:12</sub>
+- **Sandy:** Today’s specials are the Paddle Split, Crankshaft with a Twist, and Best Intentions, served on the Rocks. <sub>sandbar.cue:14</sub>
 
-**sandbarTalk**
+**On the deal: first hand, not first day**
 
-- **Sandy:** Going to sand pat, Captain? <sub>pat[1] · sandy.ts:72</sub>
-- **Sandy:** Sand pat again? Don’t mind if you do. <sub>pat[1] · sandy.ts:72</sub>
-- **Sandy:** Sand pat again? You’ll fit right in. <sub>pat[1] · sandy.ts:72</sub>
-- **Sandy:** You’re getting the hang of this. Do nothing. <sub>pat[1] · sandy.ts:72</sub>
-- **Gus:** That’s our own sweat won back, Captain, no more. What we lose, the river keeps. <sub>verdict[1][1].text · sandy.ts:76</sub>
-- **Sandy:** Your first one’s on the house. So’s your boat. <sub>verdict[1][2] · sandy.ts:77</sub>
-- **Willie:** She’s off, Captain! We’re floating! <sub>verdict[4].text · sandy.ts:82</sub>
-- **Gus:** That’s all they’ve got, Captain. There’s not another shove in them today. <sub>verdict[6].text · sandy.ts:84</sub>
-- **Willie:** That’s the light gone. She won’t move tonight. <sub>verdict[7][1].text · sandy.ts:88</sub>
+- **Sandy:** Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure. <sub>sandbar.cue:20</sub>
+
+**On the deal: third hand**
+
+- **Sandy:** Another round, Captain? <sub>sandbar.cue:26</sub>
+- *button* Leave <sub>sandbar.cue:27</sub>
+- *button* Deal <sub>sandbar.cue:28</sub>
+- **Sandy:** Pub quiz, Captain! <sub>sandbar.cue:31</sub>
+- **Sandy:** Name a man-made structure for retaining water. <sub>sandbar.cue:33</sub>
+- *button* Well <sub>sandbar.cue:34</sub>
+- *button* Dam <sub>sandbar.cue:35</sub>
+- **Sandy:** Pub quiz, Captain! <sub>sandbar.cue:38</sub>
+- **Sandy:** Name a common river sediment. <sub>sandbar.cue:40</sub>
+- *button* Leaves <sub>sandbar.cue:41</sub>
+- *button* Quartz <sub>sandbar.cue:42</sub>
+- **Sandy:** Pub quiz, Captain! <sub>sandbar.cue:45</sub>
+- **Sandy:** What do bankers raise along a river? <sub>sandbar.cue:47</sub>
+- *button* Levy <sub>sandbar.cue:48</sub>
+- *button* Levee <sub>sandbar.cue:49</sub>
+- *button* I just want to leave. Please let me leave. <sub>sandbar.cue:50</sub>
+- **Sandy:** You wish. <sub>sandbar.cue:54</sub>
+- **Sandy:** Shore thing. <sub>sandbar.cue:58</sub>
+
+**On the deal: last hand**
+
+- **Sandy:** Last call! <sub>sandbar.cue:63</sub>
+
+**When you stand pat: first hand, first day**
+
+- **Sandy:** Going to sand pat, Captain? <sub>sandbar.cue:68</sub>
+
+**When you stand pat: first hand, not first day**
+
+- **Sandy:** Sand pat again? Don’t mind if you do. <sub>sandbar.cue:73</sub>
+
+**When you stand pat: fourth hand, first day**
+
+- **Sandy:** Sand pat again? You’ll fit right in. <sub>sandbar.cue:78</sub>
+
+**When you stand pat: fourth hand, not first day**
+
+- **Sandy:** You’re getting the hang of this. Do nothing. <sub>sandbar.cue:83</sub>
+
+**After the hand: first hand, first day**
+
+- **Gus:** That’s our own sweat won back, Captain, no more. What we lose, the river keeps. <sub>sandbar.cue:88</sub>
+- **Sandy:** Your first one’s on the house. So’s your boat. <sub>sandbar.cue:91</sub>
+
+**After the hand: still aground, quips left**
+
+- **Sandy:** Deuce drifts into a sandbar. Orders a beer. <sub>sandbar.cue:98</sub>
+- **Sandy:** Says: “Put it on my bill.” <sub>sandbar.cue:100</sub>
+- **Sandy:** It wasn’t easy for me, growing up. <sub>sandbar.cue:103</sub>
+- **Sandy:** You see, my mother was a beach. <sub>sandbar.cue:105</sub>
+- **Sandy:** You are a very grounded person, Captain. <sub>sandbar.cue:108</sub>
+- **Sandy:** You’ve got true grit, Captain. <sub>sandbar.cue:111</sub>
+- **Sandy:** What’s your poison, Captain? We’ve got a fine selection of silt. <sub>sandbar.cue:114</sub>
+- **Sandy:** Moonshine too, if you stick around. <sub>sandbar.cue:116</sub>
+- **Sandy:** That is a very fine sediment, Captain. <sub>sandbar.cue:119</sub>
+- **Sandy:** The nerve of some people! <sub>sandbar.cue:122</sub>
+- **Sandy:** Calling me shallow! <sub>sandbar.cue:124</sub>
+- **Sandy:** I aspire to be a Beach Club one day. <sub>sandbar.cue:127</sub>
+- **Sandy:** ♪ Sand and deliver! ♪ <sub>sandbar.cue:130</sub>
+- **Sandy:** ♪ Your money and your time! ♪ <sub>sandbar.cue:132</sub>
+- **Sandy:** I used to be a mountain, you know. <sub>sandbar.cue:135</sub>
+- **Sandy:** Erosion was a constant grind. <sub>sandbar.cue:137</sub>
+- **Sandy:** Do you like the impression I made of your hull? <sub>sandbar.cue:140</sub>
+- **Sandy:** Wait until you see my work on the engine! <sub>sandbar.cue:142</sub>
+- **Sandy:** Do you know what the best thing about sand is? <sub>sandbar.cue:145</sub>
+- **Sandy:** Sand gets everywhere. <sub>sandbar.cue:147</sub>
+- **Sandy:** ♪ Do you like Piña Coladas? ♪ <sub>sandbar.cue:150</sub>
+- **Sandy:** ♪ And being stuck in the sand? ♪ <sub>sandbar.cue:152</sub>
+
+**After the hand**
+
+- **Sandy:** I’ll slink off downstream now. See you later, Captain... if you catch my drift! <sub>sandbar.cue:157</sub>
+- **Willie:** She’s off, Captain! We’re floating! <sub>sandbar.cue:160</sub>
+- **Sandy:** I think you’ve had enough. You’re in no shape to navigate, better spend the night. <sub>sandbar.cue:163</sub>
+- **Gus:** That’s all they’ve got, Captain. There’s not another shove in them today. <sub>sandbar.cue:166</sub>
+
+**After the hand: last hand**
+
+- **Willie:** That’s the light gone. She won’t move tonight. <sub>sandbar.cue:172</sub>
 
 ### src/story/characters/debris.ts
 
@@ -309,28 +339,47 @@ descriptions, the river's calls and the log's labels) is at the end.
 >   
 > Then came the man they called The River Marshall. He was no lawman, just a steamboat captain who resolved to sort out differences over cards, not bullets. Poker, he said, and Snag Poker in particular were a better measure of a man than guns or knives. Poker requires wit and cunning, to think ahead and keep your temper. No quarrel exists that can’t be solved with cards, and at the end of it, everyone is still alive.  
 >   
-> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub>index.ts:21</sub>
+> And so the River Code was created. Captains up and down the rivers agreed to use cards and chips, not bloodshed, to work out their differences; to settle grievances and prices alike. <sub>index.ts:26</sub>
 
 **riverMarshall**
 
-- Willie is intently updating the First Mate’s log. <sub>[1].lines[1].text · index.ts:26</sub>
+- Willie is intently updating the First Mate’s log. <sub>[1].lines[1].text · index.ts:31</sub>
 
 **salvageCamp**
 
-- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>[1].lines[1].text · index.ts:47</sub>
-- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:48</sub>
+- salvage camp <sub>[1].lines · index.ts:52</sub>
+- Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:53</sub>
 
 **triCities**
 
-- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>advice.text · index.ts:57</sub>
-- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>advice.text · index.ts:58</sub>
-- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>advice.text · index.ts:59</sub>
-- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:67</sub>
-- Done <sub>options[2].steps[1].leave · index.ts:92</sub>
-- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:104</sub>
-- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:118</sub>
-- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:119</sub>
-- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:120</sub>
+- trouble aboard <sub>advice · index.ts:63</sub>
+- nearly broke <sub>advice · index.ts:64</sub>
+- evening bets <sub>advice · index.ts:65</sub>
+- Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:73</sub>
+- Done <sub>options[2].steps[1].leave · index.ts:98</sub>
+- Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:110</sub>
+- Herded timber rafts off the bridge piers. <sub>options[9].menu[1] · index.ts:124</sub>
+- Ferried cattle across. Cleanup took a while, but we have manure to sell now. <sub>options[9].menu[2] · index.ts:125</sub>
+- Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money. <sub>options[9].menu[3] · index.ts:126</sub>
+
+### src/story/chapters/02_triCities/triCities.cue
+
+
+**Over the map: salvage camp**
+
+- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>triCities.cue:11</sub>
+
+**Over the map: trouble aboard**
+
+- **Gus:** {snag} wants seeing to, Captain. A night at anchor would do it. <sub>triCities.cue:16</sub>
+
+**Over the map: nearly broke**
+
+- **Willie:** We’re a hop and a skip from broke, Captain. I could wade ashore and ask around. <sub>triCities.cue:21</sub>
+
+**Over the map: evening bets**
+
+- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>triCities.cue:26</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -566,7 +615,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 **derryBelle**
 
 - Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws. <sub>[1].log[1].text · derryBelle.ts:34</sub>
-- **You:** I would be honored to take you up. No charge. <sub>[2].choices.passengers.then[1].lines[1].text · derryBelle.ts:46</sub>
 - Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally. <sub>[2].choices.passengers.then[1].log[1].text · derryBelle.ts:47</sub>
 
 ### src/story/chapters/02_triCities/derryBelle.cue
@@ -597,6 +645,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Voss:** That’s the evening, Captain. <sub>derryBelle.cue:41</sub>
 - *button* Good night <sub>derryBelle.cue:42</sub>
 - *button* Well played <sub>derryBelle.cue:43</sub>
+
+**Over the map: passengers**
+
+- **You:** I would be honored to take you up. No charge. <sub>derryBelle.cue:49</sub>
 
 ## The crew, aboard (the deck game, advice, chatter)
 
@@ -690,56 +742,49 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **UNDER_STEAM**
 
-- Captain won out, at the Pilot Games. <sub>[1] · index.ts:58</sub>
-- Pilot boarded and took the helm. <sub>[2] · index.ts:59</sub>
-- We are under steam, headed up. <sub>[3] · index.ts:60</sub>
-- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:61</sub>
-- The hardest day yet. <sub>[5] · index.ts:62</sub>
-- And that I should prepare myself. <sub>[6] · index.ts:63</sub>
-- But I do not know how, or for what. <sub>[7] · index.ts:64</sub>
+- Captain won out, at the Pilot Games. <sub>[1] · index.ts:62</sub>
+- Pilot boarded and took the helm. <sub>[2] · index.ts:63</sub>
+- We are under steam, headed up. <sub>[3] · index.ts:64</sub>
+- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:65</sub>
+- The hardest day yet. <sub>[5] · index.ts:66</sub>
+- And that I should prepare myself. <sub>[6] · index.ts:67</sub>
+- But I do not know how, or for what. <sub>[7] · index.ts:68</sub>
 
 **sweptBack**
 
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>[2].lines[1].text · index.ts:88</sub>
-- **Gus:** You’ll make it up next time, Captain. If you have more power. <sub>[2].lines[2].text · index.ts:89</sub>
-- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:91</sub>
+- swept back <sub>[2].lines · index.ts:91</sub>
+- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:92</sub>
 
 **turnedBack**
 
-- **Ellie:** Good. That’s the right call. You know where to find me. <sub>[2].lines[1].text · index.ts:102</sub>
-- **Gus:** We kept the coal, Captain. And the boat. We’ll try again. <sub>[2].lines[2].text · index.ts:103</sub>
+- turned back <sub>[2].lines · index.ts:102</sub>
 
 **atDavenport**
 
-- Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:136</sub>
-- Winner gets the pilot, to go up the rapids. <sub>log.text[2] · index.ts:136</sub>
-- **Willie:** Good luck in the Pilot Games, Captain. <sub>say.text[1] · index.ts:140</sub>
-- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>say.text[2] · index.ts:141</sub>
-- Enter Pilot Games <sub>next · index.ts:145</sub>
+- Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:134</sub>
+- Winner gets the pilot, to go up the rapids. <sub>log.text[2] · index.ts:134</sub>
+- at the landing <sub>say · index.ts:135</sub>
+- Enter Pilot Games <sub>next · index.ts:137</sub>
 
 **tournament**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>[5].solved[1].text · index.ts:182</sub>
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>[5].failed[1].text · index.ts:183</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>[11].lines[1].text · index.ts:195</sub>
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:195</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:187</sub>
 
 **STAGE_NAMES**
 
-- moline chain <sub>molineChain · index.ts:216</sub>
-- campbell’s chain <sub>campbellsChain · index.ts:216</sub>
-- long reach <sub>longReach · index.ts:216</sub>
+- moline chain <sub>molineChain · index.ts:205</sub>
+- campbell’s chain <sub>campbellsChain · index.ts:205</sub>
+- long reach <sub>longReach · index.ts:205</sub>
 
-**pushReading**
+**[said]**
 
-- **Gus:** She barely felt that, Captain. <sub>text · index.ts:246</sub>
-- **Gus:** We made a dent, Captain, but no more. <sub>text · index.ts:248</sub>
-- **Gus:** Halfway up, Captain. <sub>text · index.ts:250</sub>
-- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>text · index.ts:251</sub>
+- barely felt <sub>index.ts:231</sub>
+- a dent <sub>index.ts:231</sub>
+- nearly there <sub>index.ts:231</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:267</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:247</sub>
 
 ### src/story/chapters/03_rapids/noon.cue
 
@@ -754,6 +799,19 @@ descriptions, the river's calls and the log's labels) is at the end.
 **On the deal: first hand, snag again**
 
 - **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>noon.cue:23</sub>
+
+**Over the map: at the landing**
+
+- **Willie:** Good luck in the Pilot Games, Captain. <sub>noon.cue:29</sub>
+- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>noon.cue:31</sub>
+
+**Over the map: won**
+
+- **Ellie:** That’s you, Captain. Get your hat. <sub>noon.cue:36</sub>
+
+**Over the map: lost**
+
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>noon.cue:41</sub>
 
 ### src/story/chapters/03_rapids/climb.cue
 
@@ -811,6 +869,36 @@ descriptions, the river's calls and the log's labels) is at the end.
 **After the hand: out of coal**
 
 - **Gus:** That’s the last of the coal, Captain. <sub>climb.cue:91</sub>
+
+**Over the map: hampton**
+
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you. <sub>climb.cue:97</sub>
+
+**Over the map: swept back**
+
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>climb.cue:103</sub>
+- **Gus:** You’ll make it up next time, Captain. If you have more power. <sub>climb.cue:106</sub>
+
+**Over the map: turned back**
+
+- **Ellie:** Good. That’s the right call. You know where to find me. <sub>climb.cue:112</sub>
+- **Gus:** We kept the coal, Captain. And the boat. We’ll try again. <sub>climb.cue:115</sub>
+
+**Over the map: barely felt**
+
+- **Gus:** She barely felt that, Captain. <sub>climb.cue:121</sub>
+
+**Over the map: a dent**
+
+- **Gus:** We made a dent, Captain, but no more. <sub>climb.cue:126</sub>
+
+**Over the map: halfway**
+
+- **Gus:** Halfway up, Captain. <sub>climb.cue:131</sub>
+
+**Over the map: nearly there**
+
+- **Gus:** Nearly there, Captain. Another push like that, and we have it. <sub>climb.cue:136</sub>
 
 ## The tutorial (League mode)
 

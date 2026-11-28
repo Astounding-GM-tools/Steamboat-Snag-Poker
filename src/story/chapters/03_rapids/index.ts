@@ -7,8 +7,12 @@ import { AT_LECLAIRE } from '../../log';
 import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
-import { placeRound, readPlace } from '../../cue';
+import { mapLines, mapSay, placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
+
+/** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
+const NOON = readPlace(CUES.noon);
+const CLIMB = readPlace(CUES.climb);
 import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
@@ -84,10 +88,7 @@ const sweptBack: Step[] = [
   backAtDavenport,
   {
     type: 'caption',
-    lines: [
-      { who: 'ellie', text: 'Nobody gets it every time, Captain. Same time tomorrow.' },
-      { who: 'gus', text: 'You’ll make it up next time, Captain. If you have more power.' },
-    ],
+    lines: mapLines(CLIMB, 'swept back'),
     log: [{ text: 'Bunker empty. The river took us back down to Davenport.', kind: 'record' }],
   },
   { type: 'nightfall' },
@@ -98,10 +99,7 @@ const turnedBack: Step[] = [
   backAtDavenport,
   {
     type: 'caption',
-    lines: [
-      { who: 'ellie', text: 'Good. That’s the right call. You know where to find me.' },
-      { who: 'gus', text: 'We kept the coal, Captain. And the boat. We’ll try again.' },
-    ],
+    lines: mapLines(CLIMB, 'turned back'),
   },
   { type: 'nightfall' },
 ];
@@ -134,13 +132,7 @@ const stage = (id: string, strength: number, jokers: number[]): Step => ({
 const atDavenport: Step = {
   type: 'shot',
   log: { text: ['Entering the Davenport Pilot Games.', 'Winner gets the pilot, to go up the rapids.'].join('\n'), kind: 'record' },
-  say: {
-    who: 'willie',
-    text: [
-      'Good luck in the Pilot Games, Captain.',
-      'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
-    ],
-  },
+  say: mapSay(NOON, 'at the landing'),
   hold: true,
   next: 'Enter Pilot Games',
 };
@@ -179,8 +171,8 @@ export const tournament: Step[] = [
       goal: { type: 'lastStanding', host: 'ellie' },
       hands: TOURNAMENT_HANDS,
     },
-    solved: [{ who: 'ellie', text: 'That’s you, Captain. Get your hat.' }],
-    failed: [{ who: 'ellie', text: 'Not today, Captain. Same time tomorrow.' }],
+    solved: mapLines(NOON, 'won'),
+    failed: mapLines(NOON, 'lost'),
     onFail: DAY_OVER,
     // Gaylord at the table: the talk ends in Ellie's other game, and the Snag table is snatched away for it.
     choices: { bingo: { then: [{ type: 'bingo', entry: NOON_ENTRY, onFail: DAY_OVER, regular: { id: 'gaylord', days: GAYLORD_BINGO_DAYS, frees: FLAG.gaylordFree } }] } },
@@ -192,7 +184,7 @@ export const tournament: Step[] = [
   upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
   stage('campbellsChain', STAGE_STRENGTH.campbellsChain, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
-  { type: 'caption', lines: [{ who: 'ellie', text: 'St. Louis chain, Cabin chain, Sycamore, Smith’s. They don’t stop, Captain, so don’t you.' }], log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
+  { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
   stage('longReach', STAGE_STRENGTH.longReach, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
@@ -209,9 +201,6 @@ function morningTalk(_: TalkContext): RoundScript {
   return {};
 }
 
-/** What's said at noon (noon.cue) and on the climb (climb.cue), and what it turns on. */
-const NOON = readPlace(CUES.noon);
-const CLIMB = readPlace(CUES.climb);
 /** The stages as the climb's file names them. */
 const STAGE_NAMES = { molineChain: 'moline chain', campbellsChain: 'campbell’s chain', longReach: 'long reach' } as const;
 
@@ -239,17 +228,8 @@ function climbTalk(id: string) {
 
 /** Gus, after a failed push: how much of it you took. */
 export function pushReading(taken: number): StoryLine {
-  return {
-    who: 'gus',
-    text:
-      taken < 0.25
-        ? 'She barely felt that, Captain.'
-        : taken < 0.5
-          ? 'We made a dent, Captain, but no more.'
-          : taken < 0.75
-            ? 'Halfway up, Captain.'
-            : 'Nearly there, Captain. Another push like that, and we have it.',
-  };
+  const [said] = mapLines(CLIMB, taken < 0.25 ? 'barely felt' : taken < 0.5 ? 'a dent' : taken < 0.75 ? 'halfway' : 'nearly there');
+  return said;
 }
 
 export const rapidsTalk: Record<string, Talk> = {

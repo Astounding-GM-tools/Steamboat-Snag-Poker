@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SANDY } from '../characters/sandy';
+import { QUIPS } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
 import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
@@ -759,25 +759,25 @@ describe('Sandy', () => {
         return (talk.verdict ?? []).filter((l) => l.size === 'aside').map((l) => String(l.text));
       });
       expect(new Set(said).size).toBe(said.length);
-      expect(said.length).toBeLessThanOrEqual(SANDY.quips.length);
+      expect(said.length).toBeLessThanOrEqual(QUIPS);
     }
   });
 
   it('has a baker’s dozen one-liners, exactly', () => {
-    expect(SANDY.quips).toHaveLength(13);
+    expect(QUIPS).toBe(13);
   });
 
   it('repeats its last morning once it has no more', () => {
     const open = [2, 3, 4, 5].map((attempt) => String(sandy({ ...context, hand: 1, attempt }).deal?.[0].text));
-    expect(open.at(-1)).toBe(SANDY.mornings.at(-1));
-    expect(open.at(-2)).toBe(SANDY.mornings.at(-1));
+    expect(open.at(-1)).toBe('Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure.');
+    expect(open.at(-2)).toBe(open.at(-1));
   });
 
   it('asks a round before the third hand, in rotation, and calls last orders on the last', () => {
     const round = (attempt: number) => sandy({ ...context, hand: 3, attempt }).deal!;
     expect(round(1)[0].replies?.length).toBe(2);
     expect(round(1)[0].text).not.toEqual(round(2)[0].text);
-    expect(sandy({ ...context, hand: 4, attempt: 1 }).deal?.[0].text).toBe(SANDY.lastCall);
+    expect(sandy({ ...context, hand: 4, attempt: 1 }).deal?.[0].text).toBe('Last call!');
   });
 });
 

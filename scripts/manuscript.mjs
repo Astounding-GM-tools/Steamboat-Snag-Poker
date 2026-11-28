@@ -24,12 +24,13 @@ const OUT = join(ROOT, 'docs/manuscript.md');
 const PARTS = [
   {
     title: 'Chapter one: Muscatine, The Sandbar, the river',
-    files: ['src/story/chapters/01_muscatine/index.ts', 'src/story/chapters/01_muscatine/bill.cue', 'src/story/chapters/01_muscatine/harbour.cue', 'src/story/chapters/01_muscatine/underway.cue', 'src/story/characters/sandy.ts', 'src/story/characters/debris.ts', 'src/story/log.ts'],
+    files: ['src/story/chapters/01_muscatine/index.ts', 'src/story/chapters/01_muscatine/bill.cue', 'src/story/chapters/01_muscatine/harbour.cue', 'src/story/chapters/01_muscatine/underway.cue', 'src/story/characters/sandbar.cue', 'src/story/characters/debris.ts', 'src/story/log.ts'],
   },
   {
     title: 'The Tri-Cities',
     files: [
       'src/story/chapters/02_triCities/index.ts',
+      'src/story/chapters/02_triCities/triCities.cue',
       'src/story/chapters/02_triCities/depot.ts',
       'src/story/chapters/02_triCities/depot.cue',
       'src/story/chapters/02_triCities/bettendorf.ts',

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { cueRound, readCue, speakerId } from './cue';
 import { CUES } from './cues';
+import { mapLines, mapSay, readPlace } from './cue';
+import { pushReading } from './chapters/03_rapids';
 import CLIMB_CUE from './chapters/03_rapids/climb.cue?raw';
 import HARBOUR_CUE from './chapters/01_muscatine/harbour.cue?raw';
 import UNDERWAY_CUE from './chapters/01_muscatine/underway.cue?raw';
@@ -78,6 +80,32 @@ describe('cue scripts at the table', () => {
     expect(gus.mood).toBe('nervous');
     const settled = cueRound(readCue(HARBOUR_CUE, 'harbour'), 'harbour', { 'at the door': false, 'last hand': true }, { snags: { 'dock fee': 7 } }).verdict!;
     expect(settled.map((l) => l.holding)).toEqual([[{ snag: 7, by: 'you' }], [{ snag: 7, by: 'them' }]]);
+  });
+
+  it('says captions over the map as their places call for them, as they were', () => {
+    const climb = readPlace(CUES.climb);
+    expect(mapLines(climb, 'swept back')).toEqual([
+      { who: 'ellie', text: 'Nobody gets it every time, Captain. Same time tomorrow.' },
+      { who: 'gus', text: 'You’ll make it up next time, Captain. If you have more power.' },
+    ]);
+    expect([0.1, 0.3, 0.6, 0.9].map((t) => pushReading(t).text)).toEqual([
+      'She barely felt that, Captain.',
+      'We made a dent, Captain, but no more.',
+      'Halfway up, Captain.',
+      'Nearly there, Captain. Another push like that, and we have it.',
+    ]);
+    expect(mapSay(readPlace(CUES.noon), 'at the landing')).toEqual({
+      size: 'scene',
+      who: 'willie',
+      text: [
+        'Good luck in the Pilot Games, Captain.',
+        'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
+      ],
+    });
+    expect(mapLines(readPlace(CUES.triCities), 'trouble aboard', { snag: 'A busted boiler' })).toEqual([
+      { who: 'gus', text: 'A busted boiler wants seeing to, Captain. A night at anchor would do it.' },
+    ]);
+    expect(mapLines(readPlace(CUES.derryBelle), 'passengers')).toEqual([{ who: 'you', text: 'I would be honored to take you up. No charge.' }]);
   });
 
   it('knows a speaker by their name', () => {

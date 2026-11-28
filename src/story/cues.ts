@@ -16,6 +16,8 @@ import DERRY_BELLE from './chapters/02_triCities/derryBelle.cue?raw';
 import NOON from './chapters/03_rapids/noon.cue?raw';
 import CLIMB from './chapters/03_rapids/climb.cue?raw';
 import TUTORIAL from './chapters/00_tutorial/tutorial.cue?raw';
+import SANDBAR from './characters/sandbar.cue?raw';
+import TRI_CITIES from './chapters/02_triCities/triCities.cue?raw';
 
 /** The tutorial's snags (tutorial.ts): Grudging Respect, yours; the Solemn Oath, hers. */
 export const RESPECT = 12;
@@ -27,6 +29,12 @@ export const CUES = {
   // (Effects: the encounter steps' choices, in 01_muscatine: harbourTalk's pay and snag.)
   harbour: cuePlace({ file: 'harbour', text: HARBOUR, conditions: ['at the door', 'last hand'], effects: ['pay', 'snag'], snags: { 'dock fee': DOCK_FEE } }),
   underway: cuePlace({ file: 'underway', text: UNDERWAY, conditions: [], effects: ['aground'] }),
+  sandbar: cuePlace({
+    file: 'sandbar',
+    text: SANDBAR,
+    conditions: ['first day', 'first hand', 'third hand', 'fourth hand', 'last hand', 'still aground', 'quips left'],
+    effects: [],
+  }),
   // The Tri-Cities.
   bettendorf: cuePlace({
     file: 'bettendorf',
@@ -41,10 +49,20 @@ export const CUES = {
     text: DERRY_BELLE,
     conditions: ['first hand', 'first visit', 'in-laws won', 'last hand'],
     effects: ['passengers'],
+    captions: ['passengers'],
   }),
+  // The Tri-Cities between tables: the crew's word at the landing (one of them, the first that fits), the salvage camp.
+  triCities: cuePlace({ file: 'triCities', text: TRI_CITIES, conditions: [], effects: [], values: ['snag'], captions: ['salvage camp', 'trouble aboard', 'nearly broke', 'evening bets'] }),
   // The rapids.
-  noon: cuePlace({ file: 'noon', text: NOON, conditions: ['first hand', 'first visit', 'snag again'], effects: [] }),
-  climb: cuePlace({ file: 'climb', text: CLIMB, conditions: ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal'], effects: [], values: ['coal'] }),
+  noon: cuePlace({ file: 'noon', text: NOON, conditions: ['first hand', 'first visit', 'snag again'], effects: [], captions: ['at the landing', 'won', 'lost'] }),
+  climb: cuePlace({
+    file: 'climb',
+    text: CLIMB,
+    conditions: ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal'],
+    effects: [],
+    values: ['coal'],
+    captions: ['hampton', 'swept back', 'turned back', 'barely felt', 'a dent', 'halfway', 'nearly there'],
+  }),
   // Morag's lessons. (Effects: App.svelte's talkEffect.)
   tutorial: cuePlace({
     file: 'tutorial',

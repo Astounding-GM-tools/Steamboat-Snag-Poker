@@ -41,3 +41,9 @@ VOSS
 That’s the evening, Captain.
 + Good night -> end
 + Well played -> end
+
+## Over the map: passengers
+// The in-laws come aboard.
+
+YOU
+I would be honored to take you up. No charge.

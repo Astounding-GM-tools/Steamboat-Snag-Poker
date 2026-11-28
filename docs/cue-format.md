@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); and Morag's lessons (`tutorial`). Still in code: the captions over the map between tables, the crew's questions, Gaylord's lines and The Sandbar.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); Morag's lessons (`tutorial`); and The Sandbar (`characters/sandbar`). the captions over the map between tables in the files of their places, and the Tri-Cities' own (`triCities`). Still in code: the crew's questions and Gaylord's lines.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
@@ -159,13 +159,13 @@ In the yard, around the stage, for a penny.
 
 ## This game's side
 
-- **Moments:** `On the deal`, `On the Flop`, `On the Turn`, `On the River`, `After the hand`.
+- **Moments:** `On the deal`, `On the Flop`, `On the Turn`, `On the River`, `After the hand`, `When you stand pat`.
 - **Conditions:** each place names its own, in its code and in a note at the top of its file (the Derry
   Belle: `first hand`, `first visit`, `in-laws won`, `last hand`). A section whose
   conditions all hold is said; several at the same moment, in the file's order.
 - **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
   (said once a voyage; `once: key` to name it, `once tonight` for once a day), `when: lost` (only after
-  that outcome of the hand: `won`, `lost`, `dumped`, `kept`, `wonAll`, `lostAll`), `jolt`, `show`, `dealing`.
+  that outcome of the hand: `won`, `lost`, `dumped`, `kept`, `wonAll`, `lostAll`; or either of two, `won or lost`), `jolt`, `show`, `dealing`.
 - **Line tags, moves:** `move: J K` waits for those cards tapped and the white button (a rank any
   suit, `4c` only itself); `move: pat` for standing pat, `move: fold` for the black button, `move: help`
   for How it works opened and closed again. Made early, while the line's answers still stand, the move
@@ -174,7 +174,7 @@ In the yard, around the stage, for a penny.
 - **Line tags, snags:** `you hold: dock fee` and `they hold: dock fee`: said only while that snag is
   with you, or with them. The place's code names its snags, and its file's notes list them.
 - **Section tags:** `[one of]` after the heading: the section says one of its speeches, not all of them,
-  the place's code picking which (by the day's luck, a different one each hand). `[in turn]`: its
+  the place's code picking which (by the day's luck, a different one each hand; Sandy's in order, in rotation, or from a shuffle, by the moment). `[in turn]`: its
   first speech the first time, the next the next, and none past the last (Ellie's marks on the
   climb). On the bench, both play all of their speeches in turn, to read them through.
 - **Manners:** `(nervous)`, `(confident)` or `(neutral)` alone under the name: the speaker's face.
@@ -189,6 +189,26 @@ In the yard, around the stage, for a penny.
 
 Any other moment, condition, tag or direction is a mistake, reported with its file and line, on the
 bench and in the tests.
+
+## Over the map
+
+Between the tables, the crew have their say over the map: a caption, by its name.
+
+```
+## Over the map: swept back
+
+ELLIE
+Nobody gets it every time, Captain. Same time tomorrow.
+
+GUS
+You’ll make it up next time, Captain. If you have more power.
+```
+
+The heading names the caption, and only that; the place's code calls for it by that name (`mapLines(CLIMB,
+'swept back')`), when it's time, and fills its `{placeholders}`. Each paragraph is a line of the caption;
+one with no speaker is the caption's own words (narration). There's nothing to answer over the map: no
+answers, parts, jumps, tags or directions. A place lists its captions in `cues.ts`, and each must be in
+its file.
 
 ## Checking it
 
