@@ -4,8 +4,8 @@
 
   /**
    * A captain's snags, fanned: however many there are, the fan never grows
-   * past its width (four columns; `tiny`, a rival's at a table of four), and
-   * more than can be counted by eye get a badge. Snags are public: always
+   * past its width (four columns; `tiny`, a rival's at a table of four): a thin
+   * fan or a thick one, no count (few or many is what tells). Snags are public: always
    * face up. Each carries `data-snag`, so a snag changing hands can slide
    * from where it was.
    */
@@ -22,17 +22,18 @@
     /** Tappable (yours, when making your hand). */
     ontap?: (card: Card) => void;
     tiny?: boolean;
+    /** Played snags drop out of the fan, not rise (a rival's: up is their portrait). */
+    sink?: boolean;
   }
-  let { cards, look = () => ({}), ontap, tiny = false }: Props = $props();
+  let { cards, look = () => ({}), ontap, tiny = false, sink = false }: Props = $props();
 </script>
 
 {#if cards.length}
-  <div class="snag-fan" class:tiny class:live={!!ontap} style="--n: {cards.length}">
+  <div class="snag-fan" class:tiny class:sink class:live={!!ontap} style="--n: {cards.length}">
     {#each cards as card (card.id)}
       {@const l = look(card)}
       <span class="snag" data-snag={card.id}><CardView {card} selected={l.selected} used={l.used} lifted={l.lifted} fresh={l.fresh} onclick={ontap ? () => ontap?.(card) : undefined} /></span>
     {/each}
-    {#if cards.length > (tiny ? 1 : 2)}<span class="snag-count">×{cards.length}</span>{/if}
   </div>
 {/if}
 
@@ -50,6 +51,10 @@
   .snag + .snag {
     margin-left: min(3px, calc((var(--fan) - var(--card-w) * var(--n)) / (var(--n) - 1)));
   }
+  /* A rival's: played, a snag drops out of the fan (up is their portrait). */
+  .sink .snag :global(.card.lifted) {
+    transform: translateY(14px) !important;
+  }
   /* A tappable fan: the card under the finger comes to the front. */
   .live .snag :global(.card:hover) {
     z-index: 3;
@@ -64,23 +69,5 @@
   }
   .tiny .snag + .snag {
     margin-left: min(2px, calc((var(--fan) - 18px * var(--n)) / (var(--n) - 1)));
-  }
-  /* How many snags, as a badge on the fan: more than two can't be counted by eye. */
-  .snag-count {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    z-index: 4;
-    padding: 0 4px;
-    border-radius: 8px;
-    background: var(--ink);
-    border: 1px solid var(--grey);
-    font-family: var(--title-font);
-    font-size: calc(0.75 * var(--u, 1rem));
-    line-height: 1.3;
-  }
-  .tiny .snag-count {
-    font-size: calc(0.6 * var(--u, 1rem));
-    padding: 0 3px;
   }
 </style>

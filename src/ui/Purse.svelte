@@ -36,6 +36,7 @@
     won = 0,
     tidy = false,
     neat = false,
+    rise = false,
   }: {
     amount: number;
     /** The purse at the start of the round, which sets the picture. */
@@ -55,6 +56,8 @@
     tidy?: boolean;
     /** Neat stacks however little there is, and no moths (a formal table: the Pilot Games). */
     neat?: boolean;
+    /** One row's room, the rows behind rising out of the top of it (a rival's: up, behind their name). */
+    rise?: boolean;
   } = $props();
 
   const DEPLETED = 10;
@@ -283,7 +286,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="purse {mood} {size}" class:tidying aria-label={label ? `${label} ${dollars(amount)}` : dollars(amount)} onclick={tidy ? tidyUp : undefined}>
+<div class="purse {mood} {size}" class:rise class:tidying aria-label={label ? `${label} ${dollars(amount)}` : dollars(amount)} onclick={tidy ? tidyUp : undefined}>
   <div class="coins" aria-hidden="true" style="--w: {dims.w}px; --focus: {focus}%" bind:clientWidth={width}>
     {#each drawn as c (c.d)}
       {@const g = 'g' in c ? (c.g as number | undefined) : undefined}
@@ -348,6 +351,17 @@
   /* Short screens (decided once at load, so hiding browser bars never changes it). */
   :global(.short) .big .coins {
     height: 56px;
+  }
+  /* Rising: one row's room (a stack of ten and its top coin); rows behind rise out of the top of it. */
+  .rise .coins,
+  :global(.short) .rise.big .coins {
+    height: 40px;
+  }
+  .rise.small .coins {
+    height: 26px;
+  }
+  .rise.tiny .coins {
+    height: 18px;
   }
   /* A silver dollar lying flat, seen at an angle; stacked, each one shows its rim. */
   /* Tidied: each coin slides to its place in the neat stacks. */

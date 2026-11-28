@@ -130,7 +130,7 @@
   {/if}
 {/snippet}
 {#snippet coins(size: 'big' | 'small' | 'tiny')}
-  {#if purse}<Purse amount={purse.amount} start={purse.start} {size} showAmount={false} focus={size === 'big' ? 18 : 30} label={name(id)} keep={purse.keep} paid={purse.paid} won={purse.won} neat={purse.neat} />{/if}
+  {#if purse}<Purse amount={purse.amount} start={purse.start} {size} showAmount={false} focus={size === 'big' ? 18 : 30} label={name(id)} keep={purse.keep} paid={purse.paid} won={purse.won} neat={purse.neat} rise />{/if}
 {/snippet}
 
 <div class="seat {mode}" class:focus class:folded class:broke style:grid-column={mode === 'full' ? '1 / -1' : `span ${span}`} bind:clientWidth={width}>
@@ -140,39 +140,43 @@
       <div class="left">
         <button class="name-btn" onclick={onselect}>
           <span class="who">
-            <span class="name">{name(id)}{#if dealer}<span class="button" title={t('hr.dealer')}></span>{/if}</span>
+            <span class="name">{name(id)}</span>
             <span class="title">{title}</span>
           </span>
         </button>
         <div class="purse-place" data-purse={seat} bind:this={purseEl}>{@render coins('big')}</div>
       </div>
-      <button class="portrait-btn" onclick={onselect} aria-label={name(id)}>
+      <!-- The dealer: the portrait's double border filled in (for those who look). -->
+      <button class="portrait-btn" class:dealer onclick={onselect} aria-label={name(id)} title={dealer ? t('hr.dealer') : undefined}>
         <span class="oval portrait">{@render likeness()}{@render portrait?.()}</span>
       </button>
     </div>
     <div class="cards" bind:this={cardsEl}>
       <div class="hand-cell">{@render hand()}</div>
       <!-- Played snags rise out of the fan as they're revealed: riding along in their hand. -->
-      <div class="fan-cell"><SnagFan cards={snags} look={snagLook} /></div>
+      <div class="fan-cell"><SnagFan cards={snags} look={snagLook} sink /></div>
       <div class="discard-cell"><DiscardChips tall cards={discarded} flop={flopDiscards} title={t('draw.theirDiscards', { name: name(id) })} /></div>
     </div>
     <!-- Always there (empty when there's nothing to say), so a move shown or a hand named never moves the table. -->
     {@render theLine()}
   {:else}
     <!-- Mirroring yours across the table: the name at their edge, cards held close, their purse with them, and what they do (or hold) under it, nearest the pot. -->
+    <!-- The name, centred (the portrait at the left; the dealer's, its border filled in); their coins under it,
+         rising behind it; their cards. Down the right: the discards piling up, over the snag fan in the corner. -->
     <div class="tagline">
       {#if mode === 'medium'}
-        <button class="mini-portrait" onclick={onselect} aria-label={name(id)}><span class="oval">{@render likeness()}{@render portrait?.()}</span></button>
+        <button class="mini-portrait" class:dealer onclick={onselect} aria-label={name(id)} title={dealer ? t('hr.dealer') : undefined}><span class="oval">{@render likeness()}{@render portrait?.()}</span></button>
       {/if}
-      {#if dealer}<span class="button" title={t('hr.dealer')}></span>{/if}
       <span class="tag">{tagName(id)}</span>
-      <SnagFan tiny cards={snags} look={snagLook} />
-    </div>
-    <div class="small-cards" bind:this={cardsEl}>
-      <div class="small-hand">{@render hand()}</div>
-      <DiscardChips cards={discarded} flop={flopDiscards} title={tagName(id)} />
     </div>
     <div class="purse-place" data-purse={seat} bind:this={purseEl}>{@render coins(mode === 'medium' ? 'small' : 'tiny')}</div>
+    <div class="small-cards" bind:this={cardsEl}>
+      <div class="small-hand">{@render hand()}</div>
+    </div>
+    <div class="side">
+      <DiscardChips cards={discarded} flop={flopDiscards} title={tagName(id)} />
+      <SnagFan tiny sink cards={snags} look={snagLook} />
+    </div>
     {#if broke}<p class="line">{t('hr.out')}</p>{:else}{@render theLine()}{/if}
   {/if}
 </div>
@@ -188,29 +192,23 @@
   :global(.short) .seat.full {
     row-gap: calc(0.25 * var(--u, 1rem));
   }
-  /* Name and title over their coins in columns 1–8; the portrait in 9–12. */
+  /*
+   * Name and title in columns 1–7, their coins close under them, rising behind them; the portrait, five columns
+   * wide, hangs from the top on the right and may reach down over the snag fan and the discards. Not a list
+   * of facts, a picture: a pile that crowds the name says more than a number would.
+   */
   .head {
+    position: relative;
     display: grid;
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
   }
   .left {
-    grid-column: 1 / 9;
+    grid-column: 1 / 8;
     min-width: 0;
-    /* As tall as the portrait beside it (columns 9–12 of the table's: a third of it, less a rem), so on a wide
-       table the portrait, hanging up from the row's foot, still has the row's height to hang in. */
-    min-height: calc(33.33cqw - 1rem);
     justify-content: center;
     display: flex;
     flex-direction: column;
-  }
-  /* A short screen: the portrait a quarter of the width, not a third, and the row no taller than it, for the board's sake. */
-  :global(.short) .left {
-    grid-column: 1 / 10;
-    min-height: calc(25cqw - 1rem);
-  }
-  :global(.short) .portrait-btn {
-    grid-column: 10 / 13;
   }
   /* Centred in the space beside the portrait; a long title wraps rather than spill. */
   .left .name-btn {
@@ -250,6 +248,7 @@
     text-underline-offset: 4px;
   }
   .title {
+    position: relative;
     font-size: calc(0.8 * var(--u, 1rem));
     color: var(--grey);
     letter-spacing: 0.04em;
@@ -257,23 +256,19 @@
     text-align: center;
     line-height: 1.15;
   }
-  /* A purse's place keeps its height when there is no money on the table, so nothing moves. */
+  /* One row's room (the purse rises out of it), close under the title; the cards a little under that. */
   .full .purse-place {
-    min-height: 72px;
-    /* Lifted clear of their cards, into the room under the name. */
-    transform: translateY(-12px);
-  }
-  :global(.short) .full .purse-place {
-    min-height: 56px;
+    margin-top: 2px;
   }
   .portrait-btn {
-    grid-column: 9 / 13;
-    position: relative;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(5 * var(--col) + 4 * var(--gap));
+    aspect-ratio: 1;
     display: block;
-    /* No height of its own, sat at the foot of the row: the portrait hangs up from there, beside the name and
-       the coins, and never moves. (Left to stretch, a button sometimes doesn't, and the portrait jumped.) */
-    align-self: end;
-    height: 0;
+    /* Over the snag fan and the discards where it reaches down. */
+    z-index: 2;
     padding: 0;
     background: none;
     border: none;
@@ -329,7 +324,10 @@
   .seat.compact {
     container-type: inline-size;
     display: grid;
-    grid-template-rows: 26px auto auto calc(1.9 * var(--u, 1rem));
+    /* The name, the coins (rising behind it), the cards, the line; down the right, the discards over the snags. */
+    grid-template-columns: minmax(0, 1fr) 26px;
+    grid-template-rows: 26px 18px auto calc(1.9 * var(--u, 1rem) + 4px);
+    column-gap: 4px;
     row-gap: 3px;
     padding: 3px 4px 0;
     margin: -4px -4px 0;
@@ -341,7 +339,43 @@
       background 0.2s;
   }
   .seat.medium {
-    grid-template-rows: 40px auto auto calc(1.9 * var(--u, 1rem));
+    grid-template-rows: 40px 26px auto calc(1.9 * var(--u, 1rem));
+  }
+  .seat.medium > *,
+  .seat.compact > * {
+    grid-column: 1;
+  }
+  .seat.medium > .line,
+  .seat.compact > .line {
+    grid-column: 1 / -1;
+  }
+  /* Down the right: the discards, piling up from above the snag fan (as high as the corner, if it comes to that). */
+  .seat.medium > .side,
+  .seat.compact > .side {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+    min-height: 0;
+  }
+  .side :global(.discards) {
+    --h: auto;
+    --chip-h: 11px;
+    width: 22px;
+    flex: none;
+  }
+  .side :global(.discards.fanned .chip + .chip) {
+    margin-bottom: 0;
+  }
+  .side :global(.discards .chip) {
+    font-size: calc(0.55 * var(--u, 1rem));
+    border-radius: 2px;
+  }
+  .side :global(.discards .suit) {
+    display: none;
   }
   .seat.focus {
     border-color: var(--paper);
@@ -354,17 +388,34 @@
   .seat.broke {
     opacity: 0.45;
   }
+  /* Over their coins, which rise behind it; with no portrait, the name centred and the dealer's dot out of the flow. */
   .tagline {
+    position: relative;
+    z-index: 1;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
     min-width: 0;
   }
+
+  /* The name centred in the room beside the portrait, which stays where it was, at the left. */
   .medium .tagline {
-    align-items: center;
-    gap: 6px;
+    padding-left: 42px;
+  }
+  .medium .mini-portrait {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  /* The dealer: the portrait's double border filled in. */
+  .dealer .oval,
+  .portrait-btn.dealer .portrait {
+    border-style: solid;
   }
   .tag {
+    text-shadow: 0 0 2px #000, 0 0 4px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
     font-family: var(--title-font);
     font-size: calc(0.85 * var(--u, 1rem));
     line-height: 1.2;
@@ -393,23 +444,11 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border-width: 2px;
+    border-width: 3px;
     font-size: calc(1.2 * var(--u, 1rem));
   }
-  /* The dealer's button: the dealer this hand (the one on their left acts, and draws, first). */
-  .button {
-    flex: none;
-    align-self: center;
-    width: calc(0.6 * var(--u, 1rem));
-    height: calc(0.6 * var(--u, 1rem));
-    border-radius: 50%;
-    background: var(--paper);
-    box-shadow:
-      0 0 0 2px #0c0c0b,
-      0 0 0 3px var(--grey);
-  }
   .small-cards {
-    --small-w: calc((100cqw - 32px) / 3);
+    --small-w: calc((100cqw - 44px) / 3);
     display: flex;
     align-items: flex-end;
     gap: 4px;
@@ -420,25 +459,16 @@
     display: flex;
     gap: 2px;
     flex: none;
-    width: calc(100cqw - 28px);
+    width: 100%;
     min-height: calc(var(--small-w) * 1.4);
   }
   .seat .small-hand :global(.card:not(.huge)) {
     --w: var(--small-w) !important;
   }
-  .small-cards :global(.discards) {
-    --h: calc(var(--small-w) * 1.4);
-    width: 20px;
-  }
-  .small-cards :global(.discards .chip) {
-    font-size: calc(0.55 * var(--u, 1rem));
-    border-radius: 2px;
-  }
-  .small-cards :global(.discards .suit) {
-    display: none;
-  }
+  /* A layer of its own: the coins' own drawing order stays inside it, under the name and title (which rise over it). */
   .purse-place {
     position: relative;
+    z-index: 0;
   }
   /* A card held in a hand: its own box in its own slot, so it can leave on its own and nothing moves. */
   .held {
@@ -452,6 +482,10 @@
     line-height: 1.25;
     text-align: center;
     overflow: hidden;
+  }
+  /* A third of the table: a little room over what they did. */
+  .compact .line {
+    padding-top: 4px;
   }
   .medium .line {
     font-size: calc(0.8 * var(--u, 1rem));

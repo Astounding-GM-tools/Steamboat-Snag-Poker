@@ -6,7 +6,7 @@
 
   /**
    * Thrown-away cards as card notation (7♣) at the end of a card row: one
-   * column, the Flop's first, then the Turn's. Up to four stack as they are;
+   * column built from the bottom up, the Flop's first, then the Turn's. Up to four stack as they are;
    * five or six fan out (overlapping, each showing its top strip), so the
    * column never grows past a card's height. Tap it for a closer look, by street.
    */
@@ -57,7 +57,8 @@
     flex: none;
     align-self: flex-end;
     display: flex;
-    flex-direction: column;
+    /* Built from the bottom up: the first thrown at the foot, the pile rising. */
+    flex-direction: column-reverse;
     gap: 2px;
     width: 100%;
     height: var(--h);
@@ -103,7 +104,7 @@
     padding-top: 1px;
   }
   .fanned .chip + .chip {
-    margin-top: calc((var(--h) - var(--chip-h) * var(--n)) / (var(--n) - 1));
+    margin-bottom: calc((var(--h) - var(--chip-h) * var(--n)) / (var(--n) - 1));
   }
   .suit {
     width: calc(0.65 * var(--u, 1rem));
