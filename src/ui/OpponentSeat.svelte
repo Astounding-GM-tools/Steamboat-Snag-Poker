@@ -204,6 +204,14 @@
     display: flex;
     flex-direction: column;
   }
+  /* A short screen: the portrait a quarter of the width, not a third, and the row no taller than it, for the board's sake. */
+  :global(.short) .left {
+    grid-column: 1 / 10;
+    min-height: calc(25cqw - 1rem);
+  }
+  :global(.short) .portrait-btn {
+    grid-column: 10 / 13;
+  }
   /* Centred in the space beside the portrait; a long title wraps rather than spill. */
   .left .name-btn {
     align-self: center;
