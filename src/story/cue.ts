@@ -5,7 +5,7 @@
  * the in-laws have warmed to you); a section is said when all of its hold.
  */
 import { checkJumps, CueError, parseCue, type CueLine, type CueScript, type CueSection } from '../cue/parse';
-import type { Reply, SpeechLine } from '../ui/Speech.svelte';
+import type { Outcome, Reply, SpeechLine } from '../ui/Speech.svelte';
 import type { RoundScript, Trigger } from './mechanics';
 
 /** The moments a section can be said at the table. */
@@ -17,8 +17,14 @@ export const MOMENTS: Record<string, Trigger> = {
   'after the hand': 'verdict',
 };
 
-/** What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`); the rest, as their names say. */
-const LINE_TAGS = ['aside', 'once', 'jolt', 'show', 'dealing'] as const;
+/**
+ * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`);
+ * `when: lost` only after that outcome of the hand (won, lost, dumped, kept, wonAll, lostAll); the rest, as their names say.
+ */
+const LINE_TAGS = ['aside', 'once', 'when', 'jolt', 'show', 'dealing'] as const;
+const OUTCOMES: readonly Outcome[] = ['won', 'dumped', 'kept', 'lost', 'wonAll', 'lostAll'];
+/** What a section's tags do: `one of` says one of its speeches (the game picks which), not all of them. */
+const SECTION_TAGS = ['one of'] as const;
 /** What a direction can be: the same line, said nervous or confident (the crew's moods). */
 const DIRECTIONS = ['nervous', 'confident'] as const;
 
@@ -37,10 +43,13 @@ export function readCue(text: string, file: string, conditions?: readonly string
   checkJumps(script, file);
   for (const s of script.sections) {
     if (!(s.moment in MOMENTS)) throw new CueError(`"${s.moment}" isn't a moment (${Object.keys(MOMENTS).join(', ')})`, file, s.line);
+    for (const t of s.tags) if (!(SECTION_TAGS as readonly string[]).includes(tagName(t))) throw new CueError(`"${tagName(t)}" isn't a section's tag (${SECTION_TAGS.join(', ')})`, file, s.line);
     for (const c of s.conditions) if (conditions && !conditions.includes(c.name)) throw new CueError(`"${c.name}" isn't a condition here (${conditions.join(', ')})`, file, s.line);
     for (const l of s.lines) {
       if (!l.speaker) throw new CueError('Narration isn’t said at the table', file, l.line);
       for (const t of l.tags) if (!(LINE_TAGS as readonly string[]).includes(t.name)) throw new CueError(`"${t.name}" isn't a tag (${LINE_TAGS.join(', ')})`, file, l.line);
+      const when = l.tags.find((t) => t.name === 'when');
+      if (when && !OUTCOMES.includes(when.value as Outcome)) throw new CueError(`"when: ${when.value ?? ''}" isn't an outcome (${OUTCOMES.join(', ')})`, file, l.line);
       for (const d of l.directions)
         if (!(DIRECTIONS as readonly string[]).includes(d.direction)) throw new CueError(`"(${d.direction})" isn't a direction (${DIRECTIONS.join(', ')})`, file, l.line);
       for (const c of l.choices) if (c.tags.length > 1) throw new CueError('An answer does one thing at most', file, c.line);
@@ -49,6 +58,9 @@ export function readCue(text: string, file: string, conditions?: readonly string
   }
   return script;
 }
+
+/** A tag's whole name: `[one of]` is one tag, its name `one`, its value `of`. */
+const tagName = (t: { name: string; value?: string }) => (t.value ? `${t.name} ${t.value}` : t.name);
 
 /** Which of a place's conditions hold right now, by name. */
 export type Holds = Record<string, boolean>;
@@ -65,6 +77,7 @@ export function cueLines(section: CueSection, file: string, day = 0): SpeechLine
   return lines.map((l, i): SpeechLine => {
     const tag = (name: string) => l.tags.find((t) => t.name === name);
     const once = tag('once');
+    const when = tag('when');
     const alt = Object.fromEntries(l.directions.map((d) => [d.direction, d.beats.length === 1 ? d.beats[0] : d.beats]));
     // In a part, each line runs on to the next in the part (the last ends it), unless it says where.
     const following = l.inPart && lines[i + 1]?.inPart && !lines[i + 1].starts ? idOf(lines[i + 1], i + 1) : undefined;
@@ -84,6 +97,7 @@ export function cueLines(section: CueSection, file: string, day = 0): SpeechLine
       ...(l.inPart ? { branch: true } : {}),
       ...(next ? { next } : {}),
       ...(once ? { once: once.value === 'tonight' ? `${file}:${day}` : (once.value ?? own(i)) } : {}),
+      ...(when ? { when: when.value as Outcome } : {}),
       ...(tag('jolt') ? { jolt: true } : {}),
       ...(tag('show') ? { show: true } : {}),
       ...(tag('dealing') ? { dealing: true } : {}),
@@ -91,13 +105,26 @@ export function cueLines(section: CueSection, file: string, day = 0): SpeechLine
   });
 }
 
+/** How a round's talk is told: the day (for `once tonight`), and which of several a `one of` section says (an index under `n`). */
+export interface CueRoundOptions {
+  day?: number;
+  pick?: (n: number) => number;
+}
+
 /** A round's talk from a cue file: every section whose conditions hold, by its moment, in the file's order. */
-export function cueRound(script: CueScript, file: string, now: Holds, day = 0): RoundScript {
+export function cueRound(script: CueScript, file: string, now: Holds, { day = 0, pick = () => 0 }: CueRoundOptions = {}): RoundScript {
   const round: RoundScript = {};
   for (const s of script.sections) {
     if (!holds(s, now)) continue;
     const trigger = MOMENTS[s.moment];
-    round[trigger] = [...(round[trigger] ?? []), ...cueLines(s, file, day)];
+    let lines = cueLines(s, file, day);
+    // One of its speeches (the parts it jumps to stay, reached only by a jump).
+    if (s.tags.some((t) => tagName(t) === 'one of')) {
+      const said = lines.filter((l) => !l.branch);
+      const one = said[pick(said.length) % said.length];
+      lines = lines.filter((l) => l === one || l.branch);
+    }
+    round[trigger] = [...(round[trigger] ?? []), ...lines];
   }
   return round;
 }

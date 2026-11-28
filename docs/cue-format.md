@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). The first file is `src/story/chapters/02_triCities/derryBelle.cue`.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). The Tri-Cities' talk is in cue files: `bettendorf.cue`, `depot.cue`, `derryBelle.cue`.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
@@ -180,7 +180,14 @@ In the yard, around the stage, for a penny.
   Belle: `first hand`, `first visit`, `finlay aboard`, `in-laws won`, `last hand`). A section whose
   conditions all hold is said; several at the same moment, in the file's order.
 - **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
-  (said once a voyage; `once: key` to name it, `once tonight` for once a day), `jolt`, `show`, `dealing`.
+  (said once a voyage; `once: key` to name it, `once tonight` for once a day), `when: lost` (only after
+  that outcome of the hand: `won`, `lost`, `dumped`, `kept`, `wonAll`, `lostAll`), `jolt`, `show`, `dealing`.
+- **Section tags:** `[one of]` after the heading: the section says one of its speeches, not all of them,
+  the place's code picking which (by the day's luck, a different one each hand). On the bench, a
+  `one of` section plays all of its speeches in turn, to read them through.
+- **Lines from the code:** a few are built from the game, not written: Gaylord's at the saloon (his
+  own, in `characters/gaylord.ts`) and "I'll sort out (a snag), Captain" at the depot. The place's
+  code adds them to what its file says, and its file's notes say so.
 - **Answer tags:** one at most, the thing the answer does at the table (`[passengers]`).
 - **Directions:** `(nervous)` and `(confident)`, the crew's moods. Narration isn't said at the table yet.
 - **Speakers:** `MORAG` is `morag`, `STEAMBOAT BILL` is `steamboatBill`, `YOU` is you.

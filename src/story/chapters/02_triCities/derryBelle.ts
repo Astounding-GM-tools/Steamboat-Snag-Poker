@@ -82,5 +82,5 @@ export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript
     'in-laws won': inLawsWon(journey),
     // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.
     'last hand': hand === BELLE_HANDS,
-  }, day);
+  }, { day });
 }

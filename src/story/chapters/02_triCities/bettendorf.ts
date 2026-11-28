@@ -5,7 +5,8 @@
 import { Rng, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { GAYLORD_STAY, breakfastTalk, gaylordAtTheSaloon, gaylordInTown } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
-import { say, you } from '../../lines';
+import { cueRound, readCue } from '../../cue';
+import TRI_CITIES_CUE from './bettendorf.cue?raw';
 import { BREAKFAST_STRENGTH, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
 
 export const saloon: Step[] = [
@@ -49,40 +50,30 @@ export const breakfast: Step[] = [
   { type: 'slot' },
 ];
 
-/** Odds will lay you odds on anything. */
-const ODDS = ['Anyone care to bet who the next president will be?', 'Pay up, Bertram. A bet’s a bet.', 'Eleven to four it’ll rain tomorrow.', 'Out of general interest... when will you be going up the rapids?', 'Are you, by any chance, a Sagittarius?', 'Help me settle a bet... were you born on a Sunday?'];
+/** What's said at the saloon's table (bettendorf.cue), and what it turns on. */
+export const TRI_CITIES_CONDITIONS = ['introductions', 'first hand', 'first visit', 'gaylord in town', 'third hand', 'trips', 'last hand'] as const;
+const TRI_CITIES_TALK = readCue(TRI_CITIES_CUE, 'bettendorf', TRI_CITIES_CONDITIONS);
 
 /** The Tri-Cities: how many cities there are is a matter of opinion, and so is what settles a game. */
-export function triCitiesTalk({ hand, seed, trips, day, met, journey }: TalkContext): RoundScript {
-  return {
-    // Back again: Tripp (when he's at the table) remembers you, and Gaylord needn't introduce himself twice.
-    ...(hand === 1 && met
-      ? {
-          deal: [
-            ...(!gaylordInTown(journey) ? [say('tripp', 'Welcome back, Captain. Same house rule: three of a kind ends the game.')] : []),
-            ...gaylordAtTheSaloon(journey, journey.flags.includes('met:gaylord')),
-          ],
-        }
-      : {}),
-    ...(hand === 1 && !met
-      ? {
-          deal: [
-            say('willie', 'Here we are, at Bettendorf. They’re batty about betting here, Captain.'),
-            { ...say('tripp', 'House rule: we play till somebody wins with three of a kind. Three cities, three of a kind.'), replies: [{ label: 'Three?' }] },
-            you('I counted four cities on the way in.'),
-            say('odds', ['Only if you count us, here in Bettendorf.', 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.']),
-            ...gaylordAtTheSaloon(journey),
-          ],
-        }
-      : hand === 3
-        ? { flop: [{ size: 'aside', who: 'lenny', text: '♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪' }] }
-        : { flop: [{ size: 'aside', who: 'odds', text: new Rng(seed).shuffle(ODDS)[hand % ODDS.length] }] }),
-    verdict: trips
-      ? [say('tripp', 'Three of a kind wins the game. That settles it for tonight.')]
-      : hand === TRI_CITIES_HANDS
-        ? [say('tripp', 'No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow.')]
-        : [],
-  };
+export function triCitiesTalk({ hand, seed, trips, met, journey }: TalkContext): RoundScript {
+  const round = cueRound(
+    TRI_CITIES_TALK,
+    'bettendorf',
+    {
+      introductions: hand === 1 && !met,
+      'first hand': hand === 1,
+      'first visit': !met,
+      'gaylord in town': gaylordInTown(journey),
+      'third hand': hand === 3,
+      trips,
+      'last hand': hand === TRI_CITIES_HANDS,
+    },
+    // Odds's bets, a different one each hand.
+    { pick: (n) => new Rng(seed).shuffle([...Array(n).keys()])[hand % n] },
+  );
+  // Gaylord's own lines at the saloon, after the house's (he needn't introduce himself twice).
+  if (hand !== 1) return round;
+  return { ...round, deal: [...(round.deal ?? []), ...gaylordAtTheSaloon(journey, met ? journey.flags.includes('met:gaylord') : undefined)] };
 }
 
 export { breakfastTalk };

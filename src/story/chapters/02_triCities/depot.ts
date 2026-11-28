@@ -5,7 +5,8 @@
 import { PAMPHLETS, Rng, STRIKE_BUTTON, type RoundScript, type Step, type Talk, type TalkContext } from '../../mechanics';
 import { t } from '../../../i18n';
 import type { SpeechLine } from '../../../ui/Speech.svelte';
-import { say, you } from '../../lines';
+import { cueRound, readCue } from '../../cue';
+import DEPOT_CUE from './depot.cue?raw';
 import { DEPOT_COAL, DEPOT_HANDS, DEPOT_LOSS, DEPOT_PURSE } from '../../numbers';
 
 /** The coal depot at Rock Island: friendly, and on strike. */
@@ -42,72 +43,25 @@ export const depot: Step[] = [
   { type: 'slot' },
 ];
 
-/** What the strike chest hears, hand by hand. Nobody says what it's for. */
-const CHEST_UP = ['Funds for the strike chest! That should last us another day or two.', 'That’s the week’s bread and beans. Much obliged, Captain.', 'The union thanks you, Captain.'];
-const CHEST_DOWN = ['Well played, Captain.', 'Ah. You win some, you lose some.', 'Easy come, easy go.'];
-const RIVER_LIFE: SpeechLine[] = [
-  { size: 'aside', who: 'foreman', text: 'You load sixteen tons, and what do you get?', once: 'sixteenTons' },
-  // The joke is the captain's answer.
-  { size: 'aside', who: 'rourke', text: 'How do I look, Captain?', replies: [{ label: 'Good' }, { label: 'Striking' }], once: 'striking' },
-  { size: 'aside', who: 'rourke', text: 'Coal’s getting expensive, I hear. No better upriver.' },
-];
-const FOLDED = 'Folding, Cap’n? You wouldn’t be… letting us win, now would you?';
+/** What's said at the depot (depot.cue), and what it turns on. */
+export const DEPOT_CONDITIONS = ['at the gate', 'first visit', 'even hand', 'paid', 'last hand', 'folded'] as const;
+const DEPOT_TALK = readCue(DEPOT_CUE, 'depot', DEPOT_CONDITIONS);
 
 /** A friendly game with the strike chest on the table. The foreman never says what he wants, and the coal turns up all the same. */
-function depotTalk({ hand, lost, foldedOut, fixed, met, seed }: TalkContext): RoundScript {
-  const paid = lost >= DEPOT_LOSS;
-  const chat = new Rng(seed).shuffle(RIVER_LIFE)[hand % RIVER_LIFE.length];
+function depotTalk({ hand, lost, foldedOut, fixed, met, seed }: TalkContext, gate = false): RoundScript {
+  const round = cueRound(
+    DEPOT_TALK,
+    'depot',
+    { 'at the gate': gate, 'first visit': !met, 'even hand': hand % 2 === 0, paid: lost >= DEPOT_LOSS, 'last hand': hand === DEPOT_HANDS, folded: foldedOut },
+    { pick: (n) => new Rng(seed + hand).shuffle([...Array(n).keys()])[hand % n] },
+  );
+  if (gate) return round;
+  // Whoever fixed a snag says so first (by its name: it's the game's, not the file's).
   const sorted = fixed.map(({ id, snag }): SpeechLine => ({ size: 'scene', who: id, text: `I’ll sort out ${t(`joker.${snag}`)}, Captain. Got nothing better to do.` }));
-  return {
-    ...(hand % 2 === 0 ? { flop: [chat] } : {}),
-    verdict: [
-      ...sorted,
-      ...(paid
-        ? [
-            say('foreman', 'What do you know. Coal’s spilling over down by the tipple. Big mess.'),
-            { ...say('rourke', 'Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it.'), replies: [{ label: 'Leave', effect: 'leave' }, { label: 'Take', effect: 'take' }] },
-          ]
-        : hand === DEPOT_HANDS
-          ? [say('foreman', met ? 'Good game, Captain. Any time. We’re not going anywhere.' : 'Good game, Captain. Come by any time. We’re not going anywhere.')]
-          : foldedOut
-            ? [{ size: 'aside' as const, who: 'foreman', text: FOLDED }]
-            : [
-                { size: 'aside' as const, who: 'rourke', when: 'lost' as const, text: new Rng(seed + hand).pick(CHEST_UP) },
-                { size: 'aside' as const, who: 'foreman', when: 'won' as const, text: new Rng(seed + hand).pick(CHEST_DOWN) },
-              ]),
-    ],
-  };
+  return { ...round, verdict: [...sorted, ...(round.verdict ?? [])] };
 }
 
 export const depotTalks: Record<string, Talk> = {
-  depotTalk: (({ met }: TalkContext): RoundScript => ({
-    deal: met
-      ? [
-          {
-            ...say('foreman', 'Welcome back, Captain. Strike’s still on. Fancy a game to pass the time?'),
-            replies: [
-              { label: 'Leave', effect: 'leave', end: true },
-              { label: 'Snag?', effect: 'snag', end: true },
-            ],
-          },
-        ]
-      : [
-          { ...say('foreman', 'Been a while! Ain’t seen the Best Intentions since last summer. Where’s Bill?'), replies: [{ label: 'Family' }] },
-          you('Family business.'),
-          {
-            ...say('foreman', 'Left you in charge, did he? Wise man. Ain’t got no coal to sell you, though. Strike’s on, see.'),
-            replies: [
-              { label: 'Leave', effect: 'leave', end: true },
-              { label: 'Snag?', go: 'friendly' },
-            ],
-          },
-          {
-            ...say('foreman', 'Can’t decline a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business.'),
-            id: 'friendly',
-            branch: true,
-            replies: [{ label: 'Deal', effect: 'snag', end: true }],
-          },
-        ],
-  })) as Talk,
-  depot: depotTalk,
+  depotTalk: ((ctx: TalkContext) => depotTalk(ctx, true)) as Talk,
+  depot: ((ctx: TalkContext) => depotTalk(ctx)) as Talk,
 };

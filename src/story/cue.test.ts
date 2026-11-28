@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { cueRound, readCue, speakerId } from './cue';
 import BELLE_CUE from './chapters/02_triCities/derryBelle.cue?raw';
 import { BELLE_CONDITIONS } from './chapters/02_triCities/derryBelle';
+import DEPOT_CUE from './chapters/02_triCities/depot.cue?raw';
+import { DEPOT_CONDITIONS } from './chapters/02_triCities/depot';
 
 const belle = readCue(BELLE_CUE, 'derryBelle', BELLE_CONDITIONS);
 const all = { 'first hand': false, 'first visit': false, 'finlay aboard': false, 'in-laws won': false, 'last hand': false };
@@ -17,7 +19,7 @@ describe('cue scripts at the table', () => {
   });
 
   it('runs a branch: an answer to a part, its lines in turn, the last ending it', () => {
-    const [asked, offer, really, sorry] = cueRound(belle, 'derryBelle', { ...all, 'in-laws won': true, 'last hand': true }, 4).verdict!;
+    const [asked, offer, really, sorry] = cueRound(belle, 'derryBelle', { ...all, 'in-laws won': true, 'last hand': true }, { day: 4 }).verdict!;
     expect(asked).toMatchObject({ who: 'morag', once: 'derryBelle:4' });
     expect(asked.branch).toBeUndefined();
     expect(asked.replies).toEqual([
@@ -31,6 +33,25 @@ describe('cue scripts at the table', () => {
     ]);
     expect(sorry).toMatchObject({ who: 'you', branch: true });
     expect(sorry.next).toBeUndefined();
+  });
+
+  it('says one of a section’s speeches, the one picked; and keeps a line for its outcome', () => {
+    const depot = readCue(DEPOT_CUE, 'depot', DEPOT_CONDITIONS);
+    const none = { 'at the gate': false, 'first visit': false, 'even hand': false, paid: false, 'last hand': false, folded: false };
+    const chat = (k: number) => cueRound(depot, 'depot', { ...none, 'even hand': true }, { pick: () => k }).flop!;
+    expect(chat(0)).toMatchObject([{ who: 'foreman', size: 'aside', once: 'sixteenTons' }]);
+    expect(chat(1)).toMatchObject([{ who: 'rourke', replies: [{ label: 'Good' }, { label: 'Striking' }] }]);
+    expect(chat(2)[0].text).toBe('Coal’s getting expensive, I hear. No better upriver.');
+    // After a hand: one for a loss and one for a win; the table says the one that fits.
+    const after = cueRound(depot, 'depot', none, { pick: () => 2 }).verdict!;
+    expect(after.map((l) => [l.who, l.when, l.text])).toEqual([
+      ['rourke', 'lost', 'The union thanks you, Captain.'],
+      ['foreman', 'won', 'Easy come, easy go.'],
+    ]);
+    expect(cueRound(depot, 'depot', { ...none, 'at the gate': true, 'first visit': true }).deal?.[2].replies).toMatchObject([
+      { label: 'Leave', effect: 'leave', end: true },
+      { label: 'Snag?', go: expect.stringContaining('friendly') },
+    ]);
   });
 
   it('knows a speaker by their name', () => {

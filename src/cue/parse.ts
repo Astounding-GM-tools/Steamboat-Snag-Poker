@@ -41,6 +41,8 @@ export interface CueLine {
 /** `## After the hand: in-laws won`: said at a moment, when its conditions hold. */
 export interface CueSection {
   heading: string;
+  /** `## On the Flop [one of]`: the game's, for the whole section. */
+  tags: CueTag[];
   moment: string;
   conditions: { name: string; not: boolean }[];
   lines: CueLine[];
@@ -116,14 +118,14 @@ export function parseCue(text: string, file = 'cue'): CueScript {
     blank = false;
     if (line.startsWith('## ')) {
       finish(n);
-      const heading = line.slice(3).trim();
+      const [, heading, tagText] = /^(.*?)\s*(?:\[([^\]]*)\])?$/.exec(line.slice(3).trim())!;
       const [moment, rest = ''] = heading.split(/:(.*)/s);
       const conditions = rest
         .split(',')
         .map((c) => c.trim().toLowerCase())
         .filter(Boolean)
         .map((c) => (c.startsWith('not ') ? { name: c.slice(4).trim(), not: true } : { name: c, not: false }));
-      section = { heading, moment: moment.trim().toLowerCase(), conditions, lines: [], line: n };
+      section = { heading, tags: tagsOf(tagText), moment: moment.trim().toLowerCase(), conditions, lines: [], line: n };
       script.sections.push(section);
       cur = null;
       into = null;
