@@ -4,7 +4,6 @@
  */
 import { TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
 import { AT_LECLAIRE } from '../../log';
-import { bingoTalk } from '../../characters/gaylord';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
 import { mapLines, mapSay, placeRound, readPlace } from '../../cue';
@@ -208,10 +207,7 @@ function noonTalk({ met, hand, journey }: TalkContext): RoundScript {
   if (hand > 1) return {};
   const gaylord = journey.finalists.some((f) => f.id === 'gaylord');
   const played = journey.flags.includes(FLAG.bingo);
-  const round = placeRound(NOON, { 'first hand': true, 'first visit': !met, 'snag again': !gaylord && played });
-  // Gaylord at the table: his bingo talk, after Ellie's.
-  const bingo = gaylord ? bingoTalk(played) : {};
-  return { ...bingo, deal: [...(round.deal ?? []), ...(bingo.deal ?? [])] };
+  return placeRound(NOON, { 'first hand': true, 'first visit': !met, 'gaylord at the table': gaylord, 'bingo before': played });
 }
 
 function climbTalk(id: string) {

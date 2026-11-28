@@ -464,99 +464,94 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **On the deal: introductions**
 
-- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>bettendorf.cue:10</sub>
-- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>bettendorf.cue:13</sub>
-- *button* Three? <sub>bettendorf.cue:14</sub>
-- **You:** I counted four cities on the way in. <sub>bettendorf.cue:17</sub>
-- **Odds:** Only if you count us, here in Bettendorf. <sub>bettendorf.cue:20</sub>
-- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>bettendorf.cue:22</sub>
+- **Willie:** Here we are, at Bettendorf. They’re batty about betting here, Captain. <sub>bettendorf.cue:11</sub>
+- **Tripp:** House rule: we play till somebody wins with three of a kind. Three cities, three of a kind. <sub>bettendorf.cue:14</sub>
+- *button* Three? <sub>bettendorf.cue:15</sub>
+- **You:** I counted four cities on the way in. <sub>bettendorf.cue:18</sub>
+- **Odds:** Only if you count us, here in Bettendorf. <sub>bettendorf.cue:21</sub>
+- **Odds:** Three to one Bettendorf makes Tri-Cities the Quad-Cities. <sub>bettendorf.cue:23</sub>
 
 **On the deal: first hand, not first visit, not gaylord in town**
 
-- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>bettendorf.cue:27</sub>
+- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>bettendorf.cue:28</sub>
 
 **On the Flop: third hand**
 
-- **Lenny:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>bettendorf.cue:32</sub>
+- **Lenny:** ♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪ <sub>bettendorf.cue:33</sub>
 
 **On the Flop: not third hand, not introductions**
 
-- **Odds:** Anyone care to bet who the next president will be? <sub>bettendorf.cue:38</sub>
-- **Odds:** Pay up, Bertram. A bet’s a bet. <sub>bettendorf.cue:41</sub>
-- **Odds:** Eleven to four it’ll rain tomorrow. <sub>bettendorf.cue:44</sub>
-- **Odds:** Out of general interest... when will you be going up the rapids? <sub>bettendorf.cue:47</sub>
-- **Odds:** Are you, by any chance, a Sagittarius? <sub>bettendorf.cue:50</sub>
-- **Odds:** Help me settle a bet... were you born on a Sunday? <sub>bettendorf.cue:53</sub>
+- **Odds:** Anyone care to bet who the next president will be? <sub>bettendorf.cue:39</sub>
+- **Odds:** Pay up, Bertram. A bet’s a bet. <sub>bettendorf.cue:42</sub>
+- **Odds:** Eleven to four it’ll rain tomorrow. <sub>bettendorf.cue:45</sub>
+- **Odds:** Out of general interest... when will you be going up the rapids? <sub>bettendorf.cue:48</sub>
+- **Odds:** Are you, by any chance, a Sagittarius? <sub>bettendorf.cue:51</sub>
+- **Odds:** Help me settle a bet... were you born on a Sunday? <sub>bettendorf.cue:54</sub>
 
 **After the hand: trips**
 
-- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>bettendorf.cue:58</sub>
+- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>bettendorf.cue:59</sub>
 
 **After the hand: last hand, not trips**
 
-- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>bettendorf.cue:63</sub>
+- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>bettendorf.cue:64</sub>
 
-### src/story/characters/gaylord.ts
+**On the deal: first hand, gaylord in town, gaylord free, not thanked**
+
+- **Gaylord:** I am in your debt, Captain. It’s not a sentence I say often. <sub>bettendorf.cue:71</sub>
+
+**On the deal: first hand, gaylord in town, gaylord free, thanked**
+
+- **Gaylord:** My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance. <sub>bettendorf.cue:76</sub>
+- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites. <sub>bettendorf.cue:78</sub>
+
+**On the deal: first hand, gaylord in town, not gaylord free, bingo days, in-laws tip**
+
+- **Gaylord:** Bingo, Captain. She said bingo. To me. <sub>bettendorf.cue:83</sub>
+
+**On the deal: first hand, gaylord in town, not gaylord free, bingo days, not in-laws tip**
+
+- **Gaylord:** Ah, finally! A proper game, at last. <sub>bettendorf.cue:91</sub>
+- *button* Bingo <sub>bettendorf.cue:92</sub>
+- *button* Contract <sub>bettendorf.cue:93</sub>
+- **You:** Sure beats bingo, that’s for sure. <sub>bettendorf.cue:97</sub>
+- **You:** Yet you are under contract to continue the travesty tomorrow? <sub>bettendorf.cue:102</sub>
+- **Gaylord:** Ugh, don’t mention that vile game. My contract with Captain Voss stands. <sub>bettendorf.cue:107</sub>
+- **Gaylord:** For now, let’s enjoy our respite. <sub>bettendorf.cue:109</sub>
+- *button* Snag <sub>bettendorf.cue:110</sub>
+- *button* Deal <sub>bettendorf.cue:111</sub>
+- **You:** Well said. Let’s play. <sub>bettendorf.cue:115</sub>
+- **You:** No way out of that contract? <sub>bettendorf.cue:119</sub>
+- **Gaylord:** Can’t wiggle out of it, I’m afraid. <sub>bettendorf.cue:122</sub>
+- **Gaylord:** But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally. <sub>bettendorf.cue:124</sub>
+- *button* Deal <sub>bettendorf.cue:125</sub>
+- *button* Teddy <sub>bettendorf.cue:126</sub>
+- **You:** Hm. Deal the cards, Mr. Montague. <sub>bettendorf.cue:130</sub>
+- **You:** President Roosevelt? In Dubuque? <sub>bettendorf.cue:134</sub>
+- **Gaylord:** That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract. <sub>bettendorf.cue:137</sub>
+
+**On the deal: first hand, gaylord in town, not gaylord free, not bingo days, known gaylord**
+
+- **Gaylord:** Captain. Breakfast is still served, and I am still at it. <sub>bettendorf.cue:142</sub>
+
+**On the deal: first hand, gaylord in town, not gaylord free, not bingo days, not known gaylord**
+
+- **Gaylord:** Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast. <sub>bettendorf.cue:147</sub>
+
+### src/story/chapters/02_triCities/breakfast.cue
 
 
-**eyesDown**
+**On the deal: a loan on offer**
 
-- *button* Bingo <sub>label · gaylord.ts:23</sub>
+- **Gaylord:** Fearless and audacious. I do see myself in you, Captain. <sub>breakfast.cue:10</sub>
+- **Gaylord:** {loan} dollars now, twice that back in two weeks. Should a third week begin, twice that again. <sub>breakfast.cue:12</sub>
+- *button* Good day <sub>breakfast.cue:13</sub>
+- *button* Done <sub>breakfast.cue:14</sub>
 
-**bingoTalk**
+**On the deal: not a loan on offer**
 
-- **Ellie:** A renowned player graces our table! <sub>flop[1][1] · gaylord.ts:27</sub>
-- **Ellie:** Have you acquired a riverboat in a particularly rich pot, Mr. Montague? <sub>flop[1][2] · gaylord.ts:27</sub>
-- **Gaylord:** Not quite. I represent the captain of the Derry Belle. <sub>flop[2] · gaylord.ts:28</sub>
-- **Ellie:** I see. Not how I interpret the River Code, exactly. <sub>flop[3] · gaylord.ts:29</sub>
-- **Gaylord:** The code is silent on the matter of representation, ma’am. <sub>flop[4] · gaylord.ts:30</sub>
-- **Ellie:** It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions. <sub>flop[5][1] · gaylord.ts:31</sub>
-- **Ellie:** I do hope you like Bingo. <sub>flop[5][2] · gaylord.ts:31</sub>
-- **Gaylord:** Bingo? <sub>flop[6] · gaylord.ts:32</sub>
-- **Ellie:** Back for more bingo, Mr. Montague? I think this is not your game. <sub>deal[1] · gaylord.ts:37</sub>
-- **Gaylord:** That does not change the nature of my contract. <sub>deal[1] · gaylord.ts:38</sub>
-- **Gaylord:** Hand me that cursed card. <sub>deal[2][2] · gaylord.ts:38</sub>
-
-**pass**
-
-- *button* Good day <sub>label · gaylord.ts:47</sub>
-
-**breakfastTalk**
-
-- **Gaylord:** Fearless and audacious. I do see myself in you, Captain. <sub>deal[1][1] · gaylord.ts:53</sub>
-- **Gaylord:** {LOAN} dollars now, twice that back in two weeks. Should a third week begin, twice that again. <sub>deal[1][2] · gaylord.ts:53</sub>
-- *button* Done <sub>deal[1].replies[2].label · gaylord.ts:54</sub>
-- **Gaylord:** The eggs are adequate, Captain. Good morning. <sub>deal[1] · gaylord.ts:58</sub>
-
-**gaylordAtTheSaloon**
-
-- **Gaylord:** My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance. <sub>[1][1] · gaylord.ts:71</sub>
-- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites. <sub>[1][2] · gaylord.ts:71</sub>
-- **Gaylord:** I am in your debt, Captain. It’s not a sentence I say often. <sub>[1] · gaylord.ts:72</sub>
-- **Gaylord:** Bingo, Captain. She said bingo. To me. <sub>[1] · gaylord.ts:73</sub>
-- **Gaylord:** Captain. Breakfast is still served, and I am still at it. <sub>[1] · gaylord.ts:74</sub>
-- **Gaylord:** Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast. <sub>[1] · gaylord.ts:75</sub>
-
-**contractTalk**
-
-- **Gaylord:** Ah, finally! A proper game, at last. <sub>[1] · gaylord.ts:85</sub>
-- *button* Bingo <sub>[1].replies[1].label · gaylord.ts:85</sub>
-- *button* Contract <sub>[1].replies[2].label · gaylord.ts:85</sub>
-- **You:** Sure beats bingo, that’s for sure. <sub>[2] · gaylord.ts:86</sub>
-- **You:** Yet you are under contract to continue the travesty tomorrow? <sub>[3] · gaylord.ts:87</sub>
-- **Gaylord:** Ugh, don’t mention that vile game. My contract with Captain Voss stands. <sub>[4][1] · gaylord.ts:89</sub>
-- **Gaylord:** For now, let’s enjoy our respite. <sub>[4][2] · gaylord.ts:89</sub>
-- *button* Snag <sub>[4].replies[1].label · gaylord.ts:92</sub>
-- *button* Deal <sub>[4].replies[2].label · gaylord.ts:92</sub>
-- **You:** Well said. Let’s play. <sub>[5] · gaylord.ts:94</sub>
-- **You:** No way out of that contract? <sub>[6] · gaylord.ts:95</sub>
-- **Gaylord:** Can’t wiggle out of it, I’m afraid. <sub>[7][1] · gaylord.ts:97</sub>
-- **Gaylord:** But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally. <sub>[7][2] · gaylord.ts:97</sub>
-- *button* Deal <sub>[7].replies[1].label · gaylord.ts:100</sub>
-- *button* Teddy <sub>[7].replies[2].label · gaylord.ts:100</sub>
-- **You:** Hm. Deal the cards, Mr. Montague. <sub>[8] · gaylord.ts:102</sub>
-- **You:** President Roosevelt? In Dubuque? <sub>[9] · gaylord.ts:103</sub>
-- **Gaylord:** That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract. <sub>[10] · gaylord.ts:105</sub>
+- **Gaylord:** The eggs are adequate, Captain. Good morning. <sub>breakfast.cue:19</sub>
+- *button* Good day <sub>breakfast.cue:20</sub>
 
 ### src/story/chapters/02_triCities/gazette.ts
 
@@ -742,49 +737,49 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **UNDER_STEAM**
 
-- Captain won out, at the Pilot Games. <sub>[1] · index.ts:62</sub>
-- Pilot boarded and took the helm. <sub>[2] · index.ts:63</sub>
-- We are under steam, headed up. <sub>[3] · index.ts:64</sub>
-- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:65</sub>
-- The hardest day yet. <sub>[5] · index.ts:66</sub>
-- And that I should prepare myself. <sub>[6] · index.ts:67</sub>
-- But I do not know how, or for what. <sub>[7] · index.ts:68</sub>
+- Captain won out, at the Pilot Games. <sub>[1] · index.ts:61</sub>
+- Pilot boarded and took the helm. <sub>[2] · index.ts:62</sub>
+- We are under steam, headed up. <sub>[3] · index.ts:63</sub>
+- Mr. Klemm says this will be a hard day. <sub>[4] · index.ts:64</sub>
+- The hardest day yet. <sub>[5] · index.ts:65</sub>
+- And that I should prepare myself. <sub>[6] · index.ts:66</sub>
+- But I do not know how, or for what. <sub>[7] · index.ts:67</sub>
 
 **sweptBack**
 
-- swept back <sub>[2].lines · index.ts:91</sub>
-- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:92</sub>
+- swept back <sub>[2].lines · index.ts:90</sub>
+- Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:91</sub>
 
 **turnedBack**
 
-- turned back <sub>[2].lines · index.ts:102</sub>
+- turned back <sub>[2].lines · index.ts:101</sub>
 
 **atDavenport**
 
-- Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:134</sub>
-- Winner gets the pilot, to go up the rapids. <sub>log.text[2] · index.ts:134</sub>
-- at the landing <sub>say · index.ts:135</sub>
-- Enter Pilot Games <sub>next · index.ts:137</sub>
+- Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:133</sub>
+- Winner gets the pilot, to go up the rapids. <sub>log.text[2] · index.ts:133</sub>
+- at the landing <sub>say · index.ts:134</sub>
+- Enter Pilot Games <sub>next · index.ts:136</sub>
 
 **tournament**
 
-- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:187</sub>
+- Hampton. Deep water close in to the shore, and the only breather on the way up. <sub>[11].log[1].text · index.ts:186</sub>
 
 **STAGE_NAMES**
 
-- moline chain <sub>molineChain · index.ts:205</sub>
-- campbell’s chain <sub>campbellsChain · index.ts:205</sub>
-- long reach <sub>longReach · index.ts:205</sub>
+- moline chain <sub>molineChain · index.ts:204</sub>
+- campbell’s chain <sub>campbellsChain · index.ts:204</sub>
+- long reach <sub>longReach · index.ts:204</sub>
 
 **[said]**
 
-- barely felt <sub>index.ts:231</sub>
-- a dent <sub>index.ts:231</sub>
-- nearly there <sub>index.ts:231</sub>
+- barely felt <sub>index.ts:227</sub>
+- a dent <sub>index.ts:227</sub>
+- nearly there <sub>index.ts:227</sub>
 
 **leClaire**
 
-- *caption title* The Best Intentions will return <sub>[1].title · index.ts:247</sub>
+- *caption title* The Best Intentions will return <sub>[1].title · index.ts:243</sub>
 
 ### src/story/chapters/03_rapids/noon.cue
 
@@ -796,22 +791,41 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>noon.cue:14</sub>
 - **Ellie:** Crazy is going up without me. <sub>noon.cue:17</sub>
 
-**On the deal: first hand, snag again**
+**On the deal: first hand, not gaylord at the table, bingo before**
 
 - **Ellie:** Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then. <sub>noon.cue:23</sub>
 
+**On the deal: first hand, gaylord at the table, bingo before**
+
+- **Ellie:** Back for more bingo, Mr. Montague? I think this is not your game. <sub>noon.cue:29</sub>
+- **Gaylord:** That does not change the nature of my contract. <sub>noon.cue:33</sub>
+- **Gaylord:** Hand me that cursed card. <sub>noon.cue:35</sub>
+- *button* Bingo <sub>noon.cue:36</sub>
+
+**On the Flop: first hand, gaylord at the table, not bingo before**
+
+- **Ellie:** A renowned player graces our table! <sub>noon.cue:43</sub>
+- **Ellie:** Have you acquired a riverboat in a particularly rich pot, Mr. Montague? <sub>noon.cue:45</sub>
+- **Gaylord:** Not quite. I represent the captain of the Derry Belle. <sub>noon.cue:48</sub>
+- **Ellie:** I see. Not how I interpret the River Code, exactly. <sub>noon.cue:51</sub>
+- **Gaylord:** The code is silent on the matter of representation, ma’am. <sub>noon.cue:54</sub>
+- **Ellie:** It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions. <sub>noon.cue:57</sub>
+- **Ellie:** I do hope you like Bingo. <sub>noon.cue:59</sub>
+- **Gaylord:** Bingo? <sub>noon.cue:63</sub>
+- *button* Bingo <sub>noon.cue:64</sub>
+
 **Over the map: at the landing**
 
-- **Willie:** Good luck in the Pilot Games, Captain. <sub>noon.cue:29</sub>
-- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>noon.cue:31</sub>
+- **Willie:** Good luck in the Pilot Games, Captain. <sub>noon.cue:70</sub>
+- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>noon.cue:72</sub>
 
 **Over the map: won**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>noon.cue:36</sub>
+- **Ellie:** That’s you, Captain. Get your hat. <sub>noon.cue:77</sub>
 
 **Over the map: lost**
 
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>noon.cue:41</sub>
+- **Ellie:** Not today, Captain. Same time tomorrow. <sub>noon.cue:82</sub>
 
 ### src/story/chapters/03_rapids/climb.cue
 

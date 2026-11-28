@@ -18,6 +18,7 @@ import CLIMB from './chapters/03_rapids/climb.cue?raw';
 import TUTORIAL from './chapters/00_tutorial/tutorial.cue?raw';
 import SANDBAR from './characters/sandbar.cue?raw';
 import TRI_CITIES from './chapters/02_triCities/triCities.cue?raw';
+import BREAKFAST from './chapters/02_triCities/breakfast.cue?raw';
 
 /** The tutorial's snags (tutorial.ts): Grudging Respect, yours; the Solemn Oath, hers. */
 export const RESPECT = 12;
@@ -39,9 +40,24 @@ export const CUES = {
   bettendorf: cuePlace({
     file: 'bettendorf',
     text: BETTENDORF,
-    conditions: ['introductions', 'first hand', 'first visit', 'gaylord in town', 'third hand', 'trips', 'last hand'],
+    conditions: [
+      'introductions',
+      'first hand',
+      'first visit',
+      'gaylord in town',
+      'third hand',
+      'trips',
+      'last hand',
+      'gaylord free',
+      'thanked',
+      'bingo days',
+      'in-laws tip',
+      'known gaylord',
+    ],
     effects: [],
   }),
+  // (The breakfast step's choices: take the loan, or pass.)
+  breakfast: cuePlace({ file: 'breakfast', text: BREAKFAST, conditions: ['a loan on offer'], effects: ['pass', 'take'], values: ['loan'] }),
   // (depotTalk's leave and snag; depot's take and leave.)
   depot: cuePlace({ file: 'depot', text: DEPOT, conditions: ['at the gate', 'first visit', 'even hand', 'paid', 'last hand', 'folded'], effects: ['leave', 'snag', 'take'] }),
   derryBelle: cuePlace({
@@ -54,7 +70,14 @@ export const CUES = {
   // The Tri-Cities between tables: the crew's word at the landing (one of them, the first that fits), the salvage camp.
   triCities: cuePlace({ file: 'triCities', text: TRI_CITIES, conditions: [], effects: [], values: ['snag'], captions: ['salvage camp', 'trouble aboard', 'nearly broke', 'evening bets'] }),
   // The rapids.
-  noon: cuePlace({ file: 'noon', text: NOON, conditions: ['first hand', 'first visit', 'snag again'], effects: [], captions: ['at the landing', 'won', 'lost'] }),
+  // (The noon step's bingo choice: the bingo table.)
+  noon: cuePlace({
+    file: 'noon',
+    text: NOON,
+    conditions: ['first hand', 'first visit', 'gaylord at the table', 'bingo before'],
+    effects: ['bingo'],
+    captions: ['at the landing', 'won', 'lost'],
+  }),
   climb: cuePlace({
     file: 'climb',
     text: CLIMB,

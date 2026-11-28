@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); Morag's lessons (`tutorial`); and The Sandbar (`characters/sandbar`). the captions over the map between tables in the files of their places, and the Tri-Cities' own (`triCities`). Still in code: the crew's questions and Gaylord's lines.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); Morag's lessons (`tutorial`); and The Sandbar (`characters/sandbar`). the captions over the map between tables in the files of their places, and the Tri-Cities' own (`triCities`). Gaylord's lines in the files of the tables he's at (`noon`, `bettendorf`, `breakfast`). Still in code: the crew's talk at the deck game.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you

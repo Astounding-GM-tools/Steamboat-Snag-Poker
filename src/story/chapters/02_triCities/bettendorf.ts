@@ -3,8 +3,8 @@
  * wins with three of a kind; and breakfast, where Gaylord is staying.
  */
 import { Rng, type RoundScript, type Step, type TalkContext } from '../../mechanics';
-import { GAYLORD_STAY, breakfastTalk, gaylordAtTheSaloon, gaylordInTown } from '../../characters/gaylord';
-import { FLAG } from '../../flags';
+import { GAYLORD_STAY, gaylordInTown } from '../../characters/gaylord';
+import { FLAG, isGaylordFree } from '../../flags';
 import { placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
 import { BREAKFAST_STRENGTH, GAYLORD_PURSE, LOAN, TRI_CITIES_HANDS, TRI_CITIES_PURSE } from '../../numbers';
@@ -55,7 +55,7 @@ const TRI_CITIES_TALK = readPlace(CUES.bettendorf);
 
 /** The Tri-Cities: how many cities there are is a matter of opinion, and so is what settles a game. */
 export function triCitiesTalk({ hand, seed, trips, met, journey }: TalkContext): RoundScript {
-  const round = placeRound(
+  return placeRound(
     TRI_CITIES_TALK,
     {
       introductions: hand === 1 && !met,
@@ -65,13 +65,21 @@ export function triCitiesTalk({ hand, seed, trips, met, journey }: TalkContext):
       'third hand': hand === 3,
       trips,
       'last hand': hand === TRI_CITIES_HANDS,
+      // Gaylord, at the first hand, by how things stand at noon.
+      'gaylord free': isGaylordFree(journey.flags),
+      thanked: journey.flags.includes('said:gaylordThanks'),
+      'bingo days': journey.flags.includes(FLAG.bingo),
+      'in-laws tip': journey.flags.includes(FLAG.inLawsTip),
+      'known gaylord': met && journey.flags.includes('met:gaylord'),
     },
     // Odds's bets, a different one each hand.
     { pick: (n) => new Rng(seed).shuffle([...Array(n).keys()])[hand % n] },
   );
-  // Gaylord's own lines at the saloon, after the house's (he needn't introduce himself twice).
-  if (hand !== 1) return round;
-  return { ...round, deal: [...(round.deal ?? []), ...gaylordAtTheSaloon(journey, met ? journey.flags.includes('met:gaylord') : undefined)] };
 }
 
-export { breakfastTalk };
+/** Over breakfast (breakfast.cue): he only brings up what he'd offer you. */
+const BREAKFAST_TALK = readPlace(CUES.breakfast);
+export function breakfastTalk({ journey }: TalkContext): RoundScript {
+  const { flags } = journey;
+  return placeRound(BREAKFAST_TALK, { 'a loan on offer': flags.includes(FLAG.beatGaylord) && !flags.includes(FLAG.owesGaylord) }, { values: { loan: LOAN } });
+}

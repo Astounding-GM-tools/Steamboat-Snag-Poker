@@ -88,12 +88,15 @@ export function walkPlace(place: CuePlace): string[] {
   const effects = new Set<string>();
   const snags = Object.values(place.snags ?? {});
   const values = Object.fromEntries((place.values ?? []).map((v) => [v, '1']));
-  const picks = Math.max(1, ...script.sections.map((s) => s.lines.filter((l) => !l.inPart).length));
+  // (Picks and turns only where a section has them: a file without costs nothing for them.)
+  const varied = script.sections.filter((s) => s.tags.length);
+  const picks = Math.max(1, ...varied.map((s) => s.lines.filter((l) => !l.inPart).length));
+  const turns = varied.some((s) => s.tags.some((t) => t.name === 'in')) ? [undefined, ...Array.from({ length: picks }, (_, k) => k)] : [undefined];
 
   for (const fall of every(place.conditions.length, [true, false])) {
     const now = Object.fromEntries(place.conditions.map((c, k) => [c, fall[k]]));
     for (let pick = 0; pick < picks; pick++)
-      for (const turn of [undefined, ...Array.from({ length: picks }, (_, k) => k)]) {
+      for (const turn of turns) {
         let round;
         try {
           round = cueRound(script, place.file, now, { pick: () => pick, turn, values, snags: place.snags });

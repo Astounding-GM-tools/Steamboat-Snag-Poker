@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { cueRound, readCue, speakerId } from './cue';
 import { CUES } from './cues';
-import { mapLines, mapSay, readPlace } from './cue';
+import { mapLines, mapSay, placeRound, readPlace } from './cue';
+import type { SpeechLine } from '../ui/Speech.svelte';
 import { pushReading } from './chapters/03_rapids';
 import CLIMB_CUE from './chapters/03_rapids/climb.cue?raw';
 import HARBOUR_CUE from './chapters/01_muscatine/harbour.cue?raw';
@@ -106,6 +107,36 @@ describe('cue scripts at the table', () => {
       { who: 'gus', text: 'A busted boiler wants seeing to, Captain. A night at anchor would do it.' },
     ]);
     expect(mapLines(readPlace(CUES.derryBelle), 'passengers')).toEqual([{ who: 'you', text: 'I would be honored to take you up. No charge.' }]);
+  });
+
+  it('says Gaylord’s lines at the saloon by how things stand, and walks his conversation to the in-laws', () => {
+    const saloon = readPlace(CUES.bettendorf);
+    const none = Object.fromEntries(CUES.bettendorf.conditions.map((c) => [c, false])) as Record<(typeof CUES.bettendorf.conditions)[number], boolean>;
+    const at = (more: Partial<typeof none>) => placeRound(saloon, { ...none, 'first hand': true, 'gaylord in town': true, ...more }).deal!.filter((l) => l.who === 'gaylord' || l.branch);
+    expect(at({}).map((l) => l.text)).toEqual(['Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast.']);
+    expect(at({ 'known gaylord': true })[0].text).toBe('Captain. Breakfast is still served, and I am still at it.');
+    expect(at({ 'bingo days': true, 'in-laws tip': true })[0].text).toBe('Bingo, Captain. She said bingo. To me.');
+    expect(at({ 'gaylord free': true })[0]).toMatchObject({ once: 'gaylordThanks' });
+    expect(at({ 'gaylord free': true, thanked: true })[0].text).toEqual([
+      'My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.',
+      'They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.',
+    ]);
+    // The contract: Contract, then Snag, then Teddy, and it's remembered.
+    const talk = at({ 'bingo days': true });
+    const go = (from: SpeechLine, label: string) => talk.find((l) => l.id === from.replies!.find((r) => r.label === label)!.go)!;
+    const next = (from: SpeechLine) => talk.find((l) => l.id === from.next)!;
+    const vile = next(go(talk[0], 'Contract'));
+    expect(vile.text).toEqual(['Ugh, don’t mention that vile game. My contract with Captain Voss stands.', 'For now, let’s enjoy our respite.']);
+    const rally = next(go(next(go(vile, 'Snag')), 'Teddy'));
+    expect(rally).toMatchObject({ once: 'inLaws', text: 'That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract.' });
+  });
+
+  it('serves breakfast with a loan, or without', () => {
+    const breakfast = readPlace(CUES.breakfast);
+    const [loan] = placeRound(breakfast, { 'a loan on offer': true }, { values: { loan: 30 } }).deal!;
+    expect(loan.text).toEqual(['Fearless and audacious. I do see myself in you, Captain.', '30 dollars now, twice that back in two weeks. Should a third week begin, twice that again.']);
+    expect(loan.replies).toEqual([{ label: 'Good day', end: true, effect: 'pass' }, { label: 'Done', end: true, effect: 'take' }]);
+    expect(placeRound(breakfast, { 'a loan on offer': false }).deal![0].replies).toEqual([{ label: 'Good day', end: true, effect: 'pass' }]);
   });
 
   it('knows a speaker by their name', () => {

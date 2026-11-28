@@ -1,8 +1,9 @@
 # Bettendorf
 // The saloon's table, batty about betting: played till someone wins with three of a kind.
 // Conditions: introductions (the first hand of a first visit), first hand, first visit, gaylord in town,
-// third hand, trips (won with three of a kind), last hand.
-// Gaylord's lines at the saloon are his own (characters/gaylord.ts), said after these on the first hand.
+// third hand, trips (won with three of a kind), last hand; and Gaylord’s: gaylord free (of his contract),
+// thanked (he’s thanked you for it), bingo days (he’s been at bingo at noon), in-laws tip (he’s told you
+// how to get him out of it), known gaylord (he’s sat at a table with you before).
 
 ## On the deal: introductions
 
@@ -61,3 +62,86 @@ Three of a kind wins the game. That settles it for tonight.
 
 TRIPP
 No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow.
+
+## On the deal: first hand, gaylord in town, gaylord free, not thanked
+// Gaylord, by how things stand at noon, after the house’s word. Out of his contract: thanks, the once
+// (a draft), and after that his old self.
+
+GAYLORD [once: gaylordThanks]
+I am in your debt, Captain. It’s not a sentence I say often.
+
+## On the deal: first hand, gaylord in town, gaylord free, thanked
+
+GAYLORD
+My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.
+
+They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.
+
+## On the deal: first hand, gaylord in town, not gaylord free, bingo days, in-laws tip
+
+GAYLORD
+Bingo, Captain. She said bingo. To me.
+
+## On the deal: first hand, gaylord in town, not gaylord free, bingo days, not in-laws tip
+// Bound to the bingo table: the author’s conversation. He can’t get out of his contract; but Voss is only going
+// up for his in-laws, and the President’s rally at Dubuque. Said to the end (“Teddy”), it’s remembered, and the
+// Derry Belle’s open of an evening.
+
+GAYLORD
+Ah, finally! A proper game, at last.
++ Bingo -> beats
++ Contract -> travesty
+
+=== beats
+YOU
+Sure beats bingo, that’s for sure.
+-> vile
+
+=== travesty
+YOU
+Yet you are under contract to continue the travesty tomorrow?
+-> vile
+
+=== vile
+GAYLORD
+Ugh, don’t mention that vile game. My contract with Captain Voss stands.
+
+For now, let’s enjoy our respite.
++ Snag -> way-out
++ Deal -> well-said
+
+=== well-said
+YOU
+Well said. Let’s play.
+
+=== way-out
+YOU
+No way out of that contract?
+
+GAYLORD
+Can’t wiggle out of it, I’m afraid.
+
+But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally.
++ Deal -> hm
++ Teddy -> teddy
+
+=== hm
+YOU
+Hm. Deal the cards, Mr. Montague.
+
+=== teddy
+YOU
+President Roosevelt? In Dubuque?
+
+GAYLORD [once: inLaws]
+That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract.
+
+## On the deal: first hand, gaylord in town, not gaylord free, not bingo days, known gaylord
+
+GAYLORD
+Captain. Breakfast is still served, and I am still at it.
+
+## On the deal: first hand, gaylord in town, not gaylord free, not bingo days, not known gaylord
+
+GAYLORD
+Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast.
