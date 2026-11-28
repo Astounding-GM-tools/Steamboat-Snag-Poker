@@ -61,6 +61,29 @@ drawer.
 Corrections scrawled in as the story earns them: "Tri-Cities" to "Quad Cities" on the way
 down; "Gilbert" to "Bettendorf" (the town renamed in 1903; the sheets still read the old name).
 
+## Places (built 2026-11-28)
+
+Where she ties up and where the view looks are **places**, by name, in `src/story/map/places.json`: a
+spot on the chart (global px), and for a mooring where the view rests meanwhile and how she lies (turned
+and shifted by eye). The story names them (`moor: 'davenport landing'`, `look: 'harbour office'`), and so
+does a saved voyage, so a place moved is moved everywhere. A place listed but not set yet is `null`: the
+Tri-Cities' locations are waiting for theirs. A test checks every place the story uses is set.
+
+*How to place.* Run the dev server and open the game with `?places` in the address. The panel lists every
+place, set or not.
+
+- **Pick** a place to go to it (the view held there). One not set yet: Put it here puts it in the
+  middle of the view (the red cross).
+- **Drag** a place's dot to move it; a mooring's view spot (the green square) the same.
+- **Turn** a mooring with `[` and `]` (5°), **shift** her with the arrow keys (2 px; with Shift, 10):
+  she lies there as you go, when she's moored there.
+- **Hold the view** to look round the chart freely: drag to pan, the wheel (or − +) to zoom. Follow her
+  lets go.
+- **Save** writes `places.json` through the dev server (the game takes it in without a reload); Copy puts
+  it on the clipboard instead.
+
+To add a place, add its name to `places.json` (as `null`) and set it with the editor.
+
 ## Ideas waiting (2026-11-16)
 
 - **A nudge tool for the course.** The channel line is right almost everywhere, but where it isn't

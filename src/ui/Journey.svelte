@@ -62,6 +62,7 @@
   import { roundScript } from '../story/mechanics/script';
   import BoatScene from './BoatScene.svelte';
   import RiverBackdrop from './map/RiverBackdrop.svelte';
+  import { placeOf } from './map/placeStore.svelte';
   import { voyage } from './map/tuning.svelte';
   import { loadLeg } from './map/legs';
   import { creepRoom, nextOnRiver } from '../story/mechanics/stream';
@@ -232,7 +233,8 @@
     if (journey.flags.includes(departedFlag) || journey.river) return null;
     const day = RIVER.days.find((d) => d.day === journey.day);
     const stretch = day && day.place === journey.place ? day.steps.find((x) => x.type === 'steam' && !!x.landing) : undefined;
-    return stretch?.type === 'steam' && stretch.landing ? { leg: stretch.leg, landing: stretch.landing as Pt } : null;
+    const at = stretch?.type === 'steam' ? placeOf(stretch.landing)?.at : undefined;
+    return stretch?.type === 'steam' && at ? { leg: stretch.leg, landing: at as Pt } : null;
   });
   /** The voyage's heading: "Day 2: Muscatine, upbound". */
   // (Moored, the place alone: "Muscatine". Under way: "Day 1: Muscatine, upbound".)
@@ -278,7 +280,7 @@
   $effect(() => {
     const st = step, d = departing;
     untrack(() => {
-      if (st?.type === 'shot') lookHeld = st.look ?? null;
+      if (st?.type === 'shot') lookHeld = (placeOf(st.look)?.at as Pt | undefined) ?? null;
       else if (d) lookHeld = null;
     });
   });
@@ -952,7 +954,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((step.landing as Pt | undefined) ?? null) : ((journey.moored?.landing as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((journey.moored?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={journey.moored ? { turn: journey.moored.turn, shift: journey.moored.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

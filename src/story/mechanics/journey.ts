@@ -18,6 +18,7 @@ import { buyPrice, holdSize, sellPrice, type Crate, type GoodId } from './cargo'
 import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipControl, shipStrength, type BoatParts, type Station, type Stations } from './boat';
 import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
+import type { PlaceName } from '../map/places';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
 import { newSession, nextSessionHand, playOn, seatOf, submit, waitingFor, type TableSession } from '../../engine/session';
 import { FIXABLE, REPAIRABLE, SNAGS, coveredHands, snagDef } from './snags';
@@ -136,7 +137,8 @@ export type Step =
   // word for it; `say`, a line said over the map meanwhile.)
   | {
       type: 'shot';
-      look?: [number, number];
+      /** Where the view looks meanwhile (a place on the chart, by name). */
+      look?: PlaceName;
       log?: { text: string; kind?: 'record' | 'musing' };
       seconds?: number;
       wait?: boolean;
@@ -210,7 +212,7 @@ export type Step =
        * She sets out from a landing, made fast bow-first at this spot on the map (px): the stretch opens
        * with her backing out, swinging round and getting up steam before she's under way.
        */
-      landing?: [number, number];
+      landing?: PlaceName;
       /**
        * The stretch's main event (The Sandbar): never skipped, met somewhere in `window` (shares of the
        * stretch, 0 to 1), where the event stream finds the right moment (stream.ts). Its steps play
@@ -231,7 +233,7 @@ export type Step =
       /** Pottering along under a little steam (a short way, to a landing): slower, and the engine barely working. */
       gentle?: boolean;
       /** At the end, she ties up here, bow to the bank (and the view, at the table, rests on `look`). */
-      moor?: Moorings;
+      moor?: PlaceName;
       /**
        * Set pieces: what the stretch's first fills are, in order, before the river's own coin flips
        * (out of Muscatine, a crate, always). Each one met is gone from what's left of the stretch.
@@ -405,7 +407,7 @@ export interface JourneyState {
   /** The hold: crates salvaged or bought (as many as the hold's tier takes). */
   cargo?: Crate[];
   /** Tied up at a landing on the map (Davenport, for the Pilot Games), till she casts off or leaves the map. */
-  moored?: Moorings;
+  moored?: PlaceName;
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
   /** Pieces of debris met on this leg so far, of any kind (what Willie writes goes by it). */
@@ -907,14 +909,6 @@ export function canBuy(state: JourneyState, story: StoryDef, itemId: string): bo
   return true;
 }
 
-/** Made fast at a landing on the chart (global px), and where the view rests meanwhile (a building on the waterfront). */
-export interface Moorings {
-  landing: [number, number];
-  look?: [number, number];
-  /** How she lies there, set by eye: turned from the reckoned berth (radians, + clockwise on the chart), and shifted (px). */
-  turn?: number;
-  shift?: [number, number];
-}
 
 /** A shop at a council: its wares (all of them in the council's `trader` too). */
 export interface Shop {

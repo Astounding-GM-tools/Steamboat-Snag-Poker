@@ -20,6 +20,7 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { nudges } from './nudgeStore.svelte';
+  import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
   import BoatTop from '../boat/BoatTop.svelte';
   import type { Built } from '../boat/boat';
@@ -80,6 +81,7 @@
   const course = $derived(bent ? forked(route(bent.path.px[0], bent.stops), leg, bent.islands ?? [], lanes) : null);
   /** Development only (`?nudge`): the nudge overlay, to bend the course by eye. Never in a build. */
   const nudgeEditor = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('nudge') ? import('./NudgeEditor.svelte').then((m) => m.default) : null;
+  const placeEditor = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('places') ? import('./PlaceEditor.svelte').then((m) => m.default) : null;
 
   /** Corners cut off a line (Chaikin's), `rounds` times: the chart's channel as a boat would sail it, in curves. */
   function rounded(line: readonly Pt[], rounds: number): Pt[] {
@@ -230,7 +232,7 @@
    */
   const GROWTH = 0.15;
   const growth = $derived(Math.max(1, 2 ** ((zoom.current - voyage.steamZoom) * GROWTH)));
-  const scale = $derived(2 ** zoom.current);
+  const scale = $derived(2 ** (places.view?.zoom ?? zoom.current));
   /** Her length on the screen (the top view is drawn about 260 units long). */
   const boatOnScreen = $derived(260 * voyage.boatSize * TOP_SCALE);
 
@@ -358,6 +360,8 @@
     lean.target = ahead ? 0.65 : 0;
   });
   const center = $derived.by<Pt>(() => {
+    // Development (`?places`): the view where the place editor holds it.
+    if (places.view) return places.view.center;
     // Development (`?nudge`): the view held still while the course is bent, she steaming on out of it.
     if (nudges.hold) return nudges.hold;
     const [cx, cy] = cam.current, k = lean.current, a = leanTo ?? cam.current;
@@ -824,6 +828,9 @@
 </div>
 {#if nudgeEditor && sailed}
   {#await nudgeEditor then NudgeEditor}<NudgeEditor line={sailed.line} {center} {scale} width={mapW} height={mapH} />{/await}
+{/if}
+{#if placeEditor}
+  {#await placeEditor then PlaceEditor}<PlaceEditor {center} zoom={places.view?.zoom ?? zoom.current} {scale} width={mapW} height={mapH} />{/await}
 {/if}
 
 <style>

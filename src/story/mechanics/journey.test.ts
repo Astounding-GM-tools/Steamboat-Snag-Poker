@@ -1030,7 +1030,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(noon?.type === 'encounter' && noon.encounter.rivals !== 'crew' && noon.encounter.rivals[0].money).toBe(20);
     // Moored there already (off screen): a moment on the map first, Willie writing, then the tables.
     expect(s.river?.t).toBe(0.6429);
-    expect(s.moored?.landing).toBeDefined();
+    expect(s.moored).toBe('davenport landing');
     expect(currentStep(s, RIVER)?.type).toBe('shot');
     s = proceed(s, RIVER);
     expect(s.encounter?.def.id).toBe('morning');

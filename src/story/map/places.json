@@ -1,0 +1,14 @@
+{
+  "muscatine levee": { "at": [26639, 76467] },
+  "harbour office": { "at": [26420, 76300] },
+  "davenport landing": { "at": [46218, 70410], "look": [46200, 70290], "turn": -1.5708, "shift": [20, -20] },
+  "mercantile": null,
+  "coal depot": null,
+  "bettendorf saloon": null,
+  "derry belle": null,
+  "anchorage": null,
+  "salvage camp": null,
+  "bridge piers": null,
+  "cattle ferry": null,
+  "rock river": null
+}

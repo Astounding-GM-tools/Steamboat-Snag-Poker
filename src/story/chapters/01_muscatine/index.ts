@@ -22,8 +22,6 @@ const NEW_FIRST_MATE = 'First Mate made Captain, and I am the new First Mate now
 
 const harbourMaster: Rival = { id: 'harbourMaster', ai: 'stubborn', money: HARBOUR_MASTER_PURSE };
 
-/** The harbour master's office, on Front Street up from the levee (on the Commission's chart, global pixels). */
-const HARBOUR_OFFICE: [number, number] = [26420, 76300];
 
 /**
  * One morning at Muscatine, all of it on the chart: the view comes in to her at the levee as Willie
@@ -46,7 +44,7 @@ export const muscatine: Step[] = [
   },
   // Over to the harbour master's office: Willie on the new captain as the view walks into town (he types on through the game there).
   // (It waits for him: the harbour master's table would hide what he's writing.)
-  { type: 'shot', look: HARBOUR_OFFICE, log: { text: NEW_FIRST_MATE }, seconds: 12, wait: true },
+  { type: 'shot', look: 'harbour office', log: { text: NEW_FIRST_MATE }, seconds: 12, wait: true },
   {
     type: 'scene',
     steps: [
@@ -75,8 +73,8 @@ export const muscatine: Step[] = [
     type: 'steam',
     leg: CHAPTER_1,
     to: TRI_CITIES_AT,
-    // Made fast bow-first at the Muscatine levee, below the town and the bridge, where the river opens out, on the Commission's chart (global pixels).
-    landing: [26639, 76467],
+    // Made fast bow-first at the Muscatine levee, below the town and the bridge, where the river opens out (places.json).
+    landing: 'muscatine levee',
     // Out of Muscatine, a crate first, always: the new Captain's first salvage (then the river's own coin flips).
     fills: ['crate'],
     // The Sandbar, around two thirds of the way (sandbars shift from season to season), after Willie's had his say: the event stream picks the moment.

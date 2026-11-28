@@ -39,13 +39,6 @@ const ENTRANTS = [
  * Hampton, then the Long Reach up to LeClaire.
  */
 const RAPIDS_AT = { molineChain: 0.7, campbellsChain: 0.82, hampton: 0.88, leClaire: 1 };
-/**
- * The Davenport landing on the Commission’s chart (global pixels): the ferry landing on the Iowa bank, north of the channel off
- * the town, where the Pilot Games are and the climb sets out from.
- */
-const DAVENPORT_LANDING: [number, number] = [46218, 70410];
-/** What the view rests on while the Pilot Games are played: a house on the Davenport waterfront, up from the landing. */
-const DAVENPORT_WATERFRONT: [number, number] = [46200, 70290];
 
 /** Off to the Pilot Games: made fast at the Davenport landing already (off screen), the tables played with the town behind. */
 const toDavenport: Step = {
@@ -53,7 +46,8 @@ const toDavenport: Step = {
   leg: CHAPTER_1,
   from: TRI_CITIES_AT,
   to: TRI_CITIES_AT,
-  moor: { landing: DAVENPORT_LANDING, look: DAVENPORT_WATERFRONT, turn: -Math.PI / 2, shift: [20, -20] },
+  // The ferry landing on the Iowa bank, the view resting on a house on the waterfront (places.json).
+  moor: 'davenport landing',
 };
 
 /** Won, and away: she backs out of the Davenport landing and heads up for the Moline chain, Willie at his log. */
@@ -73,7 +67,7 @@ const awayFromDavenport: Step = {
   to: RAPIDS_AT.molineChain,
   calm: true,
   rapids: true,
-  landing: DAVENPORT_LANDING,
+  landing: 'davenport landing',
   musings: [{ at: 0, text: UNDER_STEAM, record: true }],
 };
 /** A stretch of the climb on the map: from where the last left her, up to the next; calm (the chains are the trouble). */
