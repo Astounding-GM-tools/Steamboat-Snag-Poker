@@ -499,7 +499,7 @@
   let feltEl = $state<HTMLElement>();
   let boardEl = $state<HTMLElement>();
   let myPurseEl = $state<HTMLElement>();
-  let speechAt = $state({ top: 0, bottom: 0 });
+  let speechAt = $state<{ top: number; bottom: number; left?: number; right?: number }>({ top: 0, bottom: 0 });
   /** Where a caption of each size sits, in px from the table's top and bottom edges. */
   function placeSpeech() {
     if (!line || !rootEl || !actionsEl || !boardEl || !feltEl) return;
@@ -529,9 +529,14 @@
       speechAt = { top: river.top - tbl.top, bottom: tbl.bottom - boardEl.getBoundingClientRect().bottom };
       return;
     }
-    const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : cards.top;
+    // A lone rival's portrait reaches down into their cards' row: what's said there starts below it, so it doesn't cover the face.
+    const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
+    const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : Math.max(cards.top, portrait ? portrait.bottom + 8 : -Infinity);
     const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? boardEl.getBoundingClientRect().bottom : buttonsTop;
-    speechAt = { top: from - tbl.top, bottom: tbl.bottom - to };
+    // Two or three rivals: a rival's aside over their own seat, not the whole row.
+    const k = line.size === 'aside' && table.chairs.length > 1 ? table.chairs.findIndex((c) => c.id === line.who) : -1;
+    const seatBox = k >= 0 ? rivalsEl?.querySelectorAll(':scope > .seat')[k]?.getBoundingClientRect() : undefined;
+    speechAt = { top: from - tbl.top, bottom: tbl.bottom - to, ...(seatBox ? { left: seatBox.left - tbl.left, right: tbl.right - seatBox.right } : {}) };
   }
   $effect(() => {
     if (!line) return;
@@ -1095,7 +1100,9 @@
       opponent={rivalSpeaks(line.who) && table.chairs.length === 1 && line.at !== 'low'}
       top={speechAt.top}
       bottom={speechAt.bottom}
-      grow={line.at === 'band' ? 'down' : lowLine && line.size !== 'aside' ? 'up' : undefined}
+      left={speechAt.left}
+      right={speechAt.right}
+      grow={line.at === 'band' ? 'down' : lowLine ? 'up' : undefined}
       onnext={line.replies || line.require ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
     />
     </div>
@@ -1168,7 +1175,8 @@
   </div>
 
   <!-- Your side, as in a duel: your money nearest the pot, then your cards, your snags and your discards. -->
-  <div class="mine">
+  <!-- (Stepping aside while a stack of answers rises over it: a question's being put, not a card asked for.) -->
+  <div class="mine" class:hushed={!!line?.replies && (line.replies.length > 2 || stackReplies) && !shortcut && !line.names && !line.require}>
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
         {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy neat={table.neat} />{/if}
@@ -1377,6 +1385,11 @@
   /* Your side: the duel's rows (cards in columns 1–6, the snag fan 7–10, the discards 11–12). */
   .mine {
     row-gap: calc(0.4 * var(--u, 1rem));
+    transition: opacity 0.2s;
+  }
+  /* Several answers stacked over it (and none of them about your cards): your side gives way, not half-covered. */
+  .mine.hushed {
+    opacity: 0;
   }
   /*
    * The purse's row: your coins and, while you make your hand, its name (the callout); your discards

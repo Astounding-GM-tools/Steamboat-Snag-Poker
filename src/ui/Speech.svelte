@@ -120,6 +120,8 @@
     opponent,
     top,
     bottom,
+    left,
+    right,
     grow,
     onnext,
   }: {
@@ -130,6 +132,9 @@
     opponent: boolean;
     top: number;
     bottom: number;
+    /** Its sides, in px from the table's (over one rival's seat); else the table's width. */
+    left?: number;
+    right?: number;
     /** Grows past its edge when the words need more room: `up` past `top`, `down` past `bottom`. */
     grow?: 'up' | 'down';
     /** Tapping the caption: absent while the line waits for an answer or a move. */
@@ -178,6 +183,7 @@
   class:band={line.at === 'band'}
   class:after-show={line.show}
   class:notch={opponent && line.size !== 'full'}
+  class:seat={left !== undefined}
   class:you={line.who === 'you'}
   class:waits={!onnext}
   style={grow === 'up'
@@ -190,6 +196,8 @@
   onpointermove={move}
   onpointerup={up}
   onpointercancel={up}
+  style:left={left !== undefined ? `${left}px` : null}
+  style:right={right !== undefined ? `${right}px` : null}
   style:translate={dx ? `${dx}px 0` : null}
   style:opacity={dx ? Math.max(0.3, 1 - Math.abs(dx) / 300) : null}
   class:dragging={drag !== null}
@@ -243,6 +251,10 @@
   }
   .dragging {
     transition: none;
+  }
+  /* Over the speaker's own seat (two or three rivals): their name says who; no room for the face. */
+  .seat .face {
+    display: none;
   }
   .waits {
     cursor: default;
