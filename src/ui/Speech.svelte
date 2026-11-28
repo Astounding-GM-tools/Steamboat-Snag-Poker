@@ -252,8 +252,9 @@
   .dragging {
     transition: none;
   }
-  /* Over the speaker's own seat (two or three rivals): their name says who; no room for the face. */
-  .seat .face {
+  /* Over the speaker's own seat (two or three rivals): their name and portrait, just above it, say who. */
+  .seat .face,
+  .seat .who {
     display: none;
   }
   .waits {
@@ -303,6 +304,14 @@
   }
   .full.speech:has(> .face) {
     padding-bottom: calc(max(8em, 34cqw) + 0.75em);
+  }
+  /* Cramped over a seat: one thin line round it, not the double, its edge the seat's own. */
+  .speech.seat {
+    border-width: 1px;
+    outline: none;
+    box-shadow: none;
+    /* (No room kept for a face at the foot: it isn't shown.) */
+    padding: 0.4em 0.6em;
   }
   .likeness {
     position: absolute;

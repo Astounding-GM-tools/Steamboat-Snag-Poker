@@ -533,10 +533,18 @@
     const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
     const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : Math.max(cards.top, portrait ? portrait.bottom + 8 : -Infinity);
     const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? boardEl.getBoundingClientRect().bottom : buttonsTop;
-    // Two or three rivals: a rival's aside over their own seat, not the whole row.
+    // Two or three rivals: a rival's aside over their own seat, all of it but the name and the portrait (which say who's talking).
     const k = line.size === 'aside' && table.chairs.length > 1 ? table.chairs.findIndex((c) => c.id === line.who) : -1;
-    const seatBox = k >= 0 ? rivalsEl?.querySelectorAll(':scope > .seat')[k]?.getBoundingClientRect() : undefined;
-    speechAt = { top: from - tbl.top, bottom: tbl.bottom - to, ...(seatBox ? { left: seatBox.left - tbl.left, right: tbl.right - seatBox.right } : {}) };
+    const seatEl = k >= 0 ? rivalsEl?.querySelectorAll(':scope > .seat')[k] : undefined;
+    if (seatEl) {
+      const seatBox = seatEl.getBoundingClientRect();
+      const named = seatEl.querySelector('.tagline')?.getBoundingClientRect().bottom ?? seatBox.top;
+      // (Its sides from its own layer's, the table's content box: in from the table's edges by the padding.)
+      const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
+      speechAt = { top: named + 2 - tbl.top, bottom: tbl.bottom - seatBox.bottom, left: seatBox.left - layer.left, right: layer.right - seatBox.right };
+      return;
+    }
+    speechAt = { top: from - tbl.top, bottom: tbl.bottom - to };
   }
   $effect(() => {
     if (!line) return;

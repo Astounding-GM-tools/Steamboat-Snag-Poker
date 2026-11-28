@@ -2,10 +2,9 @@
   /**
    * The captions bench (development only): what's said at the table, over real tables, one caption to a
    * frame, each frame a phone of its own (an iframe of this page with `?one=…`), so the table's own sizing
-   * and the caption's placing run as they do in play. Rivals one, two or three; sizes aside, scene and
-   * full; placed in their half (band), over the empty board (mid), or on your side (low); said by a rival,
-   * by you, or by someone not at the table; with one, two or several answers; short and long. Said on the
-   * Flop (the cards out), or before the deal where that's the point (mid).
+   * and the caption's placing run as they do in play. Grouped by where the table puts them (placeSpeech in
+   * Table.svelte), each placement with its edges: aside, aside over a seat, scene, full, band, mid, your
+   * aside, your side. One, two or three rivals; a rival, you, or someone not at the table; short and long.
    */
   import { newSession, seatOf, type TableSession } from '../engine';
   import { STORY_CONFIG } from '../story/mechanics';
@@ -15,12 +14,24 @@
 
   const params = new URLSearchParams(location.search);
 
-  /** One case: who's at the table, and the line said as the cards come. */
+  /** One case: who's at the table, and the line said as the cards come (or over the empty board, before the deal). */
   interface Case {
     key: string;
     label: string;
     rivals: string[];
     line: SpeechLine;
+    /** When it's said: on the Flop (the default), or before the deal. */
+    on?: 'flop' | 'deal';
+  }
+  /** One placement: where the table puts a caption (Table.svelte, placeSpeech), its edges, and the cases that land there. */
+  interface Placement {
+    key: string;
+    name: string;
+    /** Its edges, top to bottom (and sides, where it has them). */
+    bounds: string;
+    /** Which lines get it. */
+    who: string;
+    cases: Case[];
   }
   const SHORT = 'Deal the cards, Captain.';
   const LONG = [
@@ -29,25 +40,94 @@
   ];
   const two = [{ label: 'No' }, { label: 'Yes' }];
   const many = [{ label: 'Bingo' }, { label: 'Contract' }, { label: 'Snag' }];
-  const CASES: Case[] = [
-    // One rival (the duel): their lines come from their portrait.
-    { key: 'duel-aside', label: 'Duel · aside, the rival', rivals: ['walrus'], line: { size: 'aside', who: 'walrus', text: 'Another hand, Captain?', auto: false } },
-    { key: 'duel-scene', label: 'Duel · scene, the rival', rivals: ['gaylord'], line: { size: 'scene', who: 'gaylord', text: 'Ah, finally! A proper game, at last.', replies: two } },
-    { key: 'duel-scene-long', label: 'Duel · scene, long, three answers', rivals: ['ellie'], line: { size: 'scene', who: 'ellie', text: LONG, replies: many } },
-    { key: 'duel-full', label: 'Duel · full, the rival', rivals: ['steamboatBill'], line: { size: 'full', who: 'steamboatBill', text: LONG } },
-    { key: 'duel-band', label: 'Duel · band (between their cards and the board)', rivals: ['lenny'], line: { size: 'scene', who: 'lenny', at: 'band', text: 'Everybody knows the river’s strong.' } },
-    { key: 'duel-mid', label: 'Duel · mid (over the empty board)', rivals: ['konrad'], line: { size: 'scene', who: 'konrad', at: 'mid', text: 'I don’t like the look of that sky.' } },
-    { key: 'duel-you', label: 'Duel · you', rivals: ['walrus'], line: { size: 'scene', who: 'you', text: 'Me, Captain? I’m only the first mate.' } },
-    { key: 'duel-you-aside', label: 'Duel · you, an aside', rivals: ['walrus'], line: { size: 'aside', who: 'you', text: SHORT, auto: false } },
-    { key: 'duel-away', label: 'Duel · someone not at the table (Willie)', rivals: ['walrus'], line: { size: 'scene', who: 'willie', text: 'Crate in the water, Captain! Let’s fish it out.' } },
-    // Two and three rivals.
-    { key: 'two-scene', label: 'Two rivals · scene, one of them', rivals: ['gaylord', 'odds'], line: { size: 'scene', who: 'odds', text: 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.', replies: two } },
-    { key: 'two-aside', label: 'Two rivals · aside', rivals: ['finlay', 'odds'], line: { size: 'aside', who: 'finlay', text: '♪ Everybody knows ♪', auto: false } },
-    { key: 'three-scene', label: 'Three rivals · scene, one of them', rivals: ['voss', 'morag', 'finlay'], line: { size: 'scene', who: 'morag', text: 'You’re good company, Captain. Better than some.', replies: [{ label: 'Good night' }, { label: 'Passengers' }] } },
-    { key: 'three-long', label: 'Three rivals · scene, long', rivals: ['voss', 'morag', 'finlay'], line: { size: 'scene', who: 'voss', text: ['Captain! Jack Voss, of the Belle. Come aboard.', 'These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.'] } },
-    { key: 'three-away', label: 'Three rivals · someone not at the table (Gus)', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'gus', text: 'Anything broken, Captain, play it on the table.' } },
-    { key: 'three-you', label: 'Three rivals · you', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'you', text: 'Matter of fact, I am going up to Dubuque myself.', replies: [{ label: 'No' }, { label: 'Yes' }] } },
+  const PLACEMENTS: Placement[] = [
+    {
+      key: 'aside',
+      name: 'Aside',
+      bounds: 'Their cards’ top (one rival: the portrait’s bottom + 8) → their cards’ bottom. Grows down if the words need it.',
+      who: 'A rival’s aside, said on a street.',
+      cases: [
+        { key: 'duel-aside', label: 'Duel', rivals: ['walrus'], line: { size: 'aside', who: 'walrus', text: 'Another hand, Captain?', auto: false } },
+        { key: 'duel-aside-long', label: 'Duel, long', rivals: ['ellie'], line: { size: 'aside', who: 'ellie', text: LONG[0], auto: false } },
+      ],
+    },
+    {
+      key: 'aside-seat',
+      name: 'Aside over their seat',
+      bounds: 'As the aside, but only as wide as the speaker’s seat (two or three rivals).',
+      who: 'A rival’s aside at a table of two or three.',
+      cases: [
+        { key: 'two-aside', label: 'Two rivals', rivals: ['finlay', 'odds'], line: { size: 'aside', who: 'finlay', text: '♪ Everybody knows ♪', auto: false } },
+        { key: 'three-aside', label: 'Three rivals, the middle seat', rivals: ['voss', 'morag', 'finlay'], line: { size: 'aside', who: 'morag', text: 'Better than some.', auto: false } },
+      ],
+    },
+    {
+      key: 'scene',
+      name: 'Scene',
+      bounds: 'Their cards’ top (one rival: the portrait’s bottom + 8) → the board’s bottom.',
+      who: 'A scene on a street: a rival, or anyone not at the table (Willie, Gus).',
+      cases: [
+        { key: 'duel-scene', label: 'Duel, two answers', rivals: ['gaylord'], line: { size: 'scene', who: 'gaylord', text: 'Ah, finally! A proper game, at last.', replies: two } },
+        { key: 'duel-scene-long', label: 'Duel, long, three answers', rivals: ['ellie'], line: { size: 'scene', who: 'ellie', text: LONG, replies: many } },
+        { key: 'duel-away', label: 'Duel, Willie (not at the table)', rivals: ['walrus'], line: { size: 'scene', who: 'willie', text: 'Crate in the water, Captain! Let’s fish it out.' } },
+        { key: 'two-scene', label: 'Two rivals', rivals: ['gaylord', 'odds'], line: { size: 'scene', who: 'odds', text: 'Three to one Bettendorf makes Tri-Cities the Quad-Cities.', replies: two } },
+        { key: 'three-scene', label: 'Three rivals', rivals: ['voss', 'morag', 'finlay'], line: { size: 'scene', who: 'morag', text: 'You’re good company, Captain. Better than some.', replies: [{ label: 'Good night' }, { label: 'Passengers' }] } },
+        { key: 'three-long', label: 'Three rivals, long', rivals: ['voss', 'morag', 'finlay'], line: { size: 'scene', who: 'voss', text: ['Captain! Jack Voss, of the Belle. Come aboard.', 'These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.'] } },
+        { key: 'three-away', label: 'Three rivals, Gus', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'gus', text: 'Anything broken, Captain, play it on the table.' } },
+      ],
+    },
+    {
+      key: 'full',
+      name: 'Full',
+      bounds: 'The table’s top (under its padding) → the buttons’ top − 10.',
+      who: 'A full-size line, anywhere.',
+      cases: [
+        { key: 'duel-full', label: 'Duel', rivals: ['steamboatBill'], line: { size: 'full', who: 'steamboatBill', text: LONG } },
+        { key: 'three-full', label: 'Three rivals', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'full', who: 'willie', text: LONG } },
+      ],
+    },
+    {
+      key: 'band',
+      name: 'Band',
+      bounds: 'The felt’s top → the board’s top − 20 (clear of the ▼ marks). Grows down.',
+      who: 'A rival’s lines after the verdict.',
+      cases: [
+        { key: 'duel-band', label: 'Duel', rivals: ['lenny'], line: { size: 'scene', who: 'lenny', at: 'band', text: 'Everybody knows the river’s strong.' } },
+        { key: 'duel-band-long', label: 'Duel, long, two answers', rivals: ['gaylord'], line: { size: 'scene', who: 'gaylord', at: 'band', text: LONG, replies: two } },
+        { key: 'three-band', label: 'Three rivals', rivals: ['voss', 'morag', 'finlay'], line: { size: 'scene', who: 'voss', at: 'band', text: 'That’s the evening, Captain.' } },
+      ],
+    },
+    {
+      key: 'mid',
+      name: 'Mid',
+      bounds: 'The felt’s top → the board’s bottom, over the empty board.',
+      who: 'Anyone’s lines before the deal (said before a hand).',
+      cases: [
+        { key: 'duel-mid', label: 'Duel', rivals: ['konrad'], on: 'deal', line: { size: 'scene', who: 'konrad', text: 'I don’t like the look of that sky.' } },
+        { key: 'duel-mid-long', label: 'Duel, long, Willie', rivals: ['walrus'], on: 'deal', line: { size: 'scene', who: 'willie', text: LONG } },
+        { key: 'three-mid', label: 'Three rivals', rivals: ['crabb', 'dunn', 'gaylord'], on: 'deal', line: { size: 'scene', who: 'dunn', text: 'Ante up, gentlemen.' } },
+      ],
+    },
+    {
+      key: 'low-aside',
+      name: 'Your aside',
+      bounds: 'Your purse’s row (its top → its bottom). Grows up.',
+      who: 'Your own aside.',
+      cases: [{ key: 'duel-you-aside', label: 'Duel', rivals: ['walrus'], line: { size: 'aside', who: 'you', text: SHORT, auto: false } }],
+    },
+    {
+      key: 'low',
+      name: 'Your side',
+      bounds: 'Your hand’s name + 8 → the buttons’ top − 10. Grows up.',
+      who: 'Your own scene lines; anyone but a rival after the verdict.',
+      cases: [
+        { key: 'duel-you', label: 'Duel, you', rivals: ['walrus'], line: { size: 'scene', who: 'you', text: 'Me, Captain? I’m only the first mate.' } },
+        { key: 'three-you', label: 'Three rivals, you, two answers', rivals: ['crabb', 'dunn', 'gaylord'], line: { size: 'scene', who: 'you', text: 'Matter of fact, I am going up to Dubuque myself.', replies: two } },
+        { key: 'duel-low-away', label: 'Duel, Willie after the verdict', rivals: ['walrus'], line: { size: 'scene', who: 'willie', at: 'low', text: 'That’s the pot, Captain. Now let’s get her moving.' } },
+      ],
+    },
   ];
+  const CASES = PLACEMENTS.flatMap((p) => p.cases);
 
   const SIZES = { tall: [390, 844], short: [390, 680], small: [375, 667], wide: [430, 932] } as const;
   type SizeKey = keyof typeof SIZES;
@@ -71,8 +151,8 @@
       phase: s.phase,
     };
   }
-  // On the Flop, as most are said in play, the cards out (an aside sits on their cards); over the empty board, before the deal.
-  const script: RoundScript | undefined = one ? (one.line.at === 'mid' ? { deal: [one.line] } : { flop: [one.line] }) : undefined;
+  // On the Flop, as most are said in play, the cards out; or before the deal (the table places those over the empty board).
+  const script: RoundScript | undefined = one ? (one.on === 'deal' ? { deal: [one.line] } : { flop: [one.line] }) : undefined;
   const nothing = () => {};
 </script>
 
@@ -84,14 +164,21 @@
       <h1>Captions</h1>
       {#each Object.keys(SIZES) as k (k)}<button class="ghost" class:on={size === k} onclick={() => (size = k as SizeKey)}>{k} {SIZES[k as SizeKey].join('×')}</button>{/each}
     </header>
-    <div class="grid" style="--fw: {SIZES[size][0]}px">
-      {#each CASES as c (c.key + size)}
-        <figure>
-          <figcaption>{c.label}</figcaption>
-          <iframe title={c.label} src="?one={c.key}" width={SIZES[size][0]} height={SIZES[size][1]} loading="lazy"></iframe>
-        </figure>
-      {/each}
-    </div>
+    <nav>{#each PLACEMENTS as p (p.key)}<a href="#{p.key}">{p.name}</a>{/each}</nav>
+    {#each PLACEMENTS as p (p.key)}
+      <section id={p.key}>
+        <h2>{p.name}</h2>
+        <p><b>Edges:</b> {p.bounds}<br /><b>For:</b> {p.who}</p>
+        <div class="grid" style="--fw: {SIZES[size][0]}px">
+          {#each p.cases as c (c.key + size)}
+            <figure>
+              <figcaption>{c.label}</figcaption>
+              <iframe title={c.label} src="?one={c.key}" width={SIZES[size][0]} height={SIZES[size][1]} loading="lazy"></iframe>
+            </figure>
+          {/each}
+        </div>
+      </section>
+    {/each}
   </main>
 {/if}
 
@@ -117,6 +204,26 @@
   header button.on {
     background: var(--paper);
     color: var(--ink);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+  }
+  nav a {
+    color: var(--paper);
+  }
+  h2 {
+    margin: 2rem 0 0.3rem;
+    font-size: 1.1rem;
+  }
+  section > p {
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem;
+    color: var(--grey);
+    max-width: 60rem;
   }
   .grid {
     display: grid;
