@@ -41,7 +41,7 @@ const PARTS = [
       'src/story/chapters/02_triCities/derryBelle.cue',
     ],
   },
-  { title: 'The crew, aboard (the deck game, advice, chatter)', files: ['src/story/characters/crew.ts'] },
+  { title: 'The crew, aboard (the deck game, advice, chatter)', files: ['src/story/characters/crew.ts', 'src/story/characters/crew.cue'] },
   { title: 'Davenport, the rapids, LeClaire', files: ['src/story/chapters/03_rapids/index.ts', 'src/story/chapters/03_rapids/noon.cue', 'src/story/chapters/03_rapids/climb.cue'] },
   { title: 'The tutorial (League mode)', files: ['src/story/chapters/00_tutorial/tutorial.ts', 'src/story/chapters/00_tutorial/tutorial.cue'] },
 ];
@@ -50,10 +50,11 @@ const PARTS = [
 const HIDDEN_PROPS = new Set([
   'id', 'who', 'type', 'size', 'when', 'ai', 'stake', 'kind', 'leg', 'place', 'flag', 'flags', 'clear', 'mood', 'require',
   'effect', 'hub', 'label_key', 'onFail', 'engaged', 'joined', 'goal', 'proxy', 'role', 'side', 'station', 'fixer', 'address',
-  'to', 'from', 'times', 'notFlag', 'trader', 'hire', 'item', 'key', 'tic', 'layer', 'fill', 'stroke', 'effect',
+  'to', 'from', 'times', 'notFlag', 'trader', 'hire', 'item', 'key', 'tic', 'layer', 'fill', 'stroke', 'effect', 'line', 'go', 'once',
 ]);
 /** Calls whose string arguments are keys, not text (the dictionary, flags, lookups). */
-const KEY_CALLS = new Set(['t', 'includes', 'startsWith', 'endsWith', 'has', 'get', 'push', 'filter', 'jokerCard', 'Error', 'find', 'indexOf', 'split', 'join', 'replace', 'flag', 'met', 'hash', 'debrisAt', 'crateAt']);
+// (And the cue files' names: a caption's, a named line's. The words themselves are read from the cue files.)
+const KEY_CALLS = new Set(['t', 'includes', 'startsWith', 'endsWith', 'has', 'get', 'push', 'filter', 'jokerCard', 'Error', 'find', 'indexOf', 'split', 'join', 'replace', 'flag', 'met', 'hash', 'debrisAt', 'crateAt', 'mapLines', 'mapSay', 'namedLine', 'said', 'lars']);
 /** Helpers that take the speaker as their first argument. */
 const SPEAKER_CALLS = new Set(['say', 'aside']);
 
@@ -178,7 +179,9 @@ function roleOf(node, sf) {
 }
 
 function hidden(node, sf) {
-  const p = node.parent;
+  // (Through a choice of values, `cond ? 'a' : 'b'`, to what it's for.)
+  let p = node.parent;
+  while ((ts.isConditionalExpression(p) && p.condition !== node) || ts.isParenthesizedExpression(p)) p = p.parent;
   if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p) || ts.isLiteralTypeNode(p) || ts.isCaseClause(p)) return true;
   if (ts.isPropertyAssignment(p) && p.name === node) return true;
   if (ts.isPropertyAssignment(p) && HIDDEN_PROPS.has(p.name.getText(sf).replace(/['"]/g, ''))) return true;
@@ -190,6 +193,8 @@ function hidden(node, sf) {
     if (SPEAKER_CALLS.has(callee) && p.arguments[0] === node) return true;
   }
   if (ts.isNewExpression(p)) return true;
+  // A name cast to its type (`'quip …' as CrewLine`): a key, not words.
+  if (ts.isAsExpression(p)) return true;
   // An array of keys: `['coal', 'sellCoal', …]`.
   if (ts.isArrayLiteralExpression(p) && p.elements.every((e) => ts.isStringLiteral(e) && isKey(e.text))) return true;
   return false;

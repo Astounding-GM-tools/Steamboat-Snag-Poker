@@ -65,6 +65,8 @@ import { newSession, nextSessionHand, submit, type TableSession } from '../../en
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
 import { GOSSIP, gossip } from '../characters/crew';
+import { namedLine, readPlace } from '../cue';
+import { CUES } from '../cues';
 import { levee } from '../chapters/02_triCities/gazette';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
@@ -735,7 +737,9 @@ describe('the Tri-Cities', () => {
     expect(lines.size).toBe(GOSSIP.length);
     // With the boiler and a full bunker, nothing about coal or the boiler.
     const flush = { ...broke, purse: 60, coal: 6, upgrades: ['boilerOverhaul'] };
-    for (let day = 0; day < 6; day++) expect(gossip(ctx(flush, day))).not.toMatch(/Coal’s fetching|strike chest|boiler/);
+    // (By its words, as Willie says them.)
+    const crew = readPlace(CUES.crew);
+    for (let day = 0; day < 6; day++) expect(String(namedLine(crew, gossip(ctx(flush, day))).text)).not.toMatch(/Coal’s fetching|strike chest|boiler/);
   });
 
   it('lets you walk away from the depot and stay where you were', () => {

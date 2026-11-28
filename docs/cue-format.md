@@ -1,6 +1,6 @@
 # Cue scripts
 
-*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); Morag's lessons (`tutorial`); and The Sandbar (`characters/sandbar`). the captions over the map between tables in the files of their places, and the Tri-Cities' own (`triCities`). Gaylord's lines in the files of the tables he's at (`noon`, `bettendorf`, `breakfast`). Still in code: the crew's talk at the deck game.*
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). Chapter one's table talk is in cue files, one per table, beside each place's code: Muscatine (`bill`, `harbour`, `underway`), the Tri-Cities (`bettendorf`, `depot`, `derryBelle`), the rapids (`noon`, `climb`); Morag's lessons (`tutorial`); and The Sandbar (`characters/sandbar`). the captions over the map between tables in the files of their places, and the Tri-Cities' own (`triCities`). Gaylord's lines in the files of the tables he's at (`noon`, `bettendorf`, `breakfast`). The crew's talk at the deck game is in `characters/crew.cue`, as named lines, the crew's code choosing which. Every word said at a table or over the map is in a cue file.*
 
 An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
 (`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
@@ -209,6 +209,23 @@ The heading names the caption, and only that; the place's code calls for it by t
 one with no speaker is the caption's own words (narration). There's nothing to answer over the map: no
 answers, parts, jumps, tags or directions. A place lists its captions in `cues.ts`, and each must be in
 its file.
+
+## Named lines
+
+Where a place's code does the choosing (whatever's true tonight, whose trade a broken snag is, Lars's
+first week), its words can still live in the file, each by a name:
+
+```
+## Line: gossip strike chest
+
+WILLIE
+Rourke says the strike chest is running low.
+```
+
+The code calls for it by that name (`namedLine(CREW, 'gossip strike chest')`) and puts it where it goes.
+A named line is one speech, with its tags, moods and `{placeholders}`, but no answers, parts or jumps. It
+may leave out its speaker (a paragraph under the heading, with no name) when the code says who: "Cards,
+Captain?" is said by whoever's dealing. A place lists its named lines in `cues.ts`.
 
 ## Checking it
 

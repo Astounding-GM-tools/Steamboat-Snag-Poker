@@ -9,7 +9,7 @@
  * condition or a value its place gives that its file never uses, or one its file needs that it doesn't give.
  */
 import type { Outcome, SpeechLine } from '../ui/Speech.svelte';
-import { OVER_THE_MAP, cueRound, mapLines, readPlace, type CuePlace } from './cue';
+import { NAMED_LINE, OVER_THE_MAP, cueRound, mapLines, namedLine, readPlace, type CuePlace } from './cue';
 import type { Trigger } from './mechanics';
 
 /** How a hand can end, as the table counts it (fire): the game over either way, or a win (a snag dumped, or kept), or a loss. */
@@ -124,6 +124,15 @@ export function walkPlace(place: CuePlace): string[] {
     s.lines.forEach((_, i) => reached.add(`${place.file}:${s.line}:${i}`));
     try {
       mapLines(readPlace(place), s.conditions[0].name, values);
+    } catch (e) {
+      problems.push((e as Error).message);
+    }
+  }
+  // Named lines: said whenever their place calls for them.
+  for (const s of script.sections.filter((x) => x.moment === NAMED_LINE)) {
+    reached.add(`${place.file}:${s.line}:0`);
+    try {
+      namedLine(readPlace(place), s.conditions[0].name, values, 'willie');
     } catch (e) {
       problems.push((e as Error).message);
     }

@@ -19,6 +19,7 @@ import TUTORIAL from './chapters/00_tutorial/tutorial.cue?raw';
 import SANDBAR from './characters/sandbar.cue?raw';
 import TRI_CITIES from './chapters/02_triCities/triCities.cue?raw';
 import BREAKFAST from './chapters/02_triCities/breakfast.cue?raw';
+import CREW from './characters/crew.cue?raw';
 
 /** The tutorial's snags (tutorial.ts): Grudging Respect, yours; the Solemn Oath, hers. */
 export const RESPECT = 12;
@@ -85,6 +86,57 @@ export const CUES = {
     effects: [],
     values: ['coal'],
     captions: ['hampton', 'swept back', 'turned back', 'barely felt', 'a dent', 'halfway', 'nearly there'],
+  }),
+  // The crew, round the lantern: their named lines, the crew's code choosing which (characters/crew.ts).
+  crew: cuePlace({
+    file: 'crew',
+    text: CREW,
+    conditions: ['pilot news'],
+    effects: [],
+    values: ['snag', 'fixer'],
+    lines: [
+      'quip engine sand',
+      'quip cold beans',
+      'quip burnt beans',
+      'quip lars sings check',
+      'quip lars says check',
+      'quip good boat',
+      'quip liked us',
+      'quip mathilda',
+      'quip derry belle',
+      'quip too early',
+      'quip lars sings fold',
+      'quip lars says fold',
+      'anything broken',
+      'cards',
+      'ask willie',
+      'ask gus',
+      'ask lars',
+      'engine',
+      'lars sings furnace empty',
+      'lars says furnace empty',
+      'lars sings furnace low',
+      'lars says furnace low',
+      'lars sings furnace fine',
+      'lars says furnace fine',
+      'gossip coal price',
+      'gossip strike chest',
+      'gossip esquire',
+      'gossip davenport',
+      'gossip salvage',
+      'gossip overhaul',
+      'gus fixes',
+      'lars sings fixing',
+      'lars says fixing',
+      'willie fixes',
+      'anyone fixes',
+      'gus passes',
+      'lars sings passing',
+      'lars says passing',
+      'willie passes',
+      'flood passes',
+      'anyone passes',
+    ],
   }),
   // Morag's lessons. (Effects: App.svelte's talkEffect.)
   tutorial: cuePlace({

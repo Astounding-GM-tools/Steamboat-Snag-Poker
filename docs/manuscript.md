@@ -347,14 +347,10 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **salvageCamp**
 
-- salvage camp <sub>[1].lines · index.ts:52</sub>
 - Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up. <sub>[1].log[1].text · index.ts:53</sub>
 
 **triCities**
 
-- trouble aboard <sub>advice · index.ts:63</sub>
-- nearly broke <sub>advice · index.ts:64</sub>
-- evening bets <sub>advice · index.ts:65</sub>
 - Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence. <sub>options[1].steps[1].log[1].text · index.ts:73</sub>
 - Done <sub>options[2].steps[1].leave · index.ts:98</sub>
 - Handed out the strikers’ pamphlets all afternoon. <sub>options[4].steps[1].log[1].text · index.ts:110</sub>
@@ -652,83 +648,190 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **deckLines**
 
-- Kerosene running short. <sub>log[2] · crew.ts:21</sub>
-- A fine moon tonight. After cards, Lars sang songs from his homeland. <sub>log[3] · crew.ts:22</sub>
-- Frogs along the bank complain about the weather. <sub>log[5] · crew.ts:24</sub>
-- Light rain. Pilot house roof has a leak. <sub>log[6] · crew.ts:25</sub>
-
-**deckQuips**
-
-- **Gus:** The engine does not care much for sand. <sub>[1] · crew.ts:42</sub>
-- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>[2] · crew.ts:43</sub>
-- **Willie:** Burnt beans today, Captain. Tried cooking on the furnace. Won’t try that again. <sub>[3] · crew.ts:44</sub>
-- **Lars:** Sjekk. <sub>[4] · crew.ts:45</sub>
-- **Gus:** She’s a good boat, the Best Intentions. <sub>[5] · crew.ts:46</sub>
-- **Willie:** I think he liked us, Captain. That Sandy. <sub>[6] · crew.ts:47</sub>
-- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>[7] · crew.ts:48</sub>
-- **Willie:** They say the Derry Belle is queued up at Davenport. <sub>[8] · crew.ts:49</sub>
-- **Gus:** Bit too early on the thaw to go up. Current’s too strong for our boiler. <sub>[9] · crew.ts:50</sub>
-- **Lars:** Fåld. <sub>[10] · crew.ts:51</sub>
-
-**FIXING**
-
-- I think I can fix {snag}, Captain. <sub>gus · crew.ts:56</sub>
-- Ja. Jeg fikser. <sub>lars · crew.ts:57</sub>
-- Leave that one with me, Captain! <sub>willie · crew.ts:58</sub>
-
-**PASSING**
-
-- {snag}? Not really my trade. {fixer}? <sub>gus · crew.ts:63</sub>
-- Nei, nei. <sub>lars · crew.ts:64</sub>
-- {snag}? That’s one for {fixer}, Captain. <sub>willie · crew.ts:65</sub>
-- Union says that’s {fixer}’s job. <sub>fireman · crew.ts:66</sub>
-
-**QUESTIONS**
-
-- *button* Willie, any news? <sub>[1].label · crew.ts:75</sub>
-- *button* Mr. Klemm, the engine? <sub>[2].label · crew.ts:78</sub>
-- **Gus:** Right as rain, Captain. Hear her? <sub>[2].answer · crew.ts:80</sub>
-- **Gus:** Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain. <sub>[2].answer.nervous · crew.ts:81</sub>
-- **Gus:** She purrs, Captain. New bearings, a true shaft. I could weep. <sub>[2].answer.confident · crew.ts:82</sub>
-- *button* Lars, the furnace? <sub>[3].label · crew.ts:87</sub>
-- **Lars:** Ovnen er sulten. <sub>[3].answer · crew.ts:89</sub>
-- **Lars:** Lite kull, kaptein. <sub>[3].answer · crew.ts:89</sub>
-- **Lars:** Det går fint. <sub>[3].answer · crew.ts:89</sub>
+- Kerosene running short. <sub>log[2] · crew.ts:23</sub>
+- A fine moon tonight. After cards, Lars sang songs from his homeland. <sub>log[3] · crew.ts:24</sub>
+- Frogs along the bank complain about the weather. <sub>log[5] · crew.ts:26</sub>
+- Light rain. Pilot house roof has a leak. <sub>log[6] · crew.ts:27</sub>
 
 **questions**
 
-- Cards, Captain? <sub>[1] · crew.ts:100</sub>
-- ask:{who} <sub>[1].replies[1].go · crew.ts:100</sub>
-- *button* Deal <sub>[1].replies[2].label · crew.ts:100</sub>
-- ask:{who}:{day} <sub>[2].once · crew.ts:101</sub>
+- *button* Deal <sub>[1].replies[2].label · crew.ts:97</sub>
 
-**deckTalk**
+### src/story/characters/crew.cue
 
-- **Gus:** Anything broken, Captain, play it on the table. <sub>deal[1][1] · crew.ts:112</sub>
 
-**fixing**
+**On the deal: pilot news**
 
-- Leave it with me, Captain. <sub>text · crew.ts:117</sub>
+- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>crew.cue:12</sub>
+- *button* One? <sub>crew.cue:13</sub>
+- **You:** One boat? With half the river lined up at Davenport? <sub>crew.cue:16</sub>
+- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings. <sub>crew.cue:19</sub>
 
-**deckTalk**
+**Line: quip engine sand**
 
-- Not mine, Captain. <sub>verdict[1].text · crew.ts:119</sub>
+- **Gus:** The engine does not care much for sand. <sub>crew.cue:27</sub>
 
-**GOSSIP**
+**Line: quip cold beans**
 
-- Coal’s fetching eight dollars a load at the Mercantile, Captain. Funny thing, how the strikers’ heap keeps spilling over. <sub>[1].text · crew.ts:133</sub>
-- Rourke says the strike chest is running low. Anyone who loses a dozen dollars at their table is a friend of the union, he says. <sub>[2].text · crew.ts:138</sub>
-- They say the house always used to win in Bettendorf, until that Card Sharp came along. The one they call the Esquire. <sub>[3].text · crew.ts:142</sub>
-- The captains who win at Davenport, they hardly swap a card when the table’s full. They just sit there looking stubborn, and let the others throw their money about. <sub>[4].text · crew.ts:147</sub>
-- Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating along. <sub>[5].text · crew.ts:151</sub>
-- The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says it’s a good deal. <sub>[6].text · crew.ts:155</sub>
+- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>crew.cue:32</sub>
 
-**deckIntelTalk**
+**Line: quip burnt beans**
 
-- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>deal[1] · crew.ts:171</sub>
-- *button* One? <sub>deal[1].replies[1].label · crew.ts:171</sub>
-- **You:** One boat? With half the river lined up at Davenport? <sub>deal[2] · crew.ts:172</sub>
-- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings. <sub>deal[3] · crew.ts:173</sub>
+- **Willie:** Burnt beans today, Captain. Tried cooking on the furnace. Won’t try that again. <sub>crew.cue:37</sub>
+
+**Line: quip lars sings check**
+
+- **Lars:** ♪ ♪ ♫ <sub>crew.cue:42</sub>
+
+**Line: quip lars says check**
+
+- **Lars:** Sjekk. <sub>crew.cue:47</sub>
+
+**Line: quip good boat**
+
+- **Gus:** She’s a good boat, the Best Intentions. <sub>crew.cue:52</sub>
+
+**Line: quip liked us**
+
+- **Willie:** I think he liked us, Captain. That Sandy. <sub>crew.cue:57</sub>
+
+**Line: quip mathilda**
+
+- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>crew.cue:62</sub>
+
+**Line: quip derry belle**
+
+- **Willie:** They say the Derry Belle is queued up at Davenport. <sub>crew.cue:67</sub>
+
+**Line: quip too early**
+
+- **Gus:** Bit too early on the thaw to go up. Current’s too strong for our boiler. <sub>crew.cue:72</sub>
+
+**Line: quip lars sings fold**
+
+- **Lars:** ♫ ♪ ♫ ♪ <sub>crew.cue:77</sub>
+
+**Line: quip lars says fold**
+
+- **Lars:** Fåld. <sub>crew.cue:82</sub>
+
+**Line: anything broken**
+
+- **Gus:** Anything broken, Captain, play it on the table. <sub>crew.cue:88</sub>
+
+**Line: cards**
+
+- Cards, Captain? <sub>crew.cue:96</sub>
+
+**Line: ask willie**
+
+- **You:** Willie, any news? <sub>crew.cue:101</sub>
+
+**Line: ask gus**
+
+- **You:** Mr. Klemm, the engine? <sub>crew.cue:106</sub>
+
+**Line: ask lars**
+
+- **You:** Lars, the furnace? <sub>crew.cue:111</sub>
+
+**Line: engine**
+
+- **Gus:** Right as rain, Captain. Hear her? <sub>crew.cue:117</sub>
+- *nervous* **Gus:** Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain. <sub>crew.cue:118</sub>
+- *confident* **Gus:** She purrs, Captain. New bearings, a true shaft. I could weep. <sub>crew.cue:119</sub>
+
+**Line: lars sings furnace empty**
+
+- **Lars:** ♪ … <sub>crew.cue:126</sub>
+
+**Line: lars says furnace empty**
+
+- **Lars:** Ovnen er sulten. <sub>crew.cue:131</sub>
+
+**Line: lars sings furnace low**
+
+- **Lars:** ♫ ♪ ? <sub>crew.cue:136</sub>
+
+**Line: lars says furnace low**
+
+- **Lars:** Lite kull, kaptein. <sub>crew.cue:141</sub>
+
+**Line: lars sings furnace fine**
+
+- **Lars:** ♪ ♫ ♪ <sub>crew.cue:146</sub>
+
+**Line: lars says furnace fine**
+
+- **Lars:** Det går fint. <sub>crew.cue:151</sub>
+
+**Line: gossip coal price**
+
+- **Willie:** Coal’s fetching eight dollars a load at the Mercantile, Captain. Funny thing, how the strikers’ heap keeps spilling over. <sub>crew.cue:161</sub>
+
+**Line: gossip strike chest**
+
+- **Willie:** Rourke says the strike chest is running low. Anyone who loses a dozen dollars at their table is a friend of the union, he says. <sub>crew.cue:167</sub>
+
+**Line: gossip esquire**
+
+- **Willie:** They say the house always used to win in Bettendorf, until that Card Sharp came along. The one they call the Esquire. <sub>crew.cue:173</sub>
+
+**Line: gossip davenport**
+
+- **Willie:** The captains who win at Davenport, they hardly swap a card when the table’s full. They just sit there looking stubborn, and let the others throw their money about. <sub>crew.cue:179</sub>
+
+**Line: gossip salvage**
+
+- **Willie:** Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating along. <sub>crew.cue:185</sub>
+
+**Line: gossip overhaul**
+
+- **Willie:** The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says it’s a good deal. <sub>crew.cue:191</sub>
+
+**Line: gus fixes**
+
+- **Gus:** I think I can fix {snag}, Captain. <sub>crew.cue:199</sub>
+
+**Line: lars sings fixing**
+
+- **Lars:** ♪ ♫ ♫ ♪ <sub>crew.cue:204</sub>
+
+**Line: lars says fixing**
+
+- **Lars:** Ja. Jeg fikser. <sub>crew.cue:209</sub>
+
+**Line: willie fixes**
+
+- **Willie:** Leave that one with me, Captain! <sub>crew.cue:214</sub>
+
+**Line: anyone fixes**
+
+- Leave it with me, Captain. <sub>crew.cue:219</sub>
+
+**Line: gus passes**
+
+- **Gus:** {snag}? Not really my trade. {fixer}? <sub>crew.cue:224</sub>
+
+**Line: lars sings passing**
+
+- **Lars:** ♪ ♪ ? <sub>crew.cue:229</sub>
+
+**Line: lars says passing**
+
+- **Lars:** Nei, nei. <sub>crew.cue:234</sub>
+
+**Line: willie passes**
+
+- **Willie:** {snag}? That’s one for {fixer}, Captain. <sub>crew.cue:239</sub>
+
+**Line: flood passes**
+
+- **Flood:** Union says that’s {fixer}’s job. <sub>crew.cue:244</sub>
+
+**Line: anyone passes**
+
+- Not mine, Captain. <sub>crew.cue:249</sub>
 
 ## Davenport, the rapids, LeClaire
 
@@ -747,18 +850,12 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **sweptBack**
 
-- swept back <sub>[2].lines · index.ts:90</sub>
 - Bunker empty. The river took us back down to Davenport. <sub>[2].log[1].text · index.ts:91</sub>
-
-**turnedBack**
-
-- turned back <sub>[2].lines · index.ts:101</sub>
 
 **atDavenport**
 
 - Entering the Davenport Pilot Games. <sub>log.text[1] · index.ts:133</sub>
 - Winner gets the pilot, to go up the rapids. <sub>log.text[2] · index.ts:133</sub>
-- at the landing <sub>say · index.ts:134</sub>
 - Enter Pilot Games <sub>next · index.ts:136</sub>
 
 **tournament**
@@ -770,12 +867,6 @@ descriptions, the river's calls and the log's labels) is at the end.
 - moline chain <sub>molineChain · index.ts:204</sub>
 - campbell’s chain <sub>campbellsChain · index.ts:204</sub>
 - long reach <sub>longReach · index.ts:204</sub>
-
-**[said]**
-
-- barely felt <sub>index.ts:227</sub>
-- a dent <sub>index.ts:227</sub>
-- nearly there <sub>index.ts:227</sub>
 
 **leClaire**
 
