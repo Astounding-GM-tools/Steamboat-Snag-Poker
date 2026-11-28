@@ -494,12 +494,17 @@
   const holding = $derived(!!line && ((!!line.replies && !shortcut) || (line.size !== 'aside' && !line.require)));
   /** A rival speaking: their lines come from their side of the table. */
   const rivalSpeaks = (who: string) => table.ids.some((id, s) => s !== me && id === who);
+  /**
+   * A rival's quip: a short remark of theirs (an aside), with nothing to answer or show; said a sentence at a time
+   * under their cards (or over their seat, at a table of more), gone when its time's up. Not before the deal (the board's away).
+   */
+  const quip = $derived(!!line && rivalSpeaks(line.who) && line.size === 'aside' && !line.replies && !line.names && line.at !== 'low' && line.at !== 'mid');
   /** Your lines come from your side of the table, theirs from theirs. */
   const lowLine = $derived(!!line && line.size !== 'full' && (line.who === 'you' || line.at === 'low'));
   let feltEl = $state<HTMLElement>();
   let boardEl = $state<HTMLElement>();
   let myPurseEl = $state<HTMLElement>();
-  let speechAt = $state<{ top: number; bottom: number; left?: number; right?: number }>({ top: 0, bottom: 0 });
+  let speechAt = $state<{ top: number; bottom: number; left?: number; right?: number; notch?: number }>({ top: 0, bottom: 0 });
   /** Where a caption of each size sits, in px from the table's top and bottom edges. */
   function placeSpeech() {
     if (!line || !rootEl || !actionsEl || !boardEl || !feltEl) return;
@@ -531,6 +536,16 @@
     }
     // A lone rival's portrait reaches down into their cards' row: what's said there starts below it, so it doesn't cover the face.
     const portrait = table.chairs.length === 1 ? rivalsEl?.querySelector('.portrait-btn')?.getBoundingClientRect() : undefined;
+    if (quip && portrait) {
+      // A quip: under their cards and their portrait (its outer line 5px out, and a gap), down to the ▼ marks over the board; the notch under the face.
+      const layer = rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl;
+      speechAt = {
+        top: Math.max(cards.bottom, portrait.bottom) + 10 - tbl.top,
+        bottom: tbl.bottom - (boardEl.getBoundingClientRect().top - 20),
+        notch: (portrait.left + portrait.right) / 2 - layer.left,
+      };
+      return;
+    }
     const from = line.size === 'full' ? tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop) : Math.max(cards.top, portrait ? portrait.bottom + 8 : -Infinity);
     const to = line.size === 'aside' ? cards.bottom : line.size === 'scene' ? boardEl.getBoundingClientRect().bottom : buttonsTop;
     // Two or three rivals: a rival's aside over their own seat, all of it but the name and the portrait (which say who's talking).
@@ -582,7 +597,7 @@
     if (view === 'verdict' && verdictSaid === table.hand) onnext();
   }
   const speakerName = (who: string) => (who === 'you' ? t('character.captain.you') : who === 'willie' ? t('willie.name') : called(who));
-  const lineMs = $derived(line ? autoMs(line) : null);
+  const lineMs = $derived(line ? autoMs(line, quip) : null);
   // A line that closes by itself: the countdown runs on the speaker's portrait, and the table keeps the time.
   $effect(() => {
     if (!lineMs) return;
@@ -1110,6 +1125,8 @@
       bottom={speechAt.bottom}
       left={speechAt.left}
       right={speechAt.right}
+      notch={speechAt.notch}
+      {quip}
       grow={line.at === 'band' ? 'down' : lowLine ? 'up' : undefined}
       onnext={line.replies || line.require ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
     />

@@ -82,12 +82,24 @@
     at?: 'low' | 'band' | 'mid';
   }
 
-  /** How long a line stays up when it closes by itself. */
-  export function autoMs(line: SpeechLine): number | null {
+  /**
+   * How long a line stays up when it closes by itself. A quip's sentences come one after another, each
+   * for its own time: the whole of it is theirs added up.
+   */
+  export function autoMs(line: SpeechLine, quip = false): number | null {
     const auto = line.auto ?? (line.size === 'aside' && !line.replies && !line.require);
     if (typeof auto === 'number') return auto;
-    return auto ? 3500 + beats(line).join(' ').length * 45 + (beats(line).length - 1) * BEAT_MS : null;
+    if (!auto) return null;
+    if (quip) return sentences(line).reduce((ms, s) => ms + sentenceMs(s), 0);
+    return 3500 + beats(line).join(' ').length * 45 + (beats(line).length - 1) * BEAT_MS;
   }
+
+  /** A sentence ends at . ! ? or … with the next starting in a capital (or a ♪, a quote): not after Mr., Mrs., Dr. or St. */
+  const SENTENCE = /(?<!\b(?:Mr|Mrs|Dr|St)\.)(?<=[.!?…])\s+(?=[^\sa-z])/;
+  /** A line's sentences, one by one (its beats split further). */
+  export const sentences = (line: SpeechLine): string[] => beats(line).flatMap((b) => b.split(SENTENCE).filter(Boolean));
+  /** How long a quip's sentence stays up: a beat to see it, and time to read it. */
+  export const sentenceMs = (sentence: string): number => 2000 + sentence.length * 45;
 
   /** The pause before each further beat of a line. */
   export const BEAT_MS = 1400;
@@ -123,6 +135,8 @@
     left,
     right,
     grow,
+    quip = false,
+    notch,
     onnext,
   }: {
     line: SpeechLine;
@@ -137,11 +151,32 @@
     right?: number;
     /** Grows past its edge when the words need more room: `up` past `top`, `down` past `bottom`. */
     grow?: 'up' | 'down';
+    /** A rival's quip: said a sentence at a time (when it closes by itself), and gone when its time's up. */
+    quip?: boolean;
+    /** Where the notch points up from, in px from the caption's layer's left edge: the middle of the speaker's portrait. */
+    notch?: number;
     /** Tapping the caption: absent while the line waits for an answer or a move. */
     onnext?: (dir?: number) => void;
   } = $props();
 
-  const ms = $derived(autoMs(line));
+  const ms = $derived(autoMs(line, quip));
+  /** A quip on a timer: its sentences, and the one up now. */
+  const parts = $derived(quip && ms ? sentences(line) : null);
+  let part = $state(0);
+  $effect(() => {
+    const said = parts;
+    part = 0;
+    if (!said || said.length < 2) return;
+    let id: ReturnType<typeof setTimeout>;
+    const next = (k: number) => {
+      id = setTimeout(() => {
+        part = k + 1;
+        if (k + 2 < said.length) next(k + 1);
+      }, sentenceMs(said[k]));
+    };
+    next(0);
+    return () => clearTimeout(id);
+  });
 
   // Swiped aside: a line that can be passed by (it has no answer to wait for) goes the way it's flung.
   const SWIPE_PX = 70;
@@ -183,6 +218,7 @@
   class:band={line.at === 'band'}
   class:after-show={line.show}
   class:notch={opponent && line.size !== 'full'}
+  class:quip
   class:seat={left !== undefined}
   class:you={line.who === 'you'}
   class:waits={!onnext}
@@ -198,6 +234,7 @@
   onpointercancel={up}
   style:left={left !== undefined ? `${left}px` : null}
   style:right={right !== undefined ? `${right}px` : null}
+  style:--notch={notch !== undefined ? `${notch - (left ?? 5)}px` : null}
   style:translate={dx ? `${dx}px 0` : null}
   style:opacity={dx ? Math.max(0.3, 1 - Math.abs(dx) / 300) : null}
   class:dragging={drag !== null}
@@ -214,7 +251,11 @@
     <div class="words">
       {#if !opponent || line.size === 'full'}<span class="who">{name}</span>{/if}
       <p>
-        {#each beats(line) as beat, i}<span class="beat" style="animation-delay: calc(var(--beats-after, 0ms) + {i * BEAT_MS}ms)">{beat}</span>{/each}
+        {#if parts}
+          {#key part}<span class="beat">{parts[part]}</span>{/key}
+        {:else}
+          {#each beats(line) as beat, i}<span class="beat" style="animation-delay: calc(var(--beats-after, 0ms) + {i * BEAT_MS}ms)">{beat}</span>{/each}
+        {/if}
       </p>
     </div>
   {/key}
@@ -272,6 +313,15 @@
     border-left: 2px solid var(--paper);
     border-top: 2px solid var(--paper);
     transform: rotate(45deg);
+  }
+  /* Placed by the table: under the middle of the portrait (the square's 14px, turned, centred on it). */
+  .notch[style*='--notch']::before {
+    right: auto;
+    left: calc(var(--notch) - 9px);
+  }
+  /* A quip's words in the middle of it, both ways: the room the font keeps over its capitals and under its line trimmed off. */
+  .quip p {
+    text-box: trim-both cap alphabetic;
   }
   .full {
     outline-offset: 6px;

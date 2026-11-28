@@ -43,18 +43,19 @@
   const PLACEMENTS: Placement[] = [
     {
       key: 'aside',
-      name: 'Aside',
-      bounds: 'Their cards’ top (one rival: the portrait’s bottom + 8) → their cards’ bottom. Grows down if the words need it.',
-      who: 'A rival’s aside, said on a street.',
+      name: 'Quip',
+      bounds: 'Under their cards and portrait (+ 10) → the board’s top − 20 (clear of the ▼ marks). The notch under the portrait’s middle.',
+      who: 'A rival’s aside with nothing to answer: a sentence at a time, the ring on their portrait running down the whole.',
       cases: [
         { key: 'duel-aside', label: 'Duel', rivals: ['walrus'], line: { size: 'aside', who: 'walrus', text: 'Another hand, Captain?', auto: false } },
-        { key: 'duel-aside-long', label: 'Duel, long', rivals: ['ellie'], line: { size: 'aside', who: 'ellie', text: LONG[0], auto: false } },
+        { key: 'duel-aside-long', label: 'Duel, two sentences (one, then the other)', rivals: ['ellie'], line: { size: 'aside', who: 'ellie', text: LONG[0], auto: 60000 } },
+        { key: 'duel-aside-lesson', label: 'Duel, a lesson waiting for a move (no timer, all at once)', rivals: ['walrus'], line: { size: 'aside', who: 'walrus', text: 'Throw away the five and the six. I’ll find you something better still.', require: ['5h', '6d'] } },
       ],
     },
     {
       key: 'aside-seat',
-      name: 'Aside over their seat',
-      bounds: 'As the aside, but only as wide as the speaker’s seat (two or three rivals).',
+      name: 'Quip over their seat',
+      bounds: 'The speaker’s seat, from just under their name to its foot; one thin line.',
       who: 'A rival’s aside at a table of two or three.',
       cases: [
         { key: 'two-aside', label: 'Two rivals', rivals: ['finlay', 'odds'], line: { size: 'aside', who: 'finlay', text: '♪ Everybody knows ♪', auto: false } },
