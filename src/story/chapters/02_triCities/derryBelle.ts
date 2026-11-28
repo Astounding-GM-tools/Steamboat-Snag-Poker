@@ -3,12 +3,12 @@
  * bound for Dubuque and the President's rally, at Snag for buttons. Open once Gaylord's let slip why Voss
  * holds him to his contract. The Captain's dealt Trust and Charm (this table's own): both on the in-laws,
  * and they'll listen. Take them up to Dubuque, and Voss has no need of Gaylord: noon is Snag again.
- * Finlay sneaks off to Bettendorf now and then. The Captain's lines are the author's; the rest are drafts.
+ * Finlay sneaks off to Bettendorf now and then. What's said is in derryBelle.cue.
  */
 import { BELLE_SNAGS, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
-import type { SpeechLine } from '../../../ui/Speech.svelte';
 import { FLAG } from '../../flags';
-import { say, you } from '../../lines';
+import { cueRound, readCue } from '../../cue';
+import BELLE_CUE from './derryBelle.cue?raw';
 
 /** The in-laws, at the table. */
 const IN_LAWS = ['finlay', 'morag'];
@@ -69,39 +69,18 @@ export function inLawsWon(journey: JourneyState): boolean {
   return [BELLE_SNAGS.trust, BELLE_SNAGS.charm].every((snag) => IN_LAWS.includes(h[snag] ?? ''));
 }
 
+/** What's said aboard (derryBelle.cue), and what it turns on. */
+export const BELLE_CONDITIONS = ['first hand', 'first visit', 'finlay aboard', 'in-laws won', 'last hand'] as const;
+const BELLE_TALK = readCue(BELLE_CUE, 'derryBelle', BELLE_CONDITIONS);
+
 export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript {
-  const finlay = journey.encounter?.session.seats.some((p) => p.id === 'finlay');
-  const deal: SpeechLine[] =
-    hand !== 1
-      ? []
-      : !met
-        ? [
-            say('voss', ['Captain! Jack Voss, of the Belle. Come aboard.', 'These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.']),
-            ...(finlay ? [say('morag', 'Finlay is staying in tonight.'), say('finlay', 'I am staying in tonight.')] : [say('morag', 'Finlay has gone to bed early. He tells me.')]),
-          ]
-        : [finlay ? say('voss', 'Back again, Captain? Deal her in, Morag.') : say('morag', 'Finlay has gone to bed early. Again.')];
-  // Both of the table's snags on the in-laws: they've warmed to the Captain, and the question can be put.
-  if (inLawsWon(journey)) {
-    const asked = `belle:${day}`;
-    return {
-      ...(deal.length ? { deal } : {}),
-      verdict: [
-        { ...say('morag', 'You’re good company, Captain. Better than some.'), once: asked, replies: [{ label: 'Good night', end: true }, { label: 'Passengers', go: 'offer' }] },
-        {
-          ...you('Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal.'),
-          id: 'offer',
-          branch: true,
-          next: 'really',
-        },
-        { ...say('morag', 'Do you really mean that, Captain?'), id: 'really', branch: true, replies: [{ label: 'No', go: 'no' }, { label: 'Yes', effect: 'passengers', end: true }] },
-        { ...you('Forget I said anything. I would not dream to come between you lovely folks and your son-in-law.'), id: 'no', branch: true },
-      ],
-    };
-  }
-  // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.
-  const last = hand === BELLE_HANDS;
-  return {
-    ...(deal.length ? { deal } : {}),
-    ...(last ? { verdict: [{ ...say('voss', 'That’s the evening, Captain.'), replies: [{ label: 'Good night', end: true }, { label: 'Well played', end: true }] }] } : {}),
-  };
+  return cueRound(BELLE_TALK, 'derryBelle', {
+    'first hand': hand === 1,
+    'first visit': !met,
+    'finlay aboard': !!journey.encounter?.session.seats.some((p) => p.id === 'finlay'),
+    // Both of the table's snags on the in-laws: they've warmed to the Captain, and the question can be put.
+    'in-laws won': inLawsWon(journey),
+    // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.
+    'last hand': hand === BELLE_HANDS,
+  }, day);
 }

@@ -1,0 +1,197 @@
+# Cue scripts
+
+*The format as built (the reader: `src/cue/parse.ts`; this game's side of it: `src/story/cue.ts`; the bench: /dialogue.html). The first file is `src/story/chapters/02_triCities/derryBelle.cue`.*
+
+An actor's cue script held their own lines and the few words before each, their cue. Here a **cue file**
+(`.cue`) holds the conversations of a scene, written as a play: who speaks, what they say, what you
+can answer, where it goes from there. The game reads the file as it is. What you edit is what's played.
+
+It should serve:
+
+- **This game.** Every conversation at the table and over the map, out of the TypeScript and into files
+  the author edits directly.
+- **A play.** *Hamlet* tapped through on a phone, a line at a time. Pick a part, and that part's lines
+  are yours: they wait for you to say them (or to tap for a hint), which is how actors learn lines.
+- **Anything taught by dialogue.** A teacher, a question, answers that branch into explanations. An AI
+  could write a curriculum in it; it's plain text with a few marks.
+
+The format knows nothing of Snag Poker. A game brings its own **conditions** (when a section is said)
+and **tags** (what a line does at its table); the reader passes them through by name.
+
+## The marks
+
+It's [Fountain](https://fountain.io), the plain-text screenplay format, for speech; and a little of
+[Ink](https://www.inklestudios.com/ink/) for choices and jumps.
+
+| Write | Means |
+|---|---|
+| `# The Derry Belle` | The file's title. |
+| `## On the deal: first hand, first visit` | A **section**: said at a moment (before the colon), when its conditions hold (after it, comma-separated; `not` in front for the opposite). The game names its moments and conditions. |
+| `MORAG` | A **speaker**: a name in capitals on a line of its own. The game maps names to its characters (`MORAG` → `morag`, `YOU` → you). |
+| The lines under it | What they say. A blank line between two paragraphs makes them two **beats** (said a moment apart). |
+| `(nervous) She runs. I think.` | A **direction** in brackets at the start of a line. The game decides what it does: here, the line used when the speaker's nervous. In a play, a stage direction. |
+| A paragraph before a section's first speaker, or one starting `!` anywhere | **Narration** (an action line, in Fountain): a stage direction in a play; the narrator over the map. (After a speech, a blank line and more words are the same speaker's next beat, so narration there needs the `!`.) |
+| `MORAG [once, aside]` | **Tags** after the name: the game's (said once a voyage, a short remark). Unknown tags are an error, not ignored. |
+| `+ Good night` | A **choice**, under the line it answers. `+ Good night -> end`: ends the conversation. `+ Passengers -> offer`: jumps to the part named `offer`. `+ Yes [passengers] -> end`: with a tag the game acts on. |
+| `=== offer` | A **named part**, reached only by jumping to it. Its lines run in turn, and the talk ends after its last one unless it says `-> somewhere`. |
+| `-> really` | Jump, after a line. `-> start` is the section's first line; `-> end` ends the talk (in a part; in the main run of a section, an answer ends it). |
+| `// note` | A note to the author; not read. |
+
+That's all of it. Everything else is the game's tags and conditions, each listed in one place in code
+with what it does, so a typo is caught when the file is read, with its line number.
+
+## This game: the Derry Belle
+
+Today `derryBelle.ts` mixes the evening's rules (who's aboard, who holds the snags) with what's said.
+As a cue file, what's said is this, and the code keeps only the rules: it tells the reader which
+conditions hold (`first visit`, `finlay aboard`, `in-laws won`, `last hand`).
+
+```
+# The Derry Belle
+
+## On the deal: first hand, first visit
+
+VOSS
+Captain! Jack Voss, of the Belle. Come aboard.
+
+These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.
+
+## On the deal: first hand, first visit, finlay aboard
+
+MORAG
+Finlay is staying in tonight.
+
+FINLAY
+I am staying in tonight.
+
+## On the deal: first hand, first visit, not finlay aboard
+
+MORAG
+Finlay has gone to bed early. He tells me.
+
+## On the deal: first hand, not first visit, finlay aboard
+
+VOSS
+Back again, Captain? Deal her in, Morag.
+
+## On the deal: first hand, not first visit, not finlay aboard
+
+MORAG
+Finlay has gone to bed early. Again.
+
+## After the hand: in-laws won
+
+MORAG [once tonight]
+You’re good company, Captain. Better than some.
++ Good night -> end
++ Passengers -> offer
+
+=== offer
+YOU
+Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal.
+
+MORAG
+Do you really mean that, Captain?
++ No -> no
++ Yes [passengers] -> end
+
+=== no
+YOU
+Forget I said anything. I would not dream to come between you lovely folks and your son-in-law.
+
+## After the hand: last hand, not in-laws won
+
+VOSS
+That’s the evening, Captain.
++ Good night -> end
++ Well played -> end
+```
+
+Sections that hold at the same moment are said one after the other, in the file's order (the first
+three above, on a first visit with Finlay aboard). Where the caption goes is no longer the script's
+business: the table decides from who's speaking and what they ask.
+
+## A play: Hamlet
+
+Fountain's own layout, so a play can be pasted in nearly as printed. A section per scene; its condition
+is only the scene's name, so a reader can be taken to it.
+
+```
+# Hamlet
+// Shakespeare, the Second Quarto and First Folio, modern spelling.
+
+## Act 1, scene 1: Elsinore. A platform before the castle.
+
+Francisco at his post. Enter to him Bernardo.
+
+BERNARDO
+Who’s there?
+
+FRANCISCO
+Nay, answer me. Stand and unfold yourself.
+
+BERNARDO
+Long live the King!
+
+FRANCISCO
+Bernardo?
+
+BERNARDO
+He.
+
+FRANCISCO
+You come most carefully upon your hour.
+```
+
+Read through, it's the play, a speech at a time. **Played as Francisco**, his lines are yours: the
+caption at the foot of the screen waits for you, blank, while you say the line aloud; a tap shows it
+(or its first words, for a hint) and on it goes to Bernardo. The same file serves both.
+
+## Taught: a lesson
+
+The same marks; a wrong answer jumps to its explanation and back.
+
+```
+# The Elizabethan stage
+
+## Lesson 1: the theatre
+
+TEACHER
+Where did the groundlings stand?
++ In the yard -> right
++ In the galleries -> galleries
+
+=== galleries
+TEACHER
+The galleries were for those who paid more, and sat. Try again.
+-> start
+
+=== right
+TEACHER
+In the yard, around the stage, for a penny.
+```
+
+(`start` is always the top of the section.)
+
+## This game's side
+
+- **Moments:** `On the deal`, `On the Flop`, `On the Turn`, `On the River`, `After the hand`.
+- **Conditions:** each place names its own, in its code and in a note at the top of its file (the Derry
+  Belle: `first hand`, `first visit`, `finlay aboard`, `in-laws won`, `last hand`). A section whose
+  conditions all hold is said; several at the same moment, in the file's order.
+- **Line tags:** `aside` (a short remark: a quip, if a rival says it with nothing to answer), `once`
+  (said once a voyage; `once: key` to name it, `once tonight` for once a day), `jolt`, `show`, `dealing`.
+- **Answer tags:** one at most, the thing the answer does at the table (`[passengers]`).
+- **Directions:** `(nervous)` and `(confident)`, the crew's moods. Narration isn't said at the table yet.
+- **Speakers:** `MORAG` is `morag`, `STEAMBOAT BILL` is `steamboatBill`, `YOU` is you.
+
+Any other moment, condition, tag or direction is a mistake, reported with its file and line, on the
+bench and in the tests.
+
+## Still open
+
+1. **Sections and their conditions.** The Derry Belle has five deal sections where the code had one
+   nested condition. Readable, or would conditions on single lines (`[if finlay aboard]`) be better?
+2. **One file per place** (as now) or per chapter?
+3. **Reading mode:** a play or a lesson, tapped through with no table (narration over a plain page,
+   a part to play). Not built yet.

@@ -973,7 +973,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     const warmed = { ...s, encounter: { ...s.encounter!, session: { ...s.encounter!.session, seats } } };
     const verdict = talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: warmed }).verdict!;
     expect(verdict[0].replies?.map((r) => r.label)).toEqual(['Good night', 'Passengers']);
-    expect(verdict.find((l) => l.id === 'really')?.replies?.find((r) => r.label === 'Yes')?.effect).toBe('passengers');
+    expect(verdict.flatMap((l) => l.replies ?? []).find((r) => r.label === 'Yes')?.effect).toBe('passengers');
     // Not yet warmed: no question.
     expect(talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: s }).verdict).toBeUndefined();
     // "Yes": the in-laws aboard, and Gaylord's free; the table's snags stay there, and the day's Power as it was.
