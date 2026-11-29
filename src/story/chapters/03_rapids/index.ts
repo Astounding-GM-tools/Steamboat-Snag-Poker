@@ -12,7 +12,7 @@ import { CUES } from '../../cues';
 /** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
 const NOON = readPlace(CUES.noon);
 const CLIMB = readPlace(CUES.climb);
-import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CHAIN_STRENGTH, ELLIE_STACK, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CHAIN_STRENGTH, ELLIE_STACK, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -99,7 +99,7 @@ const turnedBack: Step[] = [
 
 /** A chain at the table: an obstacle, as deep as the crew, with the troubles it brings. */
 // (The rapids play like Max Moritz: all force, forever trying to pass their snags on. That's what makes them dangerous, and beatable.)
-const chain = (id: string, jokers: number[]): Rival => ({ id, ai: 'griefer', money: CHAIN_STRENGTH, jokers, obstacle: true });
+const chain = (id: string, jokers: number[], money = CHAIN_STRENGTH): Rival => ({ id, ai: 'griefer', money, jokers, obstacle: true });
 
 /** A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down (every chain at it). */
 const stage = (id: string, rivals: Rival[]): Step => ({
@@ -183,8 +183,8 @@ export const tournament: Step[] = [
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
   stage('longReach', [
-    chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
-    chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
+    chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle], LONG_REACH_STRENGTH),
+    chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart], LONG_REACH_STRENGTH),
     { id: 'ellie', ai: 'swashbuckler', money: ELLIE_STACK, ally: true },
   ]),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),

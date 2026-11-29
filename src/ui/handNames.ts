@@ -64,6 +64,9 @@ function rankLingo(rank: number): string | null {
   return nick === key ? null : nick;
 }
 
+/** A hand's call set on two lines, where it's shown in a narrow place: the hand, then the rest ("Full house" / "Aces and Eights"). */
+export const twoLines = (call: string): string => call.replace(', ', '\n');
+
 export function handLabel(hand: HandValue, { exclaim = false } = {}): HandLabel {
   const { call, lingo } = label(hand);
   return { call, lingo: lingo && exclaim ? `${lingo}!` : lingo };

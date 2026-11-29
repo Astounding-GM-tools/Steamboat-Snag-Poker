@@ -32,7 +32,7 @@
   import { rankLabel, winnerOf } from '../engine';
   import type { MoodBlend } from './portrait/faces';
   import type { RoundScript, Trigger } from '../story/mechanics/script';
-  import { handLabel } from './handNames';
+  import { handLabel, twoLines } from './handNames';
   import { cardPrefs } from './cards.svelte';
   import { CoinFlow, FACE_DOWN_MS, FACE_UP_MS, FLOP_MS, thrownCard } from './coinflow.svelte';
   import { moneyText, moveLabel, priceText, type Currency } from './prices';
@@ -972,7 +972,7 @@
     if (view === 'replay' && focus === seat) return moveText(queue[at].action);
     // While the rest answer a raise, the raisers keep saying so.
     if (view === 'choose' && round.street === 3 && round.raisers.includes(seat)) return t('hr.raised', { amount: money(round.raise) });
-    if (turnedUp(seat) && handName(seat)) return handName(seat)!.call;
+    if (turnedUp(seat) && handName(seat)) return twoLines(handName(seat)!.call);
     return seen(seat).seats[seat].folded ? t('hr.folded') : '';
   }
   const played = (cards: (Card | null)[]) => cards.filter((c): c is Card => c !== null);
@@ -1181,7 +1181,7 @@
         {#if dealer === me}<span class="button own" title={t('hr.dealer')}></span>{/if}
         {#if shownTo(me) && myCall}
           <!-- At the showdown your hand's name, one line above your coins (the pot may fly to them). -->
-          <button class="my-hand ladder-link" onclick={() => (cardPrefs.ladder = round.result?.hands[me]?.category ?? 'all')}>{myCall.lingo ?? myCall.call}</button>
+          <button class="my-hand ladder-link" onclick={() => (cardPrefs.ladder = round.result?.hands[me]?.category ?? 'all')}>{myCall.lingo ?? twoLines(myCall.call)}</button>
         {:else if preview && callout && (naming || !lessonAhead)}
           <!-- On the River (or when a line asks you to show it) the hand you're making is called over your coins, with the snags riding along and their forfeit. Fixed size: it never shifts as you tap. -->
           <div class="callout" aria-live="polite">
@@ -1415,6 +1415,7 @@
     min-height: 56px;
   }
   .my-hand {
+    white-space: pre-line;
     position: absolute;
     top: calc(0.8 * var(--u, 1rem));
     left: 0;

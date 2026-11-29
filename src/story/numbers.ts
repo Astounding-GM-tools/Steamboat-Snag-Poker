@@ -42,6 +42,8 @@ export const CLIMB_COAL = 6;
  * Duckie together, then Louie and Smith on the Long Reach, with Ellie sitting in on the Captain's side.
  */
 export const CHAIN_STRENGTH = 35;
+/** The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a pushover). */
+export const LONG_REACH_STRENGTH = 100;
 /** Ellie's stack on the Long Reach: a fair amount, filled again for every push. */
 export const ELLIE_STACK = 35;
 /** A push goes on till one side has nothing left; this is only so it can't go on for ever. (What a failed push wore off the river stays worn off.) */

@@ -482,7 +482,9 @@
     bottom: 0;
     left: calc(var(--slot) * var(--step));
   }
+  /* (A hand's name on two lines: the hand, then the rest.) */
   .line {
+    white-space: pre-line;
     margin: 0;
     font-size: calc(0.7 * var(--u, 1rem));
     line-height: 1.25;

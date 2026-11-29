@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { QUIPS, SANDY_TALK } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
+import { SCENES } from '../dev';
 import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
@@ -73,9 +74,15 @@ import { levee } from '../chapters/02_triCities/gazette';
 import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
 /** Plays the voyage as a careful captain would; returns every state passed through. */
-function autopilot(seed: number, guard = 40000): JourneyState[] {
+/**
+ * A voyage played by the careful AI, every choice the plainest, up to the foot of the rapids (the first push
+ * at the Moline chain): every 50th state kept (to check), and the last. (The climb is tested stage by stage,
+ * below and in scripts/stages.sim.ts: played through here, a poor player's failed pushes are all the time it takes.)
+ */
+function autopilot(seed: number, guard = 40000): { kept: JourneyState[]; last: JourneyState; moves: number } {
   let s = newJourney(seed, RIVER, RIVER_START);
-  const seen = [s];
+  const kept = [s];
+  let moves = 0;
   const rng = new Rng(seed);
   for (let i = 0; i < guard && !s.done; i++) {
     const step = currentStep(s, RIVER)!;
@@ -87,6 +94,7 @@ function autopilot(seed: number, guard = 40000): JourneyState[] {
       s = goTo(s, RIVER, s.time === 'evening' ? 'anchor' : can('tournament') ? 'tournament' : 'depot');
     } else if (step.type === 'encounter') {
       const e = s.encounter!;
+      if (e.def.push) break;
       // (Paid into the strike chest, the spill at the tipple: taken. Choices at a talk-only table: the last one.)
       if (e.outcome) s = e.outcome === 'solved' && step.choices?.take ? choose(s, RIVER, 'take') : leaveEncounter(s, RIVER);
       else if (step.choices && e.def.rules?.pot === false) s = choose(s, RIVER, Object.keys(step.choices).at(-1)!);
@@ -95,9 +103,9 @@ function autopilot(seed: number, guard = 40000): JourneyState[] {
         s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
       } else s = handDone(s, RIVER);
     } else throw new Error(`Stopped at a ${step.type}`);
-    seen.push(s);
+    if (++moves % 50 === 0) kept.push(s);
   }
-  return seen;
+  return { kept, last: s, moves };
 }
 
 describe('the voyage', () => {
@@ -133,12 +141,38 @@ describe('the voyage', () => {
     expect(currentStep(castOff(s, story), story)?.type).toBe('caption');
   });
 
-  it('plays the first days through, whatever the cards, and survives a trip through JSON at every step', { timeout: 120000 }, () => {
+  it('plays the first days through to the foot of the rapids, whatever the cards, and survives a trip through JSON at every step', { timeout: 120000 }, () => {
     for (const seed of [1, 2, 3]) {
-      const states = autopilot(seed);
-      const last = states.at(-1)!;
-      expect(last.done, `seed ${seed}: nights ${last.nights} day ${last.day}, step ${last.step}, ${currentStep(last, RIVER)?.type} ${last.encounter?.def.id} hand ${last.encounter?.session.hand}, pending ${last.pending.length}`).toBe(true);
-      for (const s of states.filter((_, k) => k % 50 === 0)) expect(JSON.parse(JSON.stringify(s))).toEqual(s);
+      const { kept, last, moves } = autopilot(seed);
+      expect(last.encounter?.def.id, `seed ${seed}, ${moves} moves: nights ${last.nights} day ${last.day}, step ${last.step}, ${currentStep(last, RIVER)?.type} ${last.encounter?.def.id} hand ${last.encounter?.session.hand}, pending ${last.pending.length}`).toBe('molineChain');
+      for (const s of kept) expect(JSON.parse(JSON.stringify(s))).toEqual(s);
+    }
+  });
+
+  it('climbs each stage of the rapids, push after push, as a careful captain with a fit boat and coal enough', { timeout: 120000 }, () => {
+    const fit = (st: JourneyState): JourneyState => ({ ...st, parts: { ...st.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, coal: 99 });
+    for (const scene of ['The Rapids: Moline Chain', 'The Rapids: Campbell’s Chain', 'The Rapids: the Long Reach']) {
+      let s = fit(SCENES.find((x) => x.label === scene)!.state());
+      const rng = new Rng(1);
+      let stage: string | null = null;
+      let pushes = 0;
+      let cleared = false;
+      for (let n = 0; n < 100000 && !cleared && pushes < 30; n++) {
+        const step = currentStep(s, RIVER)!;
+        const e = s.encounter;
+        if (step.type === 'fork') s = pushAgain(s, RIVER);
+        else if (step.type !== 'encounter' || !e) s = proceed(s, RIVER);
+        else if (e.outcome) {
+          stage ??= e.def.id;
+          pushes++;
+          cleared = e.outcome === 'solved';
+          s = leaveEncounter(s, RIVER);
+        } else if (e.session.phase === 'hand') {
+          const me = mySeatAt(e);
+          s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
+        } else s = handDone(s, RIVER);
+      }
+      expect(cleared, `${scene}: ${pushes} pushes`).toBe(true);
     }
   });
 
