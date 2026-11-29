@@ -90,7 +90,7 @@ Congratulations, Captain. You made it up the rapids.
 // A push lost at Ellie's wheel, the helm as it came out of the winter dock: she's unimpressed, and leaves it at that.
 
 ELLIE [when: lostAll]
-Your ship handles like a water-logged haybale.
+Your ship handles like a sodden haybale.
 ## After the hand: not out of coal
 
 GUS [when: lostAll]
