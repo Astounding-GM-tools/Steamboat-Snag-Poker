@@ -33,7 +33,7 @@ Do you really mean that, Captain?
 
 === no
 YOU
-Forget I said anything. I would not dream to come between you lovely folks and your son-in-law.
+Forget I said anything. I would not dream of coming between you lovely folks and your son-in-law.
 
 ## After the hand: last hand, not in-laws won
 

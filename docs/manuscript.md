@@ -34,7 +34,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - *button* Bad <sub>bill.cue:12</sub>
 - *button* Good <sub>bill.cue:13</sub>
 - **You:** This is good news, isn’t it, Captain? <sub>bill.cue:17</sub>
-- **Bill:** Good money. And the worst timing of my life. <sub>bill.cue:20</sub>
+- **Bill:** Good money. Worst timing of my life, though. <sub>bill.cue:20</sub>
 - *button* How so? <sub>bill.cue:21</sub>
 - **You:** You say that like it’s bad news, Captain? <sub>bill.cue:25</sub>
 - **Bill:** It is good news. Just the timing that’s bad. <sub>bill.cue:28</sub>
@@ -52,14 +52,14 @@ descriptions, the river's calls and the log's labels) is at the end.
 **On the deal: second hand**
 
 - **You:** Me, Captain? I’m only the first mate. <sub>bill.cue:50</sub>
-- **Bill:** That’s what a first mate is for. <sub>bill.cue:53</sub>
+- **Bill:** Promotion is what a first mate is for. <sub>bill.cue:53</sub>
 - *button* Gus? <sub>bill.cue:54</sub>
 - **You:** Why not Mr. Klemm? No one knows the boat better. <sub>bill.cue:57</sub>
 - **Bill:** Gus is an engineer through and through, only cares about his engine. He’d stay in port all day cleaning it if he could. <sub>bill.cue:60</sub>
 
 **On the Flop: second hand**
 
-- **Bill:** Anything else on your mind? <sub>bill.cue:65</sub>
+- **Bill:** Anything else on your mind? Now's the time. <sub>bill.cue:65</sub>
 - *button* Lars? <sub>bill.cue:66</sub>
 - **You:** Lars, then. He’s a grown man, and stronger than anyone. <sub>bill.cue:69</sub>
 - **Bill:** Lars don’t speak the language. We’re not even sure that’s his name. <sub>bill.cue:72</sub>
@@ -74,7 +74,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Bill:** Well? <sub>bill.cue:88</sub>
 - *button* Willie? <sub>bill.cue:89</sub>
 - **You:** Willie, then. He’s a great player, and everyone likes him. <sub>bill.cue:92</sub>
-- **Bill:** Too young, and too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.cue:95</sub>
+- **Bill:** Too young, too eager. Maybe in a few seasons. Now, it’s your turn. <sub>bill.cue:95</sub>
 
 **After the hand: third hand**
 
@@ -89,7 +89,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Harbour Master:** Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money. <sub>harbour.cue:9</sub>
 - *button* Pay <sub>harbour.cue:10</sub>
 - *button* Snag <sub>harbour.cue:11</sub>
-- **Harbour Master:** Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbour.cue:15</sub>
+- **Harbour Master:** Hrmpf. Can’t refuse the River Code. But only five rounds, and whoever holds the bill after that settles it. Agreed? <sub>harbour.cue:15</sub>
 - *button* Pay <sub>harbour.cue:16</sub>
 - *button* Deal <sub>harbour.cue:17</sub>
 
@@ -108,8 +108,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - *button* Single what? <sub>underway.cue:10</sub>
 - **Willie:** Snag! We are aground, Captain! <sub>underway.cue:15</sub>
 - **Willie:** Stuck fast! <sub>underway.cue:17</sub>
-- **Gus:** We have run aground on a sandbar, Captain. The engine alone can’t shift us, we need shovels and poles. <sub>underway.cue:21</sub>
-- **Gus:** Pray that our strength outlasts the work, or we will spend the night right here. <sub>underway.cue:23</sub>
+- **Gus:** We have run aground on a migrating sandbar, Captain. The engine alone can’t shift us. We need shovels and poles. <sub>underway.cue:21</sub>
+- **Gus:** Pray our strength outlasts the work. If not, we'll spend the night right here. <sub>underway.cue:23</sub>
 - *button* Next <sub>underway.cue:24</sub>
 
 ### src/story/characters/sandbar.cue
@@ -167,8 +167,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **After the hand: first hand, first day**
 
-- **Gus:** That’s our own sweat won back, Captain, no more. What we lose, the river keeps. <sub>sandbar.cue:88</sub>
-- **Sandy:** Your first one’s on the house. So’s your boat. <sub>sandbar.cue:91</sub>
+- **Gus:** She didn't shift much, but sand is drifting off. <sub>sandbar.cue:88</sub>
+- **Sandy:** This round is on the house! <sub>sandbar.cue:91</sub>
 
 **After the hand: still aground, quips left**
 
@@ -183,7 +183,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Sandy:** That is a very fine sediment, Captain. <sub>sandbar.cue:119</sub>
 - **Sandy:** The nerve of some people! <sub>sandbar.cue:122</sub>
 - **Sandy:** Calling me shallow! <sub>sandbar.cue:124</sub>
-- **Sandy:** I aspire to be a Beach Club one day. <sub>sandbar.cue:127</sub>
+- **Sandy:** I aspire to be a beach club one day. <sub>sandbar.cue:127</sub>
 - **Sandy:** ♪ Sand and deliver! ♪ <sub>sandbar.cue:130</sub>
 - **Sandy:** ♪ Your money and your time! ♪ <sub>sandbar.cue:132</sub>
 - **Sandy:** I used to be a mountain, you know. <sub>sandbar.cue:135</sub>
@@ -200,11 +200,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Sandy:** I’ll slink off downstream now. See you later, Captain... if you catch my drift! <sub>sandbar.cue:157</sub>
 - **Willie:** She’s off, Captain! We’re floating! <sub>sandbar.cue:160</sub>
 - **Sandy:** I think you’ve had enough. You’re in no shape to navigate, better spend the night. <sub>sandbar.cue:163</sub>
-- **Gus:** That’s all they’ve got, Captain. There’s not another shove in them today. <sub>sandbar.cue:166</sub>
+- **Gus:** We're all spent, Captain. Not a single shove to spare between us. <sub>sandbar.cue:166</sub>
 
 **After the hand: last hand**
 
-- **Willie:** That’s the light gone. She won’t move tonight. <sub>sandbar.cue:172</sub>
+- **Willie:** Light's gone. She won’t move tonight. <sub>sandbar.cue:172</sub>
 
 ### src/story/characters/debris.ts
 
@@ -371,7 +371,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **Over the map: salvage camp**
 
-- **Gus:** Don’t need coal for this, Captain. Just patience and a boat hook. <sub>triCities.cue:11</sub>
+- **Gus:** Don’t need much coal for this, Captain. Just patience and a boat hook. <sub>triCities.cue:11</sub>
 
 **Over the map: trouble aboard**
 
@@ -383,7 +383,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **Over the map: evening bets**
 
-- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it. <sub>triCities.cue:26</sub>
+- **Willie:** At Bettendorf, they’re betting on when we’ll try the rapids. They have odds on if we’ll make it at all, and how far up we'll go before turning back. <sub>triCities.cue:26</sub>
 
 ### src/story/chapters/02_triCities/depot.ts
 
@@ -427,27 +427,28 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **After the hand: not at the gate, paid**
 
-- **Mick:** What do you know. Coal’s spilling over down by the tipple. Big mess. <sub>depot.cue:53</sub>
-- **Tommy:** Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it. <sub>depot.cue:56</sub>
-- *button* Leave <sub>depot.cue:57</sub>
-- *button* Take <sub>depot.cue:58</sub>
+- **Mick:** What do you know. Coal’s spilling over down by the tipple. <sub>depot.cue:53</sub>
+- **Tommy:** Wish someone would get that spill gone. <sub>depot.cue:56</sub>
+- **Tommy:** We sure can’t. We’re on strike. Can’t do nothing about it. <sub>depot.cue:58</sub>
+- *button* Leave <sub>depot.cue:59</sub>
+- *button* Take <sub>depot.cue:60</sub>
 
 **After the hand: not at the gate, not paid, last hand, first visit**
 
-- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>depot.cue:63</sub>
+- **Mick:** Good game, Captain. Come by any time. We’re not going anywhere. <sub>depot.cue:65</sub>
 
 **After the hand: not at the gate, not paid, not last hand, folded**
 
-- **Mick:** Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub>depot.cue:68</sub>
+- **Mick:** Folding, Cap’n? You wouldn’t be… letting us win, now would you? <sub>depot.cue:70</sub>
 
 **After the hand: not at the gate, not paid, not last hand, not folded**
 
-- **Tommy:** Funds for the strike chest! That should last us another day or two. <sub>depot.cue:74</sub>
-- **Tommy:** That’s the week’s bread and beans. Much obliged, Captain. <sub>depot.cue:77</sub>
-- **Tommy:** The union thanks you, Captain. <sub>depot.cue:80</sub>
-- **Mick:** Well played, Captain. <sub>depot.cue:86</sub>
-- **Mick:** Ah. You win some, you lose some. <sub>depot.cue:89</sub>
-- **Mick:** Easy come, easy go. <sub>depot.cue:92</sub>
+- **Tommy:** Funds for the strike chest! Should last us another day or two. <sub>depot.cue:76</sub>
+- **Tommy:** Much obliged, Captain. <sub>depot.cue:79</sub>
+- **Tommy:** The union thanks you, Captain. <sub>depot.cue:82</sub>
+- **Mick:** Well played, Captain. <sub>depot.cue:88</sub>
+- **Mick:** Ah. Win some, lose some. <sub>depot.cue:91</sub>
+- **Mick:** Easy come, easy go, they say. I prefer easy come. <sub>depot.cue:94</sub>
 
 ### src/story/chapters/02_triCities/bettendorf.ts
 
@@ -466,66 +467,65 @@ descriptions, the river's calls and the log's labels) is at the end.
 - *button* Three? <sub>bettendorf.cue:15</sub>
 - **You:** Isn't this the fourth city? <sub>bettendorf.cue:18</sub>
 - **Odds:** Not yet. We're just a few farms and a tent camp, still. <sub>bettendorf.cue:21</sub>
-- **Odds:** But perhaps Bettendorf will make Tri-Cities the Quad-Cities one day. <sub>bettendorf.cue:23</sub>
 
 **On the deal: first hand, not first visit, not gaylord in town**
 
-- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>bettendorf.cue:28</sub>
+- **Tripp:** Welcome back, Captain. Same house rule: three of a kind ends the game. <sub>bettendorf.cue:26</sub>
 
 **On the Flop: third hand**
 
-- **Lenny:** Everybody knows that the thaw is flowing. Everybody knows that the river’s strong. <sub>bettendorf.cue:33</sub>
+- **Lenny:** Everybody knows that the thaw is flowing. Everybody knows that the river’s strong. <sub>bettendorf.cue:31</sub>
 
 **On the Flop: not third hand, not introductions**
 
-- **Odds:** Care to bet who the next president will be? <sub>bettendorf.cue:39</sub>
-- **Odds:** Pay up, Bertram. A bet’s a bet. <sub>bettendorf.cue:42</sub>
-- **Odds:** When will you be going up the rapids? <sub>bettendorf.cue:45</sub>
-- **Odds:** Are you, by any chance, a Sagittarius? <sub>bettendorf.cue:48</sub>
-- **Odds:** Help me settle a bet. Were you born on a Sunday? <sub>bettendorf.cue:51</sub>
+- **Odds:** Care to bet who the next president will be? <sub>bettendorf.cue:37</sub>
+- **Odds:** Pay up, Bertram. A bet’s a bet. <sub>bettendorf.cue:40</sub>
+- **Odds:** When will you be going up the rapids? <sub>bettendorf.cue:43</sub>
+- **Odds:** Are you, by any chance, a Sagittarius? <sub>bettendorf.cue:46</sub>
+- **Odds:** Help me settle a bet. Were you born on a Sunday? <sub>bettendorf.cue:49</sub>
 
 **After the hand: trips**
 
-- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>bettendorf.cue:56</sub>
+- **Tripp:** Three of a kind wins the game. That settles it for tonight. <sub>bettendorf.cue:54</sub>
 
 **After the hand: last hand, not trips**
 
-- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>bettendorf.cue:61</sub>
+- **Tripp:** No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow. <sub>bettendorf.cue:59</sub>
 
 **On the deal: first hand, gaylord in town, gaylord free, not thanked**
 
-- **Gaylord:** I am in your debt, Captain. But don't expect easy winnings. <sub>bettendorf.cue:68</sub>
+- **Gaylord:** I am in your debt, Captain. But don't expect easy winnings. <sub>bettendorf.cue:66</sub>
 
 **On the deal: first hand, gaylord in town, gaylord free, thanked**
 
-- **Gaylord:** My clients? Pitiful men, lacking the skill to even lose convincingly. <sub>bettendorf.cue:73</sub>
-- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again. <sub>bettendorf.cue:75</sub>
+- **Gaylord:** My clients? Pitiful men, lacking the skill to even lose convincingly. <sub>bettendorf.cue:71</sub>
+- **Gaylord:** They’ll come back down past here soon enough, and then I will fleece them again. <sub>bettendorf.cue:73</sub>
 
 **On the deal: first hand, gaylord in town, not gaylord free, bingo days, in-laws tip**
 
-- **Gaylord:** Captain. Looking for a real game? <sub>bettendorf.cue:80</sub>
+- **Gaylord:** Captain. Looking for a real game? <sub>bettendorf.cue:78</sub>
 
 **On the deal: first hand, gaylord in town, not gaylord free, bingo days, not in-laws tip**
 
-- **Gaylord:** Ah, finally! A proper game, at last. <sub>bettendorf.cue:88</sub>
-- *button* Bingo <sub>bettendorf.cue:89</sub>
-- *button* Contract <sub>bettendorf.cue:90</sub>
-- **You:** Beats bingo, that’s for sure. <sub>bettendorf.cue:94</sub>
-- **You:** Yet you are under contract to continue the Bingo travesty tomorrow? <sub>bettendorf.cue:99</sub>
-- **Gaylord:** Ugh, don’t mention that vile game. But yes. My contract with Captain Voss stands. <sub>bettendorf.cue:104</sub>
-- **Gaylord:** For now, let’s enjoy our respite. <sub>bettendorf.cue:106</sub>
-- *button* Snag <sub>bettendorf.cue:107</sub>
-- *button* Deal <sub>bettendorf.cue:108</sub>
-- **You:** Well said. Let’s play. <sub>bettendorf.cue:112</sub>
-- **You:** No way out of that contract? <sub>bettendorf.cue:116</sub>
-- **Gaylord:** Can’t wiggle out of it, I’m afraid. <sub>bettendorf.cue:119</sub>
-- **Gaylord:** But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally. <sub>bettendorf.cue:121</sub>
-- *button* Deal <sub>bettendorf.cue:122</sub>
-- *button* Teddy <sub>bettendorf.cue:123</sub>
-- **You:** I see. Deal the cards, Mr. Montague. <sub>bettendorf.cue:127</sub>
-- **You:** President Roosevelt? In Dubuque? <sub>bettendorf.cue:131</sub>
-- **Gaylord:** That’s the one. Big supporters, his In-Laws. <sub>bettendorf.cue:134</sub>
-- **Gaylord:** If someone else were to take them up, he’d have no reason to hold me to the contract. <sub>bettendorf.cue:136</sub>
+- **Gaylord:** At last! A proper game. <sub>bettendorf.cue:86</sub>
+- *button* Bingo <sub>bettendorf.cue:87</sub>
+- *button* Contract <sub>bettendorf.cue:88</sub>
+- **You:** Beats bingo, that’s for sure. <sub>bettendorf.cue:92</sub>
+- **You:** Yet you are under contract to continue the Bingo travesty tomorrow? <sub>bettendorf.cue:97</sub>
+- **Gaylord:** Ugh, don’t mention that vile game. But yes. My contract with Captain Voss stands. <sub>bettendorf.cue:102</sub>
+- **Gaylord:** For now, let’s enjoy our respite. <sub>bettendorf.cue:104</sub>
+- *button* Snag <sub>bettendorf.cue:105</sub>
+- *button* Deal <sub>bettendorf.cue:106</sub>
+- **You:** Well said. Let’s play. <sub>bettendorf.cue:110</sub>
+- **You:** No way out of that contract? <sub>bettendorf.cue:114</sub>
+- **Gaylord:** Can’t wiggle out of the contract itself. <sub>bettendorf.cue:117</sub>
+- **Gaylord:** But there still might be a way. Jack's only going up to get his in-laws up to Dubuque, for the President’s rally. <sub>bettendorf.cue:119</sub>
+- *button* Deal <sub>bettendorf.cue:120</sub>
+- *button* Teddy <sub>bettendorf.cue:121</sub>
+- **You:** I see. Deal the cards, Mr. Montague. <sub>bettendorf.cue:125</sub>
+- **You:** President Roosevelt? In Dubuque? <sub>bettendorf.cue:129</sub>
+- **Gaylord:** Out on the campaign trail. His folks are big supporters. <sub>bettendorf.cue:132</sub>
+- **Gaylord:** If someone else were to take them up, he’d have no reason to hold me to the contract. <sub>bettendorf.cue:134</sub>
 
 ### src/story/chapters/02_triCities/gazette.ts
 
@@ -607,7 +607,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Morag:** Do you really mean that, Captain? <sub>derryBelle.cue:30</sub>
 - *button* No <sub>derryBelle.cue:31</sub>
 - *button* Yes <sub>derryBelle.cue:32</sub>
-- **You:** Forget I said anything. I would not dream to come between you lovely folks and your son-in-law. <sub>derryBelle.cue:36</sub>
+- **You:** Forget I said anything. I would not dream of coming between you lovely folks and your son-in-law. <sub>derryBelle.cue:36</sub>
 
 **After the hand: last hand, not in-laws won**
 
@@ -626,185 +626,193 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **deckLines**
 
-- Kerosene running short. <sub>log[2] · crew.ts:23</sub>
-- A fine moon tonight. After cards, Lars sang songs from his homeland. <sub>log[3] · crew.ts:24</sub>
-- Frogs along the bank complain about the weather. <sub>log[5] · crew.ts:26</sub>
-- Light rain. Pilot house roof has a leak. <sub>log[6] · crew.ts:27</sub>
+- Kerosene running short. <sub>log[2] · crew.ts:24</sub>
+- A fine moon tonight. After cards, Lars sang songs from his homeland. <sub>log[3] · crew.ts:25</sub>
+- Frogs along the bank complain about the weather. <sub>log[5] · crew.ts:27</sub>
+- Light rain. Pilot house roof has a leak. <sub>log[6] · crew.ts:28</sub>
 
 **questions**
 
-- *button* Deal <sub>[1].replies[2].label · crew.ts:95</sub>
+- *button* Deal <sub>[1].replies[2].label · crew.ts:96</sub>
 
 ### src/story/characters/crew.cue
 
 
 **On the deal: pilot news**
 
-- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>crew.cue:12</sub>
-- *button* One? <sub>crew.cue:13</sub>
-- **You:** One boat? With half the river lined up at Davenport? <sub>crew.cue:16</sub>
-- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings. <sub>crew.cue:19</sub>
+- **Willie:** I asked around, Captain. There’s only one pilot for the rapids this early. Ellie Sawyer, out of Cordova. She takes one boat up each day. <sub>crew.cue:13</sub>
+- *button* One? <sub>crew.cue:14</sub>
+- **You:** One boat? With half the river lined up at Davenport? <sub>crew.cue:17</sub>
+- **Willie:** They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and the end pot too, as her fee. <sub>crew.cue:20</sub>
+
+**On the Flop: first hand, bingo news**
+
+- **Willie:** Is it true that they switched the pilot game to Bingo? <sub>crew.cue:27</sub>
+- **Willie:** Is that like Beano, or Lotto? <sub>crew.cue:29</sub>
+- *button* Beano <sub>crew.cue:30</sub>
+- *button* Lotto <sub>crew.cue:31</sub>
+- **Willie:** It's the same thing, it seems, just a new name for it. <sub>crew.cue:35</sub>
 
 **Line: quip engine sand**
 
-- **Gus:** The engine does not care much for sand. <sub>crew.cue:27</sub>
+- **Gus:** The engine does not care much for sand. <sub>crew.cue:43</sub>
 
 **Line: quip cold beans**
 
-- **Willie:** Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove. <sub>crew.cue:32</sub>
+- **Willie:** Cold beans for supper, Captain! Would have been warm beans, if we had a stove. <sub>crew.cue:48</sub>
 
 **Line: quip burnt beans**
 
-- **Willie:** Burnt beans today, Captain. Tried heating them on the furnace. Won’t be trying that again. <sub>crew.cue:37</sub>
+- **Willie:** Burnt beans today, Captain. Tried heating them on the furnace. Won’t be trying that again. <sub>crew.cue:53</sub>
 
 **Line: quip lars sings check**
 
-- **Lars:** ♪ ♪ ♫ <sub>crew.cue:42</sub>
+- **Lars:** ♪ ♪ ♫ <sub>crew.cue:58</sub>
 
 **Line: quip lars says check**
 
-- **Lars:** Sjekk. <sub>crew.cue:47</sub>
+- **Lars:** Sjekk. <sub>crew.cue:63</sub>
 
 **Line: quip mathilda**
 
-- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>crew.cue:52</sub>
+- **Willie:** The Mathilda tried the rapids without a pilot, Captain. Came back down by evening, all washed up, cargo lost. <sub>crew.cue:68</sub>
 
 **Line: quip derry belle**
 
-- **Willie:** They say the Derry Belle is queued up at Davenport too. <sub>crew.cue:57</sub>
+- **Willie:** They say the Derry Belle is queued up at Davenport too. <sub>crew.cue:73</sub>
 
 **Line: quip too early**
 
-- **Gus:** Bit early on the thaw to go up. Current’s too strong. <sub>crew.cue:62</sub>
+- **Gus:** Bit early on the thaw to go up. Current’s too strong. <sub>crew.cue:78</sub>
 
 **Line: quip lars sings fold**
 
-- **Lars:** ♫ ♪ ♫ ♪ <sub>crew.cue:67</sub>
+- **Lars:** ♫ ♪ ♫ ♪ <sub>crew.cue:83</sub>
 
 **Line: quip lars says fold**
 
-- **Lars:** Fåld. <sub>crew.cue:72</sub>
+- **Lars:** Fåld. <sub>crew.cue:88</sub>
 
 **Line: anything broken**
 
-- **Gus:** Anything broken, Captain, play it on the table. <sub>crew.cue:78</sub>
+- **Gus:** Anything broken, Captain, play it on the table. <sub>crew.cue:94</sub>
 
 **Line: cards**
 
-- Cards, Captain? <sub>crew.cue:83</sub>
+- Cards, Captain? <sub>crew.cue:99</sub>
 
 **Line: ask willie**
 
-- **You:** What's the talk ashore, Willie? <sub>crew.cue:88</sub>
+- **You:** What's the talk ashore, Willie? <sub>crew.cue:104</sub>
 
 **Line: ask gus**
 
-- **You:** How's our engine, Mr. Klemm? <sub>crew.cue:93</sub>
+- **You:** How's our engine, Mr. Klemm? <sub>crew.cue:109</sub>
 
 **Line: ask lars**
 
-- **You:** Lars, the furnace? <sub>crew.cue:98</sub>
+- **You:** Lars, the furnace? <sub>crew.cue:114</sub>
 
 **Line: engine**
 
-- **Gus:** Right as rain, Captain. Hear her? <sub>crew.cue:104</sub>
-- *nervous* **Gus:** Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain. <sub>crew.cue:105</sub>
-- *confident* **Gus:** Purring like a cat, Captain. New bearings, the shaft smooth. She was never better. <sub>crew.cue:106</sub>
+- **Gus:** Right as rain, Captain. Hear her? <sub>crew.cue:120</sub>
+- *nervous* **Gus:** Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain. <sub>crew.cue:121</sub>
+- *confident* **Gus:** Purring like a cat, Captain. New bearings, the shaft smooth. She was never better. <sub>crew.cue:122</sub>
 
 **Line: lars sings furnace empty**
 
-- **Lars:** ♪ … <sub>crew.cue:113</sub>
+- **Lars:** ♪ … <sub>crew.cue:129</sub>
 
 **Line: lars says furnace empty**
 
-- **Lars:** Nja. Litt smått med futt. <sub>crew.cue:118</sub>
+- **Lars:** Nja. Litt smått med futt. <sub>crew.cue:134</sub>
 
 **Line: lars sings furnace low**
 
-- **Lars:** ♫ ♪ ? <sub>crew.cue:123</sub>
+- **Lars:** ♫ ♪ ? <sub>crew.cue:139</sub>
 
 **Line: lars says furnace low**
 
-- **Lars:** Ikke nok køl, kaptein. <sub>crew.cue:128</sub>
+- **Lars:** Ikke nok køl, kaptein. <sub>crew.cue:144</sub>
 
 **Line: lars sings furnace fine**
 
-- **Lars:** ♪ ♫ ♪ <sub>crew.cue:133</sub>
+- **Lars:** ♪ ♫ ♪ <sub>crew.cue:149</sub>
 
 **Line: lars says furnace fine**
 
-- **Lars:** Joda. Kan ikke klage. <sub>crew.cue:138</sub>
+- **Lars:** Joda. Kan ikke klage. <sub>crew.cue:154</sub>
 
 **Line: gossip coal price**
 
-- **Willie:** Coal’s fetching eight dollars a load at the Mercantile, Captain. <sub>crew.cue:144</sub>
-- **Willie:** Good money, for those that have any to sell. <sub>crew.cue:146</sub>
+- **Willie:** Coal’s fetching eight dollars a load at the Mercantile, Captain. <sub>crew.cue:160</sub>
+- **Willie:** Good money, for those that have any to sell. <sub>crew.cue:162</sub>
 
 **Line: gossip strike chest**
 
-- **Willie:** Rourke says the strike chest is running low. <sub>crew.cue:152</sub>
+- **Willie:** Tommy Rourke says the strike chest is running low. <sub>crew.cue:168</sub>
 
 **Line: gossip esquire**
 
-- **Willie:** They say the house always used to win in Bettendorf, until that Card Sharp came along. <sub>crew.cue:158</sub>
-- **Willie:** The one they call the Esquire. <sub>crew.cue:160</sub>
+- **Willie:** They say the house always used to win in Bettendorf, until that Card Sharp came along. <sub>crew.cue:174</sub>
+- **Willie:** The one they call the Esquire. <sub>crew.cue:176</sub>
 
 **Line: gossip davenport**
 
-- **Willie:** The captains who win at Davenport, they hardly swap a card when the table’s full. <sub>crew.cue:166</sub>
-- **Willie:** They just sit there looking stubborn, and let the others throw their money about. <sub>crew.cue:168</sub>
+- **Willie:** The captains who win at Davenport, they hardly swap a card when the table’s full. <sub>crew.cue:182</sub>
+- **Willie:** They just sit there looking stubborn, and let the others throw their money about. <sub>crew.cue:184</sub>
 
 **Line: gossip salvage**
 
-- **Willie:** Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating. <sub>crew.cue:174</sub>
+- **Willie:** Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating. <sub>crew.cue:190</sub>
 
 **Line: gossip overhaul**
 
-- **Willie:** The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says we could use one. <sub>crew.cue:180</sub>
+- **Willie:** The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says we could use one. <sub>crew.cue:196</sub>
 
 **Line: gus fixes**
 
-- **Gus:** I think I can fix {snag}, Captain. <sub>crew.cue:188</sub>
+- **Gus:** I think I can fix {snag}, Captain. <sub>crew.cue:204</sub>
 
 **Line: lars sings fixing**
 
-- **Lars:** ♪ ♫ ♫ ♪ <sub>crew.cue:193</sub>
+- **Lars:** ♪ ♫ ♫ ♪ <sub>crew.cue:209</sub>
 
 **Line: lars says fixing**
 
-- **Lars:** Ja, ja. Jeg fikser. <sub>crew.cue:198</sub>
+- **Lars:** Ja, ja. Jeg fikser. <sub>crew.cue:214</sub>
 
 **Line: willie fixes**
 
-- **Willie:** Leave that one with me, Captain! <sub>crew.cue:203</sub>
+- **Willie:** Leave that one with me, Captain! <sub>crew.cue:219</sub>
 
 **Line: anyone fixes**
 
-- Leave it with me, Captain. <sub>crew.cue:208</sub>
+- Leave it with me, Captain. <sub>crew.cue:224</sub>
 
 **Line: gus passes**
 
-- **Gus:** {snag}? Not really my trade. {fixer}? <sub>crew.cue:213</sub>
+- **Gus:** {snag}? Not really my trade. {fixer}? <sub>crew.cue:229</sub>
 
 **Line: lars sings passing**
 
-- **Lars:** ♪ ♪ ? <sub>crew.cue:218</sub>
+- **Lars:** ♪ ♪ ? <sub>crew.cue:234</sub>
 
 **Line: lars says passing**
 
-- **Lars:** Nei, nei. Ikke noe for meg. <sub>crew.cue:223</sub>
+- **Lars:** Nei, nei. Ikke noe for meg. <sub>crew.cue:239</sub>
 
 **Line: willie passes**
 
-- **Willie:** {snag}? That’s one for {fixer}, Captain. <sub>crew.cue:228</sub>
+- **Willie:** {snag}? That’s one for {fixer}, Captain. <sub>crew.cue:244</sub>
 
 **Line: flood passes**
 
-- **Flood:** Union says that’s {fixer}’s job. <sub>crew.cue:233</sub>
+- **Flood:** Union says that’s {fixer}’s job. <sub>crew.cue:249</sub>
 
 **Line: anyone passes**
 
-- Not my trade, Captain. <sub>crew.cue:238</sub>
+- Not my trade, Captain. <sub>crew.cue:254</sub>
 
 ## Davenport, the rapids, LeClaire
 
@@ -865,7 +873,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Ellie:** Ellie Sawyer, out of Cordova. I take one boat up the rapids today. <sub>noon.cue:9</sub>
 - **Ellie:** Whoever wins this table. Or if I win it myself, the runner-up. <sub>noon.cue:11</sub>
 - **Willie:** They say you’re crazy, taking boats up on the thaw. <sub>noon.cue:14</sub>
-- **Ellie:** Crazy is going up without me. <sub>noon.cue:17</sub>
+- **Ellie:** Crazy? Me? Try going up without a pilot, and I'll show you crazy. <sub>noon.cue:17</sub>
 
 **On the deal: first hand, not gaylord at the table, bingo before**
 
@@ -873,7 +881,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **On the deal: first hand, gaylord at the table, bingo before**
 
-- **Ellie:** Back for more bingo, Mr. Montague? I think this is not your game. <sub>noon.cue:29</sub>
+- **Ellie:** Back for bingo, Mr. Montague? I didn't peg you for a bingo man. <sub>noon.cue:29</sub>
 - **Gaylord:** That does not change the nature of my contract. <sub>noon.cue:33</sub>
 - **Gaylord:** Hand me that cursed card. <sub>noon.cue:35</sub>
 - *button* Bingo <sub>noon.cue:36</sub>
@@ -893,15 +901,15 @@ descriptions, the river's calls and the log's labels) is at the end.
 **Over the map: at the landing**
 
 - **Willie:** Good luck in the Pilot Games, Captain. <sub>noon.cue:70</sub>
-- **Willie:** Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon. <sub>noon.cue:72</sub>
+- **Willie:** Remember, it's three tables, five dollar stacks. The winners sit down with the pilot at noon. <sub>noon.cue:72</sub>
 
 **Over the map: won**
 
-- **Ellie:** That’s you, Captain. Get your hat. <sub>noon.cue:77</sub>
+- **Ellie:** Well played, Captain. Let's go. <sub>noon.cue:77</sub>
 
 **Over the map: lost**
 
-- **Ellie:** Not today, Captain. Same time tomorrow. <sub>noon.cue:82</sub>
+- **Ellie:** Not your day, Captain. Same time tomorrow. <sub>noon.cue:82</sub>
 
 ### src/story/chapters/03_rapids/climb.cue
 
@@ -916,7 +924,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Ellie:** Aim for the broken tree, right there. Hold that line. <sub>climb.cue:18</sub>
 - **Ellie:** We call that boulder Brazil Rock. She was a good boat, the Brazil. <sub>climb.cue:21</sub>
 - **Ellie:** Mason’s Rock to port. Steady, now. <sub>climb.cue:24</sub>
-- **Ellie:** Duck Creek chain. The War Eagle sat here a week, once. <sub>climb.cue:27</sub>
+- **Ellie:** Se the rock ledge across the river? We call that a chain. The War Eagle sat on that one a week. <sub>climb.cue:27</sub>
 
 **After the hand: moline chain**
 
@@ -924,14 +932,14 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **On the deal: campbell’s chain, first push**
 
-- **Ellie:** Campbell’s chain coming up ahead. The Louisville and the Little Eagle both broke up on the standing wave there, off the head of that island. <sub>climb.cue:37</sub>
+- **Ellie:** Campbell’s chain up ahead. Louisville and Little Eagle broke up here, on the standing wave. <sub>climb.cue:37</sub>
 
 **On the Flop: campbell’s chain**
 
 - **Ellie:** Take the wave on the bow. On the bow! <sub>climb.cue:42</sub>
 - **Ellie:** Hold... Hold... Now! Full steam! <sub>climb.cue:45</sub>
 - **Ellie:** The Danube ended her journey right here. <sub>climb.cue:48</sub>
-- **Ellie:** Next mark’s the church. Steady on. <sub>climb.cue:51</sub>
+- **Ellie:** Next mark’s the church. Steer straight on it. <sub>climb.cue:51</sub>
 
 **After the hand: campbell’s chain**
 
@@ -939,60 +947,64 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **On the deal: long reach, first push**
 
-- **Ellie:** Get a line ashore, to the ring. Tie it 'round the capstan. <sub>climb.cue:61</sub>
+- **Ellie:** Get a line ashore, to the ring on the bank. Wrap it 'round the capstan. <sub>climb.cue:61</sub>
 - **Ellie:** We’ll haul her up. <sub>climb.cue:63</sub>
 
 **On the Flop: long reach**
 
-- **Ellie:** St. Louis chain. The St. Louis was a dear loss. <sub>climb.cue:68</sub>
+- **Ellie:** St. Louis chain. A grand boat, she was. <sub>climb.cue:68</sub>
 - **Ellie:** We'll never see the likes of her again. <sub>climb.cue:70</sub>
 - **Ellie:** Cabin chain now! Mind the wreckage! <sub>climb.cue:73</sub>
-- **Ellie:** Sycamore. Limestone. It doesn’t give. <sub>climb.cue:76</sub>
-- **Ellie:** Smith’s chain. Nearly there. Don't you quit on me now. <sub>climb.cue:79</sub>
+- **Ellie:** The Sycamore ledge now, then Limestone right after. <sub>climb.cue:76</sub>
+- **Ellie:** Smith’s chain. Nearly there. <sub>climb.cue:79</sub>
 
 **After the hand: long reach**
 
-- **Ellie:** That’s the top. That’s LeClaire. We made it up. <sub>climb.cue:84</sub>
+- **Ellie:** We're above it. That’s LeClaire, right there. <sub>climb.cue:84</sub>
+- **Ellie:** Congratulations, Captain. You made it up the rapids. <sub>climb.cue:86</sub>
 
 **After the hand: not out of coal**
 
-- **Gus:** That’s a load spent, Captain. {coal} left. <sub>climb.cue:89</sub>
+- **Gus:** Spent a load of coal, Captain. {coal} left. <sub>climb.cue:90</sub>
 
 **After the hand: out of coal**
 
-- **Gus:** That’s the last of the coal, Captain. <sub>climb.cue:94</sub>
+- **Gus:** Last of the coal's gone, Captain. <sub>climb.cue:95</sub>
+- **Gus:** Pressure's dropping fast. <sub>climb.cue:97</sub>
 
 **Over the map: hampton**
 
-- **Ellie:** Long Reach next. Four chains, each steeper that the last. <sub>climb.cue:100</sub>
-- **Ellie:** St. Louis chain, Cabin chain, Sycamore, and then Smith’s. They won't be as gentle. <sub>climb.cue:102</sub>
+- **Ellie:** Long Reach next. Four chains, each steeper than the last. <sub>climb.cue:103</sub>
+- **Ellie:** St. Louis chain, Cabin chain, Sycamore, and then Smith’s. They won't be as gentle. <sub>climb.cue:105</sub>
 
 **Over the map: swept back**
 
-- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>climb.cue:108</sub>
-- **Gus:** We need more steam to make it up these rapids. <sub>climb.cue:111</sub>
+- **Ellie:** Nobody gets it every time, Captain. Same time tomorrow. <sub>climb.cue:111</sub>
+- **Gus:** We'll need more steam to make it up these rapids. <sub>climb.cue:114</sub>
 
 **Over the map: turned back**
 
-- **Ellie:** Good. That’s the right call. You know where to find me. <sub>climb.cue:117</sub>
-- **Gus:** We kept the coal, Captain. And the boat. We’ll try again. <sub>climb.cue:120</sub>
+- **Ellie:** That’s the right call. Quit while you're still afloat. <sub>climb.cue:120</sub>
+- **Ellie:** You know where to find me, should you wish to try again. <sub>climb.cue:122</sub>
+- **Gus:** She's not too beat up, Captain. <sub>climb.cue:125</sub>
+- **Gus:** We should increase power capacity before trying again. <sub>climb.cue:127</sub>
 
 **Over the map: barely felt**
 
-- **Gus:** We barely took a bite out of it, Captain. <sub>climb.cue:126</sub>
+- **Gus:** We barely took a bite out of it, Captain. <sub>climb.cue:133</sub>
 
 **Over the map: a dent**
 
-- **Gus:** We are not making much headway, Captain. <sub>climb.cue:131</sub>
-- **Gus:** River's just too strong for us today. <sub>climb.cue:133</sub>
+- **Gus:** We are not making much headway, Captain. <sub>climb.cue:138</sub>
+- **Gus:** River's just too strong for us today. <sub>climb.cue:140</sub>
 
 **Over the map: halfway**
 
-- **Gus:** Halfway up the chain, Captain! <sub>climb.cue:137</sub>
+- **Gus:** Halfway up the chain, Captain! <sub>climb.cue:144</sub>
 
 **Over the map: nearly there**
 
-- **Gus:** Nearly there, Captain. Not much further now. <sub>climb.cue:142</sub>
+- **Gus:** Nearly there, Captain. Not much further now. <sub>climb.cue:149</sub>
 
 ## The tutorial (League mode)
 
@@ -1036,7 +1048,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Morag:** A fourth card arrives. <sub>tutorial.cue:68</sub>
 - **Morag:** This is The Turn. <sub>tutorial.cue:70</sub>
 - *button* Turn? <sub>tutorial.cue:71</sub>
-- **Morag:** This is where the game is won and lost: the point of no return. <sub>tutorial.cue:74</sub>
+- **Morag:** This is where the game is won and lost. The point of no return. <sub>tutorial.cue:74</sub>
 - *button* …lost? <sub>tutorial.cue:75</sub>
 - **Morag:** Not lost, not yet. Now you swap. <sub>tutorial.cue:80</sub>
 - **Morag:** Ditch the boys, keep the queen. <sub>tutorial.cue:82</sub>
@@ -1046,23 +1058,23 @@ descriptions, the river's calls and the log's labels) is at the end.
 **On the River: first lesson**
 
 - **You:** Bah. Only number cards. <sub>tutorial.cue:91</sub>
-- **Morag:** Numbers win battles, not kings and queens. <sub>tutorial.cue:94</sub>
+- **Morag:** Kings and queens claim the glory. But numbers win the battles. <sub>tutorial.cue:94</sub>
 - **Morag:** Look at the ducks. <sub>tutorial.cue:96</sub>
 - *button* Ducks? <sub>tutorial.cue:97</sub>
-- **Morag:** Hush. This is The River. <sub>tutorial.cue:100</sub>
+- **Morag:** This is The River. <sub>tutorial.cue:100</sub>
 - **Morag:** Pick cards to go with the ones in the middle. <sub>tutorial.cue:102</sub>
 - *button* Five? <sub>tutorial.cue:103</sub>
 - **Morag:** Five make a hand. Tap your queen and your deuce. <sub>tutorial.cue:106</sub>
 
 **After the hand: first lesson**
 
-- **Morag:** There you go: the mighty aces brought low by a flock of ducks. <sub>tutorial.cue:111</sub>
+- **Morag:** Well, there you go. The mighty aces brought low by a flock of ducks. <sub>tutorial.cue:111</sub>
 - *button* Ducks?? <sub>tutorial.cue:112</sub>
 - **Morag:** Deuces, or Ducks, when they come in pairs. <sub>tutorial.cue:115</sub>
 - **Morag:** Because they look a bit like ducks, swimming on the river. <sub>tutorial.cue:117</sub>
 - *button* Aces, then? <sub>tutorial.cue:118</sub>
 - **Morag:** A pair of aces are Bullets, and so on. <sub>tutorial.cue:121</sub>
-- **Morag:** Knowing how ducks can beat bullets is the same as knowing when to fold and when to call. <sub>tutorial.cue:123</sub>
+- **Morag:** Knowing how ducks can beat bullets is how you know when to fold and when to call. <sub>tutorial.cue:123</sub>
 - *button* Call? <sub>tutorial.cue:124</sub>
 - *button* Fold? <sub>tutorial.cue:125</sub>
 - **Morag:** Better shown than told. Another hand. <sub>tutorial.cue:128</sub>
@@ -1075,11 +1087,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 **On the Turn: second lesson**
 
 - **Morag:** When there is no cost to stay in the game, that is a check. <sub>tutorial.cue:139</sub>
-- **Morag:** You should always check. <sub>tutorial.cue:141</sub>
+- **Morag:** There's no reason to fold when you can check instead. <sub>tutorial.cue:141</sub>
 - **Morag:** Let me see your cards… <sub>tutorial.cue:145</sub>
 - **Morag:** Two jacks. Against four hearts on the board, and a player who just checked. That’s a folding hand. <sub>tutorial.cue:147</sub>
 - *button* Fold? <sub>tutorial.cue:148</sub>
-- **Morag:** A big part of the game is knowing when to quit. <sub>tutorial.cue:151</sub>
+- **Morag:** Knowing when to quit is the core of the game. Most players never master it. <sub>tutorial.cue:151</sub>
 
 **After the hand: second lesson**
 
@@ -1092,19 +1104,19 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **On the Flop: the hands**
 
-- **Morag:** Hands it is, then. I’ll rig the deck and we’ll play cards open: you see my cards, I see yours. <sub>tutorial.cue:172</sub>
+- **Morag:** Hands it is, then. I’ll rig the deck and we’ll both play cards open. You'll see my cards, and I'll see yours. <sub>tutorial.cue:172</sub>
 - *button* Yes, ma’am <sub>tutorial.cue:173</sub>
 - **Morag:** We share these cards in the middle. See your ace? <sub>tutorial.cue:176</sub>
 - *button* High card <sub>tutorial.cue:177</sub>
-- **Morag:** That’s the high card. If you play that and I play my king, you win. <sub>tutorial.cue:180</sub>
+- **Morag:** A high card is worth something, but not much. If you play that Ace and I play my king, you win. <sub>tutorial.cue:180</sub>
 - **Morag:** But I can play my deuce instead, and have a pair. Any pair beats any high card. So what do you do? <sub>tutorial.cue:183</sub>
 - *button* Pair <sub>tutorial.cue:184</sub>
-- **Morag:** Right: you play the four. Your pair of fours beats my pair of deuces. <sub>tutorial.cue:187</sub>
+- **Morag:** Right, you play the four. Your pair of fours beats my pair of deuces. <sub>tutorial.cue:187</sub>
 - *button* Ducks! <sub>tutorial.cue:188</sub>
-- **Morag:** Yes: a pair of deuces is called ducks. Well done. <sub>tutorial.cue:191</sub>
+- **Morag:** Yes. A pair of deuces is called ducks. Well done. <sub>tutorial.cue:191</sub>
 - **Morag:** But I have a four too. And two pair beats one pair. So what do you do? <sub>tutorial.cue:194</sub>
 - *button* Swap? <sub>tutorial.cue:195</sub>
-- **Morag:** That’s right. These are all weak hands. <sub>tutorial.cue:198</sub>
+- **Morag:** You are correct in the best way. These are all weak hands. <sub>tutorial.cue:198</sub>
 - **Morag:** Let me rifle the deck for something that suits you better. Throw away the seven and the four. <sub>tutorial.cue:201</sub>
 
 **On the Turn: the hands**
@@ -1120,11 +1132,11 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Morag:** Exactly. That straight is called the wheel, and since its highest card is a five, it doesn’t beat my straight. <sub>tutorial.cue:226</sub>
 - **Morag:** So you must try something else. <sub>tutorial.cue:229</sub>
 - *button* Flush <sub>tutorial.cue:230</sub>
-- **Morag:** That’s right! Five cards of the same suit are called a flush, and a flush beats any straight. <sub>tutorial.cue:233</sub>
+- **Morag:** Correct! Five cards of the same suit are called a flush, and a flush beats any straight. <sub>tutorial.cue:233</sub>
 - *button* I win? <sub>tutorial.cue:234</sub>
 - **Morag:** Not yet. See the pair on the board? <sub>tutorial.cue:237</sub>
 - *button* Ducks <sub>tutorial.cue:238</sub>
-- **Morag:** With a pair in the middle, someone could easily have a full house: a pair and a three of a kind together. <sub>tutorial.cue:241</sub>
+- **Morag:** With a pair in the middle, someone could easily have a full house. A house is a pair and a three of a kind together. <sub>tutorial.cue:241</sub>
 - **Morag:** A full house beats every hand we have now, pretty as they are. <sub>tutorial.cue:244</sub>
 - *button* I lose? <sub>tutorial.cue:245</sub>
 - **Morag:** Most likely, unless you give up the hand you’ve got. A flush is a decent hand, but often not good enough with a pair in the middle. <sub>tutorial.cue:248</sub>
@@ -1139,7 +1151,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Morag:** Exactly! And so do I: ducks full of crabs. Whose hand is stronger? <sub>tutorial.cue:265</sub>
 - *button* Yours <sub>tutorial.cue:266</sub>
 - *button* Mine <sub>tutorial.cue:267</sub>
-- **Morag:** No: mine is weaker. Your house has three threes; mine only three deuces. The bigger three wins. <sub>tutorial.cue:271</sub>
+- **Morag:** No. My hand is weaker. Your house has three threes; mine only three deuces. The bigger three wins. <sub>tutorial.cue:271</sub>
 - *button* I win? <sub>tutorial.cue:272</sub>
 - **Morag:** You are right: your house is stronger. <sub>tutorial.cue:276</sub>
 - *button* I win? <sub>tutorial.cue:277</sub>
@@ -1147,8 +1159,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - *button* Four of a kind <sub>tutorial.cue:282</sub>
 - **Morag:** Quite so. Four alike, also called quads, is the strongest hand on this board. <sub>tutorial.cue:286</sub>
 - *button* Strongest? <sub>tutorial.cue:287</sub>
-- **Morag:** Well, there are also straight flushes: all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them. <sub>tutorial.cue:290</sub>
-- **Morag:** And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see. <sub>tutorial.cue:294</sub>
+- **Morag:** Well, there are also straight flushes. That's all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them. <sub>tutorial.cue:290</sub>
+- **Morag:** And those are the hands. In case you forget, they’re ranked in How it works. Crack open the question mark and see. <sub>tutorial.cue:294</sub>
 - **Morag:** Now play your four threes. <sub>tutorial.cue:297</sub>
 
 **After the hand: the hands**
@@ -1158,7 +1170,7 @@ descriptions, the river's calls and the log's labels) is at the end.
 
 **After the hand: on to the snags**
 
-- **Morag:** And that’s how you dodge snags: you win, or you fold wisely. <sub>tutorial.cue:309</sub>
+- **Morag:** That’s how you dodge snags. Win, or fold wisely. <sub>tutorial.cue:309</sub>
 - *button* Snag? <sub>tutorial.cue:310</sub>
 - **Morag:** Ah yes, snags. We’d need some stakes for that. Here, have some buttons, so we have something for the pot. <sub>tutorial.cue:313</sub>
 - *button* Buttons? <sub>tutorial.cue:314</sub>
@@ -1189,8 +1201,8 @@ descriptions, the river's calls and the log's labels) is at the end.
 - **Morag:** Hmph. Grudging Respect, landed on me. <sub>tutorial.cue:353</sub>
 - **Morag:** I suppose you’ve earned it. <sub>tutorial.cue:355</sub>
 - *button* Next <sub>tutorial.cue:356</sub>
-- **Morag:** A full house: a fine hand, with no room for a snag. <sub>tutorial.cue:359</sub>
-- **Morag:** The pot is yours. So is your Respect, still. <sub>tutorial.cue:361</sub>
+- **Morag:** A full house is a fine hand, but it has no room to carry a snag. <sub>tutorial.cue:359</sub>
+- **Morag:** You take the pot, but you keep the grudging respect. <sub>tutorial.cue:361</sub>
 - *button* Next <sub>tutorial.cue:362</sub>
 - **Morag:** And now you carry my Oath. <sub>tutorial.cue:365</sub>
 - **Morag:** Mind your cards. <sub>tutorial.cue:367</sub>

@@ -24,7 +24,7 @@ ELLIE [aside]
 Mason’s Rock to port. Steady, now.
 
 ELLIE [aside]
-Duck Creek chain. The War Eagle sat here a week, once.
+Se the rock ledge across the river? We call that a chain. The War Eagle sat on that one a week.
 
 ## After the hand: moline chain
 
@@ -34,7 +34,7 @@ And that’s the Moline chain passed. That was the easy one.
 ## On the deal: campbell’s chain, first push
 
 ELLIE
-Campbell’s chain coming up ahead. The Louisville and the Little Eagle both broke up on the standing wave there, off the head of that island.
+Campbell’s chain up ahead. Louisville and Little Eagle broke up here, on the standing wave.
 
 ## On the Flop: campbell’s chain [in turn]
 
@@ -48,7 +48,7 @@ ELLIE [aside]
 The Danube ended her journey right here.
 
 ELLIE [aside]
-Next mark’s the church. Steady on.
+Next mark’s the church. Steer straight on it.
 
 ## After the hand: campbell’s chain
 
@@ -58,14 +58,14 @@ Campbell’s is behind us. Tell your first mate to breathe.
 ## On the deal: long reach, first push
 
 ELLIE
-Get a line ashore, to the ring. Tie it 'round the capstan.
+Get a line ashore, to the ring on the bank. Wrap it 'round the capstan.
 
 We’ll haul her up.
 
 ## On the Flop: long reach [in turn]
 
 ELLIE [aside]
-St. Louis chain. The St. Louis was a dear loss.
+St. Louis chain. A grand boat, she was. 
 
 We'll never see the likes of her again.
 
@@ -73,31 +73,34 @@ ELLIE [aside]
 Cabin chain now! Mind the wreckage!
 
 ELLIE [aside]
-Sycamore. Limestone. It doesn’t give.
+The Sycamore ledge now, then Limestone right after.
 
 ELLIE [aside]
-Smith’s chain. Nearly there. Don't you quit on me now.
+Smith’s chain. Nearly there.
 
 ## After the hand: long reach
 
 ELLIE [when: wonAll]
-That’s the top. That’s LeClaire. We made it up.
+We're above it. That’s LeClaire, right there.
 
+Congratulations, Captain. You made it up the rapids.
 ## After the hand: not out of coal
 
 GUS [when: lostAll]
-That’s a load spent, Captain. {coal} left.
+Spent a load of coal, Captain. {coal} left.
 
 ## After the hand: out of coal
 
 GUS [when: lostAll]
-That’s the last of the coal, Captain.
+Last of the coal's gone, Captain.
+
+Pressure's dropping fast.
 
 ## Over the map: hampton
 // Hampton: deep water close in to the shore, and the only breather on the way up.
 
 ELLIE
-Long Reach next. Four chains, each steeper that the last.
+Long Reach next. Four chains, each steeper than the last.
 
 St. Louis chain, Cabin chain, Sycamore, and then Smith’s. They won't be as gentle.
 
@@ -108,16 +111,20 @@ ELLIE
 Nobody gets it every time, Captain. Same time tomorrow.
 
 GUS
-We need more steam to make it up these rapids.
+We'll need more steam to make it up these rapids.
 
 ## Over the map: turned back
 // Calling it off
 
 ELLIE
-Good. That’s the right call. You know where to find me.
+That’s the right call. Quit while you're still afloat.
+
+You know where to find me, should you wish to try again.
 
 GUS
-We kept the coal, Captain. And the boat. We’ll try again.
+She's not too beat up, Captain.
+
+We should increase power capacity before trying again.
 
 ## Over the map: barely felt
 // Gus, after a failed push: how much of it you took (under a quarter, under half, under three quarters, more).

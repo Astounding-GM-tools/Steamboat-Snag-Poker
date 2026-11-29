@@ -44,18 +44,22 @@ describe('cue scripts at the table', () => {
     const depot = readCue(CUES.depot.text, 'depot', CUES.depot.conditions);
     const none = { 'at the gate': false, 'first visit': false, 'even hand': false, paid: false, 'last hand': false, folded: false };
     const chat = (k: number) => cueRound(depot, 'depot', { ...none, 'even hand': true }, { pick: () => k }).flop!;
-    expect(chat(0)).toMatchObject([{ who: 'foreman', size: 'aside', once: 'sixteenTons' }]);
-    expect(chat(1)).toMatchObject([{ who: 'rourke', replies: [{ label: 'Good' }, { label: 'Striking' }] }]);
-    expect(chat(2)[0].text).toBe('Coal’s getting expensive, I hear. No better upriver.');
+    // The picked speech, and only it: each of the three a different one (their words are the author's).
+    const picked = [0, 1, 2].map((k) => chat(k).filter((l) => !l.branch));
+    expect(picked.every((p) => p.length === 1)).toBe(true);
+    expect(new Set(picked.map((p) => p[0].id)).size).toBe(3);
+    expect(picked[0][0]).toMatchObject({ who: 'foreman', size: 'aside', once: 'sixteenTons' });
+    expect(picked[1][0].replies).toHaveLength(2);
     // After a hand: one for a loss and one for a win; the table says the one that fits.
     const after = cueRound(depot, 'depot', none, { pick: () => 2 }).verdict!;
-    expect(after.map((l) => [l.who, l.when, l.text])).toEqual([
-      ['rourke', 'lost', 'The union thanks you, Captain.'],
-      ['foreman', 'won', 'Easy come, easy go.'],
+    expect(after.map((l) => [l.who, l.when])).toEqual([
+      ['rourke', 'lost'],
+      ['foreman', 'won'],
     ]);
+    // At the gate the first time: leave (and that's it), or play, by way of the foreman's friendly game.
     expect(cueRound(depot, 'depot', { ...none, 'at the gate': true, 'first visit': true }).deal?.[2].replies).toMatchObject([
-      { label: 'Leave', effect: 'leave', end: true },
-      { label: 'Snag?', go: expect.stringContaining('friendly') },
+      { effect: 'leave', end: true },
+      { go: expect.stringContaining('friendly') },
     ]);
   });
 

@@ -9,6 +9,7 @@ import { called, capital } from '../lines';
 import { namedLine, placeRound, readPlace } from '../cue';
 import { CUES } from '../cues';
 import { A_WEEK } from '../numbers';
+import { FLAG } from '../flags';
 
 /** The evening's game aboard: crew and lantern, for buttons. */
 export const deckGame: EncounterDef = { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 };
@@ -102,10 +103,18 @@ export function deckTalk(context: TalkContext): RoundScript {
   const { hand, seed, fixed, day } = context;
   const quips = deckQuips(day);
   const broken = context.journey.snags.some((j) => FIXABLE.includes(j.index));
+  // What the file has for this evening (crew.cue): Willie's word on bingo, the once, after the Captain's first bingo noon.
+  const flags = context.journey.flags;
+  const evening = placeRound(CREW, {
+    'pilot news': false,
+    'first hand': hand === 1,
+    'bingo news': flags.includes(FLAG.bingo) && !flags.includes('said:beano'),
+  });
   return {
     // Something broken aboard: Gus says where it goes, the first hand. Then the Captain's questions, if any.
     deal: [...(hand === 1 && broken ? [said('anything broken')] : []), ...questions(context)],
-    flop: [new Rng(seed).shuffle(quips)[hand % quips.length]],
+    // Someone says something, or Willie asks his question instead.
+    flop: evening.flop ?? [new Rng(seed).shuffle(quips)[hand % quips.length]],
     verdict: fixed.flatMap(({ id, snag }): SpeechLine[] => {
       const name = t(`joker.${snag}`);
       const fixer = snagDef(snag).fixer ?? id;
@@ -137,6 +146,6 @@ export function gossip({ journey, day }: TalkContext): CrewLine {
 
 /** The evening Willie comes back from ashore: the pilot, the first time. */
 export const deckIntelTalk = (context: TalkContext): RoundScript => {
-  const news = placeRound(CREW, { 'pilot news': context.hand === 1 && !context.met });
+  const news = placeRound(CREW, { 'pilot news': context.hand === 1 && !context.met, 'first hand': context.hand === 1, 'bingo news': false });
   return { ...deckTalk(context), ...(news.deal ? { deal: news.deal } : {}) };
 };

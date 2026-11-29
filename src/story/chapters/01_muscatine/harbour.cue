@@ -12,7 +12,7 @@ Here to pay your dock fee, I suppose? Thirty-seven dollars. A good deal of money
 
 === snag
 HARBOUR MASTER
-Hrmpf. The River Code: can’t refuse that. But only five rounds, and whoever holds the bill after that settles it. Agreed?
+Hrmpf. Can’t refuse the River Code. But only five rounds, and whoever holds the bill after that settles it. Agreed?
 + Pay [pay] -> end
 + Deal [snag] -> end
 

@@ -8,7 +8,7 @@
 // Tied up below the Moline chain, to fish out what the rapids took off the boats that tried going up.
 
 GUS
-Don’t need coal for this, Captain. Just patience and a boat hook.
+Don’t need much coal for this, Captain. Just patience and a boat hook.
 
 ## Over the map: trouble aboard
 
@@ -23,4 +23,4 @@ We’re a hop and a skip from broke, Captain. I could wade ashore and ask around
 ## Over the map: evening bets
 
 WILLIE
-At Bettendorf, they’re betting on when we’ll try the rapids. And if we’ll make it.
+At Bettendorf, they’re betting on when we’ll try the rapids. They have odds on if we’ll make it at all, and how far up we'll go before turning back.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { QUIPS } from '../characters/sandy';
+import { QUIPS, SANDY_TALK } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
 import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
@@ -512,6 +512,22 @@ describe('table talk', () => {
     expect(said({ fixed: [{ id: 'rourke', snag: DOCK_FEE }] })).toContain('nothing better to do');
   });
 
+  it('has Willie ask about bingo, once, the evening after the Captain has sat a bingo noon', () => {
+    const at = (flags: string[], hand = 1) => deck({ ...context, hand, journey: { ...context.journey, flags } }).flop!;
+    // Before any bingo: the usual remark.
+    expect(at([])[0].replies).toBeUndefined();
+    // After it: Willie's question on the first hand's Flop, both answers leading to the same conclusion, asked once.
+    const [asks, ...rest] = at(['met:bingo']);
+    expect(asks).toMatchObject({ who: 'willie', once: 'beano' });
+    const goes = asks.replies!.map((r) => r.go);
+    expect(goes).toHaveLength(2);
+    expect(new Set(goes).size).toBe(1);
+    expect(rest.find((l) => l.id === goes[0])).toMatchObject({ who: 'willie', branch: true });
+    // Not on a later hand, and not again once asked.
+    expect(at(['met:bingo'], 2)[0].once).toBeUndefined();
+    expect(at(['met:bingo', 'said:beano'])[0].once).toBeUndefined();
+  });
+
   it('has Lars sing until he has a week of words', () => {
     const fixing = (day: number) => deck({ ...context, day, fixed: [{ id: 'lars', snag: TROUBLE.brokenPole }] }).verdict![0].text;
     expect(fixing(2)).toContain('♪');
@@ -729,9 +745,11 @@ describe('the Tri-Cities', () => {
       const script = inMood(talk({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey }), journey.parts);
       return script.deal!.find((l) => l.id === 'ask:gus')!;
     };
-    expect(gusSays(0).text).toMatch(/Grinding itself to death/);
+    // (In the file's words: his plain answer, and the nervous one in its place.)
+    const engine = namedLine(readPlace(CUES.crew), 'engine');
+    expect(gusSays(0).text).toBe((engine.alt as { nervous: string }).nervous);
     expect(gusSays(0).mood).toBe('nervous');
-    expect(gusSays(1).text).toMatch(/Right as rain/);
+    expect(gusSays(1).text).toBe(engine.text);
     expect(gusSays(1).mood).toBeUndefined();
     expect(gusSays(2).mood).toBe('confident');
   });
@@ -745,7 +763,7 @@ describe('the Tri-Cities', () => {
     const flush = { ...broke, purse: 60, coal: 6, upgrades: ['boilerOverhaul'] };
     // (By its words, as Willie says them.)
     const crew = readPlace(CUES.crew);
-    for (let day = 0; day < 6; day++) expect(String(namedLine(crew, gossip(ctx(flush, day))).text)).not.toMatch(/Coal’s fetching|strike chest|boiler/);
+    for (let day = 0; day < 6; day++) expect(['gossip coal price', 'gossip strike chest', 'gossip overhaul']).not.toContain(gossip(ctx(flush, day)));
   });
 
   it('lets you walk away from the depot and stay where you were', () => {
@@ -773,13 +791,16 @@ describe('Sandy', () => {
     }
   });
 
-  it('has a baker’s dozen one-liners, exactly', () => {
-    expect(QUIPS).toBe(13);
+  it('has one-liners to tell', () => {
+    // (Some one-liners: how many is the author's; the file says "aim for a dozen".)
+    expect(QUIPS).toBeGreaterThan(0);
   });
 
   it('repeats its last morning once it has no more', () => {
     const open = [2, 3, 4, 5].map((attempt) => String(sandy({ ...context, hand: 1, attempt }).deal?.[0].text));
-    expect(open.at(-1)).toBe('Welcome back, Captain, have a seat. It’s five o’clock somewhere, I’m sure.');
+    // (The last of the file's mornings: there's one today.)
+    const mornings = SANDY_TALK.script.sections.find((s) => s.moment === 'on the deal' && s.tags.length)!.lines.map((l) => l.beats.join('\n'));
+    expect(open.at(-1)).toBe(mornings.at(-1));
     expect(open.at(-2)).toBe(open.at(-1));
   });
 
@@ -787,7 +808,8 @@ describe('Sandy', () => {
     const round = (attempt: number) => sandy({ ...context, hand: 3, attempt }).deal!;
     expect(round(1)[0].replies?.length).toBe(2);
     expect(round(1)[0].text).not.toEqual(round(2)[0].text);
-    expect(sandy({ ...context, hand: 4, attempt: 1 }).deal?.[0].text).toBe('Last call!');
+    const lastCall = SANDY_TALK.script.sections.find((s) => s.moment === 'on the deal' && s.conditions.some((c) => c.name === 'last hand'))!.lines[0].beats.join('\n');
+    expect(sandy({ ...context, hand: 4, attempt: 1 }).deal?.[0].text).toBe(lastCall);
   });
 });
 

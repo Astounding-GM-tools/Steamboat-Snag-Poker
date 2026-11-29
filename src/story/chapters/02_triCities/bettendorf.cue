@@ -20,8 +20,6 @@ Isn't this the fourth city?
 ODDS
 Not yet. We're just a few farms and a tent camp, still.
 
-But perhaps Bettendorf will make Tri-Cities the Quad-Cities one day.
-
 ## On the deal: first hand, not first visit, not gaylord in town
 
 TRIPP
@@ -85,7 +83,7 @@ Captain. Looking for a real game?
 // Derry Belle’s open of an evening.
 
 GAYLORD
-Ah, finally! A proper game, at last.
+At last! A proper game.
 + Bingo -> beats
 + Contract -> travesty
 
@@ -116,9 +114,9 @@ YOU
 No way out of that contract?
 
 GAYLORD
-Can’t wiggle out of it, I’m afraid.
+Can’t wiggle out of the contract itself.
 
-But there might be a way, still: he’s only going up the rapids to get his In-Laws up to Dubuque, for the President’s rally.
+But there still might be a way. Jack's only going up to get his in-laws up to Dubuque, for the President’s rally.
 + Deal -> hm
 + Teddy -> teddy
 
@@ -131,6 +129,6 @@ YOU
 President Roosevelt? In Dubuque?
 
 GAYLORD [once: inLaws]
-That’s the one. Big supporters, his In-Laws.
+Out on the campaign trail. His folks are big supporters.
 
 If someone else were to take them up, he’d have no reason to hold me to the contract.

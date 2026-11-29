@@ -50,10 +50,12 @@ Coal’s getting expensive, I hear. No better upriver.
 ## After the hand: not at the gate, paid
 
 MICK
-What do you know. Coal’s spilling over down by the tipple. Big mess.
+What do you know. Coal’s spilling over down by the tipple. 
 
 TOMMY
-Wish someone would get that spill gone. We sure can’t. We’re on strike. Can’t do nothing about it.
+Wish someone would get that spill gone.
+
+We sure can’t. We’re on strike. Can’t do nothing about it.
 + Leave [leave]
 + Take [take]
 
@@ -71,10 +73,10 @@ Folding, Cap’n? You wouldn’t be… letting us win, now would you?
 // The chest’s thanks, if it’s had your money.
 
 TOMMY [aside, when: lost]
-Funds for the strike chest! That should last us another day or two.
+Funds for the strike chest! Should last us another day or two.
 
 TOMMY [aside, when: lost]
-That’s the week’s bread and beans. Much obliged, Captain.
+Much obliged, Captain.
 
 TOMMY [aside, when: lost]
 The union thanks you, Captain.
@@ -86,7 +88,7 @@ MICK [aside, when: won]
 Well played, Captain.
 
 MICK [aside, when: won]
-Ah. You win some, you lose some.
+Ah. Win some, lose some.
 
 MICK [aside, when: won]
-Easy come, easy go.
+Easy come, easy go, they say. I prefer easy come.

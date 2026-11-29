@@ -3,20 +3,36 @@
 // have to say about the boat. Mostly named lines, the crew’s code choosing which (characters/crew.ts).
 // Lars sings for his first week (the language is beyond him, and his own is half a tune anyway); after
 // that he has a word or two: each of his lines comes twice, “lars sings …” and “lars says …”.
-// Conditions: pilot news (the evening Willie comes back from ashore, the first time).
+// Conditions: pilot news (the evening Willie comes back from ashore, the first time); first hand; bingo news
+// (the Captain has sat a bingo noon at the Pilot Games, and Willie hasn't asked about it yet).
 // {snag}: a snag by its name; {fixer}: who should see to it.
 
 ## On the deal: pilot news
 
 WILLIE
-I asked around, Captain. There’s only one pilot for the rapids this early: Ellie Sawyer, out of Cordova. She takes one boat up each day.
+I asked around, Captain. There’s only one pilot for the rapids this early. Ellie Sawyer, out of Cordova. She takes one boat up each day.
 + One?
 
 YOU
 One boat? With half the river lined up at Davenport?
 
 WILLIE
-They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and their winnings.
+They play for it, Captain. Snag, of course. Five dollars in the morning, and the winners sit down with her at noon. She’ll take whoever wins, and the end pot too, as her fee.
+
+## On the Flop: first hand, bingo news
+// Once, the first evening after a bingo noon: in place of the first hand's remark. (The game was called beano,
+// or lotto, until the name bingo caught on, in the late 1920s.)
+
+WILLIE [once: beano]
+Is it true that they switched the pilot game to Bingo?
+
+Is that like Beano, or Lotto?
++ Beano -> same-thing
++ Lotto -> same-thing
+
+=== same-thing
+WILLIE
+It's the same thing, it seems, just a new name for it.
 
 // Round the lantern, on the Flop: one of these a hand.
 // (Gus doesn’t ask for things: it’s his engine, and he’s at a loss with it.)
@@ -29,7 +45,7 @@ The engine does not care much for sand.
 ## Line: quip cold beans
 
 WILLIE [aside]
-Cold beans for supper, Captain! Woulda been warm beans, if’n we had a stove.
+Cold beans for supper, Captain! Would have been warm beans, if we had a stove.
 
 ## Line: quip burnt beans
 
@@ -149,7 +165,7 @@ Good money, for those that have any to sell.
 // The depot: what the foreman never says. (Under six loads aboard.)
 
 WILLIE
-Rourke says the strike chest is running low.
+Tommy Rourke says the strike chest is running low.
 
 ## Line: gossip esquire
 // (Under fifteen dollars, once you’ve been to Bettendorf.)

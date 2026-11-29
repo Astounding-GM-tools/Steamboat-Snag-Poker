@@ -14,7 +14,7 @@ WILLIE
 They say you’re crazy, taking boats up on the thaw.
 
 ELLIE
-Crazy is going up without me.
+Crazy? Me? Try going up without a pilot, and I'll show you crazy.
 
 ## On the deal: first hand, not gaylord at the table, bingo before
 // Gaylord out of it: Snag again, and Ellie glad of it. (A draft.)
@@ -26,7 +26,7 @@ Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then
 // Every day after the first: a word before the deal, and it’s bingo again. The author’s lines.
 
 ELLIE
-Back for more bingo, Mr. Montague? I think this is not your game.
+Back for bingo, Mr. Montague? I didn't peg you for a bingo man.
 
 GAYLORD
 (nervous)
@@ -69,14 +69,14 @@ Bingo?
 WILLIE
 Good luck in the Pilot Games, Captain.
 
-Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.
+Remember, it's three tables, five dollar stacks. The winners sit down with the pilot at noon.
 
 ## Over the map: won
 
 ELLIE
-That’s you, Captain. Get your hat.
+Well played, Captain. Let's go.
 
 ## Over the map: lost
 
 ELLIE
-Not today, Captain. Same time tomorrow.
+Not your day, Captain. Same time tomorrow.

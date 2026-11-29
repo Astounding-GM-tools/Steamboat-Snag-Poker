@@ -71,7 +71,7 @@ This is The Turn.
 + Turn?
 
 MORAG [aside, quip]
-This is where the game is won and lost: the point of no return.
+This is where the game is won and lost. The point of no return.
 + …lost?
 
 // The boys (jack and king) go; no word of what might come, so the ducks arrive as luck, not prophecy.
@@ -91,13 +91,13 @@ YOU [aside]
 Bah. Only number cards.
 
 MORAG [aside, quip]
-Numbers win battles, not kings and queens.
+Kings and queens claim the glory. But numbers win the battles.
 
 Look at the ducks.
 + Ducks?
 
 MORAG [aside, quip]
-Hush. This is The River.
+This is The River.
 
 Pick cards to go with the ones in the middle.
 + Five?
@@ -108,7 +108,7 @@ Five make a hand. Tap your queen and your deuce.
 ## After the hand: first lesson
 
 MORAG
-There you go: the mighty aces brought low by a flock of ducks.
+Well, there you go. The mighty aces brought low by a flock of ducks.
 + Ducks??
 
 MORAG
@@ -120,7 +120,7 @@ Because they look a bit like ducks, swimming on the river.
 MORAG
 A pair of aces are Bullets, and so on.
 
-Knowing how ducks can beat bullets is the same as knowing when to fold and when to call.
+Knowing how ducks can beat bullets is how you know when to fold and when to call.
 + Call?
 + Fold?
 
@@ -138,7 +138,7 @@ Swap a card, or keep them and see what comes?
 MORAG [aside]
 When there is no cost to stay in the game, that is a check.
 
-You should always check.
+There's no reason to fold when you can check instead.
 
 // She looks at your cards first: everything she says is true from what she can see.
 MORAG [aside, quip]
@@ -148,7 +148,7 @@ Two jacks. Against four hearts on the board, and a player who just checked. That
 + Fold?
 
 MORAG [aside, move: fold]
-A big part of the game is knowing when to quit.
+Knowing when to quit is the core of the game. Most players never master it.
 
 ## After the hand: second lesson
 
@@ -169,7 +169,7 @@ Do you know your hands, child? Which beats which?
 // card, you tap it and the button names what it makes: shown, not played.
 
 MORAG [show]
-Hands it is, then. I’ll rig the deck and we’ll play cards open: you see my cards, I see yours.
+Hands it is, then. I’ll rig the deck and we’ll both play cards open. You'll see my cards, and I'll see yours.
 + Yes, ma’am
 
 MORAG [quip, show me: Ah]
@@ -177,25 +177,25 @@ We share these cards in the middle. See your ace?
 + High card
 
 MORAG
-That’s the high card. If you play that and I play my king, you win.
+A high card is worth something, but not much. If you play that Ace and I play my king, you win.
 
 MORAG [show me: 4c]
 But I can play my deuce instead, and have a pair. Any pair beats any high card. So what do you do?
 + Pair
 
 MORAG
-Right: you play the four. Your pair of fours beats my pair of deuces.
+Right, you play the four. Your pair of fours beats my pair of deuces.
 + Ducks!
 
 MORAG
-Yes: a pair of deuces is called ducks. Well done.
+Yes. A pair of deuces is called ducks. Well done.
 
 MORAG
 But I have a four too. And two pair beats one pair. So what do you do?
 + Swap?
 
 MORAG
-That’s right. These are all weak hands.
+You are correct in the best way. These are all weak hands.
 
 MORAG [aside, move: 7s 4c]
 Let me rifle the deck for something that suits you better. Throw away the seven and the four.
@@ -230,7 +230,7 @@ So you must try something else.
 + Flush
 
 MORAG
-That’s right! Five cards of the same suit are called a flush, and a flush beats any straight.
+Correct! Five cards of the same suit are called a flush, and a flush beats any straight.
 + I win?
 
 MORAG [quip]
@@ -238,7 +238,7 @@ Not yet. See the pair on the board?
 + Ducks
 
 MORAG
-With a pair in the middle, someone could easily have a full house: a pair and a three of a kind together.
+With a pair in the middle, someone could easily have a full house. A house is a pair and a three of a kind together.
 
 MORAG
 A full house beats every hand we have now, pretty as they are.
@@ -268,7 +268,7 @@ Exactly! And so do I: ducks full of crabs. Whose hand is stronger?
 
 === weaker
 MORAG
-No: mine is weaker. Your house has three threes; mine only three deuces. The bigger three wins.
+No. My hand is weaker. Your house has three threes; mine only three deuces. The bigger three wins.
 + I win? -> better
 
 === stronger
@@ -287,11 +287,11 @@ Quite so. Four alike, also called quads, is the strongest hand on this board.
 + Strongest?
 
 MORAG
-Well, there are also straight flushes: all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.
+Well, there are also straight flushes. That's all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.
 
 // How it works has them all, best first: she points at the “?”, and the lesson goes on once it’s been opened and closed.
 MORAG [move: help]
-And those are the hands. In case you forget, they’re ranked in How it works: open the question mark and see.
+And those are the hands. In case you forget, they’re ranked in How it works. Crack open the question mark and see.
 
 MORAG [aside, move: 3 3]
 Now play your four threes.
@@ -306,7 +306,7 @@ Four threes beat my full house. Now you know your hands.
 // After the second lesson (“Of course”), or after the hands.
 
 MORAG
-And that’s how you dodge snags: you win, or you fold wisely.
+That’s how you dodge snags. Win, or fold wisely.
 + Snag?
 
 MORAG
@@ -356,9 +356,9 @@ I suppose you’ve earned it.
 + Next
 
 MORAG [when: kept]
-A full house: a fine hand, with no room for a snag.
+A full house is a fine hand, but it has no room to carry a snag.
 
-The pot is yours. So is your Respect, still.
+You take the pot, but you keep the grudging respect.
 + Next
 
 MORAG [when: lost]

@@ -17,7 +17,7 @@ YOU
 This is good news, isn’t it, Captain?
 
 BILL
-Good money. And the worst timing of my life.
+Good money. Worst timing of my life, though.
 + How so? -> end
 
 === bad
@@ -50,7 +50,7 @@ YOU
 Me, Captain? I’m only the first mate.
 
 BILL
-That’s what a first mate is for.
+Promotion is what a first mate is for.
 + Gus?
 
 YOU
@@ -62,7 +62,7 @@ Gus is an engineer through and through, only cares about his engine. He’d stay
 ## On the Flop: second hand
 
 BILL
-Anything else on your mind?
+Anything else on your mind? Now's the time.
 + Lars?
 
 YOU
@@ -92,7 +92,7 @@ YOU
 Willie, then. He’s a great player, and everyone likes him.
 
 BILL
-Too young, and too eager. Maybe in a few seasons. Now, it’s your turn.
+Too young, too eager. Maybe in a few seasons. Now, it’s your turn.
 
 ## After the hand: third hand
 

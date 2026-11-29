@@ -87,7 +87,7 @@ export const CUES = {
   crew: cuePlace({
     file: 'crew',
     text: CREW,
-    conditions: ['pilot news'],
+    conditions: ['pilot news', 'first hand', 'bingo news'],
     effects: [],
     values: ['snag', 'fixer'],
     lines: [

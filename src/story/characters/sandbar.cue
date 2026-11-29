@@ -85,10 +85,10 @@ You’re getting the hang of this. Do nothing.
 ## After the hand: first hand, first day
 
 GUS [when: won]
-That’s our own sweat won back, Captain, no more. What we lose, the river keeps.
+She didn't shift much, but sand is drifting off.
 
 SANDY [when: lost]
-Your first one’s on the house. So’s your boat.
+This round is on the house!
 
 ## After the hand: still aground, quips left [one of]
 // The one-liners, after a hand she’s lost: from one shuffle of the voyage, never twice in a day, each day
@@ -124,7 +124,7 @@ The nerve of some people!
 Calling me shallow!
 
 SANDY [aside, when: lost]
-I aspire to be a Beach Club one day.
+I aspire to be a beach club one day.
 
 SANDY [aside, when: lost]
 ♪ Sand and deliver! ♪
@@ -163,10 +163,10 @@ SANDY [when: lostAll]
 I think you’ve had enough. You’re in no shape to navigate, better spend the night.
 
 GUS [when: lostAll]
-That’s all they’ve got, Captain. There’s not another shove in them today.
+We're all spent, Captain. Not a single shove to spare between us.
 
 ## After the hand: last hand
 // Won or lost: not when she’s cleared, nor beaten for the day, which say so themselves.
 
 WILLIE [when: won or lost]
-That’s the light gone. She won’t move tonight.
+Light's gone. She won’t move tonight.
