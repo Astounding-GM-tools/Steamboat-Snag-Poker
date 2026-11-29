@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { legalActions } from './round';
 import { Rng } from './rng';
 import { DEFAULT_CONFIG } from './config';
-import { newSession, nextSessionHand, playOn, submit, waitingFor, washes, type TableSession } from './session';
+import { newSession, nextSessionHand, playOn, submit, waitingFor, type TableSession } from './session';
 
 const players = [
   { id: 'captain' },
@@ -62,35 +62,36 @@ describe('a table session of people and AIs', () => {
 });
 
 describe('an ally at an attrition table', () => {
-  it('a pot the ally wins is paid out as at any table; any other goes down the river', () => {
+  it('when either of the Captain\'s side wins, both take back their own stakes; only the obstacle\'s go down the river', () => {
     const config = { ...DEFAULT_CONFIG, attrition: true };
-    let allyWon = 0;
-    let washed = 0;
-    for (let seed = 1; seed <= 40 && (!allyWon || !washed); seed++) {
+    let sideWon = 0;
+    let chainWon = 0;
+    for (let seed = 1; seed <= 40 && (sideWon < 3 || !chainWon); seed++) {
       const rng = new Rng(seed);
       let s = newSession(seed, [{ id: 'captain', money: 40 }, { id: 'ellie', ai: 'swashbuckler', money: 40, ally: true }, { id: 'chain', ai: 'griefer', money: 40, obstacle: true }], config);
       for (let hand = 0; hand < 6 && s.phase !== 'over'; hand++) {
-        const before = s.seats.reduce((a, p) => a + p.money, 0);
+        const before = s.seats.map((p) => p.money);
         while (s.phase === 'hand') {
           const owed = waitingFor(s);
           s = owed.length ? submit(s, owed[0], rng.pick(legalActions(s.round!, owed[0]))) : playOn(s);
         }
-        const after = s.seats.reduce((a, p) => a + p.money, 0);
-        const round = s.round!;
-        const winners = round.result!.winners.map((k) => s.seats[s.seated[k]]);
-        if (winners.some((p) => p.ally)) {
-          expect(washes(s)).toBe(false);
-          expect(after).toBe(before);
-          allyWon++;
+        const [captain, ellie, chain] = s.seats.map((p, i) => p.money - before[i]);
+        const winners = s.round!.result!.winners.map((k) => s.seats[s.seated[k]].id);
+        if (winners.includes('captain') || winners.includes('ellie')) {
+          // (Neither of the side loses a thing; the chain's stake is gone.)
+          expect([captain, ellie]).toEqual([0, 0]);
+          expect(chain).toBeLessThanOrEqual(0);
+          sideWon++;
         } else {
-          expect(washes(s)).toBe(true);
-          expect(after).toBeLessThanOrEqual(before);
-          if (after < before) washed++;
+          expect(captain).toBeLessThanOrEqual(0);
+          expect(ellie).toBeLessThanOrEqual(0);
+          expect(chain).toBe(0);
+          chainWon++;
         }
         if (s.phase === 'handEnd') s = nextSessionHand(s);
       }
     }
-    expect(allyWon).toBeGreaterThan(0);
-    expect(washed).toBeGreaterThan(0);
+    expect(sideWon).toBeGreaterThan(0);
+    expect(chainWon).toBeGreaterThan(0);
   });
 });

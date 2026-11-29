@@ -55,7 +55,7 @@
     type JourneyState,
     type StoryLine,
   } from '../story/mechanics';
-  import { seatOf, type Action, type TableSession } from '../engine';
+  import { friends, seatOf, type Action, type TableSession } from '../engine';
   import { t } from '../i18n';
   import { capital } from '../story/lines';
   import { RIVER, RIVER_NEWS, RIVER_START, RIVER_TALK } from '../story/river';
@@ -731,7 +731,7 @@
       ...(enc.def.proxy ? { proxy: t('river.proxy') } : {}),
       // (Over, or every chain cleared with an ally still at the table: Ellie's on your side, not one to beat.)
       ending: s.phase === 'over' || cleared(s) ? (s.seats[0].out ? 'lostAll' : 'wonAll') : undefined,
-      ...(s.seats.some((p) => p.ally) ? { allies: s.seated.flatMap((i, k) => (s.seats[i].ally ? [k] : [])) } : {}),
+      ...(s.seats.some((p) => p.ally) ? { side: friends(s) } : {}),
     });
   });
 

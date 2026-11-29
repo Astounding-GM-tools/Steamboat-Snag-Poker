@@ -18,8 +18,8 @@ export interface RulesConfig {
   /**
    * A table's side rule, an attrition game: each pot goes down the river. Whoever wins it takes back only their own
    * stake; what the losers put in is gone. Nobody comes out ahead: the last with anything left wins. (The river's
-   * tables in the story: The Sandbar, debris, the rapids. Never the League.) A pot an ally wins (a seat on the
-   * Captain's side) isn't washed: it's paid out as at any table.
+   * tables in the story: The Sandbar, debris, the rapids. Never the League.) With an ally at the table (a seat on
+   * the Captain's side), when one of that side wins, the whole side takes back its own stakes.
    */
   attrition?: boolean;
   /** The ante is ceil(crossing / anteEvery). */

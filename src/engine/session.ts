@@ -13,8 +13,8 @@
  * - **an obstacle** (the Sandbar): its purse is the obstacle, worn down at an
  *   attrition table (RulesConfig `attrition`: each pot goes down the river).
  * - **an ally** (Ellie on the Long Reach): an AI on the Captain's side against
- *   the obstacles. A pot an ally wins at an attrition table isn't lost to the
- *   river: it's paid out as at any table.
+ *   the obstacles. At an attrition table, when one of that side wins, the whole
+ *   side takes back its own stakes: only the obstacles' go down the river.
  * - **cover**: the hands in which a seat's losses are given back (the
  *   volunteers among its snags).
  * - **fixes**: snags a seat will see to (a crew member who fixes them): when
@@ -186,11 +186,21 @@ function resolve(session: TableSession): TableSession {
   return session;
 }
 
-/** Whether this hand's pot goes down the river: at an attrition table, unless an ally won it (then it's paid out as at any table). */
-export function washes(session: TableSession): boolean {
-  const round = session.round;
-  if (!session.config.attrition) return false;
-  return !(round?.result?.winners ?? []).some((k) => session.seats[session.seated[k]]?.ally);
+/** The Captain's side, at a table with an ally (seats at this hand's table): everyone there who isn't an obstacle. */
+export function friends(session: TableSession): number[] {
+  const seats = session.seated.map((i) => session.seats[i]);
+  return seats.some((p) => p.ally) ? seats.flatMap((p, k) => (p.obstacle ? [] : [k])) : [];
+}
+
+/**
+ * Who takes back their own stake from this hand's pot, at an attrition table: the winners, as ever; and when
+ * one of the Captain's side won, the whole side (an ally's stake isn't lost to the river when you win, nor
+ * yours when she does). Everyone else's goes down the river.
+ */
+export function keepsOwn(session: TableSession): number[] {
+  const winners = session.round?.result?.winners ?? [];
+  const side = friends(session);
+  return winners.some((k) => side.includes(k)) ? [...new Set([...winners, ...side])] : winners;
 }
 
 function settle(session: TableSession) {
@@ -199,10 +209,13 @@ function settle(session: TableSession) {
   const at = (k: number) => session.seats[session.seated[k]];
   const covered: number[] = [];
   const absorbed: { seat: number; snag: number }[] = [];
-  if (washes(session)) {
+  if (session.config.attrition) {
     // An attrition game: the pot goes down the river. A winner takes back only their own stake; the losers' is gone.
+    // (One of the Captain's side won: the whole side takes back its own.)
+    const keep = keepsOwn(session);
     round.seats.forEach((_, k) => {
-      res.share[k] = Math.min(res.share[k], round.bets[k] + res.forfeit[k]);
+      const own = round.bets[k] + res.forfeit[k];
+      res.share[k] = res.winners.includes(k) ? Math.min(res.share[k], own) : keep.includes(k) ? own : 0;
       // (The story's volunteers: a loss in a covered hand is given back.)
       const lost = round.bets[k] + res.forfeit[k] - res.share[k];
       if (lost > 0 && at(k).cover?.includes(session.hand)) {

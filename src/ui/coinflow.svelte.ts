@@ -115,9 +115,10 @@ export class CoinFlow {
   /**
    * The verdict: the pot flies to the winners (a winner's own coins back to it, the rest shared out among
    * them in turn). At an attrition table (`washed`), the winners take back only their own: everyone
-   * else's coins go down the river (they drift off the table and are gone).
+   * else's coins go down the river (they drift off the table and are gone); `keep`, whoever else takes back
+   * their own too (the Captain's side, when one of it won).
    */
-  payOut(winners: number[], washed = false) {
+  payOut(winners: number[], washed = false, keep: number[] = []) {
     const pot = this.places.pot();
     if (!pot || !winners.length) return;
     const landed = new Map<number, number>();
@@ -128,8 +129,9 @@ export class CoinFlow {
     const gone: HTMLElement[] = [];
     coins.forEach((c, i) => {
       const owner = this.#owners[Number(c.dataset.k)];
-      if (washed && !winners.includes(owner)) return void gone.push(c);
-      const to = winners.includes(owner) ? owner : winners[shared++ % winners.length];
+      const home = winners.includes(owner) || (washed && keep.includes(owner));
+      if (washed && !home) return void gone.push(c);
+      const to = home ? owner : winners[shared++ % winners.length];
       const g = landed.get(to) ?? 0;
       landed.set(to, g + 1);
       const spot = this.places.purse(to)?.querySelector<HTMLElement>(`[data-g="${g}"]`);

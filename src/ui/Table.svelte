@@ -71,8 +71,8 @@
     phase: 'hand' | 'handEnd' | 'over';
     /** Said with the verdict, after who won: who went broke, that the next hand is the last. */
     aftermath?: string;
-    /** Seats on your side (Ellie on the Long Reach): a pot one of them wins isn't lost to the river. */
-    allies?: number[];
+    /** Your side, at a table with an ally (Ellie on the Long Reach): when one of it wins, each takes back their own stake. */
+    side?: number[];
     /** Said in place of "You take the pot!" (against an obstacle, there's no pot to take). */
     winLine?: string;
     /** Someone plays your seat: you only say when to go on, on this button. */
@@ -920,7 +920,8 @@
       } else payIn();
       if (winners && paidHand !== hand) {
         paidHand = hand;
-        coins.payOut(winners, !!table.config.attrition && !winners.some((w) => table.allies?.includes(w)));
+        const side = table.side ?? [];
+        coins.payOut(winners, !!table.config.attrition, winners.some((w) => side.includes(w)) ? side : []);
         const dumped = round.result ? [...round.result.dumped, ...round.result.boardTaken] : [];
         if (dumped.length) void slideSnags(dumped.map((j) => j.id));
       }
