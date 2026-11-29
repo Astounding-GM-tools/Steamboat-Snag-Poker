@@ -46,8 +46,8 @@ export const CHAIN_STRENGTH = 35;
 export const CAMPBELL_STRENGTH = 60;
 /** The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a pushover). */
 export const LONG_REACH_STRENGTH = 100;
-/** Ellie's stack on the Long Reach: a fair amount, filled again for every push. */
-export const ELLIE_STACK = 35;
+/** Ellie at the wheel on the Long Reach: as strong as the crew, and this much more with the Hydraulic Control System (pilotStack), filled again for every push. */
+export const ELLIE_HELM = 25;
 /** A push goes on till one side has nothing left; this is only so it can't go on for ever. (What a failed push wore off the river stays worn off.) */
 export const CLIMB_HANDS = 60;
 /** The strength Gus would call ready. */

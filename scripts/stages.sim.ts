@@ -5,6 +5,7 @@
  * first push, so failing it tells nothing). Molly, Campbell and Duckie, then the Long Reach.
  *   npm run sim -- scripts/stages.sim.ts
  *   STAGES_SEEDS=200 npm run sim -- scripts/stages.sim.ts
+ *   STAGES_ONLY=Louie STAGES_HELM=2 npm run sim -- scripts/stages.sim.ts (one stage; the helm overhauled)
  */
 import { it } from 'vitest';
 import { chooseAction, viewFor } from '../src/engine/ai';
@@ -23,7 +24,9 @@ const STAGES = [
   { label: 'Louie & Smith (+ Ellie)', scene: 'The Rapids: the Long Reach' },
 ];
 /** A careful captain's boat at the rapids, as the dev jumps have it, with coal enough never to turn back. */
-const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, coal: 99 });
+// (STAGES_HELM=2: the Hydraulic Control System bought too, the rudder at its second tier: Ellie twice the help on the Long Reach.)
+const HELM = Number(process.env.STAGES_HELM ?? 1);
+const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2, rudder: HELM }, upgrades: ['boilerOverhaul', 'engineOverhaul', ...(HELM > 1 ? ['helmOverhaul'] : [])], tomorrow: 4, coal: 99 });
 
 /** Pushes until it's cleared (null: not in 30). */
 function pushesToClear(scene: string, ai: AiId, seed: number): { pushes: number | null; strength: number } {

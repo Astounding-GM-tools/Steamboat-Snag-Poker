@@ -12,7 +12,7 @@ import { CUES } from '../../cues';
 /** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
 const NOON = readPlace(CUES.noon);
 const CLIMB = readPlace(CUES.climb);
-import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CAMPBELL_STRENGTH, CHAIN_STRENGTH, ELLIE_STACK, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CAMPBELL_STRENGTH, CHAIN_STRENGTH, ELLIE_HELM, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -185,7 +185,7 @@ export const tournament: Step[] = [
   stage('longReach', [
     chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle], LONG_REACH_STRENGTH),
     chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart], LONG_REACH_STRENGTH),
-    { id: 'ellie', ai: 'swashbuckler', money: ELLIE_STACK, ally: true },
+    { id: 'ellie', ai: 'swashbuckler', money: 0, pilot: ELLIE_HELM, ally: true },
   ]),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
@@ -217,7 +217,7 @@ function climbTalk(id: string) {
     const stages = { 'moline chain': id === 'molineChain', 'campbell’s chain': id === 'campbellsChain', 'long reach': id === 'longReach' } satisfies Record<(typeof STAGE_NAMES)[keyof typeof STAGE_NAMES], boolean>;
     return placeRound(
       CLIMB,
-      { ...stages, 'first push': hand === 1 && attempt === 1, 'out of coal': journey.coal <= 0 },
+      { ...stages, 'first push': hand === 1 && attempt === 1, 'out of coal': journey.coal <= 0, 'stock helm': journey.parts.rudder < 2 },
       // Ellie's marks, one every other hand (the second, fourth...).
       { values: { coal: journey.coal }, turn: hand % 2 === 0 ? hand / 2 - 1 : undefined },
     );

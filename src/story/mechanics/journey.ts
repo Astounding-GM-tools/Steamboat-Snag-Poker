@@ -53,6 +53,8 @@ export interface Rival {
   obstacle?: boolean;
   /** On the Captain's side, against the obstacles (Ellie on the Long Reach): a pot it wins isn't lost to the river. */
   ally?: boolean;
+  /** A pilot at your wheel (Ellie): her stack is the crew's Power, and this much more for each tier of helm above stock (`pilotStack`), not `money`. */
+  pilot?: number;
 }
 
 export interface EncounterDef {
@@ -499,6 +501,15 @@ export function morningStrength(state: JourneyState): number {
 /** Today's Control: the deck and the rudder, and a good night's sleep and last night's supper, as for power. */
 export function controlToday(state: JourneyState): number {
   return shipControl(state.crew, state.stations, state.parts) + state.comfort + (state.fed ?? 0);
+}
+
+/**
+ * A pilot at the Captain's wheel (Ellie on the Long Reach): she comes in as strong as the crew (the morning's
+ * Power: rest and supper count), and a better helm makes her more (`perTier` for each tier above stock: the
+ * Hydraulic Control System, and later Cybernetic Fine-Tuning). Never useless; only better at a better wheel.
+ */
+export function pilotStack(state: JourneyState, perTier: number): number {
+  return morningStrength(state) + perTier * Math.max(0, state.parts.rudder - 1);
 }
 
 /** Tomorrow morning's Control: who'll stand at the deck, and tonight's supper. */
@@ -1123,7 +1134,7 @@ function seat(state: JourneyState, def: EncounterDef) {
       : def.rivals.map((r) => ({
           id: r.id,
           ai: r.ai,
-          money: r.money,
+          money: r.pilot !== undefined ? pilotStack(state, r.pilot) : r.money,
           jokers: distinctSnags((r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard), taken),
           ...(r.obstacle ? { obstacle: true } : {}),
           ...(r.ally ? { ally: true } : {}),

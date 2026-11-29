@@ -1,6 +1,7 @@
 # The climb
 // Up the Rock Island Rapids: Ellie calling the marks, the chains named for what they sank, and nobody joking.
-// Conditions: moline chain, campbell’s chain, long reach (the stage); first push (its first hand, the first try); out of coal.
+// Conditions: moline chain, campbell’s chain, long reach (the stage); first push (its first hand, the first try); out of coal;
+// stock helm (the rudder as it came out of winter dock: no Hydraulic Control System).
 // Ellie’s marks are said in turn, one every other hand of a push, in the order she passes them going up; then quiet.
 // {coal}: the loads left in the bunker.
 
@@ -84,6 +85,12 @@ ELLIE [when: wonAll]
 We're above it. That’s LeClaire, right there.
 
 Congratulations, Captain. You made it up the rapids.
+
+## After the hand: long reach, stock helm
+// A push lost at Ellie's wheel, the helm as it came out of the winter dock: she's unimpressed, and leaves it at that. (Draft: the author's to word.)
+
+ELLIE [when: lostAll]
+This helm answers like a hay barge.
 ## After the hand: not out of coal
 
 GUS [when: lostAll]

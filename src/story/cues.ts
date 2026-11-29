@@ -78,7 +78,7 @@ export const CUES = {
   climb: cuePlace({
     file: 'climb',
     text: CLIMB,
-    conditions: ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal'],
+    conditions: ['moline chain', 'campbell’s chain', 'long reach', 'first push', 'out of coal', 'stock helm'],
     effects: [],
     values: ['coal'],
     captions: ['hampton', 'swept back', 'turned back', 'barely felt', 'a dent', 'halfway', 'nearly there'],
