@@ -12,7 +12,7 @@ import { CUES } from '../../cues';
 /** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
 const NOON = readPlace(CUES.noon);
 const CLIMB = readPlace(CUES.climb);
-import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CHAIN_STRENGTH, ELLIE_STACK, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CAMPBELL_STRENGTH, CHAIN_STRENGTH, ELLIE_STACK, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -179,7 +179,7 @@ export const tournament: Step[] = [
   // Molly, alone; Campbell and Duckie together; Louie and Smith, with Ellie in on your side (her winnings not lost to the river).
   stage('molineChain', [chain('molineChain', [TROUBLE.bustedBoiler])]),
   upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
-  stage('campbellsChain', [chain('campbell', [TROUBLE.bustedBoiler, TROUBLE.brokenPaddle]), chain('duckie', [TROUBLE.fatigue])]),
+  stage('campbellsChain', [chain('campbell', [TROUBLE.bustedBoiler, TROUBLE.brokenPaddle], CAMPBELL_STRENGTH), chain('duckie', [TROUBLE.fatigue], CAMPBELL_STRENGTH)]),
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
   stage('longReach', [

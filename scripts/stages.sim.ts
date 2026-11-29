@@ -65,7 +65,7 @@ function pushesToClear(scene: string, ai: AiId, seed: number): { pushes: number 
 
 it('counts the loads each stage takes', { timeout: 3_600_000 }, () => {
   const rows: string[] = ['| stage | player | 1st push | ≤2 | ≤3 | ≤5 | median | not in 30 |', '| --- | --- | --- | --- | --- | --- | --- | --- |'];
-  for (const stage of STAGES) {
+  for (const stage of STAGES.filter((x) => !process.env.STAGES_ONLY || x.label.startsWith(process.env.STAGES_ONLY))) {
     for (const [player, ai] of Object.entries(PLAYERS)) {
       const runs = Array.from({ length: SEEDS }, (_, k) => pushesToClear(stage.scene, ai, k + 1));
       const got = runs.map((r) => r.pushes).filter((p): p is number => p !== null).sort((a, b) => a - b);

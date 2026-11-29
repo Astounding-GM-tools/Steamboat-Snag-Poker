@@ -42,6 +42,8 @@ export const CLIMB_COAL = 6;
  * Duckie together, then Louie and Smith on the Long Reach, with Ellie sitting in on the Captain's side.
  */
 export const CHAIN_STRENGTH = 35;
+/** Campbell and Duckie: deeper than Molly, since two chains at one table wear each other down too. */
+export const CAMPBELL_STRENGTH = 60;
 /** The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a pushover). */
 export const LONG_REACH_STRENGTH = 100;
 /** Ellie's stack on the Long Reach: a fair amount, filled again for every push. */
