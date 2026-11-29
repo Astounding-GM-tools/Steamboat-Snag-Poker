@@ -24,7 +24,7 @@ ELLIE [aside]
 Mason’s Rock to port. Steady, now.
 
 ELLIE [aside]
-Se the rock ledge across the river? We call that a chain. The War Eagle sat on that one a week.
+See the rock ledge across the river? We call that a chain. The War Eagle sat on that one a week.
 
 ## After the hand: moline chain
 

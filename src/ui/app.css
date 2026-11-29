@@ -21,6 +21,15 @@
   src: url('/fonts/limelight-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Limelight's capital G is a C with a spur: "Gaylord" reads "Caylord". The title font takes its G
+   alone from the reader's own Georgia Bold, which sits well in it; where there's no Georgia, Limelight's. */
+@font-face {
+  font-family: 'Limelight G';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  unicode-range: U+0047;
+}
 @font-face {
   font-family: 'Special Elite';
   font-style: normal;
@@ -44,7 +53,7 @@
   --grey: #8a877f;
   --dim: #3a3936;
   --screen: #1b1a18;
-  --title-font: 'Limelight', 'Georgia', serif;
+  --title-font: 'Limelight G', 'Limelight', 'Georgia', serif;
   --body-font: 'Special Elite', 'Courier New', monospace;
   color-scheme: dark;
   /* A silent film: suits and the like as text, never as coloured emoji (the snag's log is greyed where it's drawn). */
