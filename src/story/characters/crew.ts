@@ -49,8 +49,6 @@ const deckQuips = (day: number): SpeechLine[] => [
   said('quip cold beans'),
   said('quip burnt beans'),
   said(`quip ${lars(day, 'check')}` as CrewLine),
-  said('quip good boat'),
-  said('quip liked us'),
   said('quip mathilda'),
   said('quip derry belle'),
   said('quip too early'),

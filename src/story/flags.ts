@@ -6,7 +6,6 @@ export const FLAG = {
   riverMarshall: 'told:riverMarshall',
   /** Willie has told you about the pilot (you've been at the deck game where he did). */
   heardOfPilot: 'met:deckIntel',
-  owesGaylord: 'owesGaylord',
   /** You've finished a table ahead of him: he only lends to people who can play. */
   beatGaylord: 'beatGaylord',
   /** You've played bingo at the Pilot Games' noon: Ellie switched the game the day she found Gaylord there. */

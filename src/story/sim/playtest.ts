@@ -131,8 +131,6 @@ export interface Persona {
   upgrades: boolean;
   /** Evenings at the Bettendorf saloon when the purse is at least this (Infinity: never). */
   saloonAt: number;
-  /** Gaylord at breakfast: hire him, take his loan, or neither. */
-  gaylord: 'loan' | 'pass';
   /** Runs coal: the depot's for a dozen dollars lost, sold at the Mercantile at $8 a load (while saving up). */
   sellsCoal?: boolean;
   /** A hand's seconds on the river (APPROX: a person reading the talk and choosing). */
@@ -143,11 +141,11 @@ const normalHands = (rng: Rng) => (rng.int(12) === 0 ? 90 + rng.int(150) : 25 + 
 const quickHands = (rng: Rng) => 12 + rng.int(20);
 
 export const PERSONAS: Record<PersonaId, Persona> = {
-  careful: { id: 'careful', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: 30, gaylord: 'pass', handSeconds: normalHands },
-  loose: { id: 'loose', table: 'loose', dockFee: 'snag', depot: 'learn', ready: 26, upgrades: true, saloonAt: 15, gaylord: 'pass', handSeconds: quickHands },
-  novice: { id: 'novice', table: 'stubborn', standPat: true, dockFee: 'pay', depot: 'play', ready: 0, upgrades: true, saloonAt: Infinity, gaylord: 'pass', handSeconds: normalHands },
-  savvy: { id: 'savvy', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: Infinity, gaylord: 'pass', sellsCoal: true, handSeconds: normalHands },
-  reckless: { id: 'reckless', table: 'swashbuckler', dockFee: 'snag', depot: 'play', ready: 0, upgrades: false, saloonAt: 0, gaylord: 'loan', handSeconds: quickHands },
+  careful: { id: 'careful', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: 30, handSeconds: normalHands },
+  loose: { id: 'loose', table: 'loose', dockFee: 'snag', depot: 'learn', ready: 26, upgrades: true, saloonAt: 15, handSeconds: quickHands },
+  novice: { id: 'novice', table: 'stubborn', standPat: true, dockFee: 'pay', depot: 'play', ready: 0, upgrades: true, saloonAt: Infinity, handSeconds: normalHands },
+  savvy: { id: 'savvy', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: Infinity, sellsCoal: true, handSeconds: normalHands },
+  reckless: { id: 'reckless', table: 'swashbuckler', dockFee: 'snag', depot: 'play', ready: 0, upgrades: false, saloonAt: 0, handSeconds: quickHands },
 };
 
 // --- The record ---------------------------------------------------------------------------------
@@ -494,9 +492,6 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     const nearly = ready || (persona.upgrades && s.upgrades.includes('boilerOverhaul') && could >= persona.ready);
     if (s.time === 'morning') {
       if (open('tournament') && ready) return go('tournament');
-      // Gaylord's at breakfast: the loan, if that's this captain's way.
-      const want = !s.flags.includes(FLAG.owesGaylord) && persona.gaylord === 'loan' && s.flags.includes(FLAG.beatGaylord);
-      if (want && open('breakfast')) return go('breakfast');
     }
     // Daytime: coal first (the climb wants a full bunker), then the boat, then money.
     // (A full bunker only when the climb is near: the depot's coal costs a dozen dollars lost at its table.)
@@ -645,11 +640,6 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         const keys = Object.keys(step.choices!);
         if (id === 'harbourTalk') return persona.dockFee;
         if (id === 'depotTalk') return 'snag';
-        if (id === 'breakfast') {
-          const owes = s.flags.includes(FLAG.owesGaylord);
-          if (s.flags.includes(FLAG.beatGaylord) && !owes) return persona.gaylord === 'loan' ? 'take' : 'pass';
-          return 'pass';
-        }
         return keys.at(-1)!;
       };
       tally(id, 'played');

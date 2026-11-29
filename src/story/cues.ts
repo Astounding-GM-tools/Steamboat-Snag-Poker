@@ -18,7 +18,6 @@ import CLIMB from './chapters/03_rapids/climb.cue?raw';
 import TUTORIAL from './chapters/00_tutorial/tutorial.cue?raw';
 import SANDBAR from './characters/sandbar.cue?raw';
 import TRI_CITIES from './chapters/02_triCities/triCities.cue?raw';
-import BREAKFAST from './chapters/02_triCities/breakfast.cue?raw';
 import CREW from './characters/crew.cue?raw';
 
 /** The tutorial's snags (tutorial.ts): Grudging Respect, yours; the Solemn Oath, hers. */
@@ -53,12 +52,9 @@ export const CUES = {
       'thanked',
       'bingo days',
       'in-laws tip',
-      'known gaylord',
     ],
     effects: [],
   }),
-  // (The breakfast step's choices: take the loan, or pass.)
-  breakfast: cuePlace({ file: 'breakfast', text: BREAKFAST, conditions: ['a loan on offer'], effects: ['pass', 'take'], values: ['loan'] }),
   // (depotTalk's leave and snag; depot's take and leave.)
   depot: cuePlace({ file: 'depot', text: DEPOT, conditions: ['at the gate', 'first visit', 'even hand', 'paid', 'last hand', 'folded'], effects: ['leave', 'snag', 'take'] }),
   derryBelle: cuePlace({
@@ -100,8 +96,6 @@ export const CUES = {
       'quip burnt beans',
       'quip lars sings check',
       'quip lars says check',
-      'quip good boat',
-      'quip liked us',
       'quip mathilda',
       'quip derry belle',
       'quip too early',

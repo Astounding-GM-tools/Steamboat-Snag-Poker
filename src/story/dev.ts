@@ -26,7 +26,8 @@ const dayOne = (id: string, state: JourneyState): JourneyState => {
   return jumpTo({ ...state, step: i + 1 }, RIVER, [...from, ...rest]);
 };
 const hubIndex = RIVER.days[0].steps.findIndex((s) => s.type === 'hub');
-const hub = (time: Slot, flags: string[] = [], coal = 2): JourneyState => ({ ...start(), step: hubIndex, pending: [], encounter: null, place: 'triCities', time, flags, coal, purse: 30, mornings: 3 });
+// (In town on the chart, made fast at the Davenport levee: as arriving leaves her.)
+const hub = (time: Slot, flags: string[] = [], coal = 2): JourneyState => ({ ...start(), step: hubIndex, pending: [], encounter: null, place: 'triCities', time, flags, coal, purse: 30, mornings: 3, river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: 'mercantile' });
 const option = (id: string): HubOption & { steps: Step[] } => RIVER.hubs!.triCities.options.find((o) => o.id === id)! as HubOption & { steps: Step[] };
 /** The Tournament from a later table (the steps before it passed by, the draw kept). */
 const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneyState = (s) => s): JourneyState => {
@@ -68,7 +69,5 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'The Rapids, fit for them', state: () => tournament(2, 3, fit) },
   { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4) },
   { label: 'The Rapids: the Long Reach', state: () => tournament(6) },
-  // { label: 'Breakfast, Gaylord for hire', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot], 6), mornings: 3 }, RIVER, 'breakfast') },
-  // { label: 'Breakfast, Gaylord’s loan', state: () => goTo({ ...hub('morning', [FLAG.heardOfPilot, FLAG.beatGaylord], 6), mornings: 7 }, RIVER, 'breakfast') },
   // { label: 'Bettendorf, after the week', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, 'met:triCities'], 6), mornings: 10 }, RIVER, 'bettendorf') },
 ];

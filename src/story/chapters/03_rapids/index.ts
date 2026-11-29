@@ -74,7 +74,7 @@ const awayFromDavenport: Step = {
 const upTo = (from: number, to: number): Step => ({ type: 'steam', leg: CHAPTER_1, from, to, calm: true, rapids: true });
 
 /** Back at Davenport, off the map: where a climb called off (or swept back) leaves her. */
-const backAtDavenport: Step = { type: 'travel', coal: 0, to: 'triCities' };
+const backAtDavenport: Step = { type: 'travel', coal: 0, to: 'triCities', moor: 'davenport landing' };
 
 /** Out of coal on the rapids: back where you started, and the queue again. */
 const sweptBack: Step[] = [

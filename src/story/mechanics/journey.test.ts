@@ -39,6 +39,8 @@ import {
   passIsland,
   turnIn,
   goTo,
+  hubPlaces,
+  SAIL_SECONDS,
   hubOptions,
   closeMenu,
   deckCrew,
@@ -513,7 +515,8 @@ describe('table talk', () => {
   it('has Lars sing until he has a week of words', () => {
     const fixing = (day: number) => deck({ ...context, day, fixed: [{ id: 'lars', snag: TROUBLE.brokenPole }] }).verdict![0].text;
     expect(fixing(2)).toContain('♪');
-    expect(fixing(9)).toBe('Ja. Jeg fikser.');
+    expect(fixing(9)).not.toContain('♪');
+    expect(fixing(9)).toBe(namedLine(readPlace(CUES.crew), 'lars says fixing').text);
   });
 });
 
@@ -710,10 +713,13 @@ describe('the Tri-Cities', () => {
     expect(broken[0].who).toBe('gus');
     const ask = talk(ctx([])).deal!.filter((l) => !l.branch);
     expect(ask).toHaveLength(1);
-    expect(ask[0].replies?.map((r) => r.label)).toEqual(['Willie, any news?', 'Mr. Klemm, the engine?', 'Lars, the furnace?', 'Deal']);
+    // (The questions as the file words them.)
+    const crew = readPlace(CUES.crew);
+    const question = (who: 'willie' | 'gus' | 'lars') => String(namedLine(crew, `ask ${who}`).text);
+    expect(ask[0].replies?.map((r) => r.label)).toEqual([question('willie'), question('gus'), question('lars'), 'Deal']);
     // Asked Gus already tonight: his chip's gone.
     const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch);
-    expect(later[0].replies?.map((r) => r.label)).not.toContain('Mr. Klemm, the engine?');
+    expect(later[0].replies?.map((r) => r.label)).not.toContain(question('gus'));
   });
 
   it('has Gus answer for the engine in his mood: nervous at nothing, confident overhauled', () => {
@@ -990,39 +996,11 @@ describe('Gaylord, the Pilot Games and bingo', () => {
 
   /** In town: his ten days from the first bingo noon (day 3, here). */
   const inTown = ['met:deckIntel', 'bingoFrom:3'];
-  const breakfast = (day: number, flags = inTown) => proceed(goTo(at(day, 'morning', flags), RIVER, 'breakfast'), RIVER);
-  const talk = RIVER_TALK.breakfast as unknown as (c: { day: number; journey: JourneyState }) => RoundScript;
-  const offered = (o: { day?: number; flags?: string[] }) => {
-    const flags = o.flags ?? ['met:deckIntel'];
-    return talk({ day: o.day ?? 4, journey: { ...newJourney(1, RIVER, RIVER_START), flags, purse: 40 } }).deal![0].replies!.map((r) => r.effect);
-  };
-
-  it('has breakfast on the menu every morning of his ten days in town, for the crew\'s sake', () => {
-    expect(ids(at(4))).not.toContain('breakfast');
-    expect(ids(at(3, 'morning', inTown))).toContain('breakfast');
-    expect(ids(at(12, 'morning', inTown))).toContain('breakfast');
-    expect(ids(at(13, 'morning', inTown))).not.toContain('breakfast');
-    expect(ids(at(4, 'afternoon', inTown))).not.toContain('breakfast');
-    const s = breakfast(4);
-    expect(s.purse).toBe(56);
-    expect(s.tomorrow).toBe(4);
+  it('has no breakfast with Gaylord: the Lunch Room feeds the crew', () => {
+    for (const day of [3, 4, 12]) expect(ids(at(day, 'morning', inTown))).not.toContain('breakfast');
   });
 
-  it('no longer offers to play your seat: he’s at noon for the Derry Belle', () => {
-    for (const day of [3, 4, 5, 6]) expect(offered({ day })).not.toContain('hire');
-  });
-
-  it('only brings up a loan with someone who has beaten him, once', () => {
-    const beaten = [...inTown, 'beatGaylord'];
-    expect(offered({ day: 7 })).not.toContain('take');
-    expect(offered({ day: 7, flags: beaten })).toContain('take');
-    expect(offered({ day: 7, flags: [...beaten, 'owesGaylord'] })).not.toContain('take');
-    const after = choose(breakfast(7, beaten), RIVER, 'take');
-    expect(after.purse).toBe(106);
-    expect(after.time).toBe('afternoon');
-  });
-
-  it('has her made fast at the Davenport landing for the Pilot Games, and off the map again if the day\'s lost', () => {
+  it('has her made fast at the Davenport landing for the Pilot Games, and still there, on the chart, if the day\'s lost', () => {
     let s = goTo(at(4), RIVER, 'tournament');
     // At noon everyone sits down with what the morning won: four entries, $20 (Ellie too).
     const noon = (hubOptions(at(4), RIVER).find((o) => o.option.id === 'tournament')!.option.steps as Step[]).find((x) => x.type === 'encounter' && x.encounter.id === 'noon');
@@ -1046,15 +1024,20 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     }
     expect(s.encounter?.outcome).toBe('failed');
     s = leaveEncounter(s, RIVER);
-    expect(s.river).toBeUndefined();
-    expect(s.moored).toBeUndefined();
+    // Back in town: on the chart at the Tri-Cities, made fast at the landing.
+    expect(s.river).toEqual({ leg: 'chapter-1-upbound', t: 0.6429 });
+    expect(s.moored).toBe('davenport landing');
     expect(s.place).toBe('triCities');
   });
 
-  it('leaves the morning spent if you only had breakfast', () => {
-    const s = choose(breakfast(9), RIVER, 'pass');
-    expect(s.time).toBe('afternoon');
-    expect(currentStep(s, RIVER)?.type).toBe('hub');
+  it('keeps the town on the chart, sailing from landing to landing', () => {
+    // (Made fast at the Davenport levee, on the chart: as arriving leaves her.)
+    const s = { ...at(4, 'evening', inTown), river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: 'mercantile' as const };
+    expect(hubPlaces(RIVER.hubs!.triCities)).toEqual(expect.arrayContaining(['mercantile', 'bettendorf saloon', 'derry belle', 'coal depot', 'rock river']));
+    // Over to Bettendorf: a moment on the map while she sails, then the saloon's table, made fast there.
+    const there = goTo(s, RIVER, 'bettendorf');
+    expect(there.moored).toBe('bettendorf saloon');
+    expect(currentStep(there, RIVER)).toMatchObject({ type: 'shot', seconds: SAIL_SECONDS });
   });
 
   it('counts finishing a table ahead of him as beating him', () => {

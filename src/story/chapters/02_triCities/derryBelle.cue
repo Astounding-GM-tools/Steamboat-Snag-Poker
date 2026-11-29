@@ -8,23 +8,23 @@
 VOSS
 Captain! Jack Voss, of the Belle. Come aboard.
 
-These are my wife’s people, Finlay and Morag. Bound for Dubuque, for the President’s rally.
+These are my wife’s people, Finlay and Morag. I'm taking them up to Dubuque.
 
 ## On the deal: first hand, not first visit
 
 VOSS
-Back again, Captain? Deal her in, Morag.
+Welcome back aboard! Deal the good Captain in, Morag.
 
 ## After the hand: in-laws won
 
 MORAG [once tonight]
-You’re good company, Captain. Better than some.
+Thank you for a good game. You’re a decent player, Captain.
 + Good night -> end
 + Passengers -> offer
 
 === offer
 YOU
-Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine ship, but if you would like to travel up with me, my best room is at your disposal.
+Matter of fact, I am going up to Dubuque myself. I can’t offer the outstanding amenities of this fine boat, but if you would like to travel up with me, my best room is at your disposal.
 
 MORAG
 Do you really mean that, Captain?
@@ -38,7 +38,7 @@ Forget I said anything. I would not dream to come between you lovely folks and y
 ## After the hand: last hand, not in-laws won
 
 VOSS
-That’s the evening, Captain.
+Time to call it a day.
 + Good night -> end
 + Well played -> end
 

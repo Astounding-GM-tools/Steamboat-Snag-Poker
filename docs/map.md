@@ -84,6 +84,14 @@ place, set or not.
 
 To add a place, add its name to `places.json` (as `null`) and set it with the editor.
 
+*In town.* A hub with a `map` (the Tri-Cities: chapter one's leg at the town, home berth the Mercantile on
+the Davenport levee) keeps her on the chart: arriving, she's made fast at home (or where she last lay
+there, or where the step says: back at the Davenport landing after a day lost at the Games). Each option
+names its place (`place: 'bettendorf saloon'`); taken, she sails there first, a moment on the map
+(`SAIL_SECONDS`, Skip to hurry), and the table comes up over the chart at her new berth. She sails in a
+curve: off the bank, down on the current, and back up along the bank into the berth, the view drawn back
+for the crossing. With no table up (the town's list, a caption), she's seen on the chart, moored.
+
 ## Ideas waiting (2026-11-16)
 
 - **A nudge tool for the course.** The channel line is right almost everywhere, but where it isn't

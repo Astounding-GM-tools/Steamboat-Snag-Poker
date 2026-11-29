@@ -199,7 +199,8 @@ export type Step =
       regular?: { id: string; days: number; frees: string };
     }
   /** Under way: it burns the coal, and you arrive. */
-  | { type: 'travel'; coal: number; to: string; label?: string }
+  // (To a hub on the map, she stays on it, made fast at `moor`, or where she last lay there, or the hub's home berth.)
+  | { type: 'travel'; coal: number; to: string; label?: string; moor?: PlaceName }
   /** Steaming up a leg of the river on the map (`leg`), to `to` (0 the leg's start, 1 its end): the felt lifts and the boat goes on until she gets there, or something stops her. The crew's `chatter` comes up along the way, evenly spaced, each line closing a little before the next. */
   | {
       type: 'steam';
@@ -304,6 +305,8 @@ export interface HubOption {
   holding?: number;
   /** What it plays: set steps, or steps drawn as it's taken (from the voyage's seed and the day, say). */
   steps: Step[] | ((state: JourneyState) => Step[]);
+  /** Where it's done, on the hub's map: she sails there first (from where she lies), and ties up for it. */
+  place?: PlaceName;
 }
 
 /** A hub option's steps, as taken now. */
@@ -311,6 +314,11 @@ export const optionSteps = (option: HubOption, state: JourneyState): Step[] => (
 
 export interface Hub {
   options: HubOption[];
+  /**
+   * The town on the chart: a spot on a leg, and the berth she makes for on arriving (`home`). With it she
+   * stays on the map at the hub, moored, and sails from landing to landing as its options are taken.
+   */
+  map?: { leg: string; t: number; home: PlaceName };
   /** Someone aboard says what's on their mind. */
   advice: (state: JourneyState) => StoryLine | null;
 }
@@ -583,9 +591,16 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   if (step.type === 'travel') {
     state.coal = Math.max(0, state.coal - step.coal);
     state.place = step.to;
-    // Tied up at the landing: off the river map.
-    delete state.river;
-    delete state.moored;
+    const hub = story.hubs?.[step.to];
+    if (hub?.map) {
+      // A town on the chart: she stays on it, made fast where the step says, or where she last lay there, or at its home berth.
+      state.river = { leg: hub.map.leg, t: hub.map.t };
+      state.moored = step.moor ?? (state.moored && hubPlaces(hub).includes(state.moored) ? state.moored : hub.map.home);
+    } else {
+      // Tied up at the landing: off the river map.
+      delete state.river;
+      delete state.moored;
+    }
     return advance(state, story);
   }
   if (step.type === 'encounter' && !state.encounter) seat(state, step.encounter);
@@ -768,7 +783,22 @@ export function goTo(prev: JourneyState, story: StoryDef, id: string): JourneySt
   state.submenu = null;
   state.purse -= choice.option.cost ?? 0;
   state.pending = clone(optionSteps(choice.option, prev));
+  // Done somewhere else in town: she sails there first (a moment on the map), and ties up for it.
+  const place = choice.option.place;
+  if (place && state.river && state.moored && place !== state.moored) {
+    state.moored = place;
+    state.pending.unshift({ type: 'shot', seconds: SAIL_SECONDS });
+  } else if (place && state.river) state.moored = place;
   return arrive(state, story);
+}
+
+/** How long she takes to sail from one landing in town to another (the map's own sail is a little shorter). */
+export const SAIL_SECONDS = 6;
+
+/** Every place a hub's options are done at (its lists' too). */
+export function hubPlaces(hub: Hub): PlaceName[] {
+  const all = (options: HubOption[]): PlaceName[] => options.flatMap((o) => [...(o.place ? [o.place] : []), ...(o.menu ? all(o.menu) : [])]);
+  return [hub.map?.home, ...all(hub.options)].filter((p): p is PlaceName => !!p);
 }
 
 /** Out of a hub's list, back to the main one. */

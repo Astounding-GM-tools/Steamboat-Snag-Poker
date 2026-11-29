@@ -197,7 +197,7 @@
     const at = !!departure, m = mode;
     untrack(() => {
       if (at) {
-        if (!shooting) zoom.set(voyage.dockZoom, { duration: wasDeparting || !opened ? 0 : BERTH_MS * 1.5 });
+        if (!shooting && !sailing) zoom.set(voyage.dockZoom, { duration: wasDeparting || !opened ? 0 : BERTH_MS * 1.5 });
       }
       // Under way from the landing: the camera draws back slowly to the river's height.
       else if (wasDeparting) zoom.set(voyage.steamZoom, { duration: 7000 });
@@ -630,6 +630,46 @@
     };
     berthRaf = requestAnimationFrame(frame);
   }
+  /**
+   * Across from one berth to another (the Tri-Cities' landings): she backs off the bank, the strong current
+   * takes her down a way, and she curves back up along the bank into her new berth, the view with her. A
+   * Bézier through her way out from each berth, both drawn down the river: her bow follows the curve,
+   * coming round from the bank at the start and into it at the end.
+   */
+  const SAIL_MS = 5600;
+  /** Sailing across town: the view draws back halfway to the river's height for the crossing, and comes down to her new berth. */
+  let sailing = false;
+  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt) {
+    cancelAnimationFrame(berthRaf);
+    const span = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]);
+    const drift = Math.max(120, Math.min(900, span * 0.35)), out = Math.max(60, Math.min(250, span * 0.12));
+    const p1: Pt = [a.p[0] + aOut[0] * out + down[0] * drift, a.p[1] + aOut[1] * out + down[1] * drift];
+    const p2: Pt = [b.p[0] + bOut[0] * out + down[0] * drift, b.p[1] + bOut[1] * out + down[1] * drift];
+    const at = (t: number): Pt => {
+      const u = 1 - t;
+      return [u * u * u * a.p[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * b.p[0], u * u * u * a.p[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * b.p[1]];
+    };
+    const short = (d: number) => ((((d % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+    const blend = (from: number, to: number, k: number) => from + short(to - from) * k;
+    departWheel = 'ahead';
+    departEffort = 0.5;
+    sailing = true;
+    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: SAIL_MS * 0.4, easing: cubicInOut });
+    const t0 = performance.now();
+    let landing = false;
+    const frame = (now: number) => {
+      const f = Math.min(1, (now - t0) / SAIL_MS), e = ease(f);
+      const p = at(e), q = at(Math.min(1, e + 0.01));
+      const along = Math.atan2(q[1] - p[1], q[0] - p[0]);
+      const heading = e < 0.2 ? blend(a.heading, along, e / 0.2) : e > 0.85 ? blend(along, b.heading, (e - 0.85) / 0.15) : along;
+      boat = { p, heading };
+      cam.set(p, { duration: 0 });
+      if (!landing && f > 0.6) (landing = true), zoom.set(voyage.dockZoom, { duration: SAIL_MS * 0.4, easing: cubicInOut });
+      if (f < 1) berthRaf = requestAnimationFrame(frame);
+      else (departWheel = 'still'), (departEffort = 0), (sailing = false);
+    };
+    berthRaf = requestAnimationFrame(frame);
+  }
   let departEffort = $state(0);
   let departWheel = $state<'ahead' | 'astern' | 'still'>('still');
   /** The old film's scratches and specks, over the fade-in, gone once the picture's settled. */
@@ -671,6 +711,8 @@
     /** Off the levee, and down the river: she backs out over the backing, and drifts down until the wheel turns ahead. */
     const off: Pt = [nx * DEPART.out * length, ny * DEPART.out * length];
     const down: Pt = [-Math.cos(up) * DEPART.drift * length, -Math.sin(up) * DEPART.drift * length];
+    /** Where she lay before (moored elsewhere in the same town): she sails across from there. */
+    const was = pose;
     pose = { landing, moored, into, swing, off, down };
     /** Where the opening pan starts: due west of her, inland (the chart's x runs east). */
     const panFrom: Pt = [moored[0] - DEPART.panFrom, moored[1]];
@@ -679,18 +721,24 @@
     untrack(() => {
       // Coming in to the landing under way (Davenport): she glides into her berth, the view with her.
       const from = !opening && boat ? { ...boat } : null;
-      if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
+      departEffort = 0;
+      departWheel = 'still';
+      // From one berth to another: across, down on the current and back up along the bank.
+      const sailing = !!from && !!was;
+      if (from && was) {
+        const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
+        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy]);
+      } else if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
       else boat = { p: moored, heading: into };
       // Up on her at the landing: from the river's height down to her, as the felt lifts.
       if (!from && fadingIn) {
         zoom.set(voyage.steamZoom, { duration: 0 });
         zoom.set(voyage.dockZoom, { duration: FADE_ZOOM_MS, easing: cubicInOut });
       }
-      departEffort = 0;
-      departWheel = 'still';
       if (!opening) {
         shot = true;
-        cam.set(moored, { duration: from ? BERTH_MS : 0 });
+        // (Sailing, the view goes with her, frame by frame.)
+        if (!sailing) cam.set(moored, { duration: from ? BERTH_MS : 0 });
         onopened?.();
         return;
       }

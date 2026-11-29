@@ -15,12 +15,12 @@ House rule: we play till somebody wins with three of a kind. Three cities, three
 + Three?
 
 YOU
-I counted four cities on the way in.
+Isn't this the fourth city?
 
 ODDS
-Only if you count us, here in Bettendorf.
+Not yet. We're just a few farms and a tent camp, still.
 
-Three to one Bettendorf makes Tri-Cities the Quad-Cities.
+But perhaps Bettendorf will make Tri-Cities the Quad-Cities one day.
 
 ## On the deal: first hand, not first visit, not gaylord in town
 
@@ -30,28 +30,25 @@ Welcome back, Captain. Same house rule: three of a kind ends the game.
 ## On the Flop: third hand
 
 LENNY [aside]
-♪ Everybody knows that the thaw is flowing, everybody knows that the river’s strong ♪
+Everybody knows that the thaw is flowing. Everybody knows that the river’s strong.
 
 ## On the Flop: not third hand, not introductions [one of]
 // Odds will lay you odds on anything.
 
 ODDS [aside]
-Anyone care to bet who the next president will be?
+Care to bet who the next president will be?
 
 ODDS [aside]
 Pay up, Bertram. A bet’s a bet.
 
 ODDS [aside]
-Eleven to four it’ll rain tomorrow.
-
-ODDS [aside]
-Out of general interest... when will you be going up the rapids?
+When will you be going up the rapids?
 
 ODDS [aside]
 Are you, by any chance, a Sagittarius?
 
 ODDS [aside]
-Help me settle a bet... were you born on a Sunday?
+Help me settle a bet. Were you born on a Sunday?
 
 ## After the hand: trips
 
@@ -68,22 +65,22 @@ No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow.
 // (a draft), and after that his old self.
 
 GAYLORD [once: gaylordThanks]
-I am in your debt, Captain. It’s not a sentence I say often.
+I am in your debt, Captain. But don't expect easy winnings.
 
 ## On the deal: first hand, gaylord in town, gaylord free, thanked
 
 GAYLORD
-My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.
+My clients? Pitiful men, lacking the skill to even lose convincingly.
 
-They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.
+They’ll come back down past here soon enough, and then I will fleece them again.
 
 ## On the deal: first hand, gaylord in town, not gaylord free, bingo days, in-laws tip
 
 GAYLORD
-Bingo, Captain. She said bingo. To me.
+Captain. Looking for a real game?
 
 ## On the deal: first hand, gaylord in town, not gaylord free, bingo days, not in-laws tip
-// Bound to the bingo table: the author’s conversation. He can’t get out of his contract; but Voss is only going
+// Bound to the bingo table: He can’t get out of his contract; but Voss is only going
 // up for his in-laws, and the President’s rally at Dubuque. Said to the end (“Teddy”), it’s remembered, and the
 // Derry Belle’s open of an evening.
 
@@ -94,17 +91,17 @@ Ah, finally! A proper game, at last.
 
 === beats
 YOU
-Sure beats bingo, that’s for sure.
+Beats bingo, that’s for sure.
 -> vile
 
 === travesty
 YOU
-Yet you are under contract to continue the travesty tomorrow?
+Yet you are under contract to continue the Bingo travesty tomorrow?
 -> vile
 
 === vile
 GAYLORD
-Ugh, don’t mention that vile game. My contract with Captain Voss stands.
+Ugh, don’t mention that vile game. But yes. My contract with Captain Voss stands.
 
 For now, let’s enjoy our respite.
 + Snag -> way-out
@@ -127,21 +124,13 @@ But there might be a way, still: he’s only going up the rapids to get his In-L
 
 === hm
 YOU
-Hm. Deal the cards, Mr. Montague.
+I see. Deal the cards, Mr. Montague.
 
 === teddy
 YOU
 President Roosevelt? In Dubuque?
 
 GAYLORD [once: inLaws]
-That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract.
+That’s the one. Big supporters, his In-Laws.
 
-## On the deal: first hand, gaylord in town, not gaylord free, not bingo days, known gaylord
-
-GAYLORD
-Captain. Breakfast is still served, and I am still at it.
-
-## On the deal: first hand, gaylord in town, not gaylord free, not bingo days, not known gaylord
-
-GAYLORD
-Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast.
+If someone else were to take them up, he’d have no reason to hold me to the contract.

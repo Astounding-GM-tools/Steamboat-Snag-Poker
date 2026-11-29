@@ -123,7 +123,7 @@ out.push(
 );
 
 out.push('\n### Encounters: how often each is won (solved / played)\n');
-const ids = [...new Set(runs.flatMap((r) => Object.keys(r.encounters)))].filter((id) => !['harbourTalk', 'underway', 'depotTalk', 'breakfast'].includes(id));
+const ids = [...new Set(runs.flatMap((r) => Object.keys(r.encounters)))].filter((id) => !['harbourTalk', 'underway', 'depotTalk'].includes(id));
 out.push(
   table(
     ['encounter', ...names],

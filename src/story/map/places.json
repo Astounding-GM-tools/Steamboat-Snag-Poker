@@ -2,13 +2,13 @@
   "muscatine levee": { "at": [26639, 76467] },
   "harbour office": { "at": [26420, 76300] },
   "davenport landing": { "at": [46218, 70410], "look": [46200, 70290], "turn": -1.5708, "shift": [20, -20] },
-  "mercantile": null,
-  "coal depot": null,
-  "bettendorf saloon": null,
-  "derry belle": null,
-  "anchorage": null,
-  "salvage camp": null,
-  "bridge piers": null,
-  "cattle ferry": null,
-  "rock river": null
+  "mercantile": { "at": [45189.9, 71377.2] },
+  "coal depot": { "at": [46326.4, 70751.6] },
+  "bettendorf saloon": { "at": [47695.6, 69858.4] },
+  "derry belle": { "at": [47040.2, 69942.1] },
+  "anchorage": { "at": [45029, 71665.4] },
+  "salvage camp": { "at": [47917.6, 70045.7] },
+  "bridge piers": { "at": [46518.3, 70363.4] },
+  "cattle ferry": { "at": [43652.4, 73195.3] },
+  "rock river": { "at": [44566.1, 72477.6] }
 }

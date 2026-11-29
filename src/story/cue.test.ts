@@ -17,7 +17,7 @@ describe('cue scripts at the table', () => {
     expect(first.deal?.map((l) => l.who)).toEqual(['voss']);
     expect(first.verdict).toBeUndefined();
     const again = cueRound(belle, 'derryBelle', { ...all, 'first hand': true });
-    expect(again.deal?.map((l) => l.text)).toEqual(['Back again, Captain? Deal her in, Morag.']);
+    expect(again.deal?.map((l) => l.who)).toEqual(['voss']);
     expect(cueRound(belle, 'derryBelle', { ...all, 'last hand': true }).verdict?.[0].who).toBe('voss');
   });
 
@@ -63,15 +63,20 @@ describe('cue scripts at the table', () => {
     const climb = readCue(CLIMB_CUE, 'climb');
     const at = { 'moline chain': true, 'campbell’s chain': false, 'long reach': false, 'first push': false, 'out of coal': false };
     const mark = (turn?: number) => cueRound(climb, 'climb', at, { turn, values: { coal: 3 } }).flop?.[0]?.text;
-    expect(mark(0)).toBe('Jackstaff on the white house. Hold the line.');
-    expect(mark(3)).toBe('Duck Creek chain. The War Eagle sat here a week, once.');
+    // (The marks as the file has them, in its order: the words are the author's to change.)
+    const marks = climb.sections.find((s) => s.moment === 'on the flop' && s.conditions[0].name === 'moline chain')!.lines.map((l) => l.beats.join('\n'));
+    expect(marks).toHaveLength(4);
+    expect(mark(0)).toBe(marks[0]);
+    expect(mark(3)).toBe(marks[3]);
     expect(mark(4)).toBeUndefined();
     expect(mark()).toBeUndefined();
     const after = cueRound(climb, 'climb', at, { values: { coal: 3 } }).verdict!;
-    expect(after.map((l) => [l.who, l.when, l.text])).toEqual([
-      ['ellie', 'wonAll', 'And that’s the Moline chain passed. That was the easy one.'],
-      ['gus', 'lostAll', 'That’s a load gone, Captain. 3 left.'],
+    expect(after.map((l) => [l.who, l.when])).toEqual([
+      ['ellie', 'wonAll'],
+      ['gus', 'lostAll'],
     ]);
+    expect(String(after[1].text)).toContain('3');
+    expect(String(after[1].text)).not.toContain('{coal}');
     expect(() => cueRound(climb, 'climb', at, { values: {} })).toThrow('Nothing to put in {coal} here');
   });
 
@@ -85,58 +90,38 @@ describe('cue scripts at the table', () => {
 
   it('says captions over the map as their places call for them, as they were', () => {
     const climb = readPlace(CUES.climb);
-    expect(mapLines(climb, 'swept back')).toEqual([
-      { who: 'ellie', text: 'Nobody gets it every time, Captain. Same time tomorrow.' },
-      { who: 'gus', text: 'You’ll make it up next time, Captain. If you have more power.' },
-    ]);
-    expect([0.1, 0.3, 0.6, 0.9].map((t) => pushReading(t).text)).toEqual([
-      'She barely felt that, Captain.',
-      'We made a dent, Captain, but no more.',
-      'Halfway up, Captain.',
-      'Nearly there, Captain. Another push like that, and we have it.',
-    ]);
-    expect(mapSay(readPlace(CUES.noon), 'at the landing')).toEqual({
-      size: 'scene',
-      who: 'willie',
-      text: [
-        'Good luck in the Pilot Games, Captain.',
-        'Remember: Three tables, four players each. Five dollar stacks, winner takes all and sits down with the pilot and the other winners at noon.',
-      ],
-    });
-    expect(mapLines(readPlace(CUES.triCities), 'trouble aboard', { snag: 'A busted boiler' })).toEqual([
-      { who: 'gus', text: 'A busted boiler wants seeing to, Captain. A night at anchor would do it.' },
-    ]);
-    expect(mapLines(readPlace(CUES.derryBelle), 'passengers')).toEqual([{ who: 'you', text: 'I would be honored to take you up. No charge.' }]);
+    expect(mapLines(climb, 'swept back').map((l) => l.who)).toEqual(['ellie', 'gus']);
+    // Gus's readings of a push: four, his, one for each quarter of the stage taken.
+    const readings = [0.1, 0.3, 0.6, 0.9].map((t) => pushReading(t));
+    expect(readings.every((r) => r.who === 'gus')).toBe(true);
+    expect(new Set(readings.map((r) => r.text)).size).toBe(4);
+    expect(mapSay(readPlace(CUES.noon), 'at the landing')).toMatchObject({ size: 'scene', who: 'willie' });
+    const [trouble] = mapLines(readPlace(CUES.triCities), 'trouble aboard', { snag: 'A busted boiler' });
+    expect(trouble.who).toBe('gus');
+    expect(trouble.text).toContain('A busted boiler');
+    expect(mapLines(readPlace(CUES.derryBelle), 'passengers').map((l) => l.who)).toEqual(['you']);
   });
 
   it('says Gaylord’s lines at the saloon by how things stand, and walks his conversation to the in-laws', () => {
     const saloon = readPlace(CUES.bettendorf);
     const none = Object.fromEntries(CUES.bettendorf.conditions.map((c) => [c, false])) as Record<(typeof CUES.bettendorf.conditions)[number], boolean>;
-    const at = (more: Partial<typeof none>) => placeRound(saloon, { ...none, 'first hand': true, 'gaylord in town': true, ...more }).deal!.filter((l) => l.who === 'gaylord' || l.branch);
-    expect(at({}).map((l) => l.text)).toEqual(['Gaylord Montague, Esquire, Captain. I play at Davenport of a noon, on behalf of those who’d rather not. You’ll find me at breakfast.']);
-    expect(at({ 'known gaylord': true })[0].text).toBe('Captain. Breakfast is still served, and I am still at it.');
-    expect(at({ 'bingo days': true, 'in-laws tip': true })[0].text).toBe('Bingo, Captain. She said bingo. To me.');
-    expect(at({ 'gaylord free': true })[0]).toMatchObject({ once: 'gaylordThanks' });
-    expect(at({ 'gaylord free': true, thanked: true })[0].text).toEqual([
-      'My clients? Pitiful men, lacking the skill and courage even to lose convincingly at poker. Bah, good riddance.',
-      'They’ll come back down past here soon enough, and then I will fleece them again, and they deserve it, the parasites.',
-    ]);
-    // The contract: Contract, then Snag, then Teddy, and it's remembered.
+    const at = (more: Partial<typeof none>) => (placeRound(saloon, { ...none, 'first hand': true, 'gaylord in town': true, ...more }).deal ?? []).filter((l) => l.who === 'gaylord' || l.branch);
+    // Before bingo, nothing from him; at bingo with the tip given, a word and no more; free, thanks once, then his old self.
+    expect(at({})).toEqual([]);
+    const tipped = at({ 'bingo days': true, 'in-laws tip': true });
+    expect(tipped).toHaveLength(1);
+    expect(tipped[0].replies).toBeUndefined();
+    expect(at({ 'gaylord free': true })[0]).toMatchObject({ who: 'gaylord', once: 'gaylordThanks' });
+    expect(at({ 'gaylord free': true, thanked: true })[0].once).toBeUndefined();
+    // The contract, by the answers' order (their words are the author's): the second (Contract), then the first (Snag),
+    // then the second (Teddy); it ends on his line that's remembered.
     const talk = at({ 'bingo days': true });
-    const go = (from: SpeechLine, label: string) => talk.find((l) => l.id === from.replies!.find((r) => r.label === label)!.go)!;
+    const go = (from: SpeechLine, k: number) => talk.find((l) => l.id === from.replies![k].go)!;
     const next = (from: SpeechLine) => talk.find((l) => l.id === from.next)!;
-    const vile = next(go(talk[0], 'Contract'));
-    expect(vile.text).toEqual(['Ugh, don’t mention that vile game. My contract with Captain Voss stands.', 'For now, let’s enjoy our respite.']);
-    const rally = next(go(next(go(vile, 'Snag')), 'Teddy'));
-    expect(rally).toMatchObject({ once: 'inLaws', text: 'That’s the one. Big supporters, his In-Laws. If someone were to take them up, he’d have no reason to hold me to the contract.' });
-  });
-
-  it('serves breakfast with a loan, or without', () => {
-    const breakfast = readPlace(CUES.breakfast);
-    const [loan] = placeRound(breakfast, { 'a loan on offer': true }, { values: { loan: 30 } }).deal!;
-    expect(loan.text).toEqual(['Fearless and audacious. I do see myself in you, Captain.', '30 dollars now, twice that back in two weeks. Should a third week begin, twice that again.']);
-    expect(loan.replies).toEqual([{ label: 'Good day', end: true, effect: 'pass' }, { label: 'Done', end: true, effect: 'take' }]);
-    expect(placeRound(breakfast, { 'a loan on offer': false }).deal![0].replies).toEqual([{ label: 'Good day', end: true, effect: 'pass' }]);
+    const vile = next(go(talk[0], 1));
+    expect(vile.who).toBe('gaylord');
+    const rally = next(go(next(go(vile, 0)), 1));
+    expect(rally).toMatchObject({ who: 'gaylord', once: 'inLaws' });
   });
 
   it('knows a speaker by their name', () => {

@@ -470,8 +470,6 @@ export const en = {
   'hub.tournament.name': 'Davenport Pilot Games',
   'hub.tournament.desc': 'A pilot up the rapids, for the winner',
   'hub.job:timber.name': 'Job: Timber herding',
-  'hub.breakfast.name': 'Bettendorf Breakfast',
-  'hub.breakfast.desc': 'Gaylord Montague is staying at the saloon',
   'hub.seat.name': 'Davenport Pilot Games',
   'hub.seat.desc': 'Gaylord plays your seat today',
   'hub.jobs.name': 'Odd Jobs',

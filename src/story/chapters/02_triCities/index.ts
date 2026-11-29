@@ -7,15 +7,16 @@ import { t } from '../../../i18n';
 import { deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
 import { capital } from '../../lines';
-import { BREAKFAST_COST, CLIMB_COAL, DOCKING_FEE,  JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
+import { CLIMB_COAL, DOCKING_FEE,  JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
 import { debrisAt, debrisStep } from '../../characters/debris';
 import { tournament } from '../03_rapids';
-import { breakfast, breakfastTalk, saloon, triCitiesTalk } from './bettendorf';
-import { GAYLORD_STAY } from '../../characters/gaylord';
+import { saloon, triCitiesTalk } from './bettendorf';
 import { depot, depotTalks } from './depot';
 import { belleTalk, derryBelle } from './derryBelle';
 import { mapLines, readPlace } from '../../cue';
 import { CUES } from '../../cues';
+import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
+import type { PlaceName } from '../../map/places';
 
 /** What the crew say between the tables here (triCities.cue). */
 const TRI_CITIES = readPlace(CUES.triCities);
@@ -32,8 +33,9 @@ const riverMarshall = (state: JourneyState): Step[] =>
     : [];
 
 /** A job: it fills the slot, burns its coal and pays. */
-const job = (id: string, text: string, pays: number, flag?: string): HubOption => ({
+const job = (id: string, place: PlaceName, text: string, pays: number, flag?: string): HubOption => ({
   id: `job:${id}`,
+  place,
   times: DAYTIME,
   coal: JOB_COAL,
   ...(flag ? { flag } : {}),
@@ -57,6 +59,9 @@ const salvageCamp = (state: JourneyState): Step[] => [
 ];
 
 export const triCities: Hub = {
+  // On the chart: at the Tri-Cities on chapter one's leg, made fast at the Davenport levee on arriving, and
+  // sailing from landing to landing as the town's options are taken (places.json).
+  map: { leg: CHAPTER_1, t: TRI_CITIES_AT, home: 'mercantile' },
   advice: (state) => {
     const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
     // The first that fits (triCities.cue).
@@ -68,6 +73,7 @@ export const triCities: Hub = {
   options: [
     {
       id: 'anchor',
+      place: 'anchorage',
       times: ['evening'],
       steps: (state) => [
         { type: 'caption', lines: [], log: [{ text: 'Anchored downstream, to save the docking fee. I waded ashore to look for work and intelligence.', kind: 'record' }], effects: { flag: FLAG.jobFound } },
@@ -78,6 +84,7 @@ export const triCities: Hub = {
     },
     {
       id: 'mercantile',
+      place: 'mercantile',
       times: DAYTIME,
       cost: DOCKING_FEE,
       steps: [
@@ -100,7 +107,7 @@ export const triCities: Hub = {
         { type: 'slot' },
       ],
     },
-    { id: 'depot', times: DAYTIME, steps: depot },
+    { id: 'depot', place: 'coal depot', times: DAYTIME, steps: depot },
     // The strikers' pamphlets, handed out: Willie's afternoon, and they're gone.
     {
       id: 'pamphlets',
@@ -111,20 +118,19 @@ export const triCities: Hub = {
         { type: 'slot' },
       ],
     },
-    { id: 'bettendorf', times: ['evening'], steps: saloon },
+    { id: 'bettendorf', place: 'bettendorf saloon', times: ['evening'], steps: saloon },
     // Once Gaylord's let slip why Voss holds him to his contract; till the in-laws are aboard.
-    { id: 'derryBelle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: derryBelle },
-    { id: 'tournament', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
-    { id: 'breakfast', times: ['morning'], cost: BREAKFAST_COST, during: GAYLORD_STAY, steps: breakfast },
+    { id: 'derryBelle', place: 'derry belle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: derryBelle },
+    { id: 'tournament', place: 'davenport landing', times: ['morning'], flag: FLAG.heardOfPilot, coal: CLIMB_COAL, steps: tournament },
     {
       id: 'jobs',
       times: DAYTIME,
       steps: [],
       menu: [
-        job('timber', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
-        job('cattle', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound),
-        job('mail', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money.', JOB_PAY.mail),
-        { id: 'job:salvage', times: DAYTIME, steps: salvageCamp },
+        job('timber', 'bridge piers', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
+        job('cattle', 'cattle ferry', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound),
+        job('mail', 'rock river', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money.', JOB_PAY.mail),
+        { id: 'job:salvage', place: 'salvage camp', times: DAYTIME, steps: salvageCamp },
       ],
     },
   ],
@@ -132,7 +138,6 @@ export const triCities: Hub = {
 
 export const triCitiesTalks: Record<string, Talk> = {
   triCities: triCitiesTalk,
-  breakfast: breakfastTalk,
   derryBelle: belleTalk,
   ...depotTalks,
 };

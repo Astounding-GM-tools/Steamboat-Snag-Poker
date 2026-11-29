@@ -35,7 +35,6 @@ const PARTS = [
       'src/story/chapters/02_triCities/depot.cue',
       'src/story/chapters/02_triCities/bettendorf.ts',
       'src/story/chapters/02_triCities/bettendorf.cue',
-      'src/story/chapters/02_triCities/breakfast.cue',
       'src/story/chapters/02_triCities/gazette.ts',
       'src/story/chapters/02_triCities/derryBelle.ts',
       'src/story/chapters/02_triCities/derryBelle.cue',

@@ -21,7 +21,9 @@ Left you in charge, did he? Wise man. Ain’t got no coal to sell you, though. S
 
 === friendly
 MICK
-Can’t decline a friendly game to pass the time, right, fellas? Nothing much else to do around here, with this striking business.
+Can’t decline a friendly game to pass the time, right, fellas?
+
+Nothing much else to do around here, with this striking business.
 + Deal [snag] -> end
 
 ## On the deal: at the gate, not first visit
@@ -59,11 +61,6 @@ Wish someone would get that spill gone. We sure can’t. We’re on strike. Can�
 
 MICK
 Good game, Captain. Come by any time. We’re not going anywhere.
-
-## After the hand: not at the gate, not paid, last hand, not first visit
-
-MICK
-Good game, Captain. Any time. We’re not going anywhere.
 
 ## After the hand: not at the gate, not paid, not last hand, folded
 

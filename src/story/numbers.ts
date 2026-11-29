@@ -23,8 +23,6 @@ export const DEPOT_PURSE = 30;
 /** Some sacks fall off the heap: a bunker's worth. */
 export const DEPOT_COAL = 6;
 export const DOCKING_FEE = 3;
-export const BREAKFAST_COST = 4;
-export const BREAKFAST_STRENGTH = 4;
 export const JOB_COAL = 1;
 export const JOB_PAY = { timber: 10, cattle: 14, mail: 9 };
 /** Salvage camping below the rapids: no coal burned, this many crates fished out (a hand each, for the crew's strength), each worth this much won. */
@@ -50,7 +48,6 @@ export const READY_STRENGTH = 34;
 /** Days Gaylord's at bingo, from the Captain's first noon at the Pilot Games: on the last, he wins at last (unless the Captain does). */
 export const GAYLORD_BINGO_DAYS = 10;
 export const GAYLORD_PURSE = 60;
-export const LOAN = 50;
 
 /** Lars has a few words after this many days. */
 export const A_WEEK = 7;
