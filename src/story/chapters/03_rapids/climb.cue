@@ -24,7 +24,7 @@ ELLIE [aside]
 Mason’s Rock to port. Steady, now.
 
 ELLIE [aside]
-See the rock ledge across the river? We call that a chain. The War Eagle sat on that one a week.
+See the rock ledge across the river? The War Eagle sat on that one a week.
 
 ## After the hand: moline chain
 
@@ -65,18 +65,18 @@ We’ll haul her up.
 ## On the Flop: long reach [in turn]
 
 ELLIE [aside]
-St. Louis chain. A grand boat, she was. 
+The St. Louis. A grand boat, she was.
 
 We'll never see the likes of her again.
 
 ELLIE [aside]
-Cabin chain now! Mind the wreckage!
+Cabin now! Mind the wreckage!
 
 ELLIE [aside]
 The Sycamore ledge now, then Limestone right after.
 
 ELLIE [aside]
-Smith’s chain. Nearly there.
+Smith’s. Nearly there.
 
 ## After the hand: long reach
 
@@ -102,7 +102,7 @@ Pressure's dropping fast.
 ELLIE
 Long Reach next. Four chains, each steeper than the last.
 
-St. Louis chain, Cabin chain, Sycamore, and then Smith’s. They won't be as gentle.
+St. Louis, Cabin, Sycamore, and then Smith’s. They won't be as gentle.
 
 ## Over the map: swept back
 // Out of coal on the rapids: back where you started, and the queue again.
