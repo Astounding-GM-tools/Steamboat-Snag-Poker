@@ -87,10 +87,10 @@ We're above it. That’s LeClaire, right there.
 Congratulations, Captain. You made it up the rapids.
 
 ## After the hand: long reach, stock helm
-// A push lost at Ellie's wheel, the helm as it came out of the winter dock: she's unimpressed, and leaves it at that. (Draft: the author's to word.)
+// A push lost at Ellie's wheel, the helm as it came out of the winter dock: she's unimpressed, and leaves it at that.
 
 ELLIE [when: lostAll]
-This helm answers like a hay barge.
+Your ship handles like a water-logged haybale.
 ## After the hand: not out of coal
 
 GUS [when: lostAll]
