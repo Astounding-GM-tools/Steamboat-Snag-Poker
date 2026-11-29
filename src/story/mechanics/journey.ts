@@ -33,7 +33,7 @@ export interface StoryLine {
 export type Goal =
   /** Take one pot, within the hands (a piece of debris: the one hand). */
   | { type: 'winPot' }
-  /** The obstacle's pile gone, before the day's hands run out. */
+  /** The obstacles' piles gone, every one, before the day's hands run out. */
   | { type: 'clear' }
   /** Until someone wins a hand with three of a kind or better (the Tri-Cities' rule): it simply ends. */
   | { type: 'trips' }
@@ -51,6 +51,8 @@ export interface Rival {
   /** Snags they sit down with (indices). */
   jokers?: number[];
   obstacle?: boolean;
+  /** On the Captain's side, against the obstacles (Ellie on the Long Reach): a pot it wins isn't lost to the river. */
+  ally?: boolean;
 }
 
 export interface EncounterDef {
@@ -1124,6 +1126,7 @@ function seat(state: JourneyState, def: EncounterDef) {
           money: r.money,
           jokers: distinctSnags((r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard), taken),
           ...(r.obstacle ? { obstacle: true } : {}),
+          ...(r.ally ? { ally: true } : {}),
         }));
   const session = newSession(seed, [me, ...rivals, ...guests, ...joined], { ...STORY_CONFIG, ...def.rules });
   state.rngState = rng.state;
@@ -1217,8 +1220,8 @@ export function handDone(prev: JourneyState, story: StoryDef): JourneyState {
     else if (mine.out) outcome = goal.host && rivalsIn === 0 && e.busted.at(-1)?.includes(PLAYER_ID) ? 'solved' : 'failed';
   } else if (goal.type === 'winPot') outcome = won ? 'solved' : mine.out || lastHand ? 'failed' : null;
   else if (goal.type === 'clear') {
-    const pile = s.seats.find((p) => p.obstacle)!;
-    outcome = pile.money <= 0 ? 'solved' : mine.out || lastHand ? 'failed' : null;
+    const cleared = s.seats.filter((p) => p.obstacle).every((p) => p.money <= 0);
+    outcome = cleared ? 'solved' : mine.out || lastHand ? 'failed' : null;
   } else if (goal.type === 'trips') {
     outcome = wonWithTrips(res) || lastHand || over ? 'solved' : null;
   } else if (goal.type === 'lose') outcome = e.lostAtShowdown >= goal.min || mine.out ? 'solved' : lastHand ? 'failed' : null;
@@ -1394,9 +1397,11 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
       state.pending = clone(step.sweptBack);
       return arrive(state, story);
     }
-    const rival = step.encounter.rivals === 'crew' ? null : step.encounter.rivals.find((r) => r.obstacle);
-    const left = enc.session.seats.find((p) => p.id === rival?.id)?.money ?? 0;
-    const taken = rival ? 1 - left / rival.money : 0;
+    // (Against several, how much of them all.)
+    const piles = step.encounter.rivals === 'crew' ? [] : step.encounter.rivals.filter((r) => r.obstacle);
+    const was = piles.reduce((a, r) => a + r.money, 0);
+    const left = piles.reduce((a, r) => a + Math.max(0, enc.session.seats.find((p) => p.id === r.id)?.money ?? 0), 0);
+    const taken = was ? 1 - left / was : 0;
     // What's left of the river is what the next push faces: this one's work stays done (and it keeps its snags).
     const rivals = step.encounter.rivals === 'crew' ? 'crew' : step.encounter.rivals.map((r) => {
       const seat = enc.session.seats.find((p) => p.id === r.id);

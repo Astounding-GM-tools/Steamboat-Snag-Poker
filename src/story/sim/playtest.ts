@@ -610,9 +610,11 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       }
       const stage = e.def.push ? e.def.id : null;
       if (stage) {
-        const rival = e.def.rivals !== 'crew' ? e.def.rivals.find((r) => r.obstacle) : undefined;
-        const left = e.session.seats.find((p) => p.id === rival?.id)?.money ?? 0;
-        rec.pushes.push({ stage, strength: morningStrength(s), taken: rival ? 1 - left / rival.money : 0, cleared: e.outcome === 'solved' });
+        // (Against several chains, how much of them all.)
+        const piles = e.def.rivals !== 'crew' ? e.def.rivals.filter((r) => r.obstacle) : [];
+        const was = piles.reduce((a, r) => a + r.money, 0);
+        const left = piles.reduce((a, r) => a + Math.max(0, e.session.seats.find((p) => p.id === r.id)?.money ?? 0), 0);
+        rec.pushes.push({ stage, strength: morningStrength(s), taken: was ? 1 - left / was : 0, cleared: e.outcome === 'solved' });
         if (stage === 'molineChain' && (step.attempt ?? 1) === 1) rec.climbs++;
       }
       // The dock fee played for: whoever holds the bill when the hands are done settles it (the UI marks which).

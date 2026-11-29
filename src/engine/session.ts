@@ -12,6 +12,9 @@
  * snag or a crew member is comes from snags.ts and boat.ts):
  * - **an obstacle** (the Sandbar): its purse is the obstacle, worn down at an
  *   attrition table (RulesConfig `attrition`: each pot goes down the river).
+ * - **an ally** (Ellie on the Long Reach): an AI on the Captain's side against
+ *   the obstacles. A pot an ally wins at an attrition table isn't lost to the
+ *   river: it's paid out as at any table.
  * - **cover**: the hands in which a seat's losses are given back (the
  *   volunteers among its snags).
  * - **fixes**: snags a seat will see to (a crew member who fixes them): when
@@ -36,6 +39,8 @@ export interface SessionSeat {
   out: boolean;
   /** An obstacle, not a player: see above. */
   obstacle?: boolean;
+  /** On the Captain's side, against the obstacles: see above. */
+  ally?: boolean;
   /** Hands (1, 2, 3…) in which this seat's losses are given back (at an attrition table: the volunteers among its snags). */
   cover?: number[];
   /** Snag indices this seat fixes: noted when they come to it, held like any snag till the table's done. */
@@ -71,6 +76,7 @@ export interface SessionPlayer {
   /** Snags they sit down with. */
   jokers?: JokerCard[];
   obstacle?: boolean;
+  ally?: boolean;
   cover?: number[];
   fixes?: number[];
 }
@@ -90,6 +96,7 @@ export function newSession(seed: number, players: SessionPlayer[], config: Rules
       jokers: p.jokers?.slice() ?? [],
       out: false,
       ...(p.obstacle ? { obstacle: true } : {}),
+      ...(p.ally ? { ally: true } : {}),
       ...(p.cover ? { cover: p.cover } : {}),
       ...(p.fixes ? { fixes: p.fixes } : {}),
     })),
@@ -179,13 +186,20 @@ function resolve(session: TableSession): TableSession {
   return session;
 }
 
+/** Whether this hand's pot goes down the river: at an attrition table, unless an ally won it (then it's paid out as at any table). */
+export function washes(session: TableSession): boolean {
+  const round = session.round;
+  if (!session.config.attrition) return false;
+  return !(round?.result?.winners ?? []).some((k) => session.seats[session.seated[k]]?.ally);
+}
+
 function settle(session: TableSession) {
   const round = session.round!;
   const res = round.result!;
   const at = (k: number) => session.seats[session.seated[k]];
   const covered: number[] = [];
   const absorbed: { seat: number; snag: number }[] = [];
-  if (session.config.attrition) {
+  if (washes(session)) {
     // An attrition game: the pot goes down the river. A winner takes back only their own stake; the losers' is gone.
     round.seats.forEach((_, k) => {
       res.share[k] = Math.min(res.share[k], round.bets[k] + res.forfeit[k]);

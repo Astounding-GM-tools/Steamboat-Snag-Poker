@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { legalActions } from './round';
 import { Rng } from './rng';
-import { newSession, nextSessionHand, submit, waitingFor, type TableSession } from './session';
+import { DEFAULT_CONFIG } from './config';
+import { newSession, nextSessionHand, playOn, submit, waitingFor, washes, type TableSession } from './session';
 
 const players = [
   { id: 'captain' },
@@ -57,5 +58,39 @@ describe('a table session of people and AIs', () => {
   it('is plain data: a session survives a trip through JSON', () => {
     const s = newSession(5, players);
     expect(JSON.parse(JSON.stringify(s))).toEqual(s);
+  });
+});
+
+describe('an ally at an attrition table', () => {
+  it('a pot the ally wins is paid out as at any table; any other goes down the river', () => {
+    const config = { ...DEFAULT_CONFIG, attrition: true };
+    let allyWon = 0;
+    let washed = 0;
+    for (let seed = 1; seed <= 40 && (!allyWon || !washed); seed++) {
+      const rng = new Rng(seed);
+      let s = newSession(seed, [{ id: 'captain', money: 40 }, { id: 'ellie', ai: 'swashbuckler', money: 40, ally: true }, { id: 'chain', ai: 'griefer', money: 40, obstacle: true }], config);
+      for (let hand = 0; hand < 6 && s.phase !== 'over'; hand++) {
+        const before = s.seats.reduce((a, p) => a + p.money, 0);
+        while (s.phase === 'hand') {
+          const owed = waitingFor(s);
+          s = owed.length ? submit(s, owed[0], rng.pick(legalActions(s.round!, owed[0]))) : playOn(s);
+        }
+        const after = s.seats.reduce((a, p) => a + p.money, 0);
+        const round = s.round!;
+        const winners = round.result!.winners.map((k) => s.seats[s.seated[k]]);
+        if (winners.some((p) => p.ally)) {
+          expect(washes(s)).toBe(false);
+          expect(after).toBe(before);
+          allyWon++;
+        } else {
+          expect(washes(s)).toBe(true);
+          expect(after).toBeLessThanOrEqual(before);
+          if (after < before) washed++;
+        }
+        if (s.phase === 'handEnd') s = nextSessionHand(s);
+      }
+    }
+    expect(allyWon).toBeGreaterThan(0);
+    expect(washed).toBeGreaterThan(0);
   });
 });

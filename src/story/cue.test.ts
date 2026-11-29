@@ -69,10 +69,11 @@ describe('cue scripts at the table', () => {
     const mark = (turn?: number) => cueRound(climb, 'climb', at, { turn, values: { coal: 3 } }).flop?.[0]?.text;
     // (The marks as the file has them, in its order: the words are the author's to change.)
     const marks = climb.sections.find((s) => s.moment === 'on the flop' && s.conditions[0].name === 'moline chain')!.lines.map((l) => l.beats.join('\n'));
-    expect(marks).toHaveLength(4);
+    const n = marks.length;
+    expect(n).toBeGreaterThan(1);
     expect(mark(0)).toBe(marks[0]);
-    expect(mark(3)).toBe(marks[3]);
-    expect(mark(4)).toBeUndefined();
+    expect(mark(n - 1)).toBe(marks[n - 1]);
+    expect(mark(n)).toBeUndefined();
     expect(mark()).toBeUndefined();
     const after = cueRound(climb, 'climb', at, { values: { coal: 3 } }).verdict!;
     expect(after.map((l) => [l.who, l.when])).toEqual([

@@ -21,9 +21,6 @@ ELLIE [aside]
 We call that boulder Brazil Rock. She was a good boat, the Brazil.
 
 ELLIE [aside]
-Mason’s Rock to port. Steady, now.
-
-ELLIE [aside]
 See the rock ledge across the river? The War Eagle sat on that one a week.
 
 ## After the hand: moline chain
@@ -37,6 +34,9 @@ ELLIE
 Campbell’s chain up ahead. Louisville and Little Eagle broke up here, on the standing wave.
 
 ## On the Flop: campbell’s chain [in turn]
+
+ELLIE [aside]
+Mason’s Rock to port. Steady, now.
 
 ELLIE [aside]
 Take the wave on the bow. On the bow!

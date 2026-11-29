@@ -55,7 +55,7 @@
     type JourneyState,
     type StoryLine,
   } from '../story/mechanics';
-  import { seatOf, type Action } from '../engine';
+  import { seatOf, type Action, type TableSession } from '../engine';
   import { t } from '../i18n';
   import { capital } from '../story/lines';
   import { RIVER, RIVER_NEWS, RIVER_START, RIVER_TALK } from '../story/river';
@@ -703,6 +703,9 @@
     return called(line.who);
   }
 
+  /** Every obstacle at the table worn away (and there were some). */
+  const cleared = (s: TableSession) => s.seats.some((p) => p.obstacle) && s.seats.every((p) => !p.obstacle || p.money <= 0);
+
   /** The table as last shown: one on its way out may still be finishing an animation, and reads it. */
   const last: { view: TableView | null } = { view: null };
   const view = $derived.by((): TableView | null => {
@@ -726,7 +729,9 @@
       label: enc.def.counted ? t('river.handOf', { n: s.hand, of: enc.def.hands }) : undefined,
       ...(s.seats.some((p) => p.obstacle) ? { winLine: winLine(enc.def.id, s.hand) } : {}),
       ...(enc.def.proxy ? { proxy: t('river.proxy') } : {}),
-      ending: s.phase === 'over' ? (s.seats[0].out ? 'lostAll' : 'wonAll') : undefined,
+      // (Over, or every chain cleared with an ally still at the table: Ellie's on your side, not one to beat.)
+      ending: s.phase === 'over' || cleared(s) ? (s.seats[0].out ? 'lostAll' : 'wonAll') : undefined,
+      ...(s.seats.some((p) => p.ally) ? { allies: s.seated.flatMap((i, k) => (s.seats[i].ally ? [k] : [])) } : {}),
     });
   });
 
@@ -826,14 +831,14 @@
     // (The crew's lines in their moods: Gus by the engine, Willie by the rudder.)
     if (typeof talk !== 'function') return inMood(roundScript(talk, enc!.session.hand), journey.parts);
     const s = enc!.session;
-    const obstacle = s.seats.findIndex((p) => p.obstacle);
     const round = s.round;
     const res = round?.result;
     const me = mySeatAt(enc!);
     const fixed = res ? (s.settled?.absorbed ?? []).map((a) => ({ id: s.seats[s.seated[a.seat]].id, snag: a.snag })) : [];
     return inMood(talk({
       hand: s.hand,
-      pile: s.seats[obstacle]?.money ?? 0,
+      // (Against several chains, what's left of them all.)
+      pile: s.seats.reduce((a, p) => a + (p.obstacle ? Math.max(0, p.money) : 0), 0),
       seed: journey.seed,
       fixed,
       day: journey.mornings,

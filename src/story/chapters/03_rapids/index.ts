@@ -2,7 +2,7 @@
  * The Rock Island Rapids: the Pilot Games at Davenport, Ellie Sawyer, and the
  * climb to LeClaire. See docs/story.md, "The Pilot's Tournament".
  */
-import { TROUBLE, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
+import { TROUBLE, type Rival, type RoundScript, type Step, type StoryLine, type Talk, type TalkContext } from '../../mechanics';
 import { AT_LECLAIRE } from '../../log';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
@@ -12,7 +12,7 @@ import { CUES } from '../../cues';
 /** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
 const NOON = readPlace(CUES.noon);
 const CLIMB = readPlace(CUES.climb);
-import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, STAGE_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CHAIN_STRENGTH, ELLIE_STACK, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -97,14 +97,17 @@ const turnedBack: Step[] = [
   { type: 'nightfall' },
 ];
 
-/** A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down. */
-const stage = (id: string, strength: number, jokers: number[]): Step => ({
+/** A chain at the table: an obstacle, as deep as the crew, with the troubles it brings. */
+// (The rapids play like Max Moritz: all force, forever trying to pass their snags on. That's what makes them dangerous, and beatable.)
+const chain = (id: string, jokers: number[]): Rival => ({ id, ai: 'griefer', money: CHAIN_STRENGTH, jokers, obstacle: true });
+
+/** A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down (every chain at it). */
+const stage = (id: string, rivals: Rival[]): Step => ({
   type: 'encounter',
   encounter: {
     id,
     stake: 'strength',
-    // (The rapids play like Max Moritz: all force, forever trying to pass their snags on. That's what makes them dangerous, and beatable.)
-    rivals: [{ id, ai: 'griefer', money: strength, jokers, obstacle: true }],
+    rivals,
     goal: { type: 'clear' },
     hands: CLIMB_HANDS,
     // (Not counted on the board: a push goes on till the river or the crew is spent; its hands are only a ceiling.)
@@ -173,12 +176,17 @@ export const tournament: Step[] = [
   // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
   // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.
   awayFromDavenport,
-  stage('molineChain', STAGE_STRENGTH.molineChain, [TROUBLE.bustedBoiler]),
+  // Molly, alone; Campbell and Duckie together; Louie and Smith, with Ellie in on your side (her winnings not lost to the river).
+  stage('molineChain', [chain('molineChain', [TROUBLE.bustedBoiler])]),
   upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
-  stage('campbellsChain', STAGE_STRENGTH.campbellsChain, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
+  stage('campbellsChain', [chain('campbell', [TROUBLE.bustedBoiler, TROUBLE.brokenPaddle]), chain('duckie', [TROUBLE.fatigue])]),
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
-  stage('longReach', STAGE_STRENGTH.longReach, [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle, TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
+  stage('longReach', [
+    chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle]),
+    chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart]),
+    { id: 'ellie', ai: 'swashbuckler', money: ELLIE_STACK, ally: true },
+  ]),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },
