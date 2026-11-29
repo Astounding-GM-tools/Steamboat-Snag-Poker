@@ -22,7 +22,7 @@ const STAGES = [
   { label: 'Campbell & Duckie', scene: 'The Rapids: Campbell’s Chain' },
   { label: 'Louie & Smith (+ Ellie)', scene: 'The Rapids: the Long Reach' },
 ];
-/** A careful captain's boat at the rapids, as the dev scene "fit for them" has it. */
+/** A careful captain's boat at the rapids, as the dev jumps have it, with coal enough never to turn back. */
 const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, coal: 99 });
 
 /** Pushes until it's cleared (null: not in 30). */

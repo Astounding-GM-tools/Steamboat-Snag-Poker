@@ -64,10 +64,12 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   { label: 'Bettendorf, Gaylord bound to bingo', state: () => goTo(hub('evening', [FLAG.heardOfPilot, FLAG.bingo, 'met:triCities', 'met:gaylord'], 6), RIVER, 'bettendorf') },
   { label: 'The Derry Belle', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, FLAG.bingo, FLAG.inLawsTip], 6), mornings: 4 }, RIVER, 'derryBelle') },
   { label: 'Pilot Games, noon: Gaylord freed (Snag)', state: () => tournament(1, 9, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo, FLAG.gaylordFree] })) },
-  { label: 'The Rapids: Moline Chain', state: () => tournament(2) },
-  // A crew fit for the rapids: boiler and engine overhauled, a good supper last night (34, against the Chain's 35).
-  { label: 'The Rapids, fit for them', state: () => tournament(2, 3, fit) },
-  { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4) },
-  { label: 'The Rapids: the Long Reach', state: () => tournament(6) },
+  // The stages with a crew fit for the rapids: boiler and engine overhauled, a good supper last night (Power 34,
+  // against Molly's 35, Campbell and Duckie's 60 each, Louie and Smith's 100 each), and a full bunker.
+  { label: 'The Rapids: Moline Chain', state: () => tournament(2, 3, fit) },
+  { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4, 3, fit) },
+  { label: 'The Rapids: the Long Reach', state: () => tournament(6, 3, fit) },
+  // As an unfit crew comes to it (Power 18): no overhauls, no supper.
+  { label: 'The Rapids: Moline Chain, unfit', state: () => tournament(2) },
   // { label: 'Bettendorf, after the week', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, 'met:triCities'], 6), mornings: 10 }, RIVER, 'bettendorf') },
 ];
