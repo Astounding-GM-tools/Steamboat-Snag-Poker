@@ -2,6 +2,15 @@
 
 The author's, 2026-11-30, kept so they aren't lost. Nothing here is decided or built.
 
+## The six chapters (the author's outline, 2026-11-30)
+
+1. **Grease and Sand:** Muscatine up to LeClaire, The Sandbar, the Tri-Cities, the rapids.
+2. Clinton and the rafters; building out the boat on the way; new friends and opportunities; the bandstand, and the music.
+3. The peak: Dubuque, the presidential game, celebrities, farewells to Morag and Finlay, tune-ups, loading Pretty Patty, and setting out down-river. A cliffhanger, if it can be managed.
+4. Back down to Muscatine, old faces: Aunt Callie on her showboat (acting, perhaps), the rapids with Mr. Suiter, Gaylord picked up at Bettendorf, cheap coal and repairs, medicine for Bill. A happy, familiar ending before the unknown waters.
+5. The Long Haul: the race with one of the Belles ("race conditions apply"): whoever makes the next landing first sets the evening's game, music and food (a dining room and a chef by then). Jazz or chansons.
+6. The finale: down to St. Louis, the Chain of Rocks, the mouth of the Missouri, and Pretty Patty's parade. It ends on the docks.
+
 ## Pilots down the rapids
 
 - **Aunt Callie is off with her showboat** by the time the Best Intentions comes back down: the thaw has eased, other pilots dare the rapids again, and showboat season is on. Coming down from Dubuque, the boat meets her on her way up, playing the calliope and towing her showboat. She may need help with a show.
