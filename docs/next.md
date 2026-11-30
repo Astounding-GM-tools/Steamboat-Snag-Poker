@@ -33,7 +33,9 @@ All of these are in `docs/manuscript.md`:
 
 - **Before the launch:** take out the title screen's "Reload game (dev)" (it's in every build for now).
 
-- **Limelight's G:** "Gaylord" reads as "Caylord" in names on the table. Fixed for B I N G O and the paper's heads; the names still have it.
+- **Bettendorf's house rule** (2026-11-30, from the phone): the game ended on a flush and a straight, with no three of a kind shown. The rule says three of a kind ends it: should a better hand end it too, or only trips? Check `wonWithTrips` against what the author means.
+- **Music at Bettendorf:** the coins clink, but no music plays there now. Find out whether that changed.
+- **The page shifts a little at the showdown,** most likely from a rival's hand name going to two lines. The author is tracking it down on the phone.
 - **The header figures** run under the paddle wheel on docked pages with a one-line heading (left alone: minor).
 - **The Chandlery** doesn't sell the hold upgrades yet (12 and 24).
 
@@ -44,5 +46,6 @@ All of these are in `docs/manuscript.md`:
   - They come aboard from LeClaire if the Captain didn't take them on (`docs/bingo.md`).
 - **Lane calls:** back in a later chapter, made engaging (`StoryDef.laneCalls`).
 - **Locked snags:** an idea, set aside. Snags that can't be played, only raise the ante. The strike pamphlets are a candidate.
-- **Ellie's call-outs on the climb:** the author's pass, under way.
+- **Ellie's snags, knocked out on the Long Reach:** they leave with her, and she comes back clean for the next push. Kept as it is (she's a professional), though logic says they'd persist.
+- **Ellie becomes Callie Leach, "Aunt Callie"** (the author's idea, 2026-11-30): after Callie Leach French, a real woman pilot of the period who ran a showboat and played its calliope, so she can turn up again later in the story. She keeps the portrait; her name and what's said about her change, and her cry at the top of the Long Reach becomes "Well, I'll be dawg-goned! We made it!" Ellie Sawyer is named across chapter one (the crew's pilot news, noon, the climb, LeClaire), so it's one pass when it's decided.
 - **The Mercantile's docking fee, and a Tri-Cities mini-map:** for chapter two or three.
