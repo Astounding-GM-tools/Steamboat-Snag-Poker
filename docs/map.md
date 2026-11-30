@@ -101,6 +101,11 @@ for the crossing. With no table up (the town's list, a caption), she's seen on t
   there. Nudges kept in their own file in global pixels, applied on load: a re-export never loses them,
   and every leg over that water (up and down) gets the fix.
 
+  *The nudge bench* (2026-11-30): `npm run dev`, then `/nudges.html`. Chapter one's leg on the chart with
+  nothing of the game over it: the course drawn bold, every place marked by name, the view free (drag to pan,
+  wheel to zoom, buttons for the rapids, the Tri-Cities, Muscatine, the whole leg), and the nudge editor over
+  it, the same as below. The easier way; the in-game one still works.
+
   *How to nudge* (built 2026-11-16). Run the dev server and open the game with `?nudge` in the address
   (it shows the red course too, as `?path` does); pick a scene that steams the water in question (the
   dev scene "Endless amble: the whole river" covers it all; hold Skip to race there). Drag the red line

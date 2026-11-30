@@ -15,7 +15,7 @@
   import { cubicInOut } from 'svelte/easing';
   import { draw, fade } from 'svelte/transition';
   import TileMap from './TileMap.svelte';
-  import { course as forked, route, type Pt, type TravelSidecar } from './route';
+  import { course as forked, rounded, route, untangled, type Pt, type TravelSidecar } from './route';
   import { loadLeg, MAP_ROOT as ROOT } from './legs';
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
@@ -85,20 +85,7 @@
   const nudgeEditor = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('nudge') ? import('./NudgeEditor.svelte').then((m) => m.default) : null;
   const placeEditor = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('places') ? import('./PlaceEditor.svelte').then((m) => m.default) : null;
 
-  /** Corners cut off a line (Chaikin's), `rounds` times: the chart's channel as a boat would sail it, in curves. */
-  function rounded(line: readonly Pt[], rounds: number): Pt[] {
-    let out = line.slice();
-    for (let r = 0; r < rounds; r++) {
-      const next: Pt[] = [out[0]];
-      for (let i = 0; i < out.length - 1; i++) {
-        const [a, b] = [out[i], out[i + 1]];
-        next.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]);
-      }
-      next.push(out[out.length - 1]);
-      out = next;
-    }
-    return out;
-  }
+
 
   /**
    * The way she sails: the whole leg's course, rounded, worked out once (again only when a passage
@@ -108,7 +95,7 @@
   const SAMPLES = 2000;
   const sailed = $derived.by(() => {
     if (!course) return null;
-    const line = rounded(course.line(0, 1), 3);
+    const line = rounded(untangled(course.line(0, 1)), 3);
     const cum = new Float64Array(line.length);
     for (let i = 1; i < line.length; i++) cum[i] = cum[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
     const drawn = cum[line.length - 1];

@@ -207,3 +207,41 @@ export function route(line: readonly Pt[], stops: readonly Stop[]): Route {
     },
   };
 }
+
+/** Corners cut off a line (Chaikin's), `rounds` times: the chart's channel as a boat would sail it, in curves. */
+export function rounded(line: readonly Pt[], rounds: number): Pt[] {
+  let out = line.slice();
+  for (let r = 0; r < rounds; r++) {
+    const next: Pt[] = [out[0]];
+    for (let i = 0; i < out.length - 1; i++) {
+      const [a, b] = [out[i], out[i + 1]];
+      next.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]);
+    }
+    next.push(out[out.length - 1]);
+    out = next;
+  }
+  return out;
+}
+
+/**
+ * The line with its doublings-back taken out: any point where it turns back on itself (sharper than about
+ * 110°) dropped, again till there are none. Where the course joins an island's channel the channel's first
+ * point can lie a little behind, and the chart's own line folds once near LeClaire: squiggles a boat wouldn't sail.
+ */
+export function untangled(line: readonly Pt[]): Pt[] {
+  let out = line.slice();
+  for (let changed = true; changed; ) {
+    changed = false;
+    const kept: Pt[] = [out[0]];
+    for (let i = 1; i < out.length - 1; i++) {
+      const a = kept[kept.length - 1], b = out[i], c = out[i + 1];
+      const v1 = [b[0] - a[0], b[1] - a[1]], v2 = [c[0] - b[0], c[1] - b[1]];
+      const l = Math.hypot(v1[0], v1[1]) * Math.hypot(v2[0], v2[1]);
+      if (l && (v1[0] * v2[0] + v1[1] * v2[1]) / l < -0.35) changed = true;
+      else kept.push(b);
+    }
+    kept.push(out[out.length - 1]);
+    out = kept;
+  }
+  return out;
+}
