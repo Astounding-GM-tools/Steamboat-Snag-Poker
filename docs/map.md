@@ -105,6 +105,8 @@ for the crossing. With no table up (the town's list, a caption), she's seen on t
   nothing of the game over it: the course drawn bold, every place marked by name, the view free (drag to pan,
   wheel to zoom, buttons for the rapids, the Tri-Cities, Muscatine, the whole leg), and the nudge editor over
   it, the same as below. The easier way; the in-game one still works.
+  Up the rapids the course is nudged over towards the bank, deliberately, by many nudges in a row: the chart
+  sounds two feet or less in mid-river there, and the deeper water is by the bank.
 
   *How to nudge* (built 2026-11-16). Run the dev server and open the game with `?nudge` in the address
   (it shows the red course too, as `?path` does); pick a scene that steams the water in question (the

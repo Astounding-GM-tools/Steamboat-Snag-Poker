@@ -42,7 +42,6 @@ All of these are in `docs/manuscript.md`:
 ## Later
 
 - **The Tri-Cities' short paths** (the author, 2026-11-30): a web of routes between the town's places (the Davenport landing, the Mercantile, the coal depot, Bettendorf, the Derry Belle, the anchorage, the salvage camp…), so she can go from any to any by water; and the backing-out paths off each landing. Today a crossing is a reckoned curve. Plan: the paths drawn and nudged on the nudge bench (nodes at the places, a path between each pair that needs one), kept in a file beside places.json, and the sail between two places taken along the path that joins them.
-- **The nudges up the rapids:** 117 saved on 2026-11-30, many in a cluster by the Long Reach's foot, fighting a squiggle that's now untangled in code. Thin them out on the bench.
 
 - **Chapter two:**
   - The in-laws pay their way (buttons, Power and Control, a few dollars a day), and become part of the crew.
