@@ -6,6 +6,7 @@ import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
 import {
+  wonWithTrips,
   buy,
   buyGood,
   canBuy,
@@ -195,6 +196,15 @@ describe('the voyage', () => {
     expect(s.encounter?.def.id).toBe('second');
     expect(s.encounter!.session.seats[0].money).toBe(left);
     expect(s.coal).toBe(4);
+  });
+
+  it('ends a Tri-Cities game on a hand won with three of a kind, and not on a better one', () => {
+    const won = (category: string) => wonWithTrips({ winners: [0], hands: [{ category }] } as unknown as Parameters<typeof wonWithTrips>[0]);
+    expect(won('threeOfAKind')).toBe(true);
+    expect(won('twoPair')).toBe(false);
+    expect(won('straight')).toBe(false);
+    expect(won('flush')).toBe(false);
+    expect(won('fullHouse')).toBe(false);
   });
 
   it('turns in from the deck game when you like', () => {

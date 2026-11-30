@@ -16,7 +16,6 @@ import { chooseAction, viewFor } from '../../engine/ai';
 import { DEFAULT_CONFIG, type RulesConfig } from '../../engine/config';
 import { buyPrice, holdSize, sellPrice, type Crate, type GoodId } from './cargo';
 import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW, shipControl, shipStrength, type BoatParts, type Station, type Stations } from './boat';
-import { CATEGORIES } from '../../engine/evaluate';
 import { Rng } from '../../engine/rng';
 import type { PlaceName } from '../map/places';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
@@ -35,7 +34,7 @@ export type Goal =
   | { type: 'winPot' }
   /** The obstacles' piles gone, every one, before the day's hands run out. */
   | { type: 'clear' }
-  /** Until someone wins a hand with three of a kind or better (the Tri-Cities' rule): it simply ends. */
+  /** Until someone wins a hand with three of a kind (the Tri-Cities' rule; a better hand doesn't end it): it simply ends. */
   | { type: 'trips' }
   /** Lose between `min` and `max` at showdowns, never by folding (the foreman's game). */
   | { type: 'lose'; min: number; max: number }
@@ -1192,10 +1191,10 @@ export function myMoveOwed(state: JourneyState): boolean {
   return !!enc && !enc.outcome && waitingFor(enc.session).includes(mySeatAt(enc));
 }
 
-/** The hand went to three of a kind or better. */
+/** The hand went to three of a kind: that, and nothing better (the house rule says three of a kind, and means it). */
 export function wonWithTrips(result: RoundResult): boolean {
   const top = result.winners.map((w) => result.hands[w]).find(Boolean);
-  return !!top && CATEGORIES.indexOf(top.category) >= CATEGORIES.indexOf('threeOfAKind');
+  return top?.category === 'threeOfAKind';
 }
 
 /** What the hand just played costs you at a showdown (folding doesn't count: see the foreman). */
