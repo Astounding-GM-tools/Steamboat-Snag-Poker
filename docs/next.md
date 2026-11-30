@@ -31,6 +31,8 @@ All of these are in `docs/manuscript.md`:
 
 ## Small things
 
+- **The Sandbar comes up wrong** (the author, 2026-11-30): the board comes in, is jerked back, and the view sticks on the empty river, nothing moving, till Skip; then the table loads.
+
 - **The title card, for the launch** (the author, 2026-11-30): some 20–30 seconds after The Sandbar's cleared, the screen fades to black, the boat held still; "The Best Intentions" fades in, then "Chapter One: Grease and Sand", then Continue. Continue fades the words and the black away, and she's already back at full speed, steam up, as if never paused. Once a voyage (a reload after it doesn't show it again). A story step of its own, so later chapters get theirs.
 
 - **Before the launch:** take out the title screen's "Reload game (dev)" (it's in every build for now).

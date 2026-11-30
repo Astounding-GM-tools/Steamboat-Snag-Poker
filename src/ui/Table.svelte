@@ -543,8 +543,17 @@
   $effect(() => {
     if (!line) return;
     untrack(placeSpeech);
+    // (The table may still be coming in, its seats and portraits sliding into place: measured again each frame a while.)
+    const until = performance.now() + 1800;
+    let raf = requestAnimationFrame(function again(now) {
+      placeSpeech();
+      if (now < until) raf = requestAnimationFrame(again);
+    });
     window.addEventListener('resize', placeSpeech);
-    return () => window.removeEventListener('resize', placeSpeech);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', placeSpeech);
+    };
   });
   /** Starts a conversation, or queues it behind the one under way. */
   function say(lines: SpeechLine[]) {
