@@ -16,7 +16,7 @@ Snag Poker stays the game; each chapter may afford itself one deviation, as bing
   - + 21? → "You mean to say they play Black Jack?"
   - WILLIE: No, Baccarat, they said. I don't know that game.
   - And the Captain has to play a game of baccarat.
-  - "Unintelligible" as a line, not a name (a name that needs explaining is too strained): Willie on the Creole patois aboard, "Unintelligible, the lot of it."
+- **The Un Antilles-Liège Belle:** say it out loud and it's "unintelligible". A strained pun on purpose, a rickroll of one, and Willie gives it away: "I can't understand a single word spoken on the Un Antilles-Liège Belle." (Liège with a grave accent; "Un", not "Une", for the sound.) Which boat, and which game, is open.
 - **Bridge at a bridge company:** the Rock Island Bridge Company is the famous one; there must be others. They play bridge, of course. Whether bridge can be made engaging here is open: try it, after a fashion.
 - **Roulette on the grand steamers further south** (the boat's name still open: a French phrase that's a real name first and an "-ible" pun second, as the Derry Belle and the d'Or Belle are; Vin Si Belle, "invincible", proposed), which have abandoned all reason. Maybe, if it's fun. The Captain plays the captain of another Belle for the best slot on the dock: the one that draws the crowds for an evening of poker and jazz, or roulette and chansons. On the Long Haul it could recur: the two boats race each other, and every evening they dock and play for the prime spot.
 - **The final stretch has no side game.** They reach St. Louis, and that's the end.
