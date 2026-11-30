@@ -63,18 +63,19 @@ describe('cue scripts at the table', () => {
     ]);
   });
 
-  it('says a section in turn, and fills in what the code knows', () => {
-    const climb = readCue(CLIMB_CUE, 'climb');
-    const at = { 'moline chain': true, 'campbell’s chain': false, 'long reach': false, 'first push': false, 'out of coal': false };
-    const mark = (turn?: number) => cueRound(climb, 'climb', at, { turn, values: { coal: 3 } }).flop?.[0]?.text;
-    // (The marks as the file has them, in its order: the words are the author's to change.)
-    const marks = climb.sections.find((s) => s.moment === 'on the flop' && s.conditions[0].name === 'moline chain')!.lines.map((l) => l.beats.join('\n'));
-    const n = marks.length;
-    expect(n).toBeGreaterThan(1);
-    expect(mark(0)).toBe(marks[0]);
-    expect(mark(n - 1)).toBe(marks[n - 1]);
-    expect(mark(n)).toBeUndefined();
+  it('says a section in turn, one speech a time', () => {
+    // (The format's own: no file of the story's has a section in turn just now.)
+    const marks = readCue(['# Marks', '', '## On the Flop [in turn]', '', 'ELLIE', 'First.', '', 'ELLIE', 'Second.', ''].join('\n'), 'marks');
+    const mark = (turn?: number) => cueRound(marks, 'marks', {}, { turn }).flop?.[0]?.text;
+    expect(mark(0)).toBe('First.');
+    expect(mark(1)).toBe('Second.');
+    expect(mark(2)).toBeUndefined();
     expect(mark()).toBeUndefined();
+  });
+
+  it('fills in what the code knows', () => {
+    const climb = readCue(CLIMB_CUE, 'climb');
+    const at = { 'moline chain': true, 'campbell’s chain': false, 'long reach': false, 'first push': false, 'out of coal': false, 'stock helm': true };
     const after = cueRound(climb, 'climb', at, { values: { coal: 3 } }).verdict!;
     expect(after.map((l) => [l.who, l.when])).toEqual([
       ['ellie', 'wonAll'],

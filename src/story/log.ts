@@ -22,6 +22,20 @@ export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: strin
   triCities: { solved: 'An evening at the Bettendorf saloon.' },
 };
 
+const LOADS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+/** Past a chain of the rapids: Willie on what it cost (`spent`: the loads burned on it, one a push), and what's left. */
+export function climbRecord(stage: string, spent: number, coalLeft: number): string | undefined {
+  if (stage === 'molineChain')
+    return spent <= 1
+      ? 'We passed the Moline Chain on a single load of coal.'
+      : spent <= 3
+        ? `We passed the Moline Chain. Spent ${LOADS[spent]?.toLowerCase() ?? spent} loads of coal.`
+        : 'We passed the Moline Chain, but spent too much coal. There are two more chains before LeClaire, and the pilot says they only get harder and more steep.';
+  if (stage === 'campbellsChain') return `We passed Campbell’s Chain. ${coalLeft === 1 ? 'One load' : `${LOADS[coalLeft] ?? coalLeft} loads`} of coal left.`;
+  if (stage === 'longReach') return 'We passed the last chain. I’m going to be a pilot when I have learned how to be one.';
+  return undefined;
+}
+
 /** Up the rapids, at LeClaire: the end of chapter one. Two entries, a pause between. */
 export const AT_LECLAIRE = {
   arrived: 'Made it up the rapids, docked at LeClaire. Should be smooth sailing up to Dubuque from here, although it’s still a hundred miles to go before we can even pick up the cargo.',

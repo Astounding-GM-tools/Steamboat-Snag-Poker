@@ -64,8 +64,10 @@
     onturn?: () => void;
     /** Departing, the opening shot over: the view has come to rest on her at the landing. */
     onopened?: () => void;
+    /** Set here once her course is known: a spot on the chart to the leg's t (the nearest point of her course). */
+    project?: ((p: Pt) => number) | null;
   }
-  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened }: Props = $props();
+  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null) }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -132,7 +134,29 @@
       const f = (d - cum[lo]) / (cum[hi] - cum[lo] || 1);
       return [line[lo][0] + f * (line[hi][0] - line[lo][0]), line[lo][1] + f * (line[hi][1] - line[lo][1])];
     };
-    return { drawn, along, point, line };
+    return { drawn, along, point, line, cum };
+  });
+  /** A spot on the chart to the leg's t: the nearest point of her course, and how far along it that is. */
+  function tAt(p: Pt): number {
+    const s = sailed!;
+    let best = Infinity, d = 0;
+    for (let i = 1; i < s.line.length; i++) {
+      const [ax, ay] = s.line[i - 1], dx = s.line[i][0] - ax, dy = s.line[i][1] - ay;
+      const l2 = dx * dx + dy * dy || 1;
+      const u = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2));
+      const off = Math.hypot(p[0] - ax - u * dx, p[1] - ay - u * dy);
+      if (off < best) (best = off), (d = s.cum[i - 1] + u * Math.sqrt(l2));
+    }
+    let lo = 0, hi = SAMPLES;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (s.along[mid] < d) lo = mid;
+      else hi = mid;
+    }
+    return (lo + (d - s.along[lo]) / (s.along[hi] - s.along[lo] || 1)) / SAMPLES;
+  }
+  $effect(() => {
+    project = sailed ? tAt : null;
   });
   /** How far along the line a spot on the leg (t) is. */
   function distanceAt(at: number): number {

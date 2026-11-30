@@ -2,7 +2,6 @@
 // Up the Rock Island Rapids: Ellie calling the marks, the chains named for what they sank, and nobody joking.
 // Conditions: moline chain, campbell’s chain, long reach (the stage); first push (its first hand, the first try); out of coal;
 // stock helm (the rudder as it came out of winter dock: no Hydraulic Control System).
-// Ellie’s marks are said in turn, one every other hand of a push, in the order she passes them going up; then quiet.
 // {coal}: the loads left in the bunker.
 
 ## On the deal: moline chain, first push
@@ -13,17 +12,6 @@ Mr. Klemm, every pound of steam you have, if you please.
 GUS
 Every push burns a load, Captain. We’ve got six, and far to go to get more.
 
-## On the Flop: moline chain [in turn]
-
-ELLIE [aside]
-Aim for the broken tree, right there. Hold that line.
-
-ELLIE [aside]
-We call that boulder Brazil Rock. She was a good boat, the Brazil.
-
-ELLIE [aside]
-See the rock ledge across the river? The War Eagle sat on that one a week.
-
 ## After the hand: moline chain
 
 ELLIE [when: wonAll]
@@ -33,23 +21,6 @@ And that’s the Moline chain passed. That was the easy one.
 
 ELLIE
 Campbell’s chain up ahead. Louisville and Little Eagle broke up here, on the standing wave.
-
-## On the Flop: campbell’s chain [in turn]
-
-ELLIE [aside]
-Mason’s Rock to port. Steady, now.
-
-ELLIE [aside]
-Take the wave on the bow. On the bow!
-
-ELLIE [aside]
-Hold... Hold... Now! Full steam!
-
-ELLIE [aside]
-The Danube ended her journey right here.
-
-ELLIE [aside]
-Next mark’s the church. Steer straight on it.
 
 ## After the hand: campbell’s chain
 
@@ -62,22 +33,6 @@ ELLIE
 Get a line ashore, to the ring on the bank. Wrap it 'round the capstan.
 
 We’ll haul her up.
-
-## On the Flop: long reach [in turn]
-
-ELLIE [aside]
-The St. Louis. A grand boat, she was.
-
-We'll never see the likes of her again.
-
-ELLIE [aside]
-Cabin now! Mind the wreckage!
-
-ELLIE [aside]
-The Sycamore ledge now, then Limestone right after.
-
-ELLIE [aside]
-Smith’s. Nearly there.
 
 ## After the hand: long reach
 
@@ -104,12 +59,17 @@ Last of the coal's gone, Captain.
 Pressure's dropping fast.
 
 ## Over the map: hampton
-// Hampton: deep water close in to the shore, and the only breather on the way up.
+// Hampton: deep water close in to the shore, and the only breather on the way up. Ellie sits in for the Long
+// Reach, on the Captain's side: she says so here, before it begins. (Her last two beats a draft: the author's to word.)
 
 ELLIE
 Long Reach next. Four chains, each steeper than the last.
 
 St. Louis, Cabin, Sycamore, and then Smith’s. They won't be as gentle.
+
+I’ll sit in on this one, on your side of the table.
+
+What either of us wins, we both keep.
 
 ## Over the map: swept back
 // Out of coal on the rapids: back where you started, and the queue again.

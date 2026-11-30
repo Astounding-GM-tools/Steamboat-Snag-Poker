@@ -176,6 +176,27 @@ describe('the voyage', () => {
     }
   });
 
+  it('goes on from a stage of the climb cleared with what the crew had left, and the coal it burned', () => {
+    const stage = (id: string, money: number): Step => ({ type: 'encounter', solved: [], failed: [], encounter: { id, stake: 'strength', push: true, rules: { attrition: true }, rivals: [{ id, ai: 'griefer', money, obstacle: true }], goal: { type: 'clear' }, hands: 60 } });
+    const story: StoryDef = { days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'caption', lines: [] }] }], stuckNight: [] };
+    const start = { ...newJourney(4, story, RIVER_START), coal: 6 };
+    const fresh = morningStrength(start);
+    let s = jumpTo(start, story, [stage('first', 2), stage('second', 30)]);
+    const rng = new Rng(4);
+    while (!s.encounter?.outcome) {
+      const e = s.encounter!;
+      if (e.session.phase !== 'hand') s = handDone(s, story);
+      else s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+    }
+    expect(s.encounter!.outcome).toBe('solved');
+    const left = s.encounter!.session.seats[0].money;
+    expect(left).not.toBe(fresh);
+    s = leaveEncounter(s, story);
+    expect(s.encounter?.def.id).toBe('second');
+    expect(s.encounter!.session.seats[0].money).toBe(left);
+    expect(s.coal).toBe(4);
+  });
+
   it('turns in from the deck game when you like', () => {
     const story: StoryDef = {
       days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'encounter', solved: [], encounter: { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 } }] }],

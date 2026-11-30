@@ -1,6 +1,9 @@
 <script lang="ts">
   import RestartStory from './RestartStory.svelte';
   import { untrack } from 'svelte';
+  import { Tween } from 'svelte/motion';
+  import { cubicInOut } from 'svelte/easing';
+  import { CLIMB_STAGES } from '../story/chapters/03_rapids';
   import {
     BOAT,
     DOCK_FEE,
@@ -75,7 +78,7 @@
   import Chandlery from './shops/Chandlery.svelte';
   import FrontPage from './shops/FrontPage.svelte';
   import JobBoard from './shops/JobBoard.svelte';
-  import { CHOICE_RECORDS, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
+  import { CHOICE_RECORDS, climbRecord, DOCK_FEE_FLAG, ENCOUNTER_MARKS, ENCOUNTER_RECORDS, SMOOTH_RUN, UNDER_WAY_AGAIN, LEAVING_MUSCATINE, castOffRecord, debrisMark, firstCrateRecord, islandRecord, leftMuscatine, tradeRecord } from '../story/log';
   import { DOCK_FEE_AMOUNT } from '../story/numbers';
   import { islandKey, pointAlong, route, sides, type Island, type Pt, type TravelSidecar } from './map/route';
   import { heavy } from './heavy';
@@ -336,6 +339,45 @@
   });
   /** Where she is on the leg's map, as she steams. */
   let boatT = $state(untrack(() => journey.river?.t ?? 0));
+  /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
+  let project = $state<((p: Pt) => number) | null>(null);
+  /**
+   * At a stage of the climb (a push, or between pushes): where she is, from the chain's foot to its head (its
+   * places, or the stretch it's reckoned on till they're set), as far up as its chains are worn down.
+   */
+  const climbAt = $derived.by((): { key: string; t: number } | null => {
+    const st = step?.type === 'encounter' ? step : step?.type === 'fork' ? step.stage : null;
+    if (st?.type !== 'encounter' || !st.encounter.push) return null;
+    const at = CLIMB_STAGES[st.encounter.id as keyof typeof CLIMB_STAGES];
+    if (!at) return null;
+    const live = step?.type === 'encounter' ? journey.encounter : null;
+    const left = live
+      ? live.session.seats.reduce((a, p) => a + (p.obstacle ? Math.max(0, p.money) : 0), 0)
+      : st.encounter.rivals === 'crew'
+        ? 0
+        : st.encounter.rivals.reduce((a, r) => a + (r.obstacle ? r.money : 0), 0);
+    const worn = Math.max(0, Math.min(1, 1 - left / at.depth));
+    const foot = placeOf(at.foot)?.at as Pt | undefined, head = placeOf(at.head)?.at as Pt | undefined;
+    const [a, b] = foot && head && project ? [project(foot), project(head)] : at.span;
+    return { key: st.encounter.id, t: a + worn * (b - a) };
+  });
+  /** Her slide up (or back down) a stage, as the chains wear: eased, never a jump; from wherever she was, on a new one. */
+  const slideT = new Tween(0, { duration: 1400, easing: cubicInOut });
+  let slideKey: string | null = null;
+  $effect(() => {
+    const c = climbAt;
+    untrack(() => {
+      if (!c) {
+        slideKey = null;
+        return;
+      }
+      if (slideKey !== c.key) {
+        slideT.set(boatT, { duration: 0 });
+        slideKey = c.key;
+      }
+      slideT.set(c.t);
+    });
+  });
   /** Skip held: she races on to wherever she's bound, or till something stops her. */
   let racing = $state(false);
   /**
@@ -347,8 +389,9 @@
   const engineEffort = $derived(racing ? EFFORT.racing : step?.type === 'steam' && step.gentle ? EFFORT.gentle : bound === 'downbound' ? EFFORT.downstream : EFFORT.upstream);
   $effect(() => {
     if (step?.type !== 'steam') {
-      // (At a hand on the river she may have crept on: see `creeping`.)
-      if (journey.river) boatT = journey.river.t + creptT;
+      // (On the climb, where the chains have got her to; at a hand on the river she may have crept on: see `creeping`.)
+      if (climbAt) boatT = slideT.current;
+      else if (journey.river) boatT = journey.river.t + creptT;
       return;
     }
     if (departing) return;
@@ -809,7 +852,9 @@
         ? met === 1 && e.def.id === 'crate'
           ? firstCrateRecord(j.seed, e.outcome === 'solved', crateWorth(e.def))
           : debrisRecord(e.def.id, e.outcome, crateWorth(e.def), struck)
-        : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome];
+        : e.def.push && e.outcome === 'solved'
+          ? climbRecord(e.def.id, step?.type === 'encounter' ? (step.attempt ?? 1) : 1, j.coal)
+          : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome];
     // X marks the spot: a word or two on the chart where it happened (the first crate's says what was in it).
     const mark = !e?.outcome ? undefined : obstacle ? debrisMark(e.def.id, e.outcome, struck !== undefined, met === 1 ? j.seed : undefined) : ENCOUNTER_MARKS[e.def.id];
     if (mark) j = markChart(j, mark);
@@ -959,7 +1004,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

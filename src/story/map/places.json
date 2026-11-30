@@ -10,5 +10,11 @@
   "salvage camp": { "at": [47917.6, 70045.7] },
   "bridge piers": { "at": [46518.3, 70363.4] },
   "cattle ferry": { "at": [43652.4, 73195.3] },
-  "rock river": { "at": [44566.1, 72477.6] }
+  "rock river": { "at": [44566.1, 72477.6] },
+  "moline chain foot": { "at": [48008.6, 70038.3] },
+  "moline chain head": { "at": [49052.4, 70238.3] },
+  "campbells chain foot": { "at": [50123.5, 70176] },
+  "campbells chain head": { "at": [52282.8, 68479.1] },
+  "long reach foot": { "at": [53254, 67437.1] },
+  "long reach head": { "at": [55846.5, 65848.9] }
 }

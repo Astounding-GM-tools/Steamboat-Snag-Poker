@@ -6,6 +6,7 @@ import { TROUBLE, type Rival, type RoundScript, type Step, type StoryLine, type 
 import { AT_LECLAIRE } from '../../log';
 import { FLAG } from '../../flags';
 import { CHAPTER_1, TRI_CITIES_AT } from '../01_muscatine';
+import type { PlaceName } from '../../map/places';
 import { mapLines, mapSay, placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
 
@@ -101,6 +102,31 @@ const turnedBack: Step[] = [
 // (The rapids play like Max Moritz: all force, forever trying to pass their snags on. That's what makes them dangerous, and beatable.)
 const chain = (id: string, jokers: number[], money = CHAIN_STRENGTH): Rival => ({ id, ai: 'griefer', money, jokers, obstacle: true });
 
+/** Who sits at each stage: Molly, alone; Campbell and Duckie together; Louie and Smith, with Ellie in on your side (when either of you wins, you both keep your stakes). */
+const CASTS = {
+  molineChain: [chain('molineChain', [TROUBLE.bustedBoiler])],
+  campbellsChain: [chain('campbell', [TROUBLE.bustedBoiler, TROUBLE.brokenPaddle], CAMPBELL_STRENGTH), chain('duckie', [TROUBLE.fatigue], CAMPBELL_STRENGTH)],
+  longReach: [
+    chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle], LONG_REACH_STRENGTH),
+    chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart], LONG_REACH_STRENGTH),
+    { id: 'ellie', ai: 'swashbuckler', money: 0, pilot: ELLIE_HELM, ally: true },
+  ] as Rival[],
+};
+
+/**
+ * The stages on the chart: each chain's foot and head (places.json, set by eye in the place editor), the stretch of
+ * the leg they're reckoned on till they're set (`span`), and how deep its chains are all told. At a stage, the boat
+ * sits between foot and head as far up as the chains are worn down: up as they go, and back if they gain.
+ */
+export const CLIMB_STAGES: Record<keyof typeof CASTS, { foot: PlaceName; head: PlaceName; span: [number, number]; depth: number }> = {
+  molineChain: { foot: 'moline chain foot', head: 'moline chain head', span: [RAPIDS_AT.molineChain, 0.75], depth: depthOf(CASTS.molineChain) },
+  campbellsChain: { foot: 'campbells chain foot', head: 'campbells chain head', span: [RAPIDS_AT.campbellsChain, 0.86], depth: depthOf(CASTS.campbellsChain) },
+  longReach: { foot: 'long reach foot', head: 'long reach head', span: [RAPIDS_AT.hampton, 0.96], depth: depthOf(CASTS.longReach) },
+};
+function depthOf(cast: Rival[]): number {
+  return cast.reduce((a, r) => a + (r.obstacle ? r.money : 0), 0);
+}
+
 /** A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down (every chain at it). */
 const stage = (id: string, rivals: Rival[]): Step => ({
   type: 'encounter',
@@ -176,17 +202,12 @@ export const tournament: Step[] = [
   // The climb, on the map: off the Davenport landing to the foot of the Moline chain; a breather on the
   // way to Campbell's chain, another up to Hampton; the Long Reach; and the last of it, up to LeClaire.
   awayFromDavenport,
-  // Molly, alone; Campbell and Duckie together; Louie and Smith, with Ellie in on your side (her winnings not lost to the river).
-  stage('molineChain', [chain('molineChain', [TROUBLE.bustedBoiler])]),
+  stage('molineChain', CASTS.molineChain),
   upTo(RAPIDS_AT.molineChain, RAPIDS_AT.campbellsChain),
-  stage('campbellsChain', [chain('campbell', [TROUBLE.bustedBoiler, TROUBLE.brokenPaddle], CAMPBELL_STRENGTH), chain('duckie', [TROUBLE.fatigue], CAMPBELL_STRENGTH)]),
+  stage('campbellsChain', CASTS.campbellsChain),
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
-  stage('longReach', [
-    chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle], LONG_REACH_STRENGTH),
-    chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart], LONG_REACH_STRENGTH),
-    { id: 'ellie', ai: 'swashbuckler', money: 0, pilot: ELLIE_HELM, ally: true },
-  ]),
+  stage('longReach', CASTS.longReach),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },
@@ -218,8 +239,7 @@ function climbTalk(id: string) {
     return placeRound(
       CLIMB,
       { ...stages, 'first push': hand === 1 && attempt === 1, 'out of coal': journey.coal <= 0, 'stock helm': journey.parts.rudder < 2 },
-      // Ellie's marks, one every other hand (the second, fourth...).
-      { values: { coal: journey.coal }, turn: hand % 2 === 0 ? hand / 2 - 1 : undefined },
+      { values: { coal: journey.coal } },
     );
   };
 }

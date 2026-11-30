@@ -386,6 +386,8 @@ export interface JourneyState {
   tomorrow: number;
   /** Last night's supper, today: in today's Control as it was in this morning's power. */
   fed?: number;
+  /** A stage of the climb just cleared: the next push goes on with what the crew had left (and the snags taken), not fresh. */
+  pressedOn?: boolean;
   coal: number;
   crew: string[];
   /** Who stands where. */
@@ -1101,8 +1103,10 @@ function goodForIt(state: JourneyState, def: EncounterDef): number {
 function seat(state: JourneyState, def: EncounterDef) {
   if (def.push) {
     state.coal = Math.max(0, state.coal - 1);
-    state.strength = morningStrength(state);
+    // Fresh for a push, unless it goes straight on from a stage just cleared: then with what was left.
+    if (!state.pressedOn) state.strength = morningStrength(state);
   }
+  delete state.pressedOn;
   const rng = new Rng(state.rngState);
   const iou = goodForIt(state, def);
   state.purse += iou - (def.proxy ? 0 : (def.entry ?? 0));
@@ -1276,6 +1280,8 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   if (e.def.rivals === 'crew') state.tomorrow += Math.max(0, mine.money);
   // (The table's own snags stay at the table, whoever has them.)
   else state.snags = mine.jokers.filter((j) => !e.def.dealt?.includes(j.index));
+  // (A stage of the climb cleared: the next one starts where this one left the crew.)
+  if (e.def.push && outcome === 'solved') state.pressedOn = true;
   e.outcome = outcome;
   return state;
 }
