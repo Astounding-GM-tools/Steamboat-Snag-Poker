@@ -31,6 +31,8 @@ All of these are in `docs/manuscript.md`:
 
 ## Small things
 
+- **The title card, for the launch** (the author, 2026-11-30): some 20–30 seconds after The Sandbar's cleared, the screen fades to black, the boat held still; "The Best Intentions" fades in, then "Chapter One: Grease and Sand", then Continue. Continue fades the words and the black away, and she's already back at full speed, steam up, as if never paused. Once a voyage (a reload after it doesn't show it again). A story step of its own, so later chapters get theirs.
+
 - **Before the launch:** take out the title screen's "Reload game (dev)" (it's in every build for now).
 
 - **Bettendorf's house rule** (2026-11-30, from the phone): the game ended on a flush and a straight, with no three of a kind shown. The rule says three of a kind ends it: should a better hand end it too, or only trips? Check `wonWithTrips` against what the author means.
