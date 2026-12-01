@@ -450,8 +450,9 @@
           t: boatT,
           to,
           pace: 1 / legSeconds,
-          // Every island she hasn't got past yet, the one she's rounding too.
-          forks: (legData?.islands ?? []).filter((i) => i.to_t > boatT && i.from_t < to).map((i) => ({ from: i.from_t, to: i.to_t })),
+          // Every island she hasn't got past yet, the one she's rounding too: kept clear for the lane call, when
+          // there are lane calls (without them, an island's no reason to keep debris away).
+          forks: RIVER.laneCalls ? (legData?.islands ?? []).filter((i) => i.to_t > boatT && i.from_t < to).map((i) => ({ from: i.from_t, to: i.to_t })) : [],
           ...(step.main ? { main: { window: [at(step.main.window[0]), at(step.main.window[1])] as [number, number] } } : {}),
           // Under way again (off a landing, or after a hand): a rest before anything's in the water.
           sinceFill: (now - began) / 1000,

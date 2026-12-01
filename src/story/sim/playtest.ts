@@ -429,7 +429,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
           t,
           to,
           pace,
-          forks: CHAPTER_1_ISLANDS.filter((i) => i.to > t && i.from < to),
+          forks: !story.laneCalls ? [] : CHAPTER_1_ISLANDS.filter((i) => i.to > t && i.from < to),
           ...(main ? { main } : {}),
           sinceFill: elapsed,
         });
@@ -694,7 +694,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
             t: river.t,
             to: rest.to,
             pace: 1 / legSeconds,
-            forks: CHAPTER_1_ISLANDS.filter((i) => i.to > river.t && i.from < rest.to),
+            forks: !story.laneCalls ? [] : CHAPTER_1_ISLANDS.filter((i) => i.to > river.t && i.from < rest.to),
             ...(rest.main ? { main: { window: [at(rest.main.window[0]), at(rest.main.window[1])] as [number, number] } } : {}),
             sinceFill: 0,
           });
