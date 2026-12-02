@@ -18,11 +18,10 @@ export const en = {
   'title.tagline.11': 'Sharp Cards, Deep Water, Stinking Hides',
   // On an iPhone in the browser, under the tagline, till tapped (a draft: the author's to word).
   'title.homeHint': 'Best played full screen: tap Share, then Add to Home Screen, and open it from there. (Tap to hide.)',
-  // A chapter's title card (TitleCard.svelte): the story's name, then the chapter's.
+  // A chapter's title, lettered on the chart (RiverBackdrop): the story's name, then the chapter's.
   'chapter.story': 'The Best Intentions',
   'chapter.1.number': 'Chapter One',
   'chapter.1.name': 'Grease and Sand',
-  'chapter.continue': 'Continue',
   'title.tutorial': 'Tutorial',
   'title.league': 'League',
   'title.story': 'The Story of The Best Intentions',

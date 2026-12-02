@@ -16,5 +16,6 @@
   "campbells chain foot": { "at": [50123.5, 70176] },
   "campbells chain head": { "at": [52282.8, 68479.1] },
   "long reach foot": { "at": [53254, 67437.1] },
-  "long reach head": { "at": [55846.5, 65848.9] }
+  "long reach head": { "at": [55846.5, 65848.9] },
+  "chapter one title": { "at": [42608, 72963], "turn": -0.3316 }
 }

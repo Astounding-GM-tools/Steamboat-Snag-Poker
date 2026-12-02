@@ -24,6 +24,7 @@
   import { creepZoom } from './creep';
   import BoatTop from '../boat/BoatTop.svelte';
   import type { Built } from '../boat/boat';
+  import { t as say } from '../../i18n';
 
   /** The top view is drawn about 260 boat units long; the first map boat was about 40. */
   const TOP_SCALE = 0.16;
@@ -154,6 +155,14 @@
   }
   /** How far along the line she is. */
   const distance = $derived(distanceAt(t));
+  /**
+   * The chapter's title, lettered on the chart itself beside the river, as the Commission lettered its towns
+   * and rapids: there all along, a little above The Sandbar, so she comes on it once she's off the bar.
+   * Where, and turned how (along the river), is a place (places.json: "chapter one title"), set by eye.
+   */
+  const chartTitle = $derived(places.list['chapter one title']);
+  /** The title's drawing, in map pixels (it scales with the chart, as its own lettering does). */
+  const TITLE_W = 1400, TITLE_H = 240;
   /**
    * The marks on the chart, on her course where each was made: an X in two strokes, a little different
    * every time (drawn from where it is and what it says, so a reload draws the same), and the word or two by it.
@@ -866,6 +875,14 @@
           <text x="13" y="5" transform="rotate({m.tilt} 13 0)" in:fade={{ duration: 500, delay: MARK_DELAY_MS + 700 }}>{m.label}</text>
         </svg>
       {/each}
+      {#if chartTitle}
+        {@const [x, y] = onScreen(chartTitle.at)}
+        <!-- The chapter's title, in the chart's own ink: a layer of its own, scaled and turned with it. -->
+        <svg class="mark chart-title" viewBox="{-TITLE_W / 2} {-TITLE_H / 2} {TITLE_W} {TITLE_H}" width={TITLE_W} height={TITLE_H} style:transform="translate3d({x - TITLE_W / 2}px, {y - TITLE_H / 2}px, 0) rotate({chartTitle.turn ?? 0}rad) scale({scale})">
+          <text class="story" x="0" y="10" text-anchor="middle">{say('chapter.story')}</text>
+          <text class="chapter" x="0" y="82" text-anchor="middle">{say('chapter.1.number')} · {say('chapter.1.name')}</text>
+        </svg>
+      {/if}
       <!-- The Best Intentions from above (src/ui/boat): she turns to any heading, never flips -->
       <svg class="mark boat" viewBox="{-BOAT_BOX / 2} {-BOAT_BOX / 2} {BOAT_BOX} {BOAT_BOX}" width={boatBox} height={boatBox} style:transform="translate3d({boatAt[0] - boatBox / 2}px, {boatAt[1] - boatBox / 2}px, 0)">
         <BoatTop {built} heading={deg} printed paddle={departure ? departWheel : 'still'} />
@@ -1017,6 +1034,26 @@
   }
   .boat {
     transition: opacity 0.8s ease;
+  }
+  /* The chapter's title: the cartographer's ink, worked into the paper (multiplied), not laid over it. */
+  .chart-title {
+    transform-origin: center;
+    mix-blend-mode: multiply;
+    opacity: 0.82;
+  }
+  .chart-title text {
+    fill: #1d1813;
+  }
+  .chart-title .story {
+    font-family: var(--title-font);
+    font-size: 104px;
+    letter-spacing: 4px;
+  }
+  .chart-title .chapter {
+    font-family: var(--body-font);
+    font-size: 34px;
+    letter-spacing: 9px;
+    text-transform: uppercase;
   }
   /* Willie's pencil on the chart: an X, and a word or two by it. */
   .scrawl path {
