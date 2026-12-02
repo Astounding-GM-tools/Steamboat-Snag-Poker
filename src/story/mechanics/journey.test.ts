@@ -72,7 +72,7 @@ import { GOSSIP, gossip } from '../characters/crew';
 import { namedLine, readPlace } from '../cue';
 import { CUES } from '../cues';
 import { levee } from '../chapters/02_triCities/gazette';
-import { SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
+import { JOB_PAY, SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
 /** Plays the voyage as a careful captain would; returns every state passed through. */
 /**
@@ -681,14 +681,23 @@ describe('the Tri-Cities', () => {
     const open = goTo({ ...at('morning', ['jobFound']), coal: 3 }, RIVER, 'jobs');
     expect(open.time).toBe('morning');
     expect(ids(open)).toEqual(['job:timber', 'job:cattle', 'job:mail', 'job:salvage']);
-    let s = goTo(open, RIVER, 'job:cattle');
+    let s = goTo(open, RIVER, 'job:timber');
     const purse = s.purse;
     s = proceed(s, RIVER);
-    expect(s.purse).toBe(purse + 14);
+    expect(s.purse).toBe(purse + JOB_PAY.timber);
     expect(s.coal).toBe(2);
     expect(s.time).toBe('afternoon');
     expect(s.flags).not.toContain('jobFound');
     expect(currentStep(s, RIVER)?.type).toBe('hub');
+  });
+
+  it('never boxes a captain in: broke and out of coal, the cattle freight still pays a little, burning none', () => {
+    const broke = goTo({ ...at('morning', ['jobFound']), coal: 0, purse: 0 }, RIVER, 'jobs');
+    expect(hubOptions(broke, RIVER).find((o) => o.option.id === 'job:cattle')?.open).toBe(true);
+    const s = proceed(goTo(broke, RIVER, 'job:cattle'), RIVER);
+    expect(s.purse).toBe(JOB_PAY.cattle);
+    expect(JOB_PAY.cattle).toBeGreaterThan(0);
+    expect(s.coal).toBe(0);
   });
 
   it('always has the mail and salvage camping, and only the salvage without coal', () => {

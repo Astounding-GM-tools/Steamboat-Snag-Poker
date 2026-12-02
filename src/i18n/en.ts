@@ -503,7 +503,7 @@ export const en = {
   'hub.jobs.desc': 'Make some money, or at least try.',
   'hub.job:timber.desc': 'Pays $10 · 1 coal',
   'hub.job:cattle.name': 'Job: Cattle freight',
-  'hub.job:cattle.desc': 'Pays $14 · 1 coal',
+  'hub.job:cattle.desc': 'Pays $4 · no coal',
   'hub.job:mail.name': 'Job: Mail run',
   'hub.job:mail.desc': 'Pays $9 · 1 coal',
   'hub.job:salvage.name': 'Job: Salvage camping',

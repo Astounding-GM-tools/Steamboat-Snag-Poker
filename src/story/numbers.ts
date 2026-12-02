@@ -24,7 +24,8 @@ export const DEPOT_PURSE = 30;
 export const DEPOT_COAL = 6;
 export const DOCKING_FEE = 3;
 export const JOB_COAL = 1;
-export const JOB_PAY = { timber: 10, cattle: 14, mail: 9 };
+/** What the odd jobs pay (cattle freight little, but it burns no coal: the way out when broke and out of it). */
+export const JOB_PAY = { timber: 10, cattle: 4, mail: 9 };
 /** Salvage camping below the rapids: no coal burned, this many crates fished out (a hand each, for the crew's strength), each worth this much won. */
 export const SALVAGE_CRATES = 4;
 export const SALVAGE_ANTE = 3;

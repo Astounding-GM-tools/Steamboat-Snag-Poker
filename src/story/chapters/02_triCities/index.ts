@@ -32,14 +32,14 @@ const riverMarshall = (state: JourneyState): Step[] =>
     ? [{ type: 'caption', lines: [{ text: 'Willie is intently updating the First Mate’s log.' }], log: [{ text: RIVER_MARSHALL, kind: 'musing' }], effects: { flag: FLAG.riverMarshall } }]
     : [];
 
-/** A job: it fills the slot, burns its coal and pays. */
-const job = (id: string, place: PlaceName, text: string, pays: number, flag?: string): HubOption => ({
+/** A job: it fills the slot, burns its coal (if any) and pays. */
+const job = (id: string, place: PlaceName, text: string, pays: number, flag?: string, coal = JOB_COAL): HubOption => ({
   id: `job:${id}`,
   place,
   times: DAYTIME,
-  coal: JOB_COAL,
+  ...(coal ? { coal } : {}),
   ...(flag ? { flag } : {}),
-  steps: [{ type: 'caption', lines: [], log: [{ text, kind: 'record' }], effects: { purse: pays, coal: -JOB_COAL, ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
+  steps: [{ type: 'caption', lines: [], log: [{ text, kind: 'record' }], effects: { purse: pays, ...(coal ? { coal: -coal } : {}), ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
 });
 
 /**
@@ -128,7 +128,9 @@ export const triCities: Hub = {
       steps: [],
       menu: [
         job('timber', 'bridge piers', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
-        job('cattle', 'cattle ferry', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound),
+        // (No coal: across the river and back on the current, poled more than steamed. The way out for a captain broke and
+        // out of coal, never boxed in: anchor of an evening for Willie to find it, ferry cattle in the morning, a little in hand.)
+        job('cattle', 'cattle ferry', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound, 0),
         job('mail', 'rock river', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money.', JOB_PAY.mail),
         { id: 'job:salvage', place: 'salvage camp', times: DAYTIME, steps: salvageCamp },
       ],
