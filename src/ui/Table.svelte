@@ -1208,7 +1208,7 @@
       <!-- Which crossing, and the snags in the deck (face down: how many is public, which ones isn't). -->
       <span class="crossing">{table.label ?? ''}<DeckSnags count={deckSnags} /></span>
       <span class="street">
-        {table.heading ?? (round.part ? t(`street.part.${Math.min(round.part, 3)}`) : t(`street.${streetName}`))}
+        {table.heading ?? (round.part ? t(`street.part.${Math.min(round.part, 2)}`) : t(`street.${streetName}`))}
         <!-- Every street has a second line, so nothing moves. -->
         <span class="street-sub">{table.heading ? '' : round.part ? t(`street.${streetName}`) : round.result ? '' : t(`street.sub.${composing ? 'compose' : streetName}`)}</span>
       </span>

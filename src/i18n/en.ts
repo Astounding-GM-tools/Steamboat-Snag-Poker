@@ -66,9 +66,9 @@ export const en = {
   'street.showdown': 'Showdown!',
   'street.compose': 'The River',
   'street.standings': 'Standings',
-  'street.part.1': 'Part Two',
-  'street.part.2': 'Part Three',
-  'street.part.3': 'Still Riding',
+  // A riding pot's heading (dead level, played again): what sets Snag Poker apart, said plainly.
+  'street.part.1': 'Pot rides',
+  'street.part.2': 'Pot rides again',
   // A second line under the street name: what's special about this street.
   'street.sub.flop': 'Swap or stand pat',
   'street.sub.turn': 'Last chance to swap',
