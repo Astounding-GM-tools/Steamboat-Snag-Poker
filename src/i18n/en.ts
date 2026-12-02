@@ -20,6 +20,7 @@ export const en = {
   'title.homeHint': 'Best played full screen: tap Share, then Add to Home Screen, and open it from there. (Tap to hide.)',
   // A chapter's title, lettered on the chart (RiverBackdrop): the story's name, then the chapter's.
   'chapter.story': 'The Best Intentions',
+  'chapter.story.lines': 'The Best\nIntentions',
   'chapter.1.number': 'Chapter One',
   'chapter.1.name': 'Grease and Sand',
   'title.tutorial': 'Tutorial',

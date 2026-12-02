@@ -164,12 +164,13 @@
    */
   const chartLabels = $derived(
     [
-      { key: 'story', place: places.list['story title'], text: say('chapter.story'), size: 150 },
+      // (The story's name on two lines, as the chart letters a long name: "The Best" over "Intentions".)
+      { key: 'story', place: places.list['story title'], text: say('chapter.story.lines'), size: 190 },
       { key: 'chapter', place: places.list['chapter one title'], text: `${say('chapter.1.number')}: ${say('chapter.1.name')}`, size: 96 },
     ].flatMap((l) => (l.place ? [{ ...l, place: l.place }] : [])),
   );
   /** A label's drawing, in map pixels (it scales with the chart, as its own lettering does). */
-  const LABEL_W = 2600, LABEL_H = 300;
+  const LABEL_W = 2600, LABEL_H = 600;
   /**
    * The marks on the chart, on her course where each was made: an X in two strokes, a little different
    * every time (drawn from where it is and what it says, so a reload draws the same), and the word or two by it.
@@ -884,9 +885,13 @@
       {/each}
       {#each chartLabels as l (l.key)}
         {@const [x, y] = onScreen(l.place.at)}
+        {@const lines = l.text.split('\n')}
         <!-- The story's name, or the chapter's, in the chart's own ink: a layer of its own, scaled and turned with it. -->
         <svg class="mark chart-label" viewBox="{-LABEL_W / 2} {-LABEL_H / 2} {LABEL_W} {LABEL_H}" width={LABEL_W} height={LABEL_H} style:transform="translate3d({x - LABEL_W / 2}px, {y - LABEL_H / 2}px, 0) rotate({l.place.turn ?? 0}rad) scale({scale})">
-          <text x="0" y={l.size * 0.35} text-anchor="middle" font-size={l.size} stroke-width={l.size * 0.16}>{l.text}</text>
+          <!-- (Its lines centred on its place, a line apart.) -->
+          <text x="0" y={l.size * (0.35 - ((lines.length - 1) * 1.05) / 2)} text-anchor="middle" font-size={l.size} stroke-width={l.size * 0.16}>
+            {#each lines as line, i (i)}<tspan x="0" dy={i ? l.size * 1.05 : 0}>{line}</tspan>{/each}
+          </text>
         </svg>
       {/each}
       <!-- The Best Intentions from above (src/ui/boat): she turns to any heading, never flips -->
