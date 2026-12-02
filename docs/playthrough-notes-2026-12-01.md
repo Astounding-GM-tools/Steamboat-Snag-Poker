@@ -94,7 +94,7 @@ Done:
 - Feature 3: a held button let go too soon says so, over the row. (The tutorial section is the author's to write.)
 
 Held for the author:
-- 8 Weak at The Sandbar after losing a crate: the crew start at strength 18, a lost crate can cost a few. Options: the day's strength restored before The Sandbar, or a cheaper first crate.
+- 8 Weak at The Sandbar after losing a crate: parked, by the author's call ("the player should'a not lost those encounter games, then").
 - 12 Low strength at the Tri-Cities is by design: The Sandbar takes the engine down a tier (18 to 12); the overhaul brings it back.
 - 15 The verdict's wording for snags ("Sawyer takes the pot. You get the snag"), plurals: to discuss.
 - 18 Small cards: the table shrinks your cards to fit the screen, and three-seat tables (the deck game, the depot) have a tall rivals row, so on a phone they come out small. After a reload the first hand is measured before the seats fill in, so it's full size for one round. The fix is a more compact three-seat row: a layout decision.
