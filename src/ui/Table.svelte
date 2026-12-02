@@ -581,6 +581,23 @@
     else nextLine(reply.go);
   }
   /** The lines after a hand, over: on (the next hand, or home), without a word more. */
+  /**
+   * A line just gone (Next, or an answer): for a moment the button that takes its place must be held, so the
+   * tap meant for Next doesn't land on Check. (And while a passing remark is up over the play, the same.)
+   */
+  let justTalked = $state(false);
+  let hadLine = false;
+  let talkedTimer: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => {
+    const now = !!line;
+    if (hadLine && !now) {
+      justTalked = true;
+      clearTimeout(talkedTimer);
+      talkedTimer = setTimeout(() => (justTalked = false), 1200);
+    }
+    hadLine = now;
+  });
+  $effect(() => () => clearTimeout(talkedTimer));
   function talkOver() {
     if (view === 'verdict' && verdictSaid === table.hand) onnext();
   }
@@ -1267,8 +1284,9 @@
       {/if}
     {:else if holding}
       <!-- A scene to read: skip the conversation, or on to the next line. -->
+      <!-- (Next black too, while they talk: the play's white button that follows reads as a different one.) -->
       <button class="ghost" onclick={() => (talk = null)}>{t('show.skip')}</button>
-      <button onclick={() => nextLine()}>{t('show.next')}</button>
+      <button class="ghost" onclick={() => nextLine()}>{t('show.next')}</button>
     {:else if view === 'choose' && myTurn && composing && round.raise && laid}
       <!-- The River, your hand laid: raise on it, or let it stand. Either commits you. -->
       <!-- All in already: nothing left to raise with. -->
@@ -1281,7 +1299,7 @@
     {:else if view === 'choose' && myTurn}
       <!-- A line asking for a move: only that move will do (no folding your way out of a lesson). -->
       <button class="ghost" onclick={fold} disabled={!!table.proxy || dealtHand !== part || !canFold(round, me) || (line?.require ? line.require !== 'fold' : !complies)}>{foldLabel}</button>
-      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || cost > 0 ? 'true' : undefined}>{goLabel}</button>
+      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || cost > 0 || justTalked || !!line ? 'true' : undefined}>{goLabel}</button>
     {:else if view === 'replay'}
       <!-- The rivals' turns: Next through them, one by one, or Skip to the end. -->
       <button class="ghost" onclick={skipReplay}>{t('show.skip')}</button>
@@ -1427,7 +1445,8 @@
   .my-hand {
     white-space: pre-line;
     position: absolute;
-    top: calc(0.8 * var(--u, 1rem));
+    /* (A little above the coins: there's room, and it needn't lie over them.) */
+    top: calc(0.8 * var(--u, 1rem) - 8px);
     left: 0;
     right: 0;
     margin: 0;

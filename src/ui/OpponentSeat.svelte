@@ -319,7 +319,7 @@
   }
   .full .line {
     grid-column: 1 / -1;
-    min-height: 1.25em;
+    min-height: 2.5em;
   }
 
   /* Half or a third of the table: the seat lays itself out, every one the same fixed height, so nothing moves. */
@@ -488,6 +488,9 @@
     margin: 0;
     font-size: calc(0.7 * var(--u, 1rem));
     line-height: 1.25;
+    /* Room for two lines always (a hand's name takes two): nothing below moves when one comes up. */
+    min-height: 2.5em;
+    box-sizing: content-box;
     text-align: center;
     overflow: hidden;
   }

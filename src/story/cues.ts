@@ -45,7 +45,6 @@ export const CUES = {
       'first hand',
       'first visit',
       'gaylord in town',
-      'third hand',
       'trips',
       'last hand',
       'gaylord free',

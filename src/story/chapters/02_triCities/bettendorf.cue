@@ -1,7 +1,7 @@
 # Bettendorf
 // The saloon's table, batty about betting: played till someone wins with three of a kind.
 // Conditions: introductions (the first hand of a first visit), first hand, first visit, gaylord in town,
-// third hand, trips (won with three of a kind), last hand; and Gaylord’s: gaylord free (of his contract),
+// trips (won with three of a kind), last hand; and Gaylord’s: gaylord free (of his contract),
 // thanked (he’s thanked you for it), bingo days (he’s been at bingo at noon), in-laws tip (he’s told you
 // how to get him out of it), known gaylord (he’s sat at a table with you before).
 
@@ -25,12 +25,7 @@ Not yet. We're just a few farms and a tent camp, still.
 TRIPP
 Welcome back, Captain. Same house rule: three of a kind ends the game.
 
-## On the Flop: third hand
-
-LENNY [aside]
-Everybody knows that the thaw is flowing. Everybody knows that the river’s strong.
-
-## On the Flop: not third hand, not introductions [one of]
+## On the Flop: not introductions [one of]
 // Odds will lay you odds on anything.
 
 ODDS [aside]

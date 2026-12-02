@@ -237,7 +237,8 @@
     const day = RIVER.days.find((d) => d.day === journey.day);
     const stretch = day && day.place === journey.place ? day.steps.find((x) => x.type === 'steam' && !!x.landing) : undefined;
     const at = stretch?.type === 'steam' ? placeOf(stretch.landing)?.at : undefined;
-    return stretch?.type === 'steam' && at ? { leg: stretch.leg, landing: at as Pt } : null;
+    // (The pan-and-zoom opening shot is a chapter's: the voyage's first day only. Elsewhere, just up on her.)
+    return stretch?.type === 'steam' && at ? { leg: stretch.leg, landing: at as Pt, opening: day === RIVER.days[0] } : null;
   });
   /** The voyage's heading: "Day 2: Muscatine, upbound". */
   // (Moored, the place alone: "Muscatine". Under way: "Day 1: Muscatine, upbound".)
@@ -339,6 +340,32 @@
   });
   /** Where she is on the leg's map, as she steams. */
   let boatT = $state(untrack(() => journey.river?.t ?? 0));
+  /**
+   * The screen kept awake while the story's up: a slow stretch of river, or a long think over a hand, shouldn't
+   * dim it and lock the phone. Asked again whenever the page comes back (the browser lets go of it when hidden).
+   */
+  $effect(() => {
+    if (typeof navigator === 'undefined' || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let gone = false;
+    const ask = () => {
+      if (gone || document.visibilityState !== 'visible') return;
+      navigator.wakeLock
+        .request('screen')
+        .then((l) => {
+          if (gone) void l.release();
+          else lock = l;
+        })
+        .catch(() => {});
+    };
+    ask();
+    document.addEventListener('visibilitychange', ask);
+    return () => {
+      gone = true;
+      document.removeEventListener('visibilitychange', ask);
+      lock?.release().catch(() => {});
+    };
+  });
   /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
   let project = $state<((p: Pt) => number) | null>(null);
   /**
@@ -1005,7 +1032,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">
@@ -1093,7 +1120,7 @@
     </div>
   </div>
 {:else}
-  <div class="page">
+  <div class="page" class:charted={onRiver}>
     <!-- Where the boat stands: the day, the place, the purse, the crew's strength, the coal. -->
     {#if shipOpen}<ShipPage {journey} onrehire={(id, on) => (journey = setRehire(journey, id, on))} onstation={(id, station) => (journey = setStation(journey, id, station))} onclose={() => (shipOpen = false)} />{/if}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -1504,6 +1531,10 @@
     font-family: var(--title-font);
     color: var(--paper);
     font-size: 1rem;
+  }
+  /* On the chart, the town's list (and the like) sits down by the buttons: a word from the crew pops in up top, clear of it. */
+  .page.charted .panel {
+    align-self: end;
   }
   .panel {
     align-self: center;

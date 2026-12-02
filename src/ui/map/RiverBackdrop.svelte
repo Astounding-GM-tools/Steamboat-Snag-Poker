@@ -625,7 +625,6 @@
   const opening = untrack(() => !!departure && openingShot);
   /** Up on her at a landing, no opening shot (Davenport): the felt lifts slowly and the view comes down to her. */
   const fadingIn = untrack(() => !!departure && !openingShot);
-  const FADE_ZOOM_MS = 6000;
   /** Coming in to a landing: how long she takes to glide into her berth, bow to the bank. */
   const BERTH_MS = 3200;
   let berthRaf = 0;
@@ -741,11 +740,8 @@
         sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy]);
       } else if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
       else boat = { p: moored, heading: into };
-      // Up on her at the landing: from the river's height down to her, as the felt lifts.
-      if (!from && fadingIn) {
-        zoom.set(voyage.steamZoom, { duration: 0 });
-        zoom.set(voyage.dockZoom, { duration: FADE_ZOOM_MS, easing: cubicInOut });
-      }
+      // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).
+      if (!from && fadingIn) zoom.set(voyage.dockZoom, { duration: 0 });
       if (!opening) {
         shot = true;
         // (Sailing, the view goes with her, frame by frame.)

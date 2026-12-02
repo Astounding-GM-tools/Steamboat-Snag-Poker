@@ -46,7 +46,6 @@ export function triCitiesTalk({ hand, seed, trips, met, journey }: TalkContext):
       'first hand': hand === 1,
       'first visit': !met,
       'gaylord in town': gaylordInTown(journey),
-      'third hand': hand === 3,
       trips,
       'last hand': hand === TRI_CITIES_HANDS,
       // Gaylord, at the first hand, by how things stand at noon.

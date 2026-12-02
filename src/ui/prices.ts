@@ -30,7 +30,8 @@ export interface Move {
 /** The white button: Play hand, Match, Swap or Call with its price, All in (with nothing left, you just stay in: Check). */
 export function moveLabel({ composing, answering = false, swaps, cost, left, currency }: Move): string {
   const price = (n: number) => priceText(n, currency);
-  if (cost > left) return left > 0 ? t('draw.allIn', { amount: price(left) }) : t('draw.check');
+  // (Nothing left to put in: a swap still says it's a swap.)
+  if (cost > left) return left > 0 ? t('draw.allIn', { amount: price(left) }) : swaps ? t('draw.discard', { n: swaps }) : t('draw.check');
   if (answering) return t('hr.match', { amount: price(cost) });
   if (composing) return t('draw.play');
   const label = swaps ? t('draw.discard', { n: swaps }) : cost ? t('draw.call') : t('draw.check');
