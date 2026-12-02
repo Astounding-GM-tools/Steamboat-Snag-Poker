@@ -90,10 +90,10 @@ Done:
 - 16 On the chart, the town's list sits by the buttons, the crew's word up top.
 - 17 Gaylord always at Bettendorf of an evening (it was already evening-only).
 - Feature 2: the strongbox in the log after Bettendorf and the depot.
+- 7 Kickers dropped, everywhere (confirmed by the author): the same hand is dead level, and the pot rides.
 - Feature 3: a held button let go too soon says so, over the row. (The tutorial section is the author's to write.)
 
 Held for the author:
-- 7 Dropping kickers everywhere: a change to Snag Poker's rules, so yours to confirm. Small in code.
 - 8 Weak at The Sandbar after losing a crate: the crew start at strength 18, a lost crate can cost a few. Options: the day's strength restored before The Sandbar, or a cheaper first crate.
 - 12 Low strength at the Tri-Cities is by design: The Sandbar takes the engine down a tier (18 to 12); the overhaul brings it back.
 - 15 The verdict's wording for snags ("Sawyer takes the pot. You get the snag"), plurals: to discuss.
