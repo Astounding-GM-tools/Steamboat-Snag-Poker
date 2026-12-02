@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { heavy } from './heavy';
+  import { t } from '../i18n';
 
   /**
    * The two buttons, the same on every screen: black on the left half, white
@@ -20,9 +21,31 @@
     el?: HTMLElement;
   }
   let { children, inert = false, idle = false, row, el = $bindable() }: Props = $props();
+
+  /** A held button let go too soon: how to press it, a moment over the row (the commonest stumble). */
+  let hint = $state<string | null>(null);
+  let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  function short(e: Event) {
+    // (The move's words, without its price: "Swap 1", not "Swap 1 · $1".)
+    const action = (e as CustomEvent<string>).detail.split(' · ')[0];
+    if (!action) return;
+    hint = t('hold.hint', { action });
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => (hint = null), 3200);
+  }
+  $effect(() => {
+    const row = el;
+    row?.addEventListener('holdshort', short);
+    return () => {
+      row?.removeEventListener('holdshort', short);
+      clearTimeout(hintTimer);
+    };
+  });
 </script>
 
 <div class="actions" class:idle {inert} style:grid-row={row} bind:this={el} use:heavy>
+  <!-- (First, out of the grid, over the row: the buttons after it are laid out as ever.) -->
+  {#if hint}<p class="hold-hint" role="status">{hint}</p>{/if}
   {@render children()}
 </div>
 
@@ -35,7 +58,8 @@
     position: relative;
     z-index: 51;
   }
-  .actions > :global(:first-child) {
+  .actions > :global(:first-child),
+  .actions > :global(.hold-hint + *) {
     grid-column: 1 / 7;
   }
   .actions > :global(:last-child) {
@@ -92,7 +116,8 @@
   .actions {
     --corner: 18px;
   }
-  .actions > :global(button:first-child) {
+  .actions > :global(button:first-child),
+  .actions > :global(.hold-hint + button) {
     border-bottom-left-radius: var(--corner);
   }
   .actions > :global(button:last-child) {
@@ -104,6 +129,26 @@
   }
   .actions.idle {
     visibility: hidden;
+  }
+  .actions > .hold-hint {
+    grid-column: 1 / -1;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.6rem);
+    z-index: 60;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92%;
+    margin: 0;
+    padding: 0.45em 0.8em;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: calc(0.85 * var(--u, 1rem));
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px #0c0c0b;
   }
   @media (max-width: 600px) {
     .actions :global(button) {

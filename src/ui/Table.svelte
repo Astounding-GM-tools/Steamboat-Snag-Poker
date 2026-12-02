@@ -1116,10 +1116,30 @@
       window.removeEventListener('resize', again);
     };
   });
+  /**
+   * Keys: 1 to 5 tap your cards, left to right (as a tap would: picked, or put back); Esc, the menu. (The
+   * buttons' own keys are heavy.ts's: ← for the black, → Space Return for the white.)
+   */
+  function keys(e: KeyboardEvent) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || (e.target as HTMLElement)?.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape') {
+      // (Something open over the table closes on its own Esc: the menu only when nothing is.)
+      if (!e.defaultPrevented && !document.querySelector('.zoom, .ladder:not(.inline), .help-layer')) onmenu();
+      return;
+    }
+    const n = Number(e.key);
+    if (!Number.isInteger(n) || n < 1 || !mine) return;
+    const card = mine.hand[n - 1];
+    if (card) {
+      e.preventDefault();
+      tap(card);
+    }
+  }
   /** Snags shuffled into the deck, still in it: every card drawn might be one. */
   const deckSnags = $derived(round.deck.filter(isJoker).length);
 </script>
 
+<svelte:window onkeydown={keys} />
 <!-- A tap anywhere, while the table is moving, hurries it along. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="table" class:buttons={table.currency === 'buttons'} class:preamble style:--card-cap={cardCap ? `${cardCap}px` : null} bind:this={rootEl} onclick={hurry}>

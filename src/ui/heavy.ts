@@ -178,6 +178,8 @@ export function heavy(row: HTMLElement) {
     cancelAnimationFrame(frame);
     button.classList.remove('holding');
     pressed = null;
+    // Let go too soon (a tap, likely): the row says so (`holdshort`, the button's words), so whoever shows it can tell how.
+    if (!soaked) row.dispatchEvent(new CustomEvent('holdshort', { detail: (button.textContent ?? '').trim() }));
     if (soaked || STILL) {
       ink.canvas.classList.add('lift');
       setTimeout(() => ink.canvas.remove(), 350);

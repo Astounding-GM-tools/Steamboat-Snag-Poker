@@ -254,6 +254,8 @@ export const en = {
   'hr.move.raise': 'Raises · {amount}',
   'hr.move.match': 'Matches · {amount}',
   'hr.raised': 'Raised · {amount}',
+  // A held button let go too soon (heavy.ts): {action} is the button's own words.
+  'hold.hint': 'Long press required. Hold the button firmly down to {action}.',
   'hr.lastHand': 'The Last Hand · stakes ×{n}',
   'hr.lastHandNext': 'Next: The Last Hand.',
   'hr.lastHandTitle': 'The Last Hand',
