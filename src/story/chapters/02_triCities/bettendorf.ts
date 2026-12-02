@@ -15,14 +15,15 @@ export const saloon: Step[] = [
     encounter: {
       id: 'triCities',
       stake: 'purse',
+      // Gaylord always: the saloon's his den (his lines start with the first noon, when the story finds him).
       rivals: [
         { id: 'odds', ai: 'loose', money: TRI_CITIES_PURSE },
-        { id: 'finlay', ai: 'loose', money: TRI_CITIES_PURSE },
+        { id: 'gaylord', ai: 'gambler', money: GAYLORD_PURSE },
       ],
       guests: [
-        // Gaylord in his ten days in town (from the Captain's first noon at the Pilot Games); Tripp the rest of the time.
-        { rival: { id: 'gaylord', ai: 'gambler', money: GAYLORD_PURSE }, during: GAYLORD_STAY },
+        // Tripp, but not in Gaylord's ten days of bingo at noon (from the Captain's first noon at the Pilot Games): Finlay sits in then.
         { rival: { id: 'tripp', ai: 'careful', money: TRI_CITIES_PURSE }, outside: GAYLORD_STAY },
+        { rival: { id: 'finlay', ai: 'loose', money: TRI_CITIES_PURSE }, during: GAYLORD_STAY },
       ],
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'trips' },
