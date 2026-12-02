@@ -298,7 +298,10 @@
     if (step?.type !== 'shot' || step.hold) return;
     const st = step, began = performance.now();
     const timer = setInterval(() => {
-      if (performance.now() - began >= (st.seconds ?? 6) * 1000 && (!st.wait || shotTyped(st))) skipShot();
+      const passed = performance.now() - began, due = (st.seconds ?? 6) * 1000;
+      // (Waiting for Willie, but not for ever: with older entries still typing, or another written after the
+      // shot's, he may never be seen finishing it, and the view sat on the river till Skip. The Sandbar's.)
+      if (passed >= due && (!st.wait || shotTyped(st) || passed >= due + SHOT_WAIT_MAX_MS)) skipShot();
     }, 400);
     return () => clearInterval(timer);
   });
@@ -307,6 +310,8 @@
    * so it doesn't wait out the time to read the line, as the ticker would.
    */
   const SHOT_BEAT_MS = 1200;
+  /** The most a shot waits on Willie past its own seconds. */
+  const SHOT_WAIT_MAX_MS = 10000;
   let linesTypedAt = 0;
   function shotTyped(st: Extract<NonNullable<typeof step>, { type: 'shot' }>): boolean {
     if (!freshEntry) return true;
