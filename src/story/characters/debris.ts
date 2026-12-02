@@ -125,8 +125,10 @@ const SIGHTED: Record<Hazard, string> = {
 /** What's said over an obstacle: called from the bow; then clear of it, or what it did to her. */
 const hazardTalk = (id: Hazard) =>
   function ({ journey }: TalkContext): RoundScript {
+    // (What it left her with: a snag new to her, not one she sat down with.)
+    const brought = journey.encounter?.brought ?? [];
     const left = journey.encounter?.session.seats[0].jokers ?? [];
-    const struck = left.at(-1);
+    const struck = left.filter((j) => !brought.includes(j.id)).at(-1);
     return {
       deal: [willie(SIGHTED[id])],
       verdict: [struck ? gus(`That’s ${t(`joker.${struck.index}`)}, Captain. We’ll manage.`) : willie('Clear of it, Captain! Not a scratch.')],
