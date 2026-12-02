@@ -880,7 +880,7 @@
         <!-- The chapter's title, in the chart's own ink: a layer of its own, scaled and turned with it. -->
         <svg class="mark chart-title" viewBox="{-TITLE_W / 2} {-TITLE_H / 2} {TITLE_W} {TITLE_H}" width={TITLE_W} height={TITLE_H} style:transform="translate3d({x - TITLE_W / 2}px, {y - TITLE_H / 2}px, 0) rotate({chartTitle.turn ?? 0}rad) scale({scale})">
           <text class="story" x="0" y="10" text-anchor="middle">{say('chapter.story')}</text>
-          <text class="chapter" x="0" y="82" text-anchor="middle">{say('chapter.1.number')} · {say('chapter.1.name')}</text>
+          <text class="chapter" x="0" y="96" text-anchor="middle">{say('chapter.1.number')} · {say('chapter.1.name')}</text>
         </svg>
       {/if}
       <!-- The Best Intentions from above (src/ui/boat): she turns to any heading, never flips -->
@@ -1049,11 +1049,11 @@
     font-size: 104px;
     letter-spacing: 4px;
   }
+  /* (In the title's face too, and big enough to read at the river's height: the typewriter's was lost in the hatching.) */
   .chart-title .chapter {
-    font-family: var(--body-font);
-    font-size: 34px;
-    letter-spacing: 9px;
-    text-transform: uppercase;
+    font-family: var(--title-font);
+    font-size: 52px;
+    letter-spacing: 6px;
   }
   /* Willie's pencil on the chart: an X, and a word or two by it. */
   .scrawl path {
