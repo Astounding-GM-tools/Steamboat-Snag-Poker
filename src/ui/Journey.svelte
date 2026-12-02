@@ -873,7 +873,8 @@
     const obstacle = e && e.def.rivals !== 'crew' && e.def.rivals[0]?.obstacle && e.def.hands === 1;
     // Out of Muscatine the first piece is the set-piece crate: Willie on what was in it, or what losing it means.
     const met = obstacle && j.place === 'muscatine' && j.fillsMet?.leg === j.river?.leg ? (j.fillsMet?.n ?? 0) : 0;
-    const struck = e?.session.seats[0].jokers.at(-1)?.index;
+    // (The snag it left her with: a new one, not one she sat down with.)
+    const struck = e?.session.seats[0].jokers.filter((j) => !e.brought?.includes(j.id)).at(-1)?.index;
     const record = !e?.outcome
       ? undefined
       : obstacle
@@ -882,7 +883,7 @@
           : debrisRecord(e.def.id, e.outcome, crateWorth(e.def), struck)
         : e.def.push && e.outcome === 'solved'
           ? climbRecord(e.def.id, step?.type === 'encounter' ? (step.attempt ?? 1) : 1, j.coal)
-          : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome];
+          : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome]?.replace('{purse}', '$' + j.purse);
     // X marks the spot: a word or two on the chart where it happened (the first crate's says what was in it).
     const mark = !e?.outcome ? undefined : obstacle ? debrisMark(e.def.id, e.outcome, struck !== undefined, met === 1 ? j.seed : undefined) : ENCOUNTER_MARKS[e.def.id];
     if (mark) j = markChart(j, mark);
@@ -1011,7 +1012,8 @@
   const taken = $derived.by(() => {
     if (!enc?.outcome) return [] as string[];
     const obstacle = enc.def.rivals !== 'crew' && enc.def.rivals.some((r) => r.obstacle);
-    return obstacle ? enc.session.seats[0].jokers.map((j) => snagTitle(j.index)) : [];
+    // (New ones only: not those she sat down with.)
+    return obstacle ? enc.session.seats[0].jokers.filter((j) => !enc.brought?.includes(j.id)).map((j) => snagTitle(j.index)) : [];
   });
   const carried = $derived(journey.snags.map((j) => snagTitle(j.index)));
   const troubles = $derived(journey.snags.filter((j) => snagDef(j.index).kind === 'trouble').length);
@@ -1058,7 +1060,7 @@
   {#key shownKey}
     <!-- Running aground: the whole picture lurches as the table comes up. On the river, the table's things slide in over the map, and off it again. -->
     <div class="over" class:river={onRiver} bind:this={overEl} class:jolt={step?.type === 'encounter' && step.jolt} class:lifting class:arriving inert={lifting || settling}>
-      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} />
+      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} {arriving} />
     </div>
   {/key}
 {:else if step.type === 'bingo'}

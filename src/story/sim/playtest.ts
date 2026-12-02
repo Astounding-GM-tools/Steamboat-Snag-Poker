@@ -575,7 +575,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       rec.troublesFixed += e.fixed.filter((i) => snagDef(i).kind === 'trouble').length;
       if (debrisNow) {
         const won = e.outcome === 'solved';
-        const struck = e.session.seats[0].jokers.at(-1)?.index;
+        const struck = e.session.seats[0].jokers.filter((j) => !e.brought?.includes(j.id)).at(-1)?.index;
         const d = debrisNow.debris;
         rec.debris.push({
           kind: d.kind === 'crate' ? 'crate' : d.id,
@@ -596,7 +596,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         // (The dock fee's written as she casts off now.)
         debrisNow = null;
       } else {
-        const r = ENCOUNTER_RECORDS[id]?.[e.outcome];
+        const r = ENCOUNTER_RECORDS[id]?.[e.outcome]?.replace('{purse}', '$' + s.purse);
         if (r) log(r);
         // A crate at salvage camp, below the rapids.
         if (id === 'crate') {

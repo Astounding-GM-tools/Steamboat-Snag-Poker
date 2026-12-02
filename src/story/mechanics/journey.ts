@@ -361,6 +361,8 @@ export interface Encounter {
   iou?: number;
   /** The helm's steadiness brought to a debris table: given back when it's done (only the crew's strength goes home). */
   helm?: number;
+  /** The snags the Captain sat down with (their card ids): what's new at the end is what this table gave. */
+  brought?: string[];
   /** Troubles fixed along the way (snag indices): bestowed on whoever fixes them. */
   fixed: number[];
 }
@@ -1153,6 +1155,7 @@ function seat(state: JourneyState, def: EncounterDef) {
     fixed: [],
     busted: [],
     start: session.seated.map((i) => session.seats[i].money),
+    brought: session.seats[0].jokers.map((j) => j.id),
     ...(iou ? { iou } : {}),
     ...(helm ? { helm } : {}),
   };

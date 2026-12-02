@@ -18,8 +18,9 @@ export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: strin
   morning: { failed: outOfTheGames(MORNING_ENTRY) },
   noon: { failed: outOfTheGames(NOON_ENTRY) },
   deck: { solved: 'Cards on deck by lantern light. Repairs seen to.' },
-  depot: { solved: 'Cards with the strikers at the coal depot.' },
-  triCities: { solved: 'An evening at the Bettendorf saloon.' },
+  // ({purse}: what's in the strongbox after it, filled in as it's written.)
+  depot: { solved: 'Cards with the strikers at the coal depot. {purse} in the strongbox.' },
+  triCities: { solved: 'Captain spent the evening at the Bettendorf saloon. {purse} in the strongbox.' },
 };
 
 const LOADS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];

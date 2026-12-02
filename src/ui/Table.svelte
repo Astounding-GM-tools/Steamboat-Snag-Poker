@@ -105,6 +105,7 @@
     ontalk,
     onjolt,
     moods = {},
+    arriving = false,
   }: {
     table: TableView;
     /** Your move for the street (null: you're out of the hand, and it plays on without you). */
@@ -130,7 +131,17 @@
     onjolt?: () => void;
     /** How someone at the table is, before the game says otherwise (the crew, by their part of the boat). */
     moods?: Record<string, 'nervous' | 'confident'>;
+    /** The table's still sliding in over the chart: the antes wait for it, or they'd fly off the screen. */
+    arriving?: boolean;
   } = $props();
+  /** How long the table's things take to slide in over the chart (Journey's arrival: the last in by 1.8 s). */
+  const ARRIVAL_MS = 1800;
+  const upAt = performance.now();
+  /** Once the table's come to rest (at once, if it has, or wasn't arriving). */
+  function arrived(): Promise<void> {
+    const wait = arriving ? Math.max(0, upAt + ARRIVAL_MS - performance.now()) : 0;
+    return new Promise((done) => setTimeout(done, wait));
+  }
 
   let tapped = $state<string[]>([]);
 
@@ -941,7 +952,8 @@
           payIn();
           coins.later(() => deal().then(() => void (dealtHand = hand)));
         };
-        if (said) void quiet().then(go);
+        if (said) void quiet().then(arrived).then(go);
+        else if (arriving) void arrived().then(go);
         else go();
       } else payIn();
       if (winners && paidHand !== hand) {
