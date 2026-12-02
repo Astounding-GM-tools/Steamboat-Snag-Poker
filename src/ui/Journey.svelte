@@ -1,5 +1,6 @@
 <script lang="ts">
   import RestartStory from './RestartStory.svelte';
+  import TitleCard from './TitleCard.svelte';
   import { untrack } from 'svelte';
   import { Tween } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
@@ -373,6 +374,23 @@
       lock?.release().catch(() => {});
     };
   });
+  /**
+   * Chapter one's title card: due once The Sandbar's cleared (a flag, so a reload keeps it), and shown a while
+   * into the steaming after, the game begun in earnest; Continue, and it's had (never again this voyage).
+   */
+  const TITLE_DUE = 'title:1:due';
+  const TITLE_SHOWN = 'title:1';
+  const TITLE_AFTER_MS = 25000;
+  let titleUp = $state(false);
+  $effect(() => {
+    if (step?.type !== 'steam' || !journey.flags.includes(TITLE_DUE) || titleUp) return;
+    const id = setTimeout(() => (titleUp = true), TITLE_AFTER_MS);
+    return () => clearTimeout(id);
+  });
+  function titleSeen() {
+    titleUp = false;
+    journey = { ...journey, flags: [...journey.flags.filter((f) => f !== TITLE_DUE), TITLE_SHOWN] };
+  }
   /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
   let project = $state<((p: Pt) => number) | null>(null);
   /**
@@ -449,6 +467,12 @@
     adrift = null;
     const tick = (now: number) => {
       if (now - last < STEP_MS) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      // (Under the chapter's title card she holds still; it lifts, and she's under way as she was.)
+      if (titleUp) {
+        last = now;
         raf = requestAnimationFrame(tick);
         return;
       }
@@ -877,6 +901,8 @@
   /** Up from the table: Willie logs how it went, and on. */
   function leave(j: JourneyState): JourneyState {
     const e = j.encounter;
+    // Off The Sandbar: the chapter's title is due (shown a while into the steaming after).
+    if (e?.def.id === 'sandbar' && e.outcome === 'solved' && !j.flags.includes(TITLE_SHOWN) && !j.flags.includes(TITLE_DUE)) j = { ...j, flags: [...j.flags, TITLE_DUE] };
     // Debris: what came of it (a crate's worth, or the snag it left her with).
     const obstacle = e && e.def.rivals !== 'crew' && e.def.rivals[0]?.obstacle && e.def.hands === 1;
     // Out of Muscatine the first piece is the set-piece crate: Willie on what was in it, or what losing it means.
@@ -1042,6 +1068,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
+  {#if titleUp}<TitleCard chapter={1} oncontinue={titleSeen} />{/if}
   <RiverBackdrop bind:project {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
