@@ -16,6 +16,8 @@ export const en = {
   'title.tagline.9': 'Play Your Cards, Pass On Your Problems',
   'title.tagline.10': 'The River Giveth, the River Taketh Away',
   'title.tagline.11': 'Sharp Cards, Deep Water, Stinking Hides',
+  // On an iPhone in the browser, under the tagline, till tapped (a draft: the author's to word).
+  'title.homeHint': 'Best played full screen: tap Share, then Add to Home Screen, and open it from there. (Tap to hide.)',
   'title.tutorial': 'Tutorial',
   'title.league': 'League',
   'title.story': 'The Story of The Best Intentions',

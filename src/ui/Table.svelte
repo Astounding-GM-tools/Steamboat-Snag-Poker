@@ -1396,6 +1396,17 @@
     margin: 0 auto;
     padding: 1rem 1rem 0.75rem;
   }
+  /*
+   * A short screen (a phone with its browser's bars showing): the room between things taken in first, so the
+   * cards needn't shrink (fitScreen). About 30px: the padding, the gaps, and the street's heading (below).
+   */
+  @media (max-height: 760px) {
+    .table {
+      row-gap: 0.35rem;
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
+    }
+  }
   .table > :not(.layer) {
     --col: calc((100cqw - 11 * var(--gap)) / 12);
     /* (Smaller on a short screen: fitScreen.) */
@@ -1463,6 +1474,12 @@
   }
   .my-purse > * {
     pointer-events: auto;
+  }
+  /* A short screen: the row as tall as the coins (and the pile beside them, MyCards), no more. */
+  @media (max-height: 760px) {
+    .my-purse {
+      min-height: 60px;
+    }
   }
   .mine > :global(.side-row) {
     grid-row: 1;
@@ -1549,6 +1566,13 @@
     align-items: center;
     height: calc(3.5 * var(--u, 1rem));
     margin-bottom: calc(0.4 * var(--u, 1rem));
+  }
+  /* (A short screen: see the table's own, above.) */
+  @media (max-height: 760px) {
+    .river-head {
+      height: calc(3 * var(--u, 1rem));
+      margin-bottom: calc(0.2 * var(--u, 1rem));
+    }
   }
   .crossing {
     display: flex;

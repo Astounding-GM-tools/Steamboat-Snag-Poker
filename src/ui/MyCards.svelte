@@ -123,4 +123,13 @@
     justify-content: flex-end;
     align-items: flex-end;
   }
+  /* A short screen: the pile no taller than your coins beside it (a card's height made the row taller than they need). */
+  @media (max-height: 760px) {
+    .side-row {
+      height: 60px;
+    }
+    .discard-cell :global(.tall) {
+      --h: 56px;
+    }
+  }
 </style>

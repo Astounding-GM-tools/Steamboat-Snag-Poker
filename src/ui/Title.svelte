@@ -29,6 +29,31 @@
 
   let confirmAbandon = $state(false);
 
+  /**
+   * On an iPhone in the browser (not opened from the home screen): a word on playing it full screen. An
+   * iPhone won't let a page take the whole screen, but a home-screen icon opens it without the browser's
+   * bars (the manifest asks for full screen). Until tapped away; then never again on this phone.
+   */
+  const HOME_HINT_KEY = 'wwr.homeHint';
+  const onIphone = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent);
+  const installed =
+    typeof window !== 'undefined' &&
+    ((navigator as Navigator & { standalone?: boolean }).standalone === true || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
+  let homeHint = $state(false);
+  try {
+    homeHint = onIphone && !installed && localStorage.getItem(HOME_HINT_KEY) !== 'seen';
+  } catch {
+    homeHint = onIphone && !installed;
+  }
+  function seenHint() {
+    homeHint = false;
+    try {
+      localStorage.setItem(HOME_HINT_KEY, 'seen');
+    } catch {
+      // (Not remembered: it'll say so again next time.)
+    }
+  }
+
   function newVoyage() {
     if (savedMonth) confirmAbandon = true;
     else onstart();
@@ -53,6 +78,7 @@
       <span class="line-2">{t('title.line2')}</span>
     </h1>
     <p class="tagline">{t(`title.tagline.${tagline}`)}</p>
+    {#if homeHint}<button class="home-hint" onclick={seenHint}>{t('title.homeHint')}</button>{/if}
   </div>
   </div>
 
@@ -198,6 +224,20 @@
   .tagline {
     font-style: italic;
     color: var(--grey);
+  }
+  /* A note, not a menu button: small, under the tagline, gone at a tap. */
+  .home-hint {
+    display: block;
+    margin: 0.8rem auto 0;
+    padding: 0.35em 0.7em;
+    background: none;
+    border: 1px dashed var(--grey);
+    color: var(--paper);
+    font-family: var(--body-font);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    text-wrap: balance;
+    cursor: pointer;
   }
   .menu {
     position: relative;
