@@ -431,6 +431,8 @@ export interface JourneyState {
   log?: LogEntry[];
   /** X marks the spot: what's been scrawled on the chart, where (the leg and its t), after the fact. */
   marks?: ChartMark[];
+  /** Titles lettered on the chart (the story's, the chapter's), where the view came to rest as she steamed: there for good. */
+  lettered?: { key: string; leg: string; p: [number, number] }[];
 }
 
 /** A mark on the river chart: an X where something happened, and a word or two by it. */

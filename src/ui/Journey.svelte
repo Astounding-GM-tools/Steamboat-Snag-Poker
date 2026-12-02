@@ -373,6 +373,28 @@
       lock?.release().catch(() => {});
     };
   });
+  /**
+   * The story's name and chapter one's, lettered on the chart where the view comes to rest (RiverBackdrop): the
+   * story's at the first slide out of Muscatine; once The Sandbar's cleared, "Chapter One" as its table lifts,
+   * and "Grease and Sand" at the next slide. Where each went is kept with the voyage.
+   */
+  const SANDBAR_PAST = 'chart:sandbarPast';
+  const LETTERING: Record<string, { text: () => string; size: number }> = {
+    story: { text: () => t('chapter.story.lines'), size: 190 },
+    chapter: { text: () => t('chapter.1.number'), size: 130 },
+    name: { text: () => t('chapter.1.name'), size: 120 },
+  };
+  const chartLabels = $derived((journey.lettered ?? []).filter((l) => l.leg === leg).map((l) => ({ key: l.key, p: l.p as Pt, text: LETTERING[l.key]?.text() ?? '', size: LETTERING[l.key]?.size ?? 120 })));
+  const toLetter = $derived.by((): string[] => {
+    if (leg !== 'chapter-1-upbound') return [];
+    const has = (k: string) => (journey.lettered ?? []).some((l) => l.key === k);
+    const past = journey.flags.includes(SANDBAR_PAST);
+    return past ? ['chapter', 'name'].filter((k) => !has(k)) : has('story') ? [] : ['story'];
+  });
+  function letter(key: string, p: Pt) {
+    if ((journey.lettered ?? []).some((l) => l.key === key)) return;
+    journey = { ...journey, lettered: [...(journey.lettered ?? []), { key, leg, p: [p[0], p[1]] }] };
+  }
   /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
   let project = $state<((p: Pt) => number) | null>(null);
   /**
@@ -877,6 +899,8 @@
   /** Up from the table: Willie logs how it went, and on. */
   function leave(j: JourneyState): JourneyState {
     const e = j.encounter;
+    // Off The Sandbar: the chapter's title goes on the chart as its table lifts (see `toLetter`).
+    if (e?.def.id === 'sandbar' && e.outcome === 'solved' && !j.flags.includes(SANDBAR_PAST)) j = { ...j, flags: [...j.flags, SANDBAR_PAST] };
     // Debris: what came of it (a crate's worth, or the snag it left her with).
     const obstacle = e && e.def.rivals !== 'crew' && e.def.rivals[0]?.obstacle && e.def.hands === 1;
     // Out of Muscatine the first piece is the set-piece crate: Willie on what was in it, or what losing it means.
@@ -1042,7 +1066,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">

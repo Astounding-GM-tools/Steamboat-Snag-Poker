@@ -67,8 +67,16 @@
     onopened?: () => void;
     /** Set here once her course is known: a spot on the chart to the leg's t (the nearest point of her course). */
     project?: ((p: Pt) => number) | null;
+    /** Titles lettered on this leg's chart, where (map px), in what words (lines by \n), how big (map px). */
+    labels?: { key: string; p: Pt; text: string; size: number }[];
+    /**
+     * Titles still to letter, in order: 'chapter' goes in the view she's in as a table lifts (in the half
+     * ahead of her), any other at the middle of the view the chart slides to next. `onletter` says where.
+     */
+    toLetter?: string[];
+    onletter?: (key: string, p: Pt) => void;
   }
-  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null) }: Props = $props();
+  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -156,19 +164,10 @@
   /** How far along the line she is. */
   const distance = $derived(distanceAt(t));
   /**
-   * The story's name and the chapter's, lettered on the chart itself beside the river, as the Commission
-   * lettered its towns and rapids: there all along. The story's below The Sandbar, so she passes it on her way
-   * to the bar; the chapter's above it, so she comes on it once she's off. Where each lies, and turned how
-   * (along the river), is a place (places.json: "story title", "chapter one title"), set by eye. A halo of
-   * paper round the letters, as map-makers keep a name readable over busy ground.
+   * The story's name and the chapter's, lettered on the chart itself, as the Commission lettered its towns and
+   * rapids: each in the middle of a view the chart came to rest on as she steamed (`labels`, `toLetter`), and
+   * there for good. A halo of paper round the letters, as map-makers keep a name readable over busy ground.
    */
-  const chartLabels = $derived(
-    [
-      // (The story's name on two lines, as the chart letters a long name: "The Best" over "Intentions".)
-      { key: 'story', place: places.list['story title'], text: say('chapter.story.lines'), size: 190 },
-      { key: 'chapter', place: places.list['chapter one title'], text: `${say('chapter.1.number')}: ${say('chapter.1.name')}`, size: 96 },
-    ].flatMap((l) => (l.place ? [{ ...l, place: l.place }] : [])),
-  );
   /** A label's drawing, in map pixels (it scales with the chart, as its own lettering does). */
   const LABEL_W = 2600, LABEL_H = 600;
   /**
@@ -378,6 +377,22 @@
       const reach = Math.min(Math.abs(ux) > 1e-6 ? hw / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? hh / Math.abs(uy) : Infinity);
       const bx = mx - ux * reach, by = my - uy * reach;
       cam.target = [b.p[0] - (bx - W / 2) / scale, b.p[1] - (by - H / 2) / scale];
+      // A title waiting for a view of its own: lettered in the middle of this one, the chart sliding in with it.
+      // (The chapter's goes in as a table lifts; if it missed that, a reload just after, here.)
+      const next = toLetter[0];
+      if (next) onletter?.(next, [cam.target[0], cam.target[1]]);
+    });
+  });
+  /** A table lifts and she steams on: the chapter's title, in the view she's in, in the half ahead of her. */
+  let modeWas: Props['mode'] | null = null;
+  $effect(() => {
+    const m = mode, b = boat;
+    untrack(() => {
+      const lifted = modeWas === 'play' && m === 'steam';
+      modeWas = m;
+      if (!lifted || !b || toLetter[0] !== 'chapter') return;
+      const ux = Math.cos(b.heading), uy = Math.sin(b.heading);
+      onletter?.('chapter', [b.p[0] + (ux * innerWidth) / 4 / scale, b.p[1] + (uy * innerHeight) / 4 / scale]);
     });
   });
   /** How far the view leans towards what's ahead (0: on her). */
@@ -883,11 +898,11 @@
           <text x="13" y="5" transform="rotate({m.tilt} 13 0)" in:fade={{ duration: 500, delay: MARK_DELAY_MS + 700 }}>{m.label}</text>
         </svg>
       {/each}
-      {#each chartLabels as l (l.key)}
-        {@const [x, y] = onScreen(l.place.at)}
+      {#each labels as l (l.key)}
+        {@const [x, y] = onScreen(l.p)}
         {@const lines = l.text.split('\n')}
         <!-- The story's name, or the chapter's, in the chart's own ink: a layer of its own, scaled and turned with it. -->
-        <svg class="mark chart-label" viewBox="{-LABEL_W / 2} {-LABEL_H / 2} {LABEL_W} {LABEL_H}" width={LABEL_W} height={LABEL_H} style:transform="translate3d({x - LABEL_W / 2}px, {y - LABEL_H / 2}px, 0) rotate({l.place.turn ?? 0}rad) scale({scale})">
+        <svg class="mark chart-label" viewBox="{-LABEL_W / 2} {-LABEL_H / 2} {LABEL_W} {LABEL_H}" width={LABEL_W} height={LABEL_H} style:transform="translate3d({x - LABEL_W / 2}px, {y - LABEL_H / 2}px, 0) scale({scale})">
           <!-- (Its lines centred on its place, a line apart.) -->
           <text x="0" y={l.size * (0.35 - ((lines.length - 1) * 1.05) / 2)} text-anchor="middle" font-size={l.size} stroke-width={l.size * 0.16}>
             {#each lines as line, i (i)}<tspan x="0" dy={i ? l.size * 1.05 : 0}>{line}</tspan>{/each}
