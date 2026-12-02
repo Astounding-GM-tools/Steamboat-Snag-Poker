@@ -4,13 +4,19 @@ import { HUMAN_ID, ROSTER, drawLineUp } from './characters';
 import { FINALE_STAKE, activeOpponents, finaleSetup, finishFinale, newGame, nextMonth, player, submitAction, type GameState } from './game';
 import { chooseAction, viewFor } from './ai';
 import { newHighRollers } from './highrollers';
-import { legalActions } from './round';
+import { legalActions, type Action } from './round';
 import { Rng } from './rng';
 import { upkeepFor } from './pot';
 
 function jokerCount(s: GameState) {
   const owned = s.players.reduce((n, p) => n + p.jokers.length, 0);
   return owned + s.pool.length;
+}
+
+/** A random legal move for the Captain; a riding pot (dead level) rides on. */
+function move(s: GameState, rng: Rng): Action {
+  const legal = legalActions(s.round!, 0);
+  return legal.length ? rng.pick(legal) : { type: 'ride' } as Action;
 }
 
 /** Plays the Captain with random legal moves until the game ends. */
@@ -22,7 +28,7 @@ function playOut(seed: number, config: RulesConfig = DEFAULT_CONFIG) {
       expect(jokerCount(s)).toBe(config.totalJokers);
       s = nextMonth(s);
     } else {
-      s = submitAction(s, rng.pick(legalActions(s.round!, 0)));
+      s = submitAction(s, move(s, rng));
     }
   }
   return s;
@@ -67,7 +73,7 @@ describe('game', () => {
     finlay.status = 'eliminated';
     finlay.money = 0;
     const rng = new Rng(4);
-    while (s.phase === 'duel') s = submitAction(s, rng.pick(legalActions(s.round!, 0)));
+    while (s.phase === 'duel') s = submitAction(s, move(s, rng));
     expect(player(s, 'morag').status).toBe('active');
     expect(s.report!.joined).toContain('morag');
   });
@@ -98,7 +104,7 @@ describe('game', () => {
     p.jokers.push(...s.pool.splice(0, 2));
     const before = p.money;
     const rng = new Rng(9);
-    while (s.phase === 'duel') s = submitAction(s, rng.pick(legalActions(s.round!, 0)));
+    while (s.phase === 'duel') s = submitAction(s, move(s, rng));
     expect(s.report!.sittingOut).toBe(sitter);
     // (A snag's upkeep: the crossing's ante, each.)
     const upkeep = 2 * upkeepFor(DEFAULT_CONFIG, s.report!.month);
@@ -124,7 +130,7 @@ describe('a story seats several at your table', () => {
     expect(['gaylord', 'eliza', 'walrus']).toContain(s.sitterId);
     const total = s.players.reduce((a, p) => a + p.money, 0);
     const rng = new Rng(3);
-    while (s.phase === 'duel') s = submitAction(s, rng.pick(legalActions(s.round!, 0)));
+    while (s.phase === 'duel') s = submitAction(s, move(s, rng));
     const report = s.report!;
     expect(report.duel.players).toEqual([HUMAN_ID, 'morag', 'finlay']);
     const drained = Object.values(report.money).reduce((a, m) => a + m.drained, 0);

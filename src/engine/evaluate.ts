@@ -16,9 +16,8 @@ export type Category = (typeof CATEGORIES)[number];
 export interface HandValue {
   category: Category;
   /**
-   * Single comparable number: category, then ranks (group ranks, kickers), then
-   * suits card-by-card (♣ < ♦ < ♥ < ♠). Dead cards count as nothing, so fewer
-   * real cards lose once everything else is equal.
+   * Single comparable number: category, then the ranks it's called by (no
+   * kickers: equal past those is dead level, and the pot rides).
    */
   score: number;
   /** The real (non-Joker) cards used, sorted highest first. */
@@ -55,6 +54,9 @@ function add(r: number, sv: number) {
   st[j] = sv;
 }
 
+/** How many of a hand's groups rank it, by category (pair, two pair, three, full house, four): the rest are kickers, and count for nothing. */
+const SETS = [0, 1, 2, 1, 0, 0, 2, 1, 0];
+
 /** The score of the cards added since `n` was last set to 0. */
 function finish(): number {
   for (let i = 0; i < n; i++) counts[rk[i]]++;
@@ -82,16 +84,20 @@ function finish(): number {
   else if (top === 2) cat = 1;
   else cat = 0;
 
+  // No kickers: a hand is ranked only by what it's called. A straight by its top card; a flush, and a high
+  // card, by their top card; the rest by their pairs and sets (both of them, two pair and a full house).
+  // Equal past that is dead level, and the pot rides.
   let score = cat * R5;
   if (cat === 8 || cat === 4) score += straightHigh * RANK_W[0];
-  else for (let i = 0; i < g; i++) score += groups[i] * RANK_W[i];
+  else if (cat === 5 || cat === 0) score += (n ? rk[0] : 0) * RANK_W[0];
+  else for (let i = 0; i < SETS[cat]; i++) score += groups[i] * RANK_W[i];
   return score;
 }
 
 /**
- * Scores up to 5 cards as one comparable number: category, then ranks (group
- * ranks, kickers). Suits rank nothing: equal hands are dead level. Jokers and nulls
- * are dead, so fewer real cards lose once everything else is equal.
+ * Scores up to 5 cards as one comparable number: category, then the ranks it's
+ * called by (no kickers). Suits rank nothing: equal hands are dead level, and so
+ * are hands the same but for their other cards. Jokers and nulls are dead.
  * Straights and flushes need 5 real cards.
  */
 export function scoreCards(inPlay: readonly (Card | null)[]): number {

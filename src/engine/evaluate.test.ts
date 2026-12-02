@@ -44,12 +44,18 @@ describe('evaluate', () => {
     expect(beats('Ad 4s 7h 9c Js', 'Kd 4c 7d 9s Jc')).toBeGreaterThan(0);
   });
 
-  it('uses kickers', () => {
-    expect(beats('9s 9d Ah 4c 2s', '9h 9c Kh 4d 2d')).toBeGreaterThan(0);
+  it('has no kickers: the same hand, whatever else is in it, is dead level', () => {
+    expect(beats('9s 9d Ah 4c 2s', '9h 9c Kh 4d 2d')).toBe(0);
+    expect(beats('9s 9d 2c Ah Kd', '9h 9c X Ah Kd')).toBe(0);
+    expect(beats('As Ad Ks Kd 2c', 'Ah Ac Kh Kc Qd')).toBe(0);
+    expect(beats('Ah 9h 7h 5h 3h', 'As Ks Qs Js 9s')).toBe(0);
+    expect(beats('Ad 4s 7h 9c Js', 'Ah Kc 7d 9s Jc')).toBe(0);
   });
 
-  it('a real kicker beats a dead card', () => {
-    expect(beats('9s 9d 2c Ah Kd', '9h 9c X Ah Kd')).toBeGreaterThan(0);
+  it('still ranks by what a hand is called', () => {
+    expect(beats('Ts Td 2c 3h 4d', '9h 9c Ah Kd Qs')).toBeGreaterThan(0);
+    expect(beats('As Ad 3s 3d 2c', 'Ah Ac 2h 2s Kd')).toBeGreaterThan(0);
+    expect(beats('Ah 4h 7h 9h Jh', 'Ks Qs Js 9s 7s')).toBeGreaterThan(0);
   });
 
   it('suits rank nothing: the same ranks are dead level', () => {
