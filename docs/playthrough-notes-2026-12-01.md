@@ -73,3 +73,29 @@ And it gets stranger. I try the Coal Depot next, and that also has the old layou
 2. Log texts can improved in various ways: "Captain spent the evening at Bettendorf saloon. Strongbox {strongbox}."
 3. Tutorial: Long Press segment
 Everybody's thrown off by the long-press, and considers giving up. So we should add an  section to the tutorial where Morag explains that actions that lead to a cost or an obligation require a firm commitment; we can do something fun there I think. But also, we can build something into the regular game: se should know when a long press is abandoned, so when that happens, we can have a text appear in the centre position (probably) saying "Long press required. Hold the button firmly down to {action}." That is probably the number one obstacle to players getting on with the game.
+## Status, 2026-12-02 (worked through while the author was out)
+
+Done:
+- 1 Content shift: a rival's line keeps room for two lines; your hand's name 8px higher (6).
+- 2 Keys: 1 to 5 tap your cards, Esc the menu. (Aria labels not gone over again.)
+- 3 Double tap: the white button must be held for a moment after a line closes, and while a remark is up over the play. Lenny's remark cut.
+- 4 The talk's Next is black.
+- 8 The first crate out of a town comes ten seconds later; random debris back (fixed 2026-12-01).
+- 9 Swap says Swap with nothing left to put in, not Check. (If it still says Check when it shouldn't, tell me which table: I couldn't make it happen.)
+- 10 The screen's kept awake while the story's up.
+- 11 The pan-and-zoom opening shot only on the voyage's first day; elsewhere the chart fades in on her.
+- 13 A table come up over the chart pays its antes once it's slid in.
+- 14 Only a snag this table gave counts as taken.
+- 15 The river's snags by name, "Snag" their title.
+- 16 On the chart, the town's list sits by the buttons, the crew's word up top.
+- 17 Gaylord always at Bettendorf of an evening (it was already evening-only).
+- Feature 2: the strongbox in the log after Bettendorf and the depot.
+- Feature 3: a held button let go too soon says so, over the row. (The tutorial section is the author's to write.)
+
+Held for the author:
+- 7 Dropping kickers everywhere: a change to Snag Poker's rules, so yours to confirm. Small in code.
+- 8 Weak at The Sandbar after losing a crate: the crew start at strength 18, a lost crate can cost a few. Options: the day's strength restored before The Sandbar, or a cheaper first crate.
+- 12 Low strength at the Tri-Cities is by design: The Sandbar takes the engine down a tier (18 to 12); the overhaul brings it back.
+- 15 The verdict's wording for snags ("Sawyer takes the pot. You get the snag"), plurals: to discuss.
+- 18 Small cards: the table shrinks your cards to fit the screen, and three-seat tables (the deck game, the depot) have a tall rivals row, so on a phone they come out small. After a reload the first hand is measured before the seats fill in, so it's full size for one round. The fix is a more compact three-seat row: a layout decision.
+- Feature 1: gauges for the status bar, chapter two.

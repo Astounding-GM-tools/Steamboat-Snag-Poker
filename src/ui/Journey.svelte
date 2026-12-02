@@ -127,6 +127,8 @@
 
   /** Seconds she takes to gather way from a standstill (casting off, getting off The Sandbar). */
   const GATHER_WAY_S = 10;
+  /** Out of a town: this much longer than the river's usual rest before the first debris (seconds). */
+  const FIRST_FILL_LATER_S = 10;
   /** Off a landing she gathers way slower still: momentum, and the current to push against. */
   const GATHER_WAY_LANDING_S = 36;
   /** She steams this long before Willie writes her getting under way: the river first, then the words. */
@@ -482,7 +484,8 @@
           forks: RIVER.laneCalls ? (legData?.islands ?? []).filter((i) => i.to_t > boatT && i.from_t < to).map((i) => ({ from: i.from_t, to: i.to_t })) : [],
           ...(step.main ? { main: { window: [at(step.main.window[0]), at(step.main.window[1])] as [number, number] } } : {}),
           // Under way again (off a landing, or after a hand): a rest before anything's in the water.
-          sinceFill: (now - began) / 1000,
+          // (Out of a town, ten seconds longer still: a moment of the river before the first of it.)
+          sinceFill: (now - began) / 1000 - (step.landing ? FIRST_FILL_LATER_S : 0),
         });
         if (call.kind === 'main' && willieDone()) {
           // (Out of Muscatine, the dock fee written first if the river never brought a second piece.)
