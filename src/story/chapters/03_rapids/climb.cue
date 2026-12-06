@@ -39,7 +39,7 @@ We’ll haul her up.
 CALLIE [when: wonAll]
 Well, I’ll be dawg-goned! We made it!
 
-We're above it. That’s LeClaire, right there.
+We’re above it. That’s LeClaire, right there.
 
 ## After the hand: long reach, stock helm
 // A push lost at Callie's wheel, the helm as it came out of the winter dock: she's unimpressed, and leaves it at that.
@@ -54,9 +54,9 @@ Spent a load of coal, Captain. {coal} left.
 ## After the hand: out of coal
 
 GUS [when: lostAll]
-Last of the coal's gone, Captain.
+Last of the coal’s gone, Captain.
 
-Pressure's dropping fast.
+Pressure’s dropping fast.
 
 ## Over the map: hampton
 // Hampton: deep water close in to the shore, and the only breather on the way up. Callie sits in for the Long
@@ -78,18 +78,18 @@ CALLIE
 Nobody gets it every time, Captain. Same time tomorrow.
 
 GUS
-We'll need more steam to make it up these rapids.
+We’ll need more steam to make it up these rapids.
 
 ## Over the map: turned back
 // Calling it off
 
 CALLIE
-That’s the right call. Quit while you're still afloat.
+That’s the right call. Quit while you’re still afloat.
 
 You know where to find me, should you wish to try again.
 
 GUS
-She's not too beat up, Captain.
+She’s not too beat up, Captain.
 
 We should increase power capacity before trying again.
 
@@ -104,7 +104,7 @@ We barely took a bite out of it, Captain.
 GUS
 We are not making much headway, Captain.
 
-River's just too strong for us today.
+River’s just too strong for us today.
 ## Over the map: halfway
 
 GUS

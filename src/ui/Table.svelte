@@ -980,9 +980,11 @@
     if (res.rides) return t('hr.rides');
     // You get your own line ("You take the pot!"), not your name in theirs.
     // (A table's own win line says the winning only: not where the snags go.)
-    const line = (key: string, s: number) => (s === me ? ((key === 'hr.wins' || key === 'hr.byFolds') && table.winLine) || t(`${key}.you`) : t(key, { name: who(s) }));
+    // (With no pot, a friendly game or a lesson, the hand's won and nothing's taken.)
+    const hand = round.potMode ? '' : '.hand';
+    const line = (key: string, s: number) => (s === me ? ((key === 'hr.wins' || key === 'hr.byFolds') && table.winLine) || t(`${key}${hand}.you`) : t(`${key}${hand}`, { name: who(s) }));
     // You folded and one captain is left: say so (with more still at the table, the rest folded too).
-    if (res.byFolds && me >= 0 && round.seats[me].folded && res.winners.length === 1 && round.seats.length === 2) return t('hr.youFolded', { name: who(res.winners[0]) });
+    if (res.byFolds && me >= 0 && round.seats[me].folded && res.winners.length === 1 && round.seats.length === 2) return t(`hr.youFolded${hand}`, { name: who(res.winners[0]) });
     // The snags: only whether you unloaded yours or took some on, and how many. Which, and to whom, the table
     // shows as they go (you tapped them: what they're called doesn't change what they do).
     const snags = (kind: 'unload' | 'take', n: number) => (n === 1 ? t(`hr.snags.${kind}.one`) : t(`hr.snags.${kind}`, { n: t(`number.${n}`).toLowerCase() }));
@@ -991,7 +993,7 @@
     const taken = res.weakest !== null && res.weakest === me ? res.dumped.length + res.boardTaken.length : 0;
     const moved = taken ? snags('take', taken) : unloaded ? snags('unload', unloaded) : '';
     if (res.byFolds) return [line('hr.byFolds', res.winners[0]), moved].filter(Boolean).join(' ');
-    const wins = res.winners.length > 1 ? t('hr.split', { names: res.winners.map(who).join(' & ') }) : line('hr.wins', res.winners[0]);
+    const wins = res.winners.length > 1 ? t(`hr.split${hand}`, { names: res.winners.map(who).join(' & ') }) : line('hr.wins', res.winners[0]);
     return [wins, moved, table.aftermath].filter(Boolean).join(' ');
   });
   const handName = (seat: number) => {
@@ -1217,7 +1219,7 @@
       <span class="street">
         {table.heading ?? (round.part ? t(`street.part.${Math.min(round.part, 2)}`) : t(`street.${streetName}`))}
         <!-- Every street has a second line, so nothing moves. -->
-        <span class="street-sub">{table.heading ? '' : round.part ? t(`street.${streetName}`) : round.result ? '' : t(`street.sub.${composing ? 'compose' : streetName}`)}</span>
+        <span class="street-sub">{table.heading ? '' : round.part ? t(`street.${streetName}`) : round.result ? '' : t(`street.sub.${composing && streetName === 'river' ? 'compose' : streetName}`)}</span>
       </span>
       <button class="ghost icon" class:beckon={helpWanted && !showHelp} onclick={openHelp} aria-label={t('title.howTo')}>?</button>
     </div>
@@ -1244,7 +1246,8 @@
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
         {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy neat={table.neat} />{/if}
-        {#if dealer === me}<span class="button own" title={t('hr.dealer')}></span>{/if}
+        <!-- (Once your cards are coming: before the deal it sat alone, a white dot with nothing beside it.) -->
+        {#if dealer === me && holeDealt(me) > 0}<span class="button own" title={t('hr.dealer')}></span>{/if}
         {#if shownTo(me) && myCall}
           <!-- At the showdown your hand's name, one line above your coins (the pot may fly to them). -->
           <button class="my-hand ladder-link" onclick={() => (cardPrefs.ladder = round.result?.hands[me]?.category ?? 'all')}>{myCall.lingo ?? twoLines(myCall.call)}</button>

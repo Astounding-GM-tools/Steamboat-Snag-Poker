@@ -32,7 +32,7 @@ Is that like Beano, or Lotto?
 
 === same-thing
 WILLIE
-It's the same thing, it seems, just a new name for it.
+It’s the same thing, it seems, just a new name for it.
 
 // Round the lantern, on the Flop: one of these a hand.
 // (Gus doesn’t ask for things: it’s his engine, and he’s at a loss with it.)
@@ -104,12 +104,12 @@ Reports, Captain?
 ## Line: ask helm
 
 YOU
-How's she handling?
+How’s she handling?
 
 ## Line: ask engine
 
 YOU
-How's the engine holding up?
+How’s the engine holding up?
 
 ## Line: ask jobs
 
@@ -122,7 +122,7 @@ Any work going ashore?
 WILLIE
 Timber rafts to herd off the bridge piers, Captain, and a mail run up Rock river. Both want a load of coal.
 
-The cattle ferry pays next to nothing, but she'll do it without burning any.
+The cattle ferry pays next to nothing, but she’ll do it without burning any.
 
 ## Line: ask progress
 
@@ -155,7 +155,7 @@ Captain, a word. The evening game, don’t go easy on the crew. Show ’em who�
 ## Line: engine aground
 
 GUS
-Sand's working its way into the grease, Captain. She's fine for now, but not for long.
+Sand’s working its way into the grease, Captain. She’s fine for now, but not for long.
 
 // Willie on the day's work: how much of the bar they've shifted (by what's left of Sandy's pile), and a tip.
 // (Drafts: the author's to word.)
@@ -163,23 +163,23 @@ Sand's working its way into the grease, Captain. She's fine for now, but not for
 ## Line: progress barely
 
 WILLIE
-We've hardly shifted her, Captain. The bar's near as big as it was this morning.
+We’ve hardly shifted her, Captain. The bar’s near as big as it was this morning.
 
-Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
+Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
 ## Line: progress some
 
 WILLIE
-We've shifted a good piece of her today, Captain. Another day like it, and she'll float.
+We’ve shifted a good piece of her today, Captain. Another day like it, and she’ll float.
 
-Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
+Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
 ## Line: progress most
 
 WILLIE
-Most of her's gone downstream, Captain. One more good push in the morning.
+Most of her’s gone downstream, Captain. One more good push in the morning.
 
-Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
+Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
 ## Line: lars aground
 // (His own words, even the first week: digging's digging, in any language.)
@@ -259,7 +259,7 @@ Most boats that try the rapids lose cargo going up, and more coming back down. S
 // (The rudder as it came out of winter dock. A draft: the author's to word.)
 
 WILLIE
-She's heavy on the wheel, Captain. Takes all my weight to bring her round, and then some.
+She’s heavy on the wheel, Captain. Takes all my weight to bring her round, and then some.
 
 ## Line: gossip overhaul
 // (No overhaul yet, from the fifth morning.)

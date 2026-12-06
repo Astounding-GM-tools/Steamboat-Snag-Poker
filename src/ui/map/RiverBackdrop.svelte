@@ -75,8 +75,10 @@
      */
     toLetter?: string[];
     onletter?: (key: string, p: Pt) => void;
+    /** A conversation's up over the lower half: the view comes to rest with her in the open water above it. */
+    talking?: boolean;
   }
-  let { leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
+  let { talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -170,6 +172,22 @@
    */
   /** A label's drawing, in map pixels (it scales with the chart, as its own lettering does). */
   const LABEL_W = 2600, LABEL_H = 600;
+  /** Each title's width as lettered (label units), measured once it's drawn: on a narrow screen it's shrunk to fit. */
+  let labelWidths = $state<Record<string, number>>({});
+  function measureLabel(node: SVGTextElement, key: string) {
+    const measure = () => {
+      const w = node.getBBox().width;
+      if (w && labelWidths[key] !== w) labelWidths = { ...labelWidths, [key]: w };
+    };
+    measure();
+    // (Again once the title's typeface is in: measured in a stand-in, it'd be the wrong width.)
+    void document.fonts?.ready.then(measure);
+  }
+  /** A title's own scale on screen: the chart's, or less, so it never runs past the screen's sides (a margin kept). */
+  const labelScale = (key: string) => {
+    const w = labelWidths[key];
+    return w && mapW ? Math.min(scale, (mapW * 0.9) / w) : scale;
+  };
   /**
    * The marks on the chart, on her course where each was made: an X in two strokes, a little different
    * every time (drawn from where it is and what it says, so a reload draws the same), and the word or two by it.
@@ -349,7 +367,16 @@
     const b = boat;
     if (!b) return;
     const follow = racing || mode === 'play' || !!departure;
+    void talking;
     untrack(() => {
+      // Talking (out on the river, not at a landing): her a third of the way down, clear of the caption and the
+      // buttons (slid there gently; just there, the screen first coming up).
+      if (talking && !departure) {
+        const to: Pt = [b.p[0], b.p[1] + (innerHeight * (0.5 - 0.32)) / scale];
+        if (Math.hypot(cam.target[0] - to[0], cam.target[1] - to[1]) * scale > 2) cam.set(to, { duration: camReady ? 1400 : 0 });
+        camReady = true;
+        return;
+      }
       if (!camReady) {
         cam.set(b.p, { duration: 0 });
         camReady = true;
@@ -902,9 +929,9 @@
         {@const [x, y] = onScreen(l.p)}
         {@const lines = l.text.split('\n')}
         <!-- The story's name, or the chapter's, in the chart's own ink: a layer of its own, scaled and turned with it. -->
-        <svg class="mark chart-label" viewBox="{-LABEL_W / 2} {-LABEL_H / 2} {LABEL_W} {LABEL_H}" width={LABEL_W} height={LABEL_H} style:transform="translate3d({x - LABEL_W / 2}px, {y - LABEL_H / 2}px, 0) scale({scale})">
+        <svg class="mark chart-label" viewBox="{-LABEL_W / 2} {-LABEL_H / 2} {LABEL_W} {LABEL_H}" width={LABEL_W} height={LABEL_H} style:transform="translate3d({x - LABEL_W / 2}px, {y - LABEL_H / 2}px, 0) scale({labelScale(l.key)})">
           <!-- (Its lines centred on its place, a line apart.) -->
-          <text x="0" y={l.size * (0.35 - ((lines.length - 1) * 1.05) / 2)} text-anchor="middle" font-size={l.size} stroke-width={l.size * 0.16}>
+          <text x="0" y={l.size * (0.35 - ((lines.length - 1) * 1.05) / 2)} text-anchor="middle" font-size={l.size} stroke-width={l.size * 0.16} use:measureLabel={l.key}>
             {#each lines as line, i (i)}<tspan x="0" dy={i ? l.size * 1.05 : 0}>{line}</tspan>{/each}
           </text>
         </svg>

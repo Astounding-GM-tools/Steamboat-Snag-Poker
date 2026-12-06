@@ -245,6 +245,13 @@ export const en = {
   'hr.rides': 'Dead level! The pot rides.',
   'hr.split': 'Pot split: {names}.',
   'hr.wins': '{name} takes the pot!',
+  // The same at a table with no pot (a friendly game, a lesson): the hand won, nothing taken. (Drafts.)
+  'hr.wins.hand': '{name} wins the hand!',
+  'hr.wins.hand.you': 'You win the hand!',
+  'hr.byFolds.hand': 'The rest folded: {name} wins the hand.',
+  'hr.byFolds.hand.you': 'The rest folded: you win the hand.',
+  'hr.youFolded.hand': 'You folded: {name} wins the hand.',
+  'hr.split.hand': 'Hand split: {names}.',
   // After the verdict: your snags, which way and how many (the table shows which, and to whom).
   'hr.snags.unload.one': 'You unload a snag.',
   'hr.snags.unload': 'You unload {n} snags.',

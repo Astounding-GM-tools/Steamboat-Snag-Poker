@@ -138,7 +138,7 @@ Swap a card, or keep them and see what comes?
 MORAG [aside]
 When there is no cost to stay in the game, that is a check.
 
-There's no reason to fold when you can check instead.
+There’s no reason to fold when you can check instead.
 
 // She looks at your cards first: everything she says is true from what she can see.
 MORAG [aside, quip]
@@ -169,7 +169,7 @@ Do you know your hands, child? Which beats which?
 // card, you tap it and the button names what it makes: shown, not played.
 
 MORAG [show]
-Hands it is, then. I’ll rig the deck and we’ll both play cards open. You'll see my cards, and I'll see yours.
+Hands it is, then. I’ll rig the deck and we’ll both play cards open. You’ll see my cards, and I’ll see yours.
 + Yes, ma’am
 
 MORAG [quip, show me: Ah]
@@ -287,7 +287,7 @@ Quite so. Four alike, also called quads, is the strongest hand on this board.
 + Strongest?
 
 MORAG
-Well, there are also straight flushes. That's all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.
+Well, there are also straight flushes. That’s all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.
 
 // How it works has them all, best first: she points at the “?”, and the lesson goes on once it’s been opened and closed.
 MORAG [move: help]

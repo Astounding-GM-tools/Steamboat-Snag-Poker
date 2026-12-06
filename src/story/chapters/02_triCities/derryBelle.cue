@@ -8,7 +8,7 @@
 VOSS
 Captain! Jack Voss, of the Belle. Come aboard.
 
-These are my wife’s people, Finlay and Morag. I'm taking them up to Dubuque.
+These are my wife’s people, Finlay and Morag. I’m taking them up to Dubuque.
 
 ## On the deal: first hand, not first visit
 

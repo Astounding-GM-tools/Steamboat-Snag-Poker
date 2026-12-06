@@ -62,7 +62,7 @@ Gus is an engineer through and through, only cares about his engine. He’d stay
 ## On the Flop: second hand
 
 BILL
-Anything else on your mind? Now's the time.
+Anything else on your mind? Now’s the time.
 + Lars?
 
 YOU

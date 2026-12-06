@@ -23,4 +23,4 @@ We’re a hop and a skip from broke, Captain. I could wade ashore and ask around
 ## Over the map: evening bets
 
 WILLIE
-At Bettendorf, they’re betting on when we’ll try the rapids. They have odds on if we’ll make it at all, and how far up we'll go before turning back.
+At Bettendorf, they’re betting on when we’ll try the rapids. They have odds on if we’ll make it at all, and how far up we’ll go before turning back.

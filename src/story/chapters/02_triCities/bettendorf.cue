@@ -15,10 +15,10 @@ House rule: we play till somebody wins with three of a kind. Three cities, three
 + Three?
 
 YOU
-Isn't this the fourth city?
+Isn’t this the fourth city?
 
 ODDS
-Not yet. We're just a few farms and a tent camp, still.
+Not yet. We’re just a few farms and a tent camp, still.
 
 ## On the deal: first hand, not first visit, not gaylord in town
 
@@ -58,7 +58,7 @@ No three of a kind tonight. We’ll call it a draw, and argue about it tomorrow.
 // (a draft), and after that his old self.
 
 GAYLORD [once: gaylordThanks]
-I am in your debt, Captain. But don't expect easy winnings.
+I am in your debt, Captain. But don’t expect easy winnings.
 
 ## On the deal: first hand, gaylord in town, gaylord free, thanked
 
@@ -111,7 +111,7 @@ No way out of that contract?
 GAYLORD
 Can’t wiggle out of the contract itself.
 
-But there still might be a way. Jack's only going up to get his in-laws up to Dubuque, for the President’s rally.
+But there still might be a way. Jack’s only going up to get his in-laws up to Dubuque, for the President’s rally.
 + Deal -> hm
 + Teddy -> teddy
 

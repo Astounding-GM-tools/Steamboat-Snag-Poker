@@ -85,7 +85,7 @@ You’re getting the hang of this. Do nothing.
 ## After the hand: first hand, first day
 
 GUS [when: won]
-She didn't shift much, but sand is drifting off.
+She didn’t shift much, but sand is drifting off.
 
 SANDY [when: lost]
 This round is on the house!
@@ -163,10 +163,10 @@ SANDY [when: lostAll]
 I think you’ve had enough. You’re in no shape to navigate, better spend the night.
 
 GUS [when: lostAll]
-We're all spent, Captain. Not a single shove to spare between us.
+We’re all spent, Captain. Not a single shove to spare between us.
 
 ## After the hand: last hand
 // Won or lost: not when she’s cleared, nor beaten for the day, which say so themselves.
 
 WILLIE [when: won or lost]
-Light's gone. She won’t move tonight.
+Light’s gone. She won’t move tonight.

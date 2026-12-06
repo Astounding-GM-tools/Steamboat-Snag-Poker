@@ -20,5 +20,5 @@ GUS
 (nervous)
 We have run aground on a migrating sandbar, Captain. The engine alone can’t shift us. We need shovels and poles.
 
-Pray our strength outlasts the work. If not, we'll spend the night right here.
+Pray our strength outlasts the work. If not, we’ll spend the night right here.
 + Next [aground] -> end
