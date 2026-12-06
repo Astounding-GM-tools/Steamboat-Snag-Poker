@@ -1318,13 +1318,10 @@
         <!-- More replies, the last two short (Pass, Deal): those two keep the row, black and white, as ever; the rest
              (the topics to ask about) stack just above it, the conversation's caption above them (placeSpeech). -->
         {@const first = replies.length - 2}
+        <!-- (Each its own row, the width of the screen: a list to read down.) -->
         <div class="stack above">
-          {#each replyRows(replies.slice(0, first)) as row, k (k)}
-            {#if row.length === 2}
-              <div class="pair">{#each row as i (i)}<button class="ghost" onclick={() => answer(replies[i])} disabled={naming && !named}>{label(replies[i], i)}</button>{/each}</div>
-            {:else}
-              <button class="ghost" class:long={label(replies[row[0]], row[0]).length > SHORT_REPLY} onclick={() => answer(replies[row[0]])} disabled={naming && !named}>{label(replies[row[0]], row[0])}</button>
-            {/if}
+          {#each replies.slice(0, first) as r, i (i)}
+            <button class="ghost" class:long={label(r, i).length > SHORT_REPLY} onclick={() => answer(r)} disabled={naming && !named}>{label(r, i)}</button>
           {/each}
         </div>
         <button class="ghost" onclick={() => answer(replies[first])} disabled={naming && !named}>{label(replies[first], first)}</button>
