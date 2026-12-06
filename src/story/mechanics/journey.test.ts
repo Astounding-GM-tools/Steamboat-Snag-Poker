@@ -810,17 +810,18 @@ describe('the Tri-Cities', () => {
   it('reports only when asked at the deck game: a chip for each of the crew not asked tonight, or Deal', () => {
     const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
     const ctx = (snags: number[], flags: string[] = []) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities', ...flags]), snags: snags.map(jokerCard) } });
+    // (Lines said once a voyage aside: the first night's word on buttons.)
     // Something broken aboard: Gus says where it goes, first. Then the questions.
-    const broken = talk(ctx([TROUBLE.bustedBoiler])).deal!.filter((l) => !l.branch);
+    const broken = talk(ctx([TROUBLE.bustedBoiler])).deal!.filter((l) => !l.branch && !l.once);
     expect(broken[0].who).toBe('gus');
-    const ask = talk(ctx([])).deal!.filter((l) => !l.branch);
+    const ask = talk(ctx([])).deal!.filter((l) => !l.branch && !l.once);
     expect(ask).toHaveLength(1);
     // (The questions as the file words them.)
     const crew = readPlace(CUES.crew);
     const question = (who: 'willie' | 'gus' | 'lars') => String(namedLine(crew, `ask ${who}`).text);
     expect(ask[0].replies?.map((r) => r.label)).toEqual([question('willie'), question('gus'), question('lars'), 'Deal']);
     // Asked Gus already tonight: his chip's gone.
-    const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch);
+    const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch && !l.once);
     expect(later[0].replies?.map((r) => r.label)).not.toContain(question('gus'));
   });
 

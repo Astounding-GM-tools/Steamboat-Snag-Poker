@@ -121,6 +121,14 @@ Right as rain, Captain. Hear her?
 (nervous) Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain.
 (confident) Purring like a cat, Captain. New bearings, the shaft smooth. She was never better.
 
+// The first deck game of a voyage, on the deal, once: the buttons won off the crew are tomorrow's Power and
+// Control, their confidence in their captain. (A draft: the author's to word.)
+
+## Line: buttons tomorrow
+
+GUS
+Win a few buttons off us tonight, Captain, and we'll put our backs into it tomorrow.
+
 // A night aground on The Sandbar: the questions, and their answers, for where they are (not the Tri-Cities' yet).
 
 ## Line: ask willie aground

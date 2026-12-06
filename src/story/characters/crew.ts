@@ -76,14 +76,6 @@ const PASSING: Record<string, (snag: string, fixer: string, day: number) => Spee
  * Nobody reports unasked. Gus answers for the engine, in his mood (by its level); Willie with what he's
  * heard; Lars about the coal, in notes or Norwegian. (docs/crew_questions.md. Drafts, for the author.)
  */
-/** The quips a night aground: the sand, the beans, Lars's cards (the town ahead's for later). */
-const agroundQuips = (day: number): SpeechLine[] => [
-  said('quip engine sand'),
-  said('quip cold beans'),
-  said('quip burnt beans'),
-  said(`quip ${lars(day, 'check')}` as CrewLine),
-  said(`quip ${lars(day, 'fold')}` as CrewLine),
-];
 /** A night aground (The Sandbar's table waiting for her in the morning): the talk's of the bar, not the town ahead. */
 const aground = (journey: TalkContext['journey']) => journey.pending.some((p) => p.type === 'encounter' && !!p.stuck);
 /** The questions, a night aground. */
@@ -118,8 +110,7 @@ function questions(context: TalkContext): SpeechLine[] {
 /** The deck game: someone says something on each Flop, and whatever you lay down, they sort out among themselves. */
 export function deckTalk(context: TalkContext): RoundScript {
   const { hand, seed, fixed, day } = context;
-  // (Aground, only what fits the bar: the sand, the beans, Lars's cards.)
-  const quips = aground(context.journey) ? agroundQuips(day) : deckQuips(day);
+  const quips = deckQuips(day);
   const broken = context.journey.snags.some((j) => FIXABLE.includes(j.index));
   // What the file has for this evening (crew.cue): Willie's word on bingo, the once, after the Captain's first bingo noon.
   const flags = context.journey.flags;
@@ -130,9 +121,14 @@ export function deckTalk(context: TalkContext): RoundScript {
   });
   return {
     // Something broken aboard: Gus says where it goes, the first hand. Then the Captain's questions, if any.
-    deal: [...(hand === 1 && broken ? [said('anything broken')] : []), ...questions(context)],
-    // Someone says something, or Willie asks his question instead.
-    flop: evening.flop ?? [new Rng(seed).shuffle(quips)[hand % quips.length]],
+    // (The first deck game of the voyage, once: what you win off them tonight, they give back tomorrow.)
+    deal: [
+      ...(hand === 1 ? [{ ...said('buttons tomorrow'), once: 'buttonsTomorrow' }] : []),
+      ...(hand === 1 && broken ? [said('anything broken')] : []),
+      ...questions(context),
+    ],
+    // Someone says something, or Willie asks his question instead. (Aground, nothing: they're beat.)
+    flop: evening.flop ?? (aground(context.journey) ? [] : [new Rng(seed).shuffle(quips)[hand % quips.length]]),
     verdict: fixed.flatMap(({ id, snag }): SpeechLine[] => {
       const name = t(`joker.${snag}`);
       const fixer = snagDef(snag).fixer ?? id;
