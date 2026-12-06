@@ -100,9 +100,11 @@ function questions(context: TalkContext): SpeechLine[] {
   const asked = (who: string) => context.journey.flags.includes(`said:ask:${who}:${context.day}`);
   const here = deckCrew(context.journey);
   const open = (aground(context.journey) ? AGROUND : QUESTIONS).filter((q) => here.includes(q.who) && !asked(q.who));
-  if (!open.length) return [];
+  // (The first hand, always: Pass or Deal. After it, only while there's something left to ask.)
+  if (!open.length && context.hand !== 1) return [];
   return [
-    { ...said('cards', undefined, here[0]), replies: [...open.map((q) => ({ label: q.label(), go: `ask:${q.who}` })), { label: 'Deal', end: true }] },
+    // (Pass: no game tonight, and no buttons for tomorrow. Deal: to the cards.)
+    { ...said('cards', undefined, here[0]), replies: [...open.map((q) => ({ label: q.label(), go: `ask:${q.who}` })), { label: 'Pass', effect: 'pass', end: true }, { label: 'Deal', end: true }] },
     ...open.map((q): SpeechLine => ({ ...q.answer(context), id: `ask:${q.who}`, branch: true, once: `ask:${q.who}:${context.day}` })),
   ];
 }

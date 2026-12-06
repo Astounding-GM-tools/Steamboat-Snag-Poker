@@ -1265,6 +1265,18 @@ export function turnIn(prev: JourneyState, story: StoryDef): JourneyState {
   return finish(clone(prev), story, 'solved');
 }
 
+/**
+ * Passing on the deck game ("Cards, Captain?" … Pass): the evening's over before it's played, and its buttons
+ * stay on the table: nothing for tomorrow (what's won off the crew is their confidence, not given away).
+ */
+export function passEvening(prev: JourneyState, story: StoryDef): JourneyState {
+  const enc = prev.encounter;
+  if (!enc || enc.outcome || enc.def.goal.type !== 'evening') throw new Error('Not now');
+  const state = clone(prev);
+  state.encounter!.session.seats[0].money = 0;
+  return finish(state, story, 'solved');
+}
+
 /** The encounter is over: what you have now goes back to the boat; its lines are shown. */
 function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'failed'): JourneyState {
   const e = state.encounter!;

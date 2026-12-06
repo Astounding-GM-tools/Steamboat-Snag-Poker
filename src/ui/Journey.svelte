@@ -48,6 +48,7 @@
     mySeatAt,
     newJourney,
     playEncounter,
+    passEvening,
     proceed,
     pushAgain,
     setRehire,
@@ -968,6 +969,12 @@
   }
   /** A reply at the table that decides what happens next. */
   function talked(effect: string) {
+    // Passing on the deck game: the evening's over, its buttons left on the table.
+    if (effect === 'pass' && enc?.def.goal.type === 'evening' && !enc.outcome) {
+      // (Straight on, as an evening ends: nothing to read after it.)
+      journey = leave(passEvening(journey, RIVER));
+      return;
+    }
     if (step?.type !== 'encounter' || !step.choices?.[effect]) return;
     const record = CHOICE_RECORDS[effect];
     const marked = effect === 'pay' ? { ...journey, flags: [...journey.flags, DOCK_FEE_FLAG.paid] } : journey;

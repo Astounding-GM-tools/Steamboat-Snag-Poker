@@ -7,6 +7,7 @@ import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
 import {
   wonWithTrips,
+  passEvening,
   buy,
   buyGood,
   canBuy,
@@ -205,6 +206,14 @@ describe('the voyage', () => {
     expect(won('straight')).toBe(false);
     expect(won('flush')).toBe(false);
     expect(won('fullHouse')).toBe(false);
+  });
+
+  it('passes on the deck game: the evening over, and nothing for tomorrow', () => {
+    const story: StoryDef = { days: [{ day: 1, place: 'muscatine', steps: [{ type: 'dawn' }, { type: 'encounter', solved: [], encounter: { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 } }] }], stuckNight: [] };
+    const s = newJourney(3, story, RIVER_START);
+    const passed = passEvening(s, story);
+    expect(passed.encounter?.outcome).toBe('solved');
+    expect(passed.tomorrow).toBe(s.tomorrow);
   });
 
   it('turns in from the deck game when you like', () => {
@@ -819,7 +828,7 @@ describe('the Tri-Cities', () => {
     // (The questions as the file words them.)
     const crew = readPlace(CUES.crew);
     const question = (who: 'willie' | 'gus' | 'lars') => String(namedLine(crew, `ask ${who}`).text);
-    expect(ask[0].replies?.map((r) => r.label)).toEqual([question('willie'), question('gus'), question('lars'), 'Deal']);
+    expect(ask[0].replies?.map((r) => r.label)).toEqual([question('willie'), question('gus'), question('lars'), 'Pass', 'Deal']);
     // Asked Gus already tonight: his chip's gone.
     const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch && !l.once);
     expect(later[0].replies?.map((r) => r.label)).not.toContain(question('gus'));
