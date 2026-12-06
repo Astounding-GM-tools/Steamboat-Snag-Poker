@@ -371,7 +371,11 @@
     const res = round.result;
     if (!res) {
       // On to the next street (or a raise to answer): your move, or, with nothing for you to do, on we go without you.
-      if (myTurn) view = 'choose';
+      // (Your move where the replay's Next just was: held a moment, so a tap meant for Next isn't a Check.)
+      if (myTurn) {
+        if (view === 'replay') holdAMoment();
+        view = 'choose';
+      }
       else play(null);
       return;
     }
@@ -587,19 +591,21 @@
   }
   /** The lines after a hand, over: on (the next hand, or home), without a word more. */
   /**
-   * A line just gone (Next, or an answer): for a moment the button that takes its place must be held, so the
-   * tap meant for Next doesn't land on Check. (And while a passing remark is up over the play, the same.)
+   * A line just gone (Next, or an answer), or the rivals' moves just played out by themselves: for a moment
+   * the button that takes its place must be held, so the tap meant for Next doesn't land on Check. (And while
+   * a passing remark is up over the play, the same.)
    */
   let justTalked = $state(false);
   let hadLine = false;
   let talkedTimer: ReturnType<typeof setTimeout> | undefined;
+  function holdAMoment() {
+    justTalked = true;
+    clearTimeout(talkedTimer);
+    talkedTimer = setTimeout(() => (justTalked = false), 1200);
+  }
   $effect(() => {
     const now = !!line;
-    if (hadLine && !now) {
-      justTalked = true;
-      clearTimeout(talkedTimer);
-      talkedTimer = setTimeout(() => (justTalked = false), 1200);
-    }
+    if (hadLine && !now) holdAMoment();
     hadLine = now;
   });
   $effect(() => () => clearTimeout(talkedTimer));
