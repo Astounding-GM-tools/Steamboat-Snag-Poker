@@ -3,7 +3,7 @@
 ## 2026-12-03
 
 1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the titles on the chart ("The Best / Intentions" out of Muscatine, "Chapter One" as The Sandbar lifts, "Grease and Sand" at the next slide), how often pots ride now kickers are gone ("Pot rides", "Pot rides again"), Gus after a river snag, the cattle freight as the way out when broke and out of coal.
-2. **Your words:** the home-screen hint (a draft); the verdict when you take a snag ("You get the snag", and plurals).
+2. **Your words:** the home-screen hint (a draft).
 3. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
 Later:

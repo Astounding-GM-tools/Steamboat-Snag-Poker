@@ -989,10 +989,16 @@
     const line = (key: string, s: number) => (s === me ? ((key === 'hr.wins' || key === 'hr.byFolds') && table.winLine) || t(`${key}.you`) : t(key, { name: who(s) }));
     // You folded and one captain is left: say so (with more still at the table, the rest folded too).
     if (res.byFolds && me >= 0 && round.seats[me].folded && res.winners.length === 1 && round.seats.length === 2) return t('hr.youFolded', { name: who(res.winners[0]) });
-    if (res.byFolds) return [line('hr.byFolds', res.winners[0]), res.weakest !== null && res.dumped.length ? line('hr.snagsTo', res.weakest) : ''].filter(Boolean).join(' ');
+    // The snags: only whether you unloaded yours or took some on, and how many. Which, and to whom, the table
+    // shows as they go (you tapped them: what they're called doesn't change what they do).
+    const snags = (kind: 'unload' | 'take', n: number) => (n === 1 ? t(`hr.snags.${kind}.one`) : t(`hr.snags.${kind}`, { n: t(`number.${n}`).toLowerCase() }));
+    const yours = me >= 0 ? round.seats[me].played.filter(isJoker).map((j) => j.id) : [];
+    const unloaded = res.winners.includes(me) && res.weakest !== null ? res.dumped.filter((j) => yours.includes(j.id)).length : 0;
+    const taken = res.weakest !== null && res.weakest === me ? res.dumped.length + res.boardTaken.length : 0;
+    const moved = taken ? snags('take', taken) : unloaded ? snags('unload', unloaded) : '';
+    if (res.byFolds) return [line('hr.byFolds', res.winners[0]), moved].filter(Boolean).join(' ');
     const wins = res.winners.length > 1 ? t('hr.split', { names: res.winners.map(who).join(' & ') }) : line('hr.wins', res.winners[0]);
-    const said = res.weakest !== null && res.dumped.length + res.boardTaken.length ? `${wins} ${line('hr.snagsTo', res.weakest)}` : wins;
-    return [said, table.aftermath].filter(Boolean).join(' ');
+    return [wins, moved, table.aftermath].filter(Boolean).join(' ');
   });
   const handName = (seat: number) => {
     const h = round.result?.hands[seat];
