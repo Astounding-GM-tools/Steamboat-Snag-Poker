@@ -18,12 +18,10 @@ export const en = {
   'title.tagline.11': 'Sharp Cards, Deep Water, Stinking Hides',
   // On an iPhone in the browser, under the tagline, till tapped (a draft: the author's to word).
   'title.homeHint': 'Best played full screen: tap Share, then Add to Home Screen, and open it from there. (Tap to hide.)',
-  // The topics the Captain can ask the crew about at the deck game (the buttons; the questions are in crew.cue).
-  'deck.topic.news': 'News',
+  // The topics the Captain can ask the crew about at the deck game, the same three always (the questions are in crew.cue).
   'deck.topic.engine': 'Engine',
-  'deck.topic.coal': 'Coal',
-  'deck.topic.progress': 'Progress',
-  'deck.topic.digging': 'Digging',
+  'deck.topic.helm': 'Helm',
+  'deck.topic.toil': 'Toil',
   // A chapter's title, lettered on the chart (RiverBackdrop): the story's name, then the chapter's.
   'chapter.story': 'The Best Intentions',
   'chapter.story.lines': 'The Best\nIntentions',

@@ -575,10 +575,11 @@ describe('table talk', () => {
 
   it('talks of the bar at the deck game a night aground, not the town ahead', () => {
     const stuck = { ...context.journey, pending: [{ type: 'encounter', stuck: true, solved: [], encounter: { id: 'sandbar', stake: 'strength', rivals: [], goal: { type: 'clear' }, hands: 8 } } as Step] };
+    // (The same three topics, asked about the bar: other questions, other answers.)
     const asks = (c: typeof context) => (deck(c).deal ?? []).find((l) => l.replies)?.replies?.map((r) => r.label) ?? [];
-    const ashore = asks(context), aground = asks({ ...context, journey: stuck });
-    expect(aground).toHaveLength(ashore.length);
-    expect(aground).not.toEqual(ashore);
+    expect(asks({ ...context, journey: stuck })).toEqual(asks(context));
+    const questions = (c: typeof context) => (deck(c).deal ?? []).filter((l) => l.branch && l.who === 'you').map((l) => String(l.text)).join(' ');
+    expect(questions({ ...context, journey: stuck })).not.toEqual(questions(context));
     // (Asked, each answers for the bar: none of the evening's gossip from ashore.)
     const answers = (c: typeof context) => (deck(c).deal ?? []).filter((l) => l.branch).map((l) => String(l.text)).join(' ');
     expect(answers({ ...context, journey: stuck })).not.toEqual(answers(context));
@@ -826,9 +827,9 @@ describe('the Tri-Cities', () => {
     expect(broken[0].who).toBe('gus');
     const ask = talk(ctx([])).deal!.filter((l) => !l.branch && !l.once);
     expect(ask).toHaveLength(1);
-    // (The topics by their buttons' words: in town, the news, the engine, the coal.)
+    // (The topics by their buttons' words: the same three always.)
     const topic = (id: string) => t(`deck.topic.${id}`);
-    expect(ask[0].replies?.map((r) => r.label)).toEqual([topic('news'), topic('engine'), topic('coal'), 'Pass', 'Deal']);
+    expect(ask[0].replies?.map((r) => r.label)).toEqual([topic('engine'), topic('helm'), topic('toil'), 'Pass', 'Deal']);
     // Asked about the engine already tonight: that topic's gone.
     const later = talk(ctx([], ['said:ask:engine:4'])).deal!.filter((l) => !l.branch && !l.once);
     expect(later[0].replies?.map((r) => r.label)).not.toContain(topic('engine'));

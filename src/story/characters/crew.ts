@@ -91,24 +91,27 @@ function progress({ journey }: TalkContext): SpeechLine {
 }
 
 /**
- * What the Captain can ask about at the deck game: a topic (its button says it), asked of the crew, and
- * whoever knows best answers. Which topics, by where they are: aground, the bar; in town, the town.
+ * What the Captain can ask about at the deck game, the same three always: Engine (the engine room: Gus), Helm
+ * (handling, charts, planning: Willie, as a rule), and Toil (the day's work, and tomorrow's: whoever's in the
+ * thick of it). The question, and who answers, by where they are: aground, the bar; in town, the town.
  */
 interface Topic {
-  id: 'news' | 'engine' | 'coal' | 'progress' | 'digging';
-  /** Who knows best: their chair at the table for it (asked of the crew, answered by them). */
+  id: 'engine' | 'helm' | 'toil';
+  /** The Captain's question (crew.cue). */
+  ask: CrewLine;
+  /** Who knows best: asked of the crew, answered by them (they must be at the table). */
   who: string;
   answer: (c: TalkContext) => SpeechLine;
 }
 const TOPICS_AGROUND: Topic[] = [
-  { id: 'engine', who: 'gus', answer: () => said('engine aground') },
-  { id: 'progress', who: 'willie', answer: progress },
-  { id: 'digging', who: 'lars', answer: () => said('lars aground') },
+  { id: 'engine', ask: 'ask engine', who: 'gus', answer: () => said('engine aground') },
+  { id: 'helm', ask: 'ask progress', who: 'willie', answer: progress },
+  { id: 'toil', ask: 'ask digging', who: 'lars', answer: () => said('lars aground') },
 ];
 const TOPICS: Topic[] = [
-  { id: 'news', who: 'willie', answer: (c) => said(gossip(c)) },
-  { id: 'engine', who: 'gus', answer: () => said('engine') },
-  { id: 'coal', who: 'lars', answer: ({ journey, day }) => said(lars(day, journey.coal === 0 ? 'furnace empty' : journey.coal <= 2 ? 'furnace low' : 'furnace fine')) },
+  { id: 'engine', ask: 'ask engine', who: 'gus', answer: () => said('engine') },
+  { id: 'helm', ask: 'ask helm', who: 'willie', answer: (c) => said(gossip(c)) },
+  { id: 'toil', ask: 'ask coal', who: 'lars', answer: ({ journey, day }) => said(lars(day, journey.coal === 0 ? 'furnace empty' : journey.coal <= 2 ? 'furnace low' : 'furnace fine')) },
 ];
 
 /**
@@ -138,7 +141,7 @@ function questions(context: TalkContext): SpeechLine[] {
     return [
       menu,
       ...left.flatMap((q): SpeechLine[] => [
-        { ...said(`ask ${q.id}` as CrewLine), id: `ask:${key(done)}:${q.id}`, branch: true, next: `answer:${key(done)}:${q.id}`, once: `ask:${q.id}:${context.day}` },
+        { ...said(q.ask), id: `ask:${key(done)}:${q.id}`, branch: true, next: `answer:${key(done)}:${q.id}`, once: `ask:${q.id}:${context.day}` },
         { ...q.answer(context), id: `answer:${key(done)}:${q.id}`, branch: true, next: `cards:${key([...done, q])}` },
       ]),
     ];
@@ -188,6 +191,8 @@ export const GOSSIP: { when: (j: TalkContext['journey']) => boolean; line: CrewL
   { when: (j) => j.flags.includes('met:morning'), line: 'gossip davenport' },
   { when: () => true, line: 'gossip salvage' },
   { when: (j) => !j.upgrades.includes('boilerOverhaul') && j.mornings >= 5, line: 'gossip overhaul' },
+  // (The rudder as it came out of winter dock: heavy on the wheel. A hint, no more.)
+  { when: (j) => j.parts.rudder < 2, line: 'gossip helm' },
 ];
 
 /** Tonight's gossip: the true ones in turn, by the day. */

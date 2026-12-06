@@ -98,13 +98,13 @@ Anything broken, Captain, play it on the table.
 
 Cards, Captain?
 
-// The Captain's questions, by topic (the button says the topic: News, Engine…): asked of the crew, and whoever
-// knows best answers. Which topics, by where they are (crew.ts).
+// The Captain's questions, by topic (the buttons say Engine, Helm, Toil): asked of the crew, and whoever knows
+// best answers. Which question, by where they are (crew.ts).
 
-## Line: ask news
+## Line: ask helm
 
 YOU
-What's the news ashore?
+How's she handling?
 
 ## Line: ask engine
 
@@ -246,6 +246,12 @@ They just sit there looking stubborn, and let the others throw their money about
 
 WILLIE
 Most boats that try the rapids lose cargo going up, and more coming back down. Some folks anchor below and fish out whatever comes floating.
+
+## Line: gossip helm
+// (The rudder as it came out of winter dock. A draft: the author's to word.)
+
+WILLIE
+She's heavy on the wheel, Captain. Takes all my weight to bring her round, and then some.
 
 ## Line: gossip overhaul
 // (No overhaul yet, from the fifth morning.)
