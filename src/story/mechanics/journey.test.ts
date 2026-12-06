@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { t } from '../../i18n';
 import { QUIPS, SANDY_TALK } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
 import { SCENES } from '../dev';
@@ -816,7 +817,7 @@ describe('the Tri-Cities', () => {
     expect(legend(at('evening', ['met:deckIntel', 'told:riverMarshall']))).toBeNull();
   });
 
-  it('reports only when asked at the deck game: a chip for each of the crew not asked tonight, or Deal', () => {
+  it('reports only when asked at the deck game: a topic for each not asked tonight, and Pass or Deal', () => {
     const talk = RIVER_TALK.deckIntel as unknown as (c: object) => RoundScript;
     const ctx = (snags: number[], flags: string[] = []) => ({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: { ...at('evening', ['met:triCities', ...flags]), snags: snags.map(jokerCard) } });
     // (Lines said once a voyage aside: the first night's word on buttons.)
@@ -825,13 +826,12 @@ describe('the Tri-Cities', () => {
     expect(broken[0].who).toBe('gus');
     const ask = talk(ctx([])).deal!.filter((l) => !l.branch && !l.once);
     expect(ask).toHaveLength(1);
-    // (The questions as the file words them.)
-    const crew = readPlace(CUES.crew);
-    const question = (who: 'willie' | 'gus' | 'lars') => String(namedLine(crew, `ask ${who}`).text);
-    expect(ask[0].replies?.map((r) => r.label)).toEqual([question('willie'), question('gus'), question('lars'), 'Pass', 'Deal']);
-    // Asked Gus already tonight: his chip's gone.
-    const later = talk(ctx([], ['said:ask:gus:4'])).deal!.filter((l) => !l.branch && !l.once);
-    expect(later[0].replies?.map((r) => r.label)).not.toContain(question('gus'));
+    // (The topics by their buttons' words: in town, the news, the engine, the coal.)
+    const topic = (id: string) => t(`deck.topic.${id}`);
+    expect(ask[0].replies?.map((r) => r.label)).toEqual([topic('news'), topic('engine'), topic('coal'), 'Pass', 'Deal']);
+    // Asked about the engine already tonight: that topic's gone.
+    const later = talk(ctx([], ['said:ask:engine:4'])).deal!.filter((l) => !l.branch && !l.once);
+    expect(later[0].replies?.map((r) => r.label)).not.toContain(topic('engine'));
   });
 
   it('has Gus answer for the engine in his mood: nervous at nothing, confident overhauled', () => {
@@ -839,7 +839,7 @@ describe('the Tri-Cities', () => {
     const gusSays = (engine: 0 | 1 | 2) => {
       const journey = { ...at('evening', ['met:triCities']), parts: { ...at('evening').parts, engine } };
       const script = inMood(talk({ hand: 1, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey }), journey.parts);
-      return script.deal!.find((l) => l.id === 'ask:gus')!;
+      return script.deal!.find((l) => l.id?.startsWith('answer:') && l.id.endsWith(':engine'))!;
     };
     // (In the file's words: his plain answer, and the nervous one in its place.)
     const engine = namedLine(readPlace(CUES.crew), 'engine');

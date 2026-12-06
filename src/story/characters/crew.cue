@@ -98,20 +98,33 @@ Anything broken, Captain, play it on the table.
 
 Cards, Captain?
 
-## Line: ask willie
+// The Captain's questions, by topic (the button says the topic: News, Engine…): asked of the crew, and whoever
+// knows best answers. Which topics, by where they are (crew.ts).
+
+## Line: ask news
 
 YOU
-What's the talk ashore, Willie?
+What's the news ashore?
 
-## Line: ask gus
-
-YOU
-How's our engine, Mr. Klemm?
-
-## Line: ask lars
+## Line: ask engine
 
 YOU
-Lars, the furnace?
+How's the engine holding up?
+
+## Line: ask coal
+
+YOU
+How are we for coal?
+
+## Line: ask progress
+
+YOU
+How are we getting on with the bar?
+
+## Line: ask digging
+
+YOU
+Anything you need for the shoveling effort, Lars? I saw you waist-deep in sand and mud today.
 
 ## Line: engine
 // Gus answers for the engine, in his mood (by its level).
@@ -129,28 +142,36 @@ Right as rain, Captain. Hear her?
 GUS [aside]
 Captain, a word. The evening game, don’t go easy on the crew. Show ’em who’s boss.
 
-// A night aground on The Sandbar: the questions, and their answers, for where they are (not the Tri-Cities' yet).
-
-## Line: ask willie aground
-
-YOU
-How goes the digging, Willie?
-
-## Line: willie aground
-// (A draft: the author's to word.)
-
-WILLIE
-Shovels and poles all afternoon, Captain. My hands are blisters, and the bar's no smaller for it.
+// A night aground on The Sandbar: the answers, for where they are (not the Tri-Cities' yet).
 
 ## Line: engine aground
 
 GUS
-Sand's working its way into the grease, Captain. Not ideal.
+Sand's working its way into the grease, Captain. She's fine for now, but not for long.
 
-## Line: ask lars aground
+// Willie on the day's work: how much of the bar they've shifted (by what's left of Sandy's pile), and a tip.
+// (Drafts: the author's to word.)
 
-YOU
-Lars, the shovelling?
+## Line: progress barely
+
+WILLIE
+We've hardly shifted her, Captain. The bar's near as big as it was this morning.
+
+Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
+
+## Line: progress some
+
+WILLIE
+We've shifted a good piece of her today, Captain. Another day like it, and she'll float.
+
+Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
+
+## Line: progress most
+
+WILLIE
+Most of her's gone downstream, Captain. One more good push in the morning.
+
+Bet small, lose small. Sandy doesn't pay much mind to what we've got, or how we bet.
 
 ## Line: lars aground
 // (His own words, even the first week: digging's digging, in any language.)

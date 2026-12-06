@@ -541,7 +541,8 @@
     speechAt = placeCaption(kind, {
       layer: rootEl.querySelector('.speech-slot')?.getBoundingClientRect() ?? tbl,
       top: tbl.top + parseFloat(getComputedStyle(rootEl).paddingTop),
-      buttons: actionsEl.getBoundingClientRect().top,
+      // (Above any replies stacked over the row too: the caption never under them.)
+      buttons: Math.min(actionsEl.getBoundingClientRect().top, actionsEl.querySelector('.stack')?.getBoundingClientRect().top ?? Infinity),
       speaker:
         k < 0
           ? undefined
@@ -1313,6 +1314,21 @@
           <!-- One answer: the whole row (half of it cuts a question short on a phone). "Show me" waits for the cards it asks you to tap. -->
           <button class="whole" onclick={() => answer(replies[0])} disabled={naming && !named}>{label(replies[0], 0)}</button>
         {/if}
+      {:else if replies.length > 2 && !stackReplies && replies.slice(-2).every((r, k) => label(r, replies.length - 2 + k).length <= SHORT_REPLY)}
+        <!-- More replies, the last two short (Pass, Deal): those two keep the row, black and white, as ever; the rest
+             (the topics to ask about) stack just above it, the conversation's caption above them (placeSpeech). -->
+        {@const first = replies.length - 2}
+        <div class="stack above">
+          {#each replyRows(replies.slice(0, first)) as row, k (k)}
+            {#if row.length === 2}
+              <div class="pair">{#each row as i (i)}<button class="ghost" onclick={() => answer(replies[i])} disabled={naming && !named}>{label(replies[i], i)}</button>{/each}</div>
+            {:else}
+              <button class="ghost" class:long={label(replies[row[0]], row[0]).length > SHORT_REPLY} onclick={() => answer(replies[row[0]])} disabled={naming && !named}>{label(replies[row[0]], row[0])}</button>
+            {/if}
+          {/each}
+        </div>
+        <button class="ghost" onclick={() => answer(replies[first])} disabled={naming && !named}>{label(replies[first], first)}</button>
+        <button onclick={() => answer(replies[first + 1])} disabled={naming && !named}>{label(replies[first + 1], first + 1)}</button>
       {:else}
         <!-- More replies, or longer ones than half the row holds: stacked, rising over the table, the last (white) nearest the thumb.
              Short ones next to each other share a row; a long one has the row to itself, as tall as its words need. -->

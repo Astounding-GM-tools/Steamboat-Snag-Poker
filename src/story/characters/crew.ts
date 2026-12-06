@@ -2,7 +2,7 @@
  * The crew of the Best Intentions: the deck game round the lantern, Lars's
  * songs, and what they have to say about the boat. Their words are in crew.cue; this chooses which.
  */
-import { Rng, deckCrew, snagDef, type EncounterDef, type RoundScript, type Step, type StoryLine, type TalkContext, FIXABLE } from '../mechanics';
+import { Rng, deckCrew, snagDef, type EncounterDef, type Rival, type RoundScript, type Step, type StoryLine, type TalkContext, FIXABLE } from '../mechanics';
 import { t } from '../../i18n';
 import type { SpeechLine } from '../../ui/Speech.svelte';
 import { called, capital } from '../lines';
@@ -10,6 +10,7 @@ import { namedLine, placeRound, readPlace } from '../cue';
 import { CUES } from '../cues';
 import { A_WEEK } from '../numbers';
 import { FLAG } from '../flags';
+import { sandbar } from './sandy';
 
 /** The evening's game aboard: crew and lantern, for buttons. */
 export const deckGame: EncounterDef = { id: 'deck', stake: 'strength', rivals: 'crew', goal: { type: 'evening' }, hands: 3 };
@@ -78,35 +79,70 @@ const PASSING: Record<string, (snag: string, fixer: string, day: number) => Spee
  */
 /** A night aground (The Sandbar's table waiting for her in the morning): the talk's of the bar, not the town ahead. */
 const aground = (journey: TalkContext['journey']) => journey.pending.some((p) => p.type === 'encounter' && !!p.stuck);
-/** The questions, a night aground. */
-const AGROUND: typeof QUESTIONS = [
-  { who: 'willie', label: () => String(said('ask willie aground').text), answer: () => said('willie aground') },
-  { who: 'gus', label: () => String(said('ask gus').text), answer: () => said('engine aground') },
-  { who: 'lars', label: () => String(said('ask lars aground').text), answer: () => said('lars aground') },
+
+/** How much of the bar's been shifted, by what's left of its pile: Willie's word on the day's work. */
+function progress({ journey }: TalkContext): SpeechLine {
+  const stuck = journey.pending.find((p): p is Extract<Step, { type: 'encounter' }> => p.type === 'encounter' && !!p.stuck);
+  const rivals = stuck && stuck.encounter.rivals !== 'crew' ? stuck.encounter.rivals : [];
+  const pile = (rs: Rival[]) => rs.reduce((a, r) => a + (r.obstacle ? r.money : 0), 0);
+  const full = pile(sandbar.rivals as Rival[]) || 1;
+  const gone = 1 - pile(rivals) / full;
+  return said(gone < 0.3 ? 'progress barely' : gone < 0.65 ? 'progress some' : 'progress most');
+}
+
+/**
+ * What the Captain can ask about at the deck game: a topic (its button says it), asked of the crew, and
+ * whoever knows best answers. Which topics, by where they are: aground, the bar; in town, the town.
+ */
+interface Topic {
+  id: 'news' | 'engine' | 'coal' | 'progress' | 'digging';
+  /** Who knows best: their chair at the table for it (asked of the crew, answered by them). */
+  who: string;
+  answer: (c: TalkContext) => SpeechLine;
+}
+const TOPICS_AGROUND: Topic[] = [
+  { id: 'engine', who: 'gus', answer: () => said('engine aground') },
+  { id: 'progress', who: 'willie', answer: progress },
+  { id: 'digging', who: 'lars', answer: () => said('lars aground') },
+];
+const TOPICS: Topic[] = [
+  { id: 'news', who: 'willie', answer: (c) => said(gossip(c)) },
+  { id: 'engine', who: 'gus', answer: () => said('engine') },
+  { id: 'coal', who: 'lars', answer: ({ journey, day }) => said(lars(day, journey.coal === 0 ? 'furnace empty' : journey.coal <= 2 ? 'furnace low' : 'furnace fine')) },
 ];
 
-const QUESTIONS: { who: string; label: () => string; answer: (c: TalkContext) => SpeechLine }[] = [
-  { who: 'willie', label: () => String(said('ask willie').text), answer: (c) => said(gossip(c)) },
-  { who: 'gus', label: () => String(said('ask gus').text), answer: () => said('engine') },
-  {
-    who: 'lars',
-    label: () => String(said('ask lars').text),
-    answer: ({ journey, day }) => said(lars(day, journey.coal === 0 ? 'furnace empty' : journey.coal <= 2 ? 'furnace low' : 'furnace fine')),
-  },
-];
-
-/** The question chips at a hand's deal: whoever's at the table and not yet asked tonight, and Deal. */
+/**
+ * "Cards, Captain?" on the deal: a button for each topic there's someone at the table to answer and not asked
+ * tonight (the question in the Captain's words, then the answer), and Pass or Deal. After an answer it's asked
+ * again, with what's left to ask about, till the Captain passes or deals. The first hand always; after it,
+ * only while there's something left to ask.
+ */
 function questions(context: TalkContext): SpeechLine[] {
-  const asked = (who: string) => context.journey.flags.includes(`said:ask:${who}:${context.day}`);
+  const asked = (id: string) => context.journey.flags.includes(`said:ask:${id}:${context.day}`);
   const here = deckCrew(context.journey);
-  const open = (aground(context.journey) ? AGROUND : QUESTIONS).filter((q) => here.includes(q.who) && !asked(q.who));
-  // (The first hand, always: Pass or Deal. After it, only while there's something left to ask.)
+  const open = (aground(context.journey) ? TOPICS_AGROUND : TOPICS).filter((q) => here.includes(q.who) && !asked(q.id));
   if (!open.length && context.hand !== 1) return [];
-  return [
-    // (Pass: no game tonight, and no buttons for tomorrow. Deal: to the cards.)
-    { ...said('cards', undefined, here[0]), replies: [...open.map((q) => ({ label: q.label(), go: `ask:${q.who}` })), { label: 'Pass', effect: 'pass', end: true }, { label: 'Deal', end: true }] },
-    ...open.map((q): SpeechLine => ({ ...q.answer(context), id: `ask:${q.who}`, branch: true, once: `ask:${q.who}:${context.day}` })),
-  ];
+  // Each menu by what's been asked so far this evening (its id says which): every way through, written out.
+  const key = (done: Topic[]) => open.filter((q) => done.includes(q)).map((q) => q.id).join('+');
+  const subsets = open.reduce<Topic[][]>((all, q) => [...all, ...all.map((set) => [...set, q])], [[]]);
+  return subsets.flatMap((done, k): SpeechLine[] => {
+    const left = open.filter((q) => !done.includes(q));
+    const menu: SpeechLine = {
+      ...said('cards', undefined, here[0]),
+      id: `cards:${key(done)}`,
+      // (The first menu's said as the hand's dealt; the others only when an answer leads back to them.)
+      ...(k ? { branch: true } : {}),
+      // (Pass: no game tonight, and no buttons for tomorrow. Deal: to the cards.)
+      replies: [...left.map((q) => ({ label: t(`deck.topic.${q.id}`), go: `ask:${key(done)}:${q.id}` })), { label: 'Pass', effect: 'pass', end: true }, { label: 'Deal', end: true }],
+    };
+    return [
+      menu,
+      ...left.flatMap((q): SpeechLine[] => [
+        { ...said(`ask ${q.id}` as CrewLine), id: `ask:${key(done)}:${q.id}`, branch: true, next: `answer:${key(done)}:${q.id}`, once: `ask:${q.id}:${context.day}` },
+        { ...q.answer(context), id: `answer:${key(done)}:${q.id}`, branch: true, next: `cards:${key([...done, q])}` },
+      ]),
+    ];
+  });
 }
 
 /** The deck game: someone says something on each Flop, and whatever you lay down, they sort out among themselves. */

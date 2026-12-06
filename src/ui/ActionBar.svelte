@@ -59,7 +59,8 @@
     z-index: 51;
   }
   .actions > :global(:first-child),
-  .actions > :global(.hold-hint + *) {
+  .actions > :global(.hold-hint + *),
+  .actions > :global(.stack.above + *) {
     grid-column: 1 / 7;
   }
   .actions > :global(:last-child) {
@@ -87,6 +88,17 @@
   }
   .actions :global(.stack button) {
     width: 100%;
+  }
+  /* Over the row, not on it: the row's two buttons stay where they always are, the others just above them. */
+  .actions > :global(.stack.above) {
+    bottom: 100%;
+    padding-top: calc(0.6 * var(--u, 1rem));
+    padding-bottom: calc(0.6 * var(--u, 1rem));
+  }
+  /* (Not the bottom row: no screen corner to follow.) */
+  .actions :global(.stack.above > button:last-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
   /* Two short answers side by side. */
   .actions :global(.stack .pair) {
@@ -117,7 +129,8 @@
     --corner: 18px;
   }
   .actions > :global(button:first-child),
-  .actions > :global(.hold-hint + button) {
+  .actions > :global(.hold-hint + button),
+  .actions > :global(.stack.above + button) {
     border-bottom-left-radius: var(--corner);
   }
   .actions > :global(button:last-child) {
