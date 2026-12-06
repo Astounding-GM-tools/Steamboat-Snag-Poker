@@ -1,31 +1,31 @@
 # Noon at the Pilot Games
-// Ellie Sawyer’s table at Davenport: the morning’s two winners, and Gaylord in his days bound to the Derry Belle.
+// Callie Leach’s table at Davenport: the morning’s two winners, and Gaylord in his days bound to the Derry Belle.
 // Conditions: first hand, first visit, gaylord at the table (bound to the Derry Belle’s captain), bingo before
 // (you’ve played bingo at noon before).
 
 ## On the deal: first hand, first visit
 
-ELLIE
-Ellie Sawyer, out of Cordova. I take one boat up the rapids today.
+CALLIE
+Callie Leach, out of Cordova. I take one boat up the rapids today.
 
 Whoever wins this table. Or if I win it myself, the runner-up.
 
 WILLIE
 They say you’re crazy, taking boats up on the thaw.
 
-ELLIE
+CALLIE
 Crazy? Me? Try going up without a pilot, and I'll show you crazy.
 
 ## On the deal: first hand, not gaylord at the table, bingo before
-// Gaylord out of it: Snag again, and Ellie glad of it. (A draft.)
+// Gaylord out of it: Snag again, and Callie glad of it. (A draft.)
 
-ELLIE [once: snagAgain]
+CALLIE [once: snagAgain]
 Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then.
 
 ## On the deal: first hand, gaylord at the table, bingo before
 // Every day after the first: a word before the deal, and it’s bingo again. The author’s lines.
 
-ELLIE
+CALLIE
 Back for bingo, Mr. Montague? I didn't peg you for a bingo man.
 
 GAYLORD
@@ -36,10 +36,10 @@ Hand me that cursed card.
 + Bingo [bingo] -> end
 
 ## On the Flop: first hand, gaylord at the table, not bingo before
-// The day Ellie finds him there, for the Derry Belle’s captain: she switches the game to bingo, the Snag table
+// The day Callie finds him there, for the Derry Belle’s captain: she switches the game to bingo, the Snag table
 // dealt (your hand and all) and the Turn never coming. He’s no good at it, and nervous with it. The author’s lines.
 
-ELLIE
+CALLIE
 A renowned player graces our table!
 
 Have you acquired a riverboat in a particularly rich pot, Mr. Montague?
@@ -47,13 +47,13 @@ Have you acquired a riverboat in a particularly rich pot, Mr. Montague?
 GAYLORD
 Not quite. I represent the captain of the Derry Belle.
 
-ELLIE
+CALLIE
 I see. Not how I interpret the River Code, exactly.
 
 GAYLORD
 The code is silent on the matter of representation, ma’am.
 
-ELLIE
+CALLIE
 It is also silent on the name of the game. Most captains prefer Snag, but I do carry an alternate game for just such occasions.
 
 I do hope you like Bingo.
@@ -73,10 +73,10 @@ Remember, it's three tables, five dollar stacks. The winners sit down with the p
 
 ## Over the map: won
 
-ELLIE
+CALLIE
 Well played, Captain. Let's go.
 
 ## Over the map: lost
 
-ELLIE
+CALLIE
 Not your day, Captain. Same time tomorrow.

@@ -10,7 +10,7 @@
 ## On the deal: pilot news
 
 WILLIE
-I asked around, Captain. There’s only one pilot for the rapids this early. Ellie Sawyer, out of Cordova. She takes one boat up each day.
+I asked around, Captain. There’s only one pilot for the rapids this early. Callie Leach, out of Cordova. She takes one boat up each day.
 + One?
 
 YOU
