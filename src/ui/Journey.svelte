@@ -1092,7 +1092,7 @@
   {#key shownKey}
     <!-- Running aground: the whole picture lurches as the table comes up. On the river, the table's things slide in over the map, and off it again. -->
     <div class="over" class:river={onRiver} bind:this={overEl} class:jolt={step?.type === 'encounter' && step.jolt} class:lifting class:arriving inert={lifting || settling}>
-      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} {arriving} />
+      <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} {arriving} leaving={lifting} />
     </div>
   {/key}
 {:else if step.type === 'bingo'}

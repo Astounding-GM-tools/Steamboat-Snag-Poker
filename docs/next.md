@@ -2,10 +2,9 @@
 
 ## 2026-12-03
 
-1. **The Sandbar's false load:** the board comes in, is taken away, and comes in again for the real table. Most likely the "Under way" table (Willie's "fine day… sn—", a talk-only table with a board) coming up and going before Sandy's; then the moment on the chart, then Sandy's own. Look at what actually happens there, and whether Willie's lines and "Snag!" can be said over the chart instead, with only Sandy's table coming in.
-2. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the titles on the chart ("The Best / Intentions" out of Muscatine, "Chapter One" as The Sandbar lifts, "Grease and Sand" at the next slide), how often pots ride now kickers are gone ("Pot rides", "Pot rides again"), Gus after a river snag, the cattle freight as the way out when broke and out of coal.
-3. **Your words:** Aunt Callie's rename and lines; Ellie's line at Hampton ("I'll sit in on this one…", a draft); the home-screen hint (a draft); the verdict when you take a snag ("You get the snag", and plurals).
-4. **Launch day:** take out "Reload game (dev)", last thing. Push.
+1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the titles on the chart ("The Best / Intentions" out of Muscatine, "Chapter One" as The Sandbar lifts, "Grease and Sand" at the next slide), how often pots ride now kickers are gone ("Pot rides", "Pot rides again"), Gus after a river snag, the cattle freight as the way out when broke and out of coal.
+2. **Your words:** Aunt Callie's rename and lines; Ellie's line at Hampton ("I'll sit in on this one…", a draft); the home-screen hint (a draft); the verdict when you take a snag ("You get the snag", and plurals).
+3. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
 Later: the Tri-Cities paths between landings; the status bar's gauges (chapter two); the small cards on very short screens (rarer now).
 

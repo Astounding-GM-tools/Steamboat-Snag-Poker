@@ -106,6 +106,7 @@
     onjolt,
     moods = {},
     arriving = false,
+    leaving = false,
   }: {
     table: TableView;
     /** Your move for the street (null: you're out of the hand, and it plays on without you). */
@@ -133,6 +134,11 @@
     moods?: Record<string, 'nervous' | 'confident'>;
     /** The table's still sliding in over the chart: the antes wait for it, or they'd fly off the screen. */
     arriving?: boolean;
+    /**
+     * The table's on its way out (an answer ended it: Willie's run aground, the dock fee paid): nothing more
+     * dealt, or its board would slide in just as it's taken away (the false start before The Sandbar).
+     */
+    leaving?: boolean;
   } = $props();
   /** How long the table's things take to slide in over the chart (Journey's arrival: the last in by 1.8 s). */
   const ARRIVAL_MS = 1800;
@@ -946,6 +952,7 @@
         preamble = said;
         if (said || away) antesHeld = true;
         const go = () => {
+          if (leaving) return;
           preamble = false;
           if (said || away) coins.later(() => new Promise((r) => setTimeout(r, FELT_BACK_MS)));
           antesHeld = false;
