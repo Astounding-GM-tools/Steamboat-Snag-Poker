@@ -111,10 +111,18 @@ How's she handling?
 YOU
 How's the engine holding up?
 
-## Line: ask coal
+## Line: ask jobs
 
 YOU
-How are we for coal?
+Any work going ashore?
+
+## Line: jobs
+// Toil in town: the odd jobs, and what each wants. (A draft: the author's to word.)
+
+WILLIE
+Timber rafts to herd off the bridge piers, Captain, and a mail run up Rock river. Both want a load of coal.
+
+The cattle ferry pays next to nothing, but she'll do it without burning any.
 
 ## Line: ask progress
 

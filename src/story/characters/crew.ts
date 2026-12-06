@@ -111,7 +111,8 @@ const TOPICS_AGROUND: Topic[] = [
 const TOPICS: Topic[] = [
   { id: 'engine', ask: 'ask engine', who: 'gus', answer: () => said('engine') },
   { id: 'helm', ask: 'ask helm', who: 'willie', answer: (c) => said(gossip(c)) },
-  { id: 'toil', ask: 'ask coal', who: 'lars', answer: ({ journey, day }) => said(lars(day, journey.coal === 0 ? 'furnace empty' : journey.coal <= 2 ? 'furnace low' : 'furnace fine')) },
+  // (In town, the odd jobs: Willie's been ashore. The coal's on the status bar: no need to ask.)
+  { id: 'toil', ask: 'ask jobs', who: 'willie', answer: () => said('jobs') },
 ];
 
 /**
