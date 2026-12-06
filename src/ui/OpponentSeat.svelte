@@ -267,8 +267,8 @@
     position: absolute;
     top: 0;
     right: 0;
-    /* Five columns, but no more than a phone's (and a little): on a big screen it'd all but cover the snag fan. A little overlap, no more. */
-    width: min(calc(5 * var(--col) + 4 * var(--gap)), 180px);
+    /* Four columns, and no more than 140px: the snag fan, the discards and the coins stay clear of it. */
+    width: min(calc(4 * var(--col) + 3 * var(--gap)), 140px);
     aspect-ratio: 1;
     display: block;
     /* Over the snag fan and the discards where it reaches down. */
