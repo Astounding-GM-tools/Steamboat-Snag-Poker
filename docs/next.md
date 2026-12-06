@@ -36,20 +36,13 @@ All of these are in `docs/manuscript.md`:
   - "Bingo, Captain. She said bingo. To me." for later evenings.
 - **Bingo's verdicts:** "That's you, Captain. Get your hat." / "Bingo, {name}. Not today, Captain." Does Gaylord's win on his tenth day deserve a line of its own?
 - **False calls:** "{name} cries Bingo! Not so." / "Not so, Captain. Mind your sheet."
-- **Ellie at noon:** her intro still says "Whoever wins this table. Or if I win it myself, the runner-up", which doesn't fit a bingo noon.
+- **Aunt Callie at noon:** her intro still says "Whoever wins this table. Or if I win it myself, the runner-up", which doesn't fit a bingo noon.
 - **The crew's questions at the deck game:** "Cards, Captain?", the chips, Gus's neutral and confident engine lines, Lars's three Norwegian answers.
 - **The Help Wanted ads.**
 - **Your own edits** you mentioned making today: nothing was uncommitted when I looked, so check they're saved.
 
 ## Small things
 
-
-
-- **Before the launch:** take out the title screen's "Reload game (dev)" (it's in every build for now).
-
-- **Bettendorf's house rule** (2026-11-30, from the phone): the game ended on a flush and a straight, with no three of a kind shown. The rule says three of a kind ends it: should a better hand end it too, or only trips? Check `wonWithTrips` against what the author means.
-- **Music at Bettendorf:** the coins clink, but no music plays there now. Find out whether that changed.
-- **The page shifts a little at the showdown,** most likely from a rival's hand name going to two lines. The author is tracking it down on the phone.
 - **The header figures** run under the paddle wheel on docked pages with a one-line heading (left alone: minor).
 - **The Chandlery** doesn't sell the hold upgrades yet (12 and 24).
 
@@ -62,6 +55,5 @@ All of these are in `docs/manuscript.md`:
   - They come aboard from LeClaire if the Captain didn't take them on (`docs/bingo.md`).
 - **Lane calls:** back in a later chapter, made engaging (`StoryDef.laneCalls`).
 - **Locked snags:** an idea, set aside. Snags that can't be played, only raise the ante. The strike pamphlets are a candidate.
-- **Ellie's snags, knocked out on the Long Reach:** they leave with her, and she comes back clean for the next push. Kept on purpose: it's what makes the Long Reach easier for a captain who doesn't make it on the first push.
-- **Ellie becomes Callie Leach, "Aunt Callie"** (decided 2026-11-30): after Callie Leach French, a real woman pilot of the period who ran a showboat and played its calliope, so she can turn up again later in the story, at the calliope. Poetic licence: the real rapids were the LeClaire pilots' (the Long and Suiter families, J. W. Rambo). She keeps the portrait; her name and what's said about her change, and her cry at the top of the Long Reach becomes "Well, I'll be dawg-goned! We made it!" Ellie Sawyer is named across chapter one (the crew's pilot news, noon, the climb, LeClaire), so it's one pass when it's decided.
+- **Aunt Callie's snags, knocked out on the Long Reach:** they leave with her, and she comes back clean for the next push. Kept on purpose: it's what makes the Long Reach easier for a captain who doesn't make it on the first push.
 - **The Mercantile's docking fee, and a Tri-Cities mini-map:** for chapter two or three.
