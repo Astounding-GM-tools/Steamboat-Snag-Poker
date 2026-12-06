@@ -102,15 +102,26 @@ export function debrisStep(debris: Debris, ante: number): Extract<Step, { type: 
 const willie = (text: string | string[]) => say('willie', text);
 const gus = (text: string | string[]) => say('gus', text);
 
-/** What's said over a crate: Willie spots it; won, what it's worth; lost, what it was. */
+/** A snag the river left her with at this table: new to her, not one she sat down with. */
+function struckBy(journey: TalkContext['journey']) {
+  const brought = journey.encounter?.brought ?? [];
+  const left = journey.encounter?.session.seats[0].jokers ?? [];
+  return left.filter((j) => !brought.includes(j.id)).at(-1);
+}
+/** Gus on a snag the river just gave her (after a hazard, or a crate lost). */
+const gusOn = (snag: number) => gus(`That’s ${t(`joker.${snag}`)}, Captain. We’ll manage.`);
+
+/** What's said over a crate: Willie spots it; won, what it's worth; lost, what it was, and any snag it left her. */
 function crateTalk({ journey }: TalkContext): RoundScript {
   const def = journey.encounter?.def;
   const worth = def ? crateWorth(def) : CRATE_AVERAGE;
+  const struck = struckBy(journey);
   return {
     deal: [willie('Crate in the water, Captain! Let’s fish it out.')],
     verdict: [
       { ...willie(`Salvaged goods, worth $${worth} at the Mercantile.`), when: 'won' },
       { ...gus('It’s just soggy cotton, boys.'), when: 'lost', once: 'soggyCotton' },
+      ...(struck ? [{ ...gusOn(struck.index), when: 'lost' as const }] : []),
     ],
   };
 }
@@ -126,12 +137,10 @@ const SIGHTED: Record<Hazard, string> = {
 const hazardTalk = (id: Hazard) =>
   function ({ journey }: TalkContext): RoundScript {
     // (What it left her with: a snag new to her, not one she sat down with.)
-    const brought = journey.encounter?.brought ?? [];
-    const left = journey.encounter?.session.seats[0].jokers ?? [];
-    const struck = left.filter((j) => !brought.includes(j.id)).at(-1);
+    const struck = struckBy(journey);
     return {
       deal: [willie(SIGHTED[id])],
-      verdict: [struck ? gus(`That’s ${t(`joker.${struck.index}`)}, Captain. We’ll manage.`) : willie('Clear of it, Captain! Not a scratch.')],
+      verdict: [struck ? gusOn(struck.index) : willie('Clear of it, Captain! Not a scratch.')],
     };
   };
 

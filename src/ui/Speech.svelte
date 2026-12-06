@@ -98,6 +98,9 @@
 
   /** The pause before each further beat of a line. */
   export const BEAT_MS = 1400;
+  /** A beat's words, a hyphenated word (Tri-Cities, whiskey-swilling) marked to be kept on one line. */
+  export const keepHyphens = (text: string): { text: string; whole: boolean }[] =>
+    text.split(/(\S+-\S+)/).filter(Boolean).map((part) => ({ text: part, whole: /\S-\S/.test(part) }));
   export const beats = (line: SpeechLine): string[] => (Array.isArray(line.text) ? line.text : [line.text]);
 </script>
 
@@ -127,6 +130,7 @@
     right,
     notch,
     fit = false,
+    whole = false,
     onnext,
   }: {
     line: SpeechLine;
@@ -143,6 +147,8 @@
     notch?: number;
     /** Sized to its words and placed by its parent (a conversation over the chart), not pinned top and bottom. */
     fit?: boolean;
+    /** Every beat up at once (Next tapped before the last had come): no more waiting for them. */
+    whole?: boolean;
     /** Tapping the caption: absent while the line waits for an answer or a move. */
     onnext?: (dir?: number) => void;
   } = $props();
@@ -209,6 +215,7 @@
   class:you={line.who === 'you'}
   class:waits={!onnext}
   class:fit
+  class:whole
   style={fit ? null : `top: ${top}px; min-height: calc(100% - ${top + bottom}px)`}
   onclick={(e) => (e.stopPropagation(), dragged ? (dragged = false) : onnext?.())}
   onpointerdown={down}
@@ -235,9 +242,9 @@
       {#if !opponent && line.who !== 'you'}<span class="who">{name}</span>{/if}
       <p>
         {#if parts}
-          {#key part}<span class="beat">{parts[part]}</span>{/key}
+          {#key part}<span class="beat">{#each keepHyphens(parts[part]) as w, k (k)}{#if w.whole}<span class="nobreak">{w.text}</span>{:else}{w.text}{/if}{/each}</span>{/key}
         {:else}
-          {#each beats(line) as beat, i}<span class="beat" style="animation-delay: calc(var(--beats-after, 0ms) + {i * BEAT_MS}ms)">{beat}</span>{/each}
+          {#each beats(line) as beat, i}<span class="beat" style="animation-delay: calc(var(--beats-after, 0ms) + {i * BEAT_MS}ms)">{#each keepHyphens(beat) as w, k (k)}{#if w.whole}<span class="nobreak">{w.text}</span>{:else}{w.text}{/if}{/each}</span>{/each}
         {/if}
       </p>
     </div>
@@ -399,6 +406,13 @@
   /* Separate sentences, separate paragraphs (in an aside, beats sit closer). */
   .beat + .beat {
     margin-top: 0.9em;
+  }
+  .whole .beat {
+    animation: none;
+  }
+  /* A hyphenated word kept whole: "Tri-" at a line's end and "Cities" on the next reads as two words. */
+  .nobreak {
+    white-space: nowrap;
   }
   .aside .beat + .beat {
     margin-top: 0.2em;

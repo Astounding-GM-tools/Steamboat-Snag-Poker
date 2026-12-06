@@ -69,7 +69,7 @@ import { HOLD_SIZES, buyPrice, forSale, holdSize, holdWorth, sellPrice, stockOf,
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
-import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep } from '../characters/debris';
+import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep, debrisTalk } from '../characters/debris';
 import { GOSSIP, gossip } from '../characters/crew';
 import { namedLine, readPlace } from '../cue';
 import { CUES } from '../cues';
@@ -379,6 +379,16 @@ describe('round the islands', () => {
 });
 
 describe('debris on the river', () => {
+  it('has Gus name a snag a lost crate left her with, and only a new one', () => {
+    const old = jokerCard(TROUBLE.fouledWheel), fresh = jokerCard(DOCK_FEE);
+    const at = (brought: string[], jokers: ReturnType<typeof jokerCard>[]) =>
+      ({ journey: { encounter: { brought, session: { seats: [{ jokers }] } } } }) as unknown as Parameters<typeof debrisTalk.crate>[0];
+    const named = (ctx: Parameters<typeof debrisTalk.crate>[0], snag: number) =>
+      (debrisTalk.crate(ctx).verdict ?? []).some((l) => l.when === 'lost' && l.who === 'gus' && String(l.text).includes(t(`joker.${snag}`)));
+    expect(named(at([old.id], [old, fresh]), DOCK_FEE)).toBe(true);
+    expect(named(at([old.id], [old]), TROUBLE.fouledWheel)).toBe(false);
+  });
+
   /** Under way from Muscatine, a little way out, with buttons to play. */
   const underWay = (): JourneyState => {
     const steps = RIVER.days[0].steps;

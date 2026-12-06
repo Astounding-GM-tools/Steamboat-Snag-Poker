@@ -16,7 +16,7 @@
   import Replies from './Replies.svelte';
   import Speech, { autoMs, type Reply, type SpeechLine } from './Speech.svelte';
   import { captionKind } from './captions';
-  import { nextIndex } from './talk';
+  import { beatsToCome, nextIndex } from './talk';
 
   interface Props {
     lines: SpeechLine[];
@@ -66,6 +66,19 @@
     let k = i;
     while ((k = nextIndex(script, k)) >= 0 && !script[k].replies);
     goTo(k);
+  }
+  /** When the line came up, and the line whose beats a Next brought up all at once. */
+  let lineAt = 0;
+  // (Raw: a line held in plain state comes back a proxy, never === the line.)
+  let wholeFor = $state.raw<SpeechLine | null>(null);
+  $effect(() => {
+    if (line) lineAt = performance.now();
+  });
+  /** Next (the button, or the caption tapped or swiped): its beats all up first, if some are still to come; then on. */
+  function onNext(dir = -1) {
+    if (line && wholeFor !== line && beatsToCome(line, performance.now() - lineAt)) return void (wholeFor = line);
+    exitDir = dir;
+    nextLine();
   }
   function answer(reply: Reply) {
     exitDir = -1;
@@ -126,7 +139,8 @@
           top={0}
           bottom={0}
           fit
-          onnext={line.replies ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
+          whole={wholeFor === line}
+          onnext={line.replies ? undefined : (dir) => onNext(dir)}
         />
       </div>
     {/key}
@@ -137,7 +151,7 @@
     {:else}
       <!-- A scene to read: skip to the next question (or the end), or on to the next line. -->
       <button class="ghost" onclick={skip}>{t('show.skip')}</button>
-      <button onclick={() => nextLine()}>{t('show.next')}</button>
+      <button onclick={() => onNext()}>{t('show.next')}</button>
     {/if}
   </ActionBar>
 </div>

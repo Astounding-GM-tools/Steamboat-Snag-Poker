@@ -26,7 +26,7 @@
   import HowTo from './HowTo.svelte';
   import Speech, { autoMs, beats, BEAT_MS, type Reply, type SpeechLine } from './Speech.svelte';
   import Replies from './Replies.svelte';
-  import { nextIndex } from './talk';
+  import { beatsToCome, nextIndex } from './talk';
   import { captionKind, placeCaption, type CaptionBox } from './captions';
   import { called, cardLabel, jokerList, name, tagName } from './format';
   import { flight } from './flight.svelte';
@@ -580,6 +580,19 @@
     const i = nextIndex(talk.lines, talk.i, go);
     talk = i >= 0 && i < talk.lines.length ? { ...talk, i } : null;
     if (!talk) talkOver();
+  }
+  /** When the line came up, and the line whose beats a Next brought up all at once. */
+  let lineAt = 0;
+  // (Raw: a line held in plain state comes back a proxy, never === the line.)
+  let wholeFor = $state.raw<SpeechLine | null>(null);
+  $effect(() => {
+    if (line) lineAt = performance.now();
+  });
+  /** Next (the button, or the caption tapped or swiped): its beats all up first, if some are still to come; then on. */
+  function onNext(dir = -1) {
+    if (line && kind !== 'quip' && wholeFor !== line && beatsToCome(line, performance.now() - lineAt)) return void (wholeFor = line);
+    exitDir = dir;
+    nextLine();
   }
   function answer(reply: Reply) {
     exitDir = -1;
@@ -1168,7 +1181,8 @@
       left={speechAt.left}
       right={speechAt.right}
       notch={speechAt.notch}
-      onnext={line.replies || line.require ? undefined : (dir) => ((exitDir = dir ?? -1), nextLine())}
+      whole={wholeFor === line}
+      onnext={line.replies || line.require ? undefined : (dir) => onNext(dir)}
     />
     </div>
     {/key}
@@ -1305,7 +1319,7 @@
       <!-- A scene to read: skip the conversation, or on to the next line. -->
       <!-- (Next black too, while they talk: the play's white button that follows reads as a different one.) -->
       <button class="ghost" onclick={() => (talk = null)}>{t('show.skip')}</button>
-      <button class="ghost" onclick={() => nextLine()}>{t('show.next')}</button>
+      <button class="ghost" onclick={() => onNext()}>{t('show.next')}</button>
     {:else if view === 'choose' && myTurn && composing && round.raise && laid}
       <!-- The River, your hand laid: raise on it, or let it stand. Either commits you. -->
       <!-- All in already: nothing left to raise with. -->
@@ -1318,7 +1332,7 @@
     {:else if view === 'choose' && myTurn}
       <!-- A line asking for a move: only that move will do (no folding your way out of a lesson). -->
       <button class="ghost" onclick={fold} disabled={!!table.proxy || dealtHand !== part || !canFold(round, me) || (line?.require ? line.require !== 'fold' : !complies)}>{foldLabel}</button>
-      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || cost > 0 || justTalked || !!line ? 'true' : undefined}>{goLabel}</button>
+      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{goLabel}</button>
     {:else if view === 'replay'}
       <!-- The rivals' turns: Next through them, one by one, or Skip to the end. -->
       <button class="ghost" onclick={skipReplay}>{t('show.skip')}</button>
@@ -1619,7 +1633,8 @@
     align-items: center;
     justify-items: center;
     padding: 4px calc(0.5 * var(--u, 1rem));
-    background: rgba(10, 10, 9, 0.88);
+    /* (Solid: the coins under it showed through, faintly, and read as a smudge.) */
+    background: #0c0c0b;
     border: 3px double var(--paper);
     text-align: center;
     overflow: hidden;
