@@ -263,6 +263,11 @@ export type Step =
       stuck?: boolean;
       /** Stuck: what Willie writes, on a moment on the map before the night (the table's over: the header's back). */
       stuckLog?: string;
+      /**
+       * What Willie writes of how it began, once the first day's at an end (cleared, or stuck for the night),
+       * before what came of it: not on a moment between tables, which pulled the view out and back in.
+       */
+      firstLog?: string;
       /** It hits you: the picture lurches as the table comes up. */
       jolt?: boolean;
       /** In place of `solved`: closing lines taken in turn, a different set each day (the evenings' endings). */
@@ -1445,7 +1450,8 @@ export function leaveEncounter(prev: JourneyState, story: StoryDef): JourneyStat
       return r.obstacle && seat ? { ...r, money: seat.money, jokers: seat.jokers.map((j) => j.index) } : r;
     });
     const again: Step = { ...step, attempt: attempt + 1, encounter: { ...step.encounter, rivals, hands: Math.max(step.encounter.hands, 8) } };
-    const shot: Step[] = step.stuckLog ? [{ type: 'shot', log: { text: step.stuckLog, kind: 'record' }, seconds: 6, wait: true }] : [];
+    const night = step.stuckLog && attempt === 1 && step.firstLog ? `${step.firstLog}\n${step.stuckLog}` : step.stuckLog;
+    const shot: Step[] = night ? [{ type: 'shot', log: { text: night, kind: 'record' }, seconds: 6, wait: true }] : [];
     state.pending = [...shot, ...story.stuckNight, { type: 'dawn' }, again, ...state.pending.slice(1)];
     if (!prev.pending.length) state.step++;
     state.nights++;

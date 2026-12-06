@@ -134,7 +134,7 @@ export function debrisMark(id: string, outcome: 'solved' | 'failed', struck: boo
 /** The chart's mark for an encounter on the river (not debris), by its id: only The Sandbar has one. */
 export const ENCOUNTER_MARKS: Record<string, string> = { sandbar: CHART_MARKS.aground };
 
-/** What's written when an answer at the table ends it, by the answer's effect. (The Sandbar's is written on a shot: STRUCK_SANDBAR.) */
+/** What's written when an answer at the table ends it, by the answer's effect. (The Sandbar's is written once the first day there's settled: STRUCK_SANDBAR.) */
 export const CHOICE_RECORDS: Record<string, string> = {};
 
 /** Struck The Sandbar: Willie writes it on a moment on the map, before its table comes up. */

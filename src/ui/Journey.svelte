@@ -916,6 +916,8 @@
         : e.def.push && e.outcome === 'solved'
           ? climbRecord(e.def.id, step?.type === 'encounter' ? (step.attempt ?? 1) : 1, j.coal)
           : ENCOUNTER_RECORDS[e.def.id]?.[e.outcome]?.replace('{purse}', '$' + j.purse);
+    // (How it began, first: written now the first day's settled, not on a moment between tables. The Sandbar.)
+    const begun = step?.type === 'encounter' && step.firstLog && (step.attempt ?? 1) === 1 && e?.outcome === 'solved' ? step.firstLog : undefined;
     // X marks the spot: a word or two on the chart where it happened (the first crate's says what was in it).
     const mark = !e?.outcome ? undefined : obstacle ? debrisMark(e.def.id, e.outcome, struck !== undefined, met === 1 ? j.seed : undefined) : ENCOUNTER_MARKS[e.def.id];
     if (mark) j = markChart(j, mark);
@@ -924,7 +926,7 @@
     const marked = fee ? { ...j, flags: [...j.flags, fee] } : j;
     // Debris: the same record again (another crate salvaged, the same hazard steered clear of) isn't written.
     const repeat = !!record && obstacle && j.log?.some((x) => x.text === record);
-    let written = record && !repeat ? writeLog(marked, record) : marked;
+    let written = record && !repeat ? writeLog(marked, begun ? `${begun}\n${record}` : record) : begun ? writeLog(marked, begun) : marked;
     // After the first crate out of Muscatine, Willie on the run ahead.
     if (obstacle && met === 1 && e?.def.id === 'crate' && !written.log?.some((x) => x.text === SMOOTH_RUN)) written = writeLog(written, SMOOTH_RUN, 'musing');
     return leaveEncounter(written, RIVER);

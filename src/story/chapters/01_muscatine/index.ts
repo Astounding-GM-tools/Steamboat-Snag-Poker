@@ -88,8 +88,6 @@ export const muscatine: Step[] = [
           solved: [],
           choices: { aground: {} },
         },
-        // A moment on the map, aground: Willie writes it before the table comes up over the header.
-        { type: 'shot', log: { text: STRUCK_SANDBAR, kind: 'record' }, seconds: 6, wait: true },
         {
           type: 'encounter',
           encounter: sandbar,
@@ -99,6 +97,8 @@ export const muscatine: Step[] = [
           effects: { damage: 'engine' },
           stuck: true,
           stuckLog: AGROUND_NIGHT,
+          // (Straight from Willie's "Snag!" to Sandy's table: he writes where she struck once the day's settled.)
+          firstLog: STRUCK_SANDBAR,
         },
       ],
     },
