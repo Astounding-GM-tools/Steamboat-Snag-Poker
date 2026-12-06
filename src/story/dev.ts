@@ -7,6 +7,7 @@ import { FLAG } from './flags';
 import { DOCK_FEE, goTo, jumpTo, newJourney, type HubOption, type JourneyState, type Slot, type Step } from './mechanics';
 import { RIVER, RIVER_START } from './river';
 import { SANDBAR_AT } from './chapters/01_muscatine';
+import { deckLines } from './characters/crew';
 
 const start = () => ({ ...newJourney(Date.now() >>> 0, RIVER, RIVER_START), mornings: 1, strength: 18 });
 const isEncounter = (s: Step, id: string) => s.type === 'encounter' && s.encounter.id === id;
@@ -16,6 +17,15 @@ const inner = (s: Step): Step[] | null => (s.type === 'scene' ? s.steps : s.type
  * Day one from the encounter `id` (inside a scene or a stretch's main event, its steps from there; after
  * a main event, the rest of its stretch), and the day's steps after it to follow.
  */
+/** A night aground on The Sandbar: the deck game, and the bar's table waiting in the morning (half its pile gone). */
+function aground(): JourneyState {
+  const main = RIVER.days[0].steps.find((s): s is Extract<Step, { type: 'steam' }> => s.type === 'steam' && !!s.main)!.main!.steps;
+  const bar = main.find((s): s is Extract<Step, { type: 'encounter' }> => s.type === 'encounter' && s.encounter.id === 'sandbar')!;
+  const rivals = bar.encounter.rivals === 'crew' ? 'crew' : bar.encounter.rivals.map((r) => (r.obstacle ? { ...r, money: Math.round(r.money / 2) } : r));
+  const morning: Step = { ...bar, attempt: 2, encounter: { ...bar.encounter, rivals } };
+  return jumpTo({ ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT }, flags: ['said:buttonsTomorrow'] }, RIVER, [deckLines, morning]);
+}
+
 const dayOne = (id: string, state: JourneyState): JourneyState => {
   const steps = RIVER.days[0].steps;
   const i = steps.findIndex((s) => (inner(s) ?? [s]).some((x) => isEncounter(x, id)));
@@ -58,6 +68,8 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   // { label: 'Ambling along', state: () => jumpTo({ ...start(), step: RIVER.days[0].steps.findIndex((s) => s.type === 'steam') }, RIVER, []) },
   // { label: 'Under way', state: () => dayOne('underway', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
   // { label: 'Sandbar', state: () => dayOne('sandbar', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
+  // The deck game a night aground on The Sandbar (half the bar shifted that day): the questions for the bar.
+  { label: 'The Sandbar, a night aground', state: aground },
   // { label: 'Tri-Cities, evening', state: () => hub('evening') },
   // { label: 'Tri-Cities, morning', state: () => hub('morning', [FLAG.heardOfPilot, FLAG.jobFound], 6) },
   // { label: 'Deck game (Willie’s intel)', state: () => { const s = hub('evening'); return jumpTo(s, RIVER, stepsOf('anchor', s).slice(1)); } },
