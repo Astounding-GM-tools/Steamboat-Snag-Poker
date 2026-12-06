@@ -76,6 +76,23 @@ const PASSING: Record<string, (snag: string, fixer: string, day: number) => Spee
  * Nobody reports unasked. Gus answers for the engine, in his mood (by its level); Willie with what he's
  * heard; Lars about the coal, in notes or Norwegian. (docs/crew_questions.md. Drafts, for the author.)
  */
+/** The quips a night aground: the sand, the beans, Lars's cards (the town ahead's for later). */
+const agroundQuips = (day: number): SpeechLine[] => [
+  said('quip engine sand'),
+  said('quip cold beans'),
+  said('quip burnt beans'),
+  said(`quip ${lars(day, 'check')}` as CrewLine),
+  said(`quip ${lars(day, 'fold')}` as CrewLine),
+];
+/** A night aground (The Sandbar's table waiting for her in the morning): the talk's of the bar, not the town ahead. */
+const aground = (journey: TalkContext['journey']) => journey.pending.some((p) => p.type === 'encounter' && !!p.stuck);
+/** The questions, a night aground. */
+const AGROUND: typeof QUESTIONS = [
+  { who: 'willie', label: () => String(said('ask willie aground').text), answer: () => said('willie aground') },
+  { who: 'gus', label: () => String(said('ask gus').text), answer: () => said('engine aground') },
+  { who: 'lars', label: () => String(said('ask lars aground').text), answer: () => said('lars aground') },
+];
+
 const QUESTIONS: { who: string; label: () => string; answer: (c: TalkContext) => SpeechLine }[] = [
   { who: 'willie', label: () => String(said('ask willie').text), answer: (c) => said(gossip(c)) },
   { who: 'gus', label: () => String(said('ask gus').text), answer: () => said('engine') },
@@ -90,7 +107,7 @@ const QUESTIONS: { who: string; label: () => string; answer: (c: TalkContext) =>
 function questions(context: TalkContext): SpeechLine[] {
   const asked = (who: string) => context.journey.flags.includes(`said:ask:${who}:${context.day}`);
   const here = deckCrew(context.journey);
-  const open = QUESTIONS.filter((q) => here.includes(q.who) && !asked(q.who));
+  const open = (aground(context.journey) ? AGROUND : QUESTIONS).filter((q) => here.includes(q.who) && !asked(q.who));
   if (!open.length) return [];
   return [
     { ...said('cards', undefined, here[0]), replies: [...open.map((q) => ({ label: q.label(), go: `ask:${q.who}` })), { label: 'Deal', end: true }] },
@@ -101,7 +118,8 @@ function questions(context: TalkContext): SpeechLine[] {
 /** The deck game: someone says something on each Flop, and whatever you lay down, they sort out among themselves. */
 export function deckTalk(context: TalkContext): RoundScript {
   const { hand, seed, fixed, day } = context;
-  const quips = deckQuips(day);
+  // (Aground, only what fits the bar: the sand, the beans, Lars's cards.)
+  const quips = aground(context.journey) ? agroundQuips(day) : deckQuips(day);
   const broken = context.journey.snags.some((j) => FIXABLE.includes(j.index));
   // What the file has for this evening (crew.cue): Willie's word on bingo, the once, after the Captain's first bingo noon.
   const flags = context.journey.flags;

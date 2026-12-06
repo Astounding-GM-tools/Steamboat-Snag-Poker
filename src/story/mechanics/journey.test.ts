@@ -563,6 +563,17 @@ describe('table talk', () => {
     expect(deck(context).verdict).toEqual([]);
   });
 
+  it('talks of the bar at the deck game a night aground, not the town ahead', () => {
+    const stuck = { ...context.journey, pending: [{ type: 'encounter', stuck: true, solved: [], encounter: { id: 'sandbar', stake: 'strength', rivals: [], goal: { type: 'clear' }, hands: 8 } } as Step] };
+    const asks = (c: typeof context) => (deck(c).deal ?? []).find((l) => l.replies)?.replies?.map((r) => r.label) ?? [];
+    const ashore = asks(context), aground = asks({ ...context, journey: stuck });
+    expect(aground).toHaveLength(ashore.length);
+    expect(aground).not.toEqual(ashore);
+    // (Asked, each answers for the bar: none of the evening's gossip from ashore.)
+    const answers = (c: typeof context) => (deck(c).deal ?? []).filter((l) => l.branch).map((l) => String(l.text)).join(' ');
+    expect(answers({ ...context, journey: stuck })).not.toEqual(answers(context));
+  });
+
   it('has whoever takes a trouble that isn\'t theirs hand it to whoever fixes it', () => {
     const lines = deck({ ...context, fixed: [{ id: 'willie', snag: TROUBLE.twistedCrankshaft }] }).verdict!;
     expect(lines.map((l) => l.who)).toEqual(['willie', 'gus']);

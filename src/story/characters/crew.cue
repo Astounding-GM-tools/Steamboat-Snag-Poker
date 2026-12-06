@@ -121,6 +121,35 @@ Right as rain, Captain. Hear her?
 (nervous) Grinding itself to death with each turn of the crankshaft. Grease and sand, Captain.
 (confident) Purring like a cat, Captain. New bearings, the shaft smooth. She was never better.
 
+// A night aground on The Sandbar: the questions, and their answers, for where they are (not the Tri-Cities' yet).
+
+## Line: ask willie aground
+
+YOU
+How goes the digging, Willie?
+
+## Line: willie aground
+// (A draft: the author's to word.)
+
+WILLIE
+Shovels and poles all afternoon, Captain. My hands are blisters, and the bar's no smaller for it.
+
+## Line: engine aground
+
+GUS
+Sand's working its way into the grease, Captain. Not ideal.
+
+## Line: ask lars aground
+
+YOU
+Lars, the shovelling?
+
+## Line: lars aground
+// (His own words, even the first week: digging's digging, in any language.)
+
+LARS
+Sand eller køl, graving er graving.
+
 // Lars about the coal: none, a little, enough.
 
 ## Line: lars sings furnace empty
