@@ -60,16 +60,16 @@ Pressure's dropping fast.
 
 ## Over the map: hampton
 // Hampton: deep water close in to the shore, and the only breather on the way up. Callie sits in for the Long
-// Reach, on the Captain's side: she says so here, before it begins. (Her last two beats a draft: the author's to word.)
+// Reach, on the Captain's side: she says so here, before it begins.
 
 CALLIE
-Long Reach next. Four chains, each steeper than the last.
+It ain’t over till the fat lady sings, and you can hear her roar up ahead.
 
-St. Louis, Cabin, Sycamore, and then Smith’s. They won't be as gentle.
+That’s Long Reach you’re hearing. Four chains, each steeper than the last.
 
-I’ll sit in on this one, on your side of the table.
+Won’t be a gentle sail, so I’ll take a seat on this one.
 
-What either of us wins, we both keep.
+It’ll take every trick you’ve got, but what either of us wins, we both keep.
 
 ## Over the map: swept back
 // Out of coal on the rapids: back where you started, and the queue again.

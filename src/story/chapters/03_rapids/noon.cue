@@ -6,7 +6,7 @@
 ## On the deal: first hand, first visit
 
 CALLIE
-Callie Leach, out of Cordova. I take one boat up the rapids today.
+Callie Leach. I take one boat up the rapids today.
 
 Whoever wins this table. Or if I win it myself, the runner-up.
 

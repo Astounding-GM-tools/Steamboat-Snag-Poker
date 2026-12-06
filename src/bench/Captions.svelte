@@ -35,7 +35,7 @@
   }
   const SHORT = 'Deal the cards, Captain.';
   const LONG = [
-    'Callie Leach, out of Cordova. I take one boat up the rapids today.',
+    'Callie Leach. I take one boat up the rapids today.',
     'Whoever wins this table goes up with me, and the rest of you can wait for the river to make up its mind.',
   ];
   const two = [{ label: 'No' }, { label: 'Yes' }];

@@ -292,7 +292,7 @@ export const en = {
   'character.maxMoritz.blurb': 'A very tall captain in a very long coat. The coat giggles.',
   'character.ellie.name': 'Callie Leach',
   'character.ellie.nick': 'Pilot',
-  'character.ellie.boat': 'Rapids pilot, out of Cordova',
+  'character.ellie.boat': 'Rapids pilot',
   'character.ellie.blurb': 'The only pilot who takes boats up the rapids on the spring thaw. They call it crazy. She prefers adventurous.',
   'character.ignatz.name': 'Ignatz',
   'character.ignatz.nick': 'Hurler',
