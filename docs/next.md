@@ -6,8 +6,14 @@
 2. **Your words:** the home-screen hint (a draft).
 3. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
-Later:
-- The Tri-Cities paths between landings; the status bar's gauges (chapter two); the small cards on very short screens (rarer now).
+**Before launch: chapter one's content, all of it** (the author, 2026-12-06). Chapter two can wait for anything else; chapter one ships finished:
+- **The Tri-Cities, upbound:** every line worded (the dialogue pass below: Gaylord, bingo's verdicts, false calls, Aunt Callie at noon, the Help Wanted ads, the crew's reports).
+- **The Derry Belle:** Voss's welcome, Morag's line, Voss's "That's the evening", the blurb (and play it through: Trust and Charm onto the in-laws).
+- **The rapids:** the climb's lines nailed down.
+- **The Tri-Cities' short paths** between the landings (below, under Later: now for launch), and the odd jobs' routes.
+- The "wins the hand" verdict lines (no pot) are drafts too.
+
+Chapter two or later: the status bar's gauges; the small cards on very short screens (rarer now).
 
 ## Earlier
 
