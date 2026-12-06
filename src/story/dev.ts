@@ -29,6 +29,11 @@ const hubIndex = RIVER.days[0].steps.findIndex((s) => s.type === 'hub');
 // (In town on the chart, made fast at the Davenport levee: as arriving leaves her.)
 const hub = (time: Slot, flags: string[] = [], coal = 2): JourneyState => ({ ...start(), step: hubIndex, pending: [], encounter: null, place: 'triCities', time, flags, coal, purse: 30, mornings: 3, river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: 'mercantile' });
 const option = (id: string): HubOption & { steps: Step[] } => RIVER.hubs!.triCities.options.find((o) => o.id === id)! as HubOption & { steps: Step[] };
+/** An option's steps as they'd be taken from this state (some are worked out from it: the anchorage's). */
+const stepsOf = (id: string, state: JourneyState): Step[] => {
+  const steps = (RIVER.hubs!.triCities.options.find((o) => o.id === id)! as HubOption).steps as Step[] | ((s: JourneyState) => Step[]);
+  return typeof steps === 'function' ? steps(state) : steps;
+};
 /** The Tournament from a later table (the steps before it passed by, the draw kept). */
 const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneyState = (s) => s): JourneyState => {
   const steps = option('tournament').steps;
@@ -55,7 +60,7 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   // { label: 'Sandbar', state: () => dayOne('sandbar', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
   // { label: 'Tri-Cities, evening', state: () => hub('evening') },
   // { label: 'Tri-Cities, morning', state: () => hub('morning', [FLAG.heardOfPilot, FLAG.jobFound], 6) },
-  // { label: 'Deck game (Willie’s intel)', state: () => jumpTo(hub('evening'), RIVER, option('anchor').steps.slice(1)) },
+  // { label: 'Deck game (Willie’s intel)', state: () => { const s = hub('evening'); return jumpTo(s, RIVER, stepsOf('anchor', s).slice(1)); } },
   // { label: 'Bettendorf Saloon', state: () => goTo(hub('evening'), RIVER, 'bettendorf') },
   // { label: 'Coal Depot', state: () => goTo(hub('morning'), RIVER, 'depot') },
   { label: 'Pilot Games, morning', state: () => tournament(0) },
