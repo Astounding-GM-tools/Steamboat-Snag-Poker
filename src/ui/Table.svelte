@@ -25,6 +25,8 @@
   import DeckSnags from './DeckSnags.svelte';
   import HowTo from './HowTo.svelte';
   import Speech, { autoMs, beats, BEAT_MS, type Reply, type SpeechLine } from './Speech.svelte';
+  import Replies from './Replies.svelte';
+  import { nextIndex } from './talk';
   import { captionKind, placeCaption, type CaptionBox } from './captions';
   import { called, cardLabel, jokerList, name, tagName } from './format';
   import { flight } from './flight.svelte';
@@ -498,18 +500,6 @@
       if (cut) stackFor = l;
     });
   });
-  /** A reply this short shares a row in a stack with the next one, if that's short too. */
-  const SHORT_REPLY = 12;
-  /** The stack's rows, by reply index: short replies in pairs, the rest a row each. */
-  function replyRows(replies: Reply[]): number[][] {
-    const short = (r: Reply) => (r.label ?? '').length > 0 && (r.label ?? '').length <= SHORT_REPLY;
-    const rows: number[][] = [];
-    for (let i = 0; i < replies.length; i++) {
-      if (short(replies[i]) && i + 1 < replies.length && short(replies[i + 1])) rows.push([i, ++i]);
-      else rows.push([i]);
-    }
-    return rows;
-  }
   /** A line with replies that also takes a move: once the move is tapped, the play buttons replace the replies. */
   const shortcut = $derived(!!line?.replies && !!line.require && complies);
   /** The line has the buttons: an answer to give, or a scene or more to read (one that asks for a move leaves them to play). */
@@ -583,10 +573,7 @@
   /** On to the line named `go`, or the next in order; past the last, the conversation is over. */
   function nextLine(go?: string) {
     if (!talk) return;
-    const lines = talk.lines;
-    // Where to: the reply's line, or this line's own `next` (a branch running on); else in order, passing branches by.
-    const to = go ?? lines[talk.i]?.next;
-    const i = to ? lines.findIndex((l) => l.id === to) : lines.findIndex((l, k) => k > talk!.i && !l.branch);
+    const i = nextIndex(talk.lines, talk.i, go);
     talk = i >= 0 && i < talk.lines.length ? { ...talk, i } : null;
     if (!talk) talkOver();
   }
@@ -1303,43 +1290,8 @@
       <button class="ghost" onclick={() => ((showHelp = false), onmenu())}>{t('end.pause')}</button>
       <button onclick={() => (showHelp = false)}>{t('draw.close')}</button>
     {:else if line?.replies && !shortcut}
-      {@const replies = line.replies}
-      {@const label = (r: Reply, i: number) => r.label ?? (replies.length === 2 && i === 0 ? t('talk.decline') : t('talk.agree'))}
-      {#if replies.length <= 2 && !stackReplies}
-        <!-- A line waiting for an answer: two replies (black, white), or one on the white button and nothing pretending on the black. -->
-        {#if replies.length === 2}
-          <button class="ghost" onclick={() => answer(replies[0])} disabled={naming && !named}>{label(replies[0], 0)}</button>
-          <button onclick={() => answer(replies[1])} disabled={naming && !named}>{label(replies[1], 1)}</button>
-        {:else}
-          <!-- One answer: the whole row (half of it cuts a question short on a phone). "Show me" waits for the cards it asks you to tap. -->
-          <button class="whole" onclick={() => answer(replies[0])} disabled={naming && !named}>{label(replies[0], 0)}</button>
-        {/if}
-      {:else if replies.length > 2 && !stackReplies && replies.slice(-2).every((r, k) => label(r, replies.length - 2 + k).length <= SHORT_REPLY)}
-        <!-- More replies, the last two short (Pass, Deal): those two keep the row, black and white, as ever; the rest
-             (the topics to ask about) stack just above it, the conversation's caption above them (placeSpeech). -->
-        {@const first = replies.length - 2}
-        <!-- (Each its own row, the width of the screen: a list to read down.) -->
-        <div class="stack above">
-          {#each replies.slice(0, first) as r, i (i)}
-            <button class="ghost" class:long={label(r, i).length > SHORT_REPLY} onclick={() => answer(r)} disabled={naming && !named}>{label(r, i)}</button>
-          {/each}
-        </div>
-        <button class="ghost" onclick={() => answer(replies[first])} disabled={naming && !named}>{label(replies[first], first)}</button>
-        <button onclick={() => answer(replies[first + 1])} disabled={naming && !named}>{label(replies[first + 1], first + 1)}</button>
-      {:else}
-        <!-- More replies, or longer ones than half the row holds: stacked, rising over the table, the last (white) nearest the thumb.
-             Short ones next to each other share a row; a long one has the row to itself, as tall as its words need. -->
-        <button class="stand-in" disabled aria-hidden="true">&nbsp;</button>
-        <div class="stack">
-          {#each replyRows(replies) as row, k (k)}
-            {#if row.length === 2}
-              <div class="pair">{#each row as i (i)}<button class:ghost={i < replies.length - 1} onclick={() => answer(replies[i])} disabled={naming && !named}>{label(replies[i], i)}</button>{/each}</div>
-            {:else}
-              <button class:ghost={row[0] < replies.length - 1} class:long={label(replies[row[0]], row[0]).length > SHORT_REPLY} onclick={() => answer(replies[row[0]])} disabled={naming && !named}>{label(replies[row[0]], row[0])}</button>
-            {/if}
-          {/each}
-        </div>
-      {/if}
+      <!-- A line waiting for an answer (Replies: the same at every conversation). "Show me" waits for the cards it asks you to tap. -->
+      <Replies replies={line.replies} onanswer={answer} disabled={naming && !named} stacked={stackReplies} />
     {:else if holding}
       <!-- A scene to read: skip the conversation, or on to the next line. -->
       <!-- (Next black too, while they talk: the play's white button that follows reads as a different one.) -->

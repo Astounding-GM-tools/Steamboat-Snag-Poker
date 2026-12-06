@@ -92,15 +92,16 @@ function autopilot(seed: number, guard = 40000): { kept: JourneyState[]; last: J
     if (step.type === 'caption' || step.type === 'steam' || step.type === 'shot') s = proceed(s, RIVER);
     else if (step.type === 'council') s = castOff(s, RIVER);
     else if (step.type === 'fork') s = pushAgain(s, RIVER);
+    // (A conversation: its last answer, or said to its end.)
+    else if (step.type === 'talk') s = step.choices ? choose(s, RIVER, Object.keys(step.choices).at(-1)!) : proceed(s, RIVER);
     else if (step.type === 'hub') {
       const can = (id: string) => hubOptions(s, RIVER).some((o) => o.option.id === id && o.open);
       s = goTo(s, RIVER, s.time === 'evening' ? 'anchor' : can('tournament') ? 'tournament' : 'depot');
     } else if (step.type === 'encounter') {
       const e = s.encounter!;
       if (e.def.push) break;
-      // (Paid into the strike chest, the spill at the tipple: taken. Choices at a talk-only table: the last one.)
+      // (Paid into the strike chest, the spill at the tipple: taken.)
       if (e.outcome) s = e.outcome === 'solved' && step.choices?.take ? choose(s, RIVER, 'take') : leaveEncounter(s, RIVER);
-      else if (step.choices && e.def.rules?.pot === false) s = choose(s, RIVER, Object.keys(step.choices).at(-1)!);
       else if (e.session.phase === 'hand') {
         const me = mySeatAt(e);
         s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
@@ -428,7 +429,7 @@ describe('debris on the river', () => {
     expect(rest?.type).toBe('steam');
     if (rest?.type === 'steam') {
       // (The main event goes on with it: Willie's word, then The Sandbar's table.)
-      expect(rest.main?.steps.map((x) => (x.type === 'encounter' ? x.encounter.id : x.type))).toEqual(['underway', 'sandbar']);
+      expect(rest.main?.steps.map((x) => (x.type === 'encounter' ? x.encounter.id : x.type === 'talk' ? x.talk : x.type))).toEqual(['underway', 'sandbar']);
       // Its window is where it was on the river, as shares of what's left of the stretch.
       const at = (s: number) => 0.1 + s * (rest.to - 0.1);
       // (Her stretch began where she was, 0.05.)
@@ -517,7 +518,9 @@ describe('the dock fee', () => {
 
   it('is handed over by Bill, and paying it takes most of the purse and skips the game', () => {
     const s = atTheHarbour();
-    expect(s.encounter?.def.id).toBe('harbourTalk');
+    // (At his door, only talk: no table yet.)
+    expect(s.encounter).toBeNull();
+    expect(currentStep(s, RIVER)).toMatchObject({ type: 'talk', talk: 'harbourTalk' });
     expect(s.snags.map((j) => j.index)).toEqual([DOCK_FEE]);
     const paid = choose(s, RIVER, 'pay');
     expect(paid.purse).toBe(13);
@@ -528,7 +531,9 @@ describe('the dock fee', () => {
     // She meets the stretch's main event (The Sandbar) at the middle of its window, without the river shown.
     expect(out.river?.leg).toBe('chapter-1-upbound');
     expect(out.river!.t).toBeCloseTo(0.6429 * 0.65);
-    expect(out.encounter?.def.id).toBe('underway');
+    // (Willie's word first, over the chart: no table till The Sandbar's.)
+    expect(currentStep(out, RIVER)).toMatchObject({ type: 'talk', talk: 'underway' });
+    expect(choose(out, RIVER, 'aground').encounter?.def.id).toBe('sandbar');
   });
 
   it('can be played for: five hands, with the bill in your hand', () => {
@@ -865,7 +870,7 @@ describe('the Tri-Cities', () => {
 
   it('lets you walk away from the depot and stay where you were', () => {
     let s = goTo(at('morning'), RIVER, 'depot');
-    expect(s.encounter?.def.id).toBe('depotTalk');
+    expect(currentStep(s, RIVER)).toMatchObject({ type: 'talk', talk: 'depotTalk' });
     s = choose(s, RIVER, 'leave');
     expect(currentStep(s, RIVER)?.type).toBe('hub');
     expect(s.time).toBe('morning');

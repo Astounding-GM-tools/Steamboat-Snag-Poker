@@ -10,7 +10,7 @@ import { SANDBAR_AT } from './chapters/01_muscatine';
 import { deckLines } from './characters/crew';
 
 const start = () => ({ ...newJourney(Date.now() >>> 0, RIVER, RIVER_START), mornings: 1, strength: 18 });
-const isEncounter = (s: Step, id: string) => s.type === 'encounter' && s.encounter.id === id;
+const isEncounter = (s: Step, id: string) => (s.type === 'encounter' && s.encounter.id === id) || (s.type === 'talk' && s.talk === id);
 /** The steps an encounter sits among: a scene's, or a stretch's main event's. */
 const inner = (s: Step): Step[] | null => (s.type === 'scene' ? s.steps : s.type === 'steam' && s.main ? s.main.steps : null);
 /**

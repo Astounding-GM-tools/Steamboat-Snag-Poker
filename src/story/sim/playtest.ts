@@ -636,22 +636,6 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       s = choose(s, story, 'bingo');
       return;
     }
-    // (Choices before play only at a talk-only table: the depot's come after it, at the tipple.)
-    if (step.choices && step.encounter.rules?.pot === false) {
-      const pick = (): string => {
-        const keys = Object.keys(step.choices!);
-        if (id === 'harbourTalk') return persona.dockFee;
-        if (id === 'depotTalk') return 'snag';
-        return keys.at(-1)!;
-      };
-      tally(id, 'played');
-      // As the UI does: the answer's record in the log, and the dock fee marked paid.
-      const key = pick();
-      if (key === 'pay') s = { ...s, flags: [...s.flags, DOCK_FEE_FLAG.paid] };
-      if (CHOICE_RECORDS[key]) log(CHOICE_RECORDS[key]);
-      s = choose(s, story, key);
-      return;
-    }
     if (e.session.phase === 'hand') {
       if (e.session.hand === 1 && !e.session.round?.street && !e.session.round?.result) {
         purseAtSeat = s.purse - (e.iou ?? 0) + (e.def.entry ?? 0);
@@ -742,6 +726,22 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         case 'encounter':
           encounter(step);
           break;
+        case 'talk': {
+          // A conversation, no game: a moment to read, and the answer the persona gives (the last, as a rule).
+          clock += 20;
+          const keys = Object.keys(step.choices ?? {});
+          const key = step.talk === 'harbourTalk' ? persona.dockFee : step.talk === 'depotTalk' ? 'snag' : keys.at(-1);
+          tally(step.talk, 'played');
+          if (!key) {
+            s = proceed(s, story);
+            break;
+          }
+          // As the UI does: the answer's record in the log, and the dock fee marked paid.
+          if (key === 'pay') s = { ...s, flags: [...s.flags, DOCK_FEE_FLAG.paid] };
+          if (CHOICE_RECORDS[key]) log(CHOICE_RECORDS[key]);
+          s = choose(s, story, key);
+          break;
+        }
         default:
           throw new Error(`stopped at a ${step.type}`);
       }

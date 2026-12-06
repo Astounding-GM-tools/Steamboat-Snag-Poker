@@ -49,10 +49,9 @@ export const muscatine: Step[] = [
     type: 'scene',
     steps: [
       {
-        type: 'encounter',
-        // Only talk (RIVER_TALK.harbourTalk): nothing's staked or dealt until it's agreed.
-        encounter: { id: 'harbourTalk', stake: 'purse', rivals: [harbourMaster], goal: { type: 'evening' }, hands: 1, rules: { pot: false } },
-        solved: [],
+        // At his door, only talk (RIVER_TALK.harbourTalk): pay, or play for it (his table comes up).
+        type: 'talk',
+        talk: 'harbourTalk',
         choices: {
           pay: { effects: { settle: { snag: DOCK_FEE, amount: DOCK_FEE_AMOUNT } }, end: true },
           snag: {},
@@ -81,13 +80,8 @@ export const muscatine: Step[] = [
     main: {
       window: [0.55, 0.75],
       steps: [
-        {
-          type: 'encounter',
-          // Under way, Willie talking (RIVER_TALK.underway), and then not.
-          encounter: { id: 'underway', stake: 'purse', rivals: [{ id: 'willie', ai: 'loose', money: 50 }], goal: { type: 'evening' }, hands: 1, rules: { pot: false } },
-          solved: [],
-          choices: { aground: {} },
-        },
+        // Under way, Willie talking (RIVER_TALK.underway), and then not: over the chart, then The Sandbar's table.
+        { type: 'talk', talk: 'underway', choices: { aground: {} } },
         {
           type: 'encounter',
           encounter: sandbar,

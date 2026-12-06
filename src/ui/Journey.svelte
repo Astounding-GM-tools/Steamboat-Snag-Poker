@@ -86,6 +86,7 @@
   import ShipPage from './ShipPage.svelte';
   import Speech, { autoMs, type SpeechLine } from './Speech.svelte';
   import Table, { type TableView } from './Table.svelte';
+  import Conversation from './Conversation.svelte';
   import { called, snagTitle, tagName } from './format';
   import Bingo from './bingo/Bingo.svelte';
   import { loadJourney, saveJourney } from './storage';
@@ -574,7 +575,7 @@
   function jolt() {
     // Everything but the rivals' row: a face changing as it's hit is worth seeing steady.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      for (const el of overEl?.querySelectorAll<HTMLElement>('.table > :not(.rivals)') ?? []) el.animate(LURCH, { duration: 550, easing: 'ease-out', composite: 'add' });
+      for (const el of document.querySelectorAll<HTMLElement>('.over .table > :not(.rivals), .conversation > *')) el.animate(LURCH, { duration: 550, easing: 'ease-out', composite: 'add' });
     jolted = false;
     requestAnimationFrame(() => {
       jolted = true;
@@ -967,19 +968,32 @@
   function sayOnce(key: string) {
     if (!journey.flags.includes(`said:${key}`)) journey = { ...journey, flags: [...journey.flags, `said:${key}`] };
   }
-  /** A reply at the table that decides what happens next. */
-  function talked(effect: string) {
+  /** A reply that decides what happens next, at a table or in a conversation: true if it did. */
+  function talked(effect: string): boolean {
     // Passing on the deck game: the evening's over, its buttons left on the table.
-    if (effect === 'pass' && enc?.def.goal.type === 'evening' && !enc.outcome) {
+    if (effect === 'pass' && step?.type === 'encounter' && enc?.def.goal.type === 'evening' && !enc.outcome) {
       // (Straight on, as an evening ends: nothing to read after it.)
       journey = leave(passEvening(journey, RIVER));
-      return;
+      return true;
     }
-    if (step?.type !== 'encounter' || !step.choices?.[effect]) return;
+    if ((step?.type !== 'encounter' && step?.type !== 'talk') || !step.choices?.[effect]) return false;
     const record = CHOICE_RECORDS[effect];
     const marked = effect === 'pay' ? { ...journey, flags: [...journey.flags, DOCK_FEE_FLAG.paid] } : journey;
     journey = choose(record ? writeLog(marked, record) : marked, RIVER, effect);
+    return true;
   }
+  /** A conversation's lines (a talk step's): the story's talk by its name, what it says on the deal. */
+  function conversation(id: string): SpeechLine[] {
+    const talk = RIVER_TALK[id];
+    if (!talk) return [];
+    const lines =
+      typeof talk === 'function'
+        ? talk({ hand: 1, pile: 0, seed: journey.seed, fixed: [], day: journey.mornings, trips: false, lost: 0, foldedOut: false, met: journey.flags.includes(`met:${id}`), attempt: 1, journey }).deal
+        : roundScript(talk, 1)?.deal;
+    return inMood({ deal: lines ?? [] }, journey.parts)?.deal ?? [];
+  }
+  /** Who's speaking in a conversation, by name. */
+  const speakerName = (who: string) => (who === 'you' ? t('character.captain.you') : who === 'willie' ? t('willie.name') : called(who));
   function onwards() {
     if (!step) return;
     stuckNote = null;
@@ -1075,7 +1089,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">
@@ -1103,6 +1117,11 @@
     <div class="over" class:river={onRiver} bind:this={overEl} class:jolt={step?.type === 'encounter' && step.jolt} class:lifting class:arriving inert={lifting || settling}>
       <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} {arriving} leaving={lifting} />
     </div>
+  {/key}
+{:else if step.type === 'talk'}
+  <!-- A conversation, no game: said over the chart where she is, the Captain answering. -->
+  {#key `${journey.day}:${journey.step}:${journey.pending.length}:${step.talk}`}
+    <Conversation lines={conversation(step.talk)} name={speakerName} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} ondone={() => (journey = proceed(journey, RIVER))} />
   {/key}
 {:else if step.type === 'bingo'}
   <!-- Noon, Gaylord at the table: Ellie's other game, set down where the Snag table was (docs/bingo.md). -->

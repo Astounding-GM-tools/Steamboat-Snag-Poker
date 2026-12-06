@@ -7,7 +7,6 @@
 3. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
 Later:
-- **Talk out of the table** (2026-12-06): a conversation runner of its own (lines with speakers, the Captain's replies, choices, jolts, lines that close themselves), played over the chart as a story step, or handed a table's talk to run before the deal. The talk-only tables (Willie's run aground, the depot's gate, the harbour master's door) become conversations; only real games bring a table up. A contained refactor, about half a day with testing: the captions' place over the map, and keeping the table's timing (the board waits for the talk) as it is.
 - The Tri-Cities paths between landings; the status bar's gauges (chapter two); the small cards on very short screens (rarer now).
 
 ## Earlier

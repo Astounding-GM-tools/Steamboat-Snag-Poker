@@ -126,6 +126,7 @@
     left,
     right,
     notch,
+    fit = false,
     onnext,
   }: {
     line: SpeechLine;
@@ -140,6 +141,8 @@
     right?: number;
     /** Where the notch points up from, in px from the caption's layer's left edge: the middle of the speaker's portrait. */
     notch?: number;
+    /** Sized to its words and placed by its parent (a conversation over the chart), not pinned top and bottom. */
+    fit?: boolean;
     /** Tapping the caption: absent while the line waits for an answer or a move. */
     onnext?: (dir?: number) => void;
   } = $props();
@@ -205,7 +208,8 @@
   class:seat={left !== undefined}
   class:you={line.who === 'you'}
   class:waits={!onnext}
-  style="top: {top}px; min-height: calc(100% - {top + bottom}px)"
+  class:fit
+  style={fit ? null : `top: ${top}px; min-height: calc(100% - ${top + bottom}px)`}
   onclick={(e) => (e.stopPropagation(), dragged ? (dragged = false) : onnext?.())}
   onpointerdown={down}
   onpointermove={move}
@@ -271,6 +275,12 @@
   }
   .dragging {
     transition: none;
+  }
+  /* Its parent places it, and it's as tall as its words. */
+  .fit {
+    position: relative;
+    inset: auto;
+    margin: 0 5px;
   }
   /* Over the speaker's own seat (two or three rivals): their name and portrait, just above it, say who. */
   .seat .face,

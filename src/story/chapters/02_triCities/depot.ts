@@ -11,13 +11,8 @@ import { DEPOT_COAL, DEPOT_HANDS, DEPOT_LOSS, DEPOT_PURSE } from '../../numbers'
 
 /** The coal depot at Rock Island: friendly, and on strike. */
 export const depot: Step[] = [
-  {
-    type: 'encounter',
-    // Only talk (RIVER_TALK.depotTalk): nothing's staked or dealt until it's agreed.
-    encounter: { id: 'depotTalk', stake: 'purse', rivals: [{ id: 'foreman', ai: 'careful', money: 25 }], goal: { type: 'evening' }, hands: 1, rules: { pot: false } },
-    solved: [],
-    choices: { leave: { end: true }, snag: {} },
-  },
+  // At the gate, only talk (RIVER_TALK.depotTalk): leave, or sit down to the game.
+  { type: 'talk', talk: 'depotTalk', choices: { leave: { end: true }, snag: {} } },
   {
     type: 'encounter',
     encounter: {

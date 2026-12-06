@@ -175,6 +175,12 @@ export type Step =
   | { type: 'nightfall'; label?: string }
   /** That took the slot: on to the next. */
   | { type: 'slot' }
+  /**
+   * A conversation, no game: the lines of a talk (the story's talk by its name, its lines on the deal), said
+   * over the chart where she is, the Captain answering. An answer with an effect that's one of its `choices`
+   * goes that way (as at a table: pay and be done, or snag and play); otherwise, once it's said, on.
+   */
+  | { type: 'talk'; talk: string; choices?: Record<string, Choice> }
   /** A place with things to do: its options (`StoryDef.hubs`) are offered, and we come back here after each. */
   | { type: 'hub'; hub: string }
   /** On from the hub: whatever was going on there is done with. */
@@ -753,6 +759,12 @@ export function setPieceDue(step: Step | null): 'crate' | null {
 export function proceed(prev: JourneyState, story: StoryDef): JourneyState {
   const step = currentStep(prev, story);
   if (step?.type === 'shot') return advance(clone(prev), story);
+  // A conversation said to its end: met, and on.
+  if (step?.type === 'talk') {
+    const state = clone(prev);
+    if (!state.flags.includes(`met:${step.talk}`)) state.flags.push(`met:${step.talk}`);
+    return advance(state, story);
+  }
   if (step?.type !== 'caption' && step?.type !== 'steam') throw new Error('Not a caption or a stretch of river');
   if (step.type === 'steam' && step.main) {
     const from = prev.river?.t ?? 0;
@@ -1334,11 +1346,12 @@ export function turnBack(prev: JourneyState, story: StoryDef): JourneyState {
 /** A reply at the table decided it: the encounter ends here, and on. */
 export function choose(prev: JourneyState, story: StoryDef, key: string): JourneyState {
   const step = currentStep(prev, story);
-  const choice = step?.type === 'encounter' ? step.choices?.[key] : undefined;
+  const choice = step?.type === 'encounter' || step?.type === 'talk' ? step.choices?.[key] : undefined;
   if (!choice) throw new Error(`No such choice: ${key}`);
   const state = clone(prev);
-  // Answered and gone: met all the same (a choice can end a table before a hand is played).
-  if (prev.encounter && !state.flags.includes(`met:${prev.encounter.def.id}`)) state.flags.push(`met:${prev.encounter.def.id}`);
+  // Answered and gone: met all the same (a choice can end a table before a hand is played, or a talk).
+  const met = prev.encounter ? prev.encounter.def.id : step?.type === 'talk' ? step.talk : null;
+  if (met && !state.flags.includes(`met:${met}`)) state.flags.push(`met:${met}`);
   state.encounter = null;
   applyEffects(state, choice.effects);
   if (choice.end) {
