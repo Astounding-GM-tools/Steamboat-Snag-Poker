@@ -1266,7 +1266,7 @@ export function turnIn(prev: JourneyState, story: StoryDef): JourneyState {
 }
 
 /**
- * Passing on the deck game ("Cards, Captain?" … Pass): the evening's over before it's played, and its buttons
+ * Passing on the deck game ("Reports, Captain?" … Pass): the evening's over before it's played, and its buttons
  * stay on the table: nothing for tomorrow (what's won off the crew is their confidence, not given away).
  */
 export function passEvening(prev: JourneyState, story: StoryDef): JourneyState {

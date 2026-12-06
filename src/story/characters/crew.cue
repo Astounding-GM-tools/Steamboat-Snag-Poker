@@ -94,9 +94,9 @@ GUS
 Anything broken, Captain, play it on the table.
 
 ## Line: cards
-// Said by whoever’s dealing.
+// Said by whoever’s dealing: the evening's reports to hear (Engine, Helm, Toil), or the cards.
 
-Cards, Captain?
+Reports, Captain?
 
 // The Captain's questions, by topic (the buttons say Engine, Helm, Toil): asked of the crew, and whoever knows
 // best answers. Which question, by where they are (crew.ts).

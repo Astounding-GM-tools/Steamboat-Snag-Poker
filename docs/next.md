@@ -37,7 +37,7 @@ All of these are in `docs/manuscript.md`:
 - **Bingo's verdicts:** "That's you, Captain. Get your hat." / "Bingo, {name}. Not today, Captain." Does Gaylord's win on his tenth day deserve a line of its own?
 - **False calls:** "{name} cries Bingo! Not so." / "Not so, Captain. Mind your sheet."
 - **Aunt Callie at noon:** her intro still says "Whoever wins this table. Or if I win it myself, the runner-up", which doesn't fit a bingo noon.
-- **The crew's questions at the deck game:** "Cards, Captain?", the chips, Gus's neutral and confident engine lines, Lars's three Norwegian answers.
+- **The crew's reports at the deck game:** "Reports, Captain?" and its three topics (Engine, Helm, Toil): Willie's progress on the bar, his heavy-wheel line and the odd jobs are drafts.
 - **The Help Wanted ads.**
 - **Your own edits** you mentioned making today: nothing was uncommitted when I looked, so check they're saved.
 

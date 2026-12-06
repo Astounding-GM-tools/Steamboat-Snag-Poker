@@ -116,7 +116,7 @@ const TOPICS: Topic[] = [
 ];
 
 /**
- * "Cards, Captain?" on the deal: a button for each topic there's someone at the table to answer and not asked
+ * "Reports, Captain?" on the deal: a button for each topic there's someone at the table to answer and not asked
  * tonight (the question in the Captain's words, then the answer), and Pass or Deal. After an answer it's asked
  * again, with what's left to ask about, till the Captain passes or deals. The first hand always; after it,
  * only while there's something left to ask.
