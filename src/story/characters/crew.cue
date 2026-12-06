@@ -120,9 +120,9 @@ Any work going ashore?
 // Toil in town: the odd jobs, and what each wants. (A draft: the author's to word.)
 
 WILLIE
-Timber rafts to herd off the bridge piers, Captain, and a mail run up Rock river. Both want a load of coal.
+Timber rafts to herd off the bridge piers, Captain, and a mail run up Rock River. Both will burn about a load of coal.
 
-The cattle ferry pays next to nothing, but she’ll do it without burning any.
+The cattle ferry pays next to nothing, but it won’t cost us much coal, if any.
 
 ## Line: ask progress
 
@@ -163,21 +163,21 @@ Sand’s working its way into the grease, Captain. She’s fine for now, but not
 ## Line: progress barely
 
 WILLIE
-We’ve hardly shifted her, Captain. The bar’s near as big as it was this morning.
+We barely shifted the sands, Captain. The bar’s near as big as it was this morning.
 
 Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
 ## Line: progress some
 
 WILLIE
-We’ve shifted a good piece of her today, Captain. Another day like it, and she’ll float.
+We’ve shifted a good chunk today, Captain. Another day like it, and we’ll float.
 
 Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
 ## Line: progress most
 
 WILLIE
-Most of her’s gone downstream, Captain. One more good push in the morning.
+Most of it has sifted downstream, Captain. One more good push in the morning.
 
 Bet small, lose small. Sandy doesn’t pay much mind to what we’ve got, or how we bet.
 
@@ -225,7 +225,7 @@ Joda. Kan ikke klage.
 WILLIE
 Coal’s fetching eight dollars a load at the Mercantile, Captain.
 
-Good money, for those that have any to sell.
+Good money, for anyone with coal to sell.
 
 ## Line: gossip strike chest
 // The depot: what the foreman never says. (Under six loads aboard.)
@@ -273,7 +273,7 @@ The Chandlery sells a boiler overhaul for forty dollars, Captain. Mr. Klemm says
 ## Line: gus fixes
 
 GUS
-I think I can fix {snag}, Captain.
+I think I can handle that {snag}, Captain.
 
 ## Line: lars sings fixing
 
@@ -323,4 +323,4 @@ Union says that’s {fixer}’s job.
 ## Line: anyone passes
 // Said by whoever hands it on.
 
-Not my trade, Captain.
+Not really my trade, Captain.

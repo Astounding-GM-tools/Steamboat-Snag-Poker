@@ -109,7 +109,7 @@ function struckBy(journey: TalkContext['journey']) {
   return left.filter((j) => !brought.includes(j.id)).at(-1);
 }
 /** Gus on a snag the river just gave her (after a hazard, or a crate lost). */
-const gusOn = (snag: number) => gus(`That’s ${t(`joker.${snag}`)}, Captain. We’ll manage.`);
+const gusOn = (snag: number) => gus(`That got us ${t(`joker.${snag}`)}.`);
 
 /** What's said over a crate: Willie spots it; won, what it's worth; lost, what it was, and any snag it left her. */
 function crateTalk({ journey }: TalkContext): RoundScript {
