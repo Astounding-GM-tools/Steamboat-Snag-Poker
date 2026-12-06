@@ -63,11 +63,11 @@ Pressure's dropping fast.
 // Reach, on the Captain's side: she says so here, before it begins.
 
 CALLIE
-It ain’t over till the fat lady sings, and you can hear her roar up ahead.
+We’re drawing close to the grand finale, Captain. Hear that roar, up ahead?
 
-That’s Long Reach you’re hearing. Four chains, each steeper than the last.
+That’s Long Reach. Four chains, each steeper than the last.
 
-Won’t be a gentle sail, so I’ll take a seat on this one.
+Won’t be a gentle sail, so I’ll have a seat on this one, to help you out.
 
 It’ll take every trick you’ve got, but what either of us wins, we both keep.
 
