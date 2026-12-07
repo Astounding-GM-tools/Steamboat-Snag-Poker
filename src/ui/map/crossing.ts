@@ -95,14 +95,16 @@ export function walker(line: readonly Pt[]) {
 }
 
 /**
- * A town's ways by water, as nodes on her course (the river's centreline): each place served by one node, and a
- * few places joined directly (a ferry and its far landing). She sails out from her berth along a gentle spur to
- * its node, along her course to the other place's node, and in along that node's spur.
+ * A town's ways by water. Its places are grouped by the part of town they're in (its nodes: lower, central,
+ * upper), and a few are joined directly (a ferry and its far landing). How she sails between two of them: off her
+ * berth and onto her course a little ahead, in the way she's going; along her course; and off it again a little
+ * before the other berth lies abeam, curving in. So every place has, in effect, an upper and a lower entry, and
+ * which she takes is the way she's going: never a turn back on herself.
  */
 export interface Town {
-  /** Each node (a place on her course) and the places it serves. */
+  /** Each part of town (a node: a place on her course, for the bench and the story) and the places in it. */
   nodes: Record<string, string[]>;
-  /** Places joined to each other directly, not by a node: the first is served by a node, the second only by it. */
+  /** Places joined to each other directly: the first is on her course's ways, the second reached only from it. */
   links?: [string, string][];
 }
 
@@ -128,79 +130,126 @@ const sampled = (a: Pt, p1: Pt, p2: Pt, b: Pt, n = 60): Pt[] =>
     return [u * u * u * a[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * b[0], u * u * u * a[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * b[1]];
   });
 
-/** The point of her course nearest `q` (its index). */
-function nearestOn(course: readonly Pt[], q: Pt): number {
-  let best = 0, d = Infinity;
-  for (let i = 0; i < course.length; i++) {
-    const e = Math.hypot(course[i][0] - q[0], course[i][1] - q[1]);
-    if (e < d) (d = e), (best = i);
-  }
-  return best;
+/** Her course walked by distance: where a point lies along it, the point and the way up at a distance. */
+function along(course: readonly Pt[]) {
+  const cum = [0];
+  for (let i = 1; i < course.length; i++) cum.push(cum[i - 1] + Math.hypot(course[i][0] - course[i - 1][0], course[i][1] - course[i - 1][1]));
+  const total = cum[cum.length - 1];
+  const nearest = (q: Pt) => {
+    let best = 0, d = Infinity;
+    for (let i = 0; i < course.length; i++) {
+      const e = Math.hypot(course[i][0] - q[0], course[i][1] - q[1]);
+      if (e < d) (d = e), (best = i);
+    }
+    return best;
+  };
+  const index = (s: number) => {
+    let lo = 0, hi = cum.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (cum[mid] < s) lo = mid;
+      else hi = mid;
+    }
+    return hi;
+  };
+  const point = (s: number): Pt => course[index(Math.max(0, Math.min(total, s)))];
+  /** The way up her course at a distance (a unit vector). */
+  const up = (s: number): Pt => {
+    const a = point(s - 30), b = point(s + 30);
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  };
+  /** Her course from one distance to another, in that order. */
+  const between = (s0: number, s1: number): Pt[] => {
+    const [i, j] = [index(Math.min(s0, s1)), index(Math.max(s0, s1))];
+    const part = course.slice(i, j + 1);
+    return s0 <= s1 ? part : part.reverse();
+  };
+  return { at: (q: Pt) => cum[nearest(q)], point, up, between, total };
 }
 
-/** A node's spur to a berth: off along the river towards the berth's side, curving in to lie alongside it. */
-function spur(course: readonly Pt[], node: Pt, berth: Berth): Pt[] {
-  const i = nearestOn(course, node);
-  const a = course[Math.max(0, i - 3)], b = course[Math.min(course.length - 1, i + 3)];
-  const tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  let t: Pt = [(b[0] - a[0]) / tl, (b[1] - a[1]) / tl];
-  const ahead = (berth.moored[0] - node[0]) * t[0] + (berth.moored[1] - node[1]) * t[1];
-  if (ahead < 0) t = [-t[0], -t[1]];
-  const k = Math.hypot(berth.moored[0] - node[0], berth.moored[1] - node[1]);
-  // Along the river only as far as the berth lies along it: one just across from its node isn't overshot and hooked back to.
-  const pull = Math.max(k * 0.1, Math.min(k * 0.4, Math.abs(ahead) * 0.7));
-  const p1: Pt = [node[0] + t[0] * pull, node[1] + t[1] * pull];
-  const reach = Math.min(250, k * 0.3);
-  // In from the channel: from the nearest of her course to the berth (how she lies there is reckoned for the whole
-  // leg, and at a berth across the river from it, like the Derry Belle's, comes in from the wrong side and curls).
-  const c = course[nearestOn(course, berth.moored)];
+/** How far ahead of a berth (along the river) she joins her course, and leaves it: by how far out the berth lies, within bounds. */
+const lead = (berth: Berth, course: ReturnType<typeof along>) => {
+  const off = Math.hypot(berth.moored[0] - course.point(course.at(berth.moored))[0], berth.moored[1] - course.point(course.at(berth.moored))[1]);
+  return Math.max(150, Math.min(450, off * 1.4));
+};
+
+/**
+ * The curve between a berth and her course, joining it at distance `s` going `dir` (+1 up the river, -1 down):
+ * off the berth from the channel's side, and onto the course along it, in the way she's going (arriving: reversed).
+ */
+function entry(course: ReturnType<typeof along>, berth: Berth, s: number, dir: number): Pt[] {
+  const j = course.point(s), u = course.up(s);
+  const t: Pt = [u[0] * dir, u[1] * dir];
+  const k = Math.hypot(j[0] - berth.moored[0], j[1] - berth.moored[1]);
+  // (Off the berth towards the nearest of her course: the channel's side, whichever bank it's on.)
+  const off = channelward(course, berth);
+  const reach = Math.min(250, k * 0.35);
+  const p1: Pt = [berth.moored[0] + off[0] * reach, berth.moored[1] + off[1] * reach];
+  const p2: Pt = [j[0] - t[0] * k * 0.4, j[1] - t[1] * k * 0.4];
+  return sampled(berth.moored, p1, p2, j);
+}
+
+/** Off a berth from the channel's side (a unit vector): towards the nearest of her course. */
+function channelward(course: ReturnType<typeof along>, berth: Berth): Pt {
+  const c = course.point(course.at(berth.moored));
   const cl = Math.hypot(c[0] - berth.moored[0], c[1] - berth.moored[1]);
-  const from: Pt = cl > 1 ? [(c[0] - berth.moored[0]) / cl, (c[1] - berth.moored[1]) / cl] : berth.out;
-  const p2: Pt = [berth.moored[0] + from[0] * reach, berth.moored[1] + from[1] * reach];
-  return sampled(node, p1, p2, berth.moored);
+  return cl > 1 ? [(c[0] - berth.moored[0]) / cl, (c[1] - berth.moored[1]) / cl] : berth.out;
+}
+
+/** A short hop between neighbouring berths: out into the water a little, and in. */
+function hop(course: ReturnType<typeof along>, a: Berth, b: Berth): Pt[] {
+  const k = Math.hypot(b.moored[0] - a.moored[0], b.moored[1] - a.moored[1]);
+  const [oa, ob] = [channelward(course, a), channelward(course, b)];
+  const r = Math.max(60, k * 0.45);
+  return sampled(a.moored, [a.moored[0] + oa[0] * r, a.moored[1] + oa[1] * r], [b.moored[0] + ob[0] * r, b.moored[1] + ob[1] * r], b.moored);
 }
 
 /**
- * The way from one of a town's places to another, by its nodes: null if either isn't in the town (the
- * reckoned crossing does then). `berths` and `nodes` say where each lies; `course` is her course through it.
+ * The way from one of a town's places to another: null if either isn't in the town (the reckoned crossing does
+ * then). `berths` says where she lies at each; `course` is her course through the town; `down`, down the river.
  */
-export function townRoute(town: Town, from: string, to: string, berths: Record<string, Berth>, nodes: Record<string, Pt>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[] | null {
+export function townRoute(town: Town, from: string, to: string, berths: Record<string, Berth>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[] | null {
   if (from === to) return null;
-  const nodeOf = (place: string) => Object.keys(town.nodes).find((n) => town.nodes[n].includes(place));
+  const inTown = (place: string) => Object.values(town.nodes).some((served) => served.includes(place));
   /** A place reached only by a link: the place it hangs off. */
-  const via = (place: string) => (nodeOf(place) ? null : (town.links ?? []).find(([, far]) => far === place)?.[0] ?? null);
+  const via = (place: string) => (inTown(place) ? null : (town.links ?? []).find(([, far]) => far === place)?.[0] ?? null);
   const direct = (town.links ?? []).some(([a, b]) => (a === from && b === to) || (a === to && b === from));
   const across = (a: string, b: string) => {
     const [p, q] = [berths[a], berths[b]];
     return p && q ? crossing(p.moored, p.out, q.moored, q.out, down) : null;
   };
   if (direct) return bend(across(from, to) ?? [], nudges);
-  // Out of a place reached by a link: across to where it hangs off first (and in, the other way, last).
   const [start, end] = [via(from) ?? from, via(to) ?? to];
-  const [na, nb] = [nodeOf(start), nodeOf(end)];
-  if (!na || !nb || !berths[start] || !berths[end] || !nodes[na] || !nodes[nb]) return null;
-  const out = spur(course, nodes[na], berths[start]).reverse();
-  let trunk: Pt[] = [];
-  if (na !== nb) {
-    const [i, j] = [nearestOn(course, nodes[na]), nearestOn(course, nodes[nb])];
-    trunk = i <= j ? course.slice(i, j + 1) : course.slice(j, i + 1).reverse();
-  }
-  const inn = start === end ? [] : spur(course, nodes[nb], berths[end]);
+  if (!inTown(start) || !inTown(end) || !berths[start] || !berths[end]) return null;
   const first = via(from) ? (across(from, start) ?? []) : [];
   const last = via(to) ? (across(end, to) ?? []) : [];
-  const path = [...first, ...(start === end ? [] : [...out, ...trunk, ...inn]), ...last];
+  let middle: Pt[] = [];
+  if (start !== end) {
+    const c = along(course);
+    const [a, b] = [berths[start], berths[end]];
+    const [sa, sb] = [c.at(a.moored), c.at(b.moored)];
+    const dir = sb >= sa ? 1 : -1;
+    // On a little ahead of where she lies, off a little before the other lies abeam: in the way she's going.
+    const [on, off] = [sa + dir * lead(a, c), sb - dir * lead(b, c)];
+    // Two places too close for that (abreast, or nearly): a short hop, off from the channel's side and in from it.
+    middle = (off - on) * dir > 0 ? [...entry(c, a, on, dir), ...c.between(on, off), ...entry(c, b, off, -dir).reverse()] : hop(c, a, b);
+  }
+  const path = [...first, ...middle, ...last];
   return path.length > 1 ? bend(path, nudges) : null;
 }
 
-/** A town's ways drawn piece by piece (the nudge bench): its trunk between the nodes, each node's spurs, its links. */
-export function townLines(town: Town, berths: Record<string, Berth>, nodes: Record<string, Pt>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[][] {
+/** A town's ways drawn piece by piece (the nudge bench): her course through it, each place's two entries (from up the river and from down), its links. */
+export function townLines(town: Town, berths: Record<string, Berth>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[][] {
+  const c = along(course);
   const out: Pt[][] = [];
-  const at = Object.keys(town.nodes)
-    .filter((n) => nodes[n])
-    .map((n) => ({ n, i: nearestOn(course, nodes[n]) }))
-    .sort((a, b) => a.i - b.i);
-  for (let k = 1; k < at.length; k++) out.push(course.slice(at[k - 1].i, at[k].i + 1));
-  for (const [n, served] of Object.entries(town.nodes)) for (const place of served) if (nodes[n] && berths[place]) out.push(spur(course, nodes[n], berths[place]));
+  const places = Object.values(town.nodes).flat().filter((p) => berths[p]);
+  const spots = places.map((p) => c.at(berths[p].moored));
+  if (spots.length) out.push(c.between(Math.min(...spots) - 500, Math.max(...spots) + 500));
+  for (const p of places) {
+    const s = c.at(berths[p].moored), l = lead(berths[p], c);
+    out.push(entry(c, berths[p], s - l, 1), entry(c, berths[p], s + l, -1));
+  }
   for (const [a, b] of town.links ?? []) if (berths[a] && berths[b]) out.push(crossing(berths[a].moored, berths[a].out, berths[b].moored, berths[b].out, down));
   return out.map((l) => bend(l, nudges));
 }

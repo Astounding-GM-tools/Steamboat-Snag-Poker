@@ -41,8 +41,8 @@
   /** What's on the bench: the course and its nudges, or the crossings across town and theirs. */
   let mode = $state<'course' | 'crossings'>('course');
   /**
-   * The ways across the Tri-Cities as the game sails them (crossing.ts): her course between the town's nodes,
-   * each node's spurs out to the berths it serves, and the ferry's link; bent by their nudges.
+   * The ways across the Tri-Cities as the game sails them (crossing.ts): her course through the town, each
+   * place's two entries (taken going up the river, and going down), and the ferry's link; bent by their nudges.
    */
   const crossings = $derived.by((): Pt[][] => {
     if (mode !== 'crossings' || !line.length) return [];
@@ -50,16 +50,11 @@
     const up = upAlong(line, length);
     const down: Pt = [-Math.cos(up), -Math.sin(up)];
     const berths: Record<string, Berth> = {};
-    const nodes: Record<string, Pt> = {};
     for (const name of [...Object.values(TRI_CITIES.nodes).flat(), ...(TRI_CITIES.links ?? []).flat()]) {
       const p = places.list[name as keyof typeof places.list];
       if (p) berths[name] = berthPose(p.at as Pt, up, line[0], length, p as { turn?: number; shift?: Pt });
     }
-    for (const node of Object.keys(TRI_CITIES.nodes)) {
-      const p = places.list[node as keyof typeof places.list];
-      if (p) nodes[node] = p.at as Pt;
-    }
-    return townLines(TRI_CITIES, berths, nodes, line, down, crossingNudges.list);
+    return townLines(TRI_CITIES, berths, line, down, crossingNudges.list);
   });
   const crossingPoints = $derived(crossings.map((l) => l.map((q) => `${q[0]},${q[1]}`).join(' ')));
 

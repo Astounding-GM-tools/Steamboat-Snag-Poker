@@ -733,8 +733,8 @@
     berthRaf = requestAnimationFrame(frame);
   }
   /**
-   * The way between two of a town's places by its nodes (crossing.ts), if both are in it: each place's berth
-   * worked out as she'd lie there, the nodes where they're set, her course between them.
+   * The way between two of a town's places (crossing.ts), if both are in it: each place's berth worked out as
+   * she'd lie there, and her course through the town, joined and left in the way she's going.
    */
   function townWay(fromAt: Pt, toAt: Pt, up: number, start: Pt, length: number): Pt[] | null {
     const s = sailed;
@@ -743,17 +743,12 @@
     const [from, to] = [named(fromAt), named(toAt)];
     if (!from || !to) return null;
     const berths: Record<string, Berth> = {};
-    const nodes: Record<string, Pt> = {};
     const town = TRI_CITIES;
     for (const name of [...Object.values(town.nodes).flat(), ...(town.links ?? []).flat()]) {
       const p = places.list[name as keyof typeof places.list];
       if (p) berths[name] = berthPose(p.at as Pt, up, start, length, p as { turn?: number; shift?: Pt });
     }
-    for (const node of Object.keys(town.nodes)) {
-      const p = places.list[node as keyof typeof places.list];
-      if (p) nodes[node] = p.at as Pt;
-    }
-    return townRoute(town, from, to, berths, nodes, s.line, [-Math.cos(up), -Math.sin(up)], crossingNudges.list);
+    return townRoute(town, from, to, berths, s.line, [-Math.cos(up), -Math.sin(up)], crossingNudges.list);
   }
   let departEffort = $state(0);
   let departWheel = $state<'ahead' | 'astern' | 'still'>('still');
