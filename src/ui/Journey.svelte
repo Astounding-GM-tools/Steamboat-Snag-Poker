@@ -235,6 +235,8 @@
   let typedLines = $state(0);
   /** The log open over the river (the header opens it). */
   let logOpen = $state(false);
+  /** The log open over the page: the black button closes it (not Pause, to the title). */
+  const reading = $derived(logOpen && !!journey.log?.length);
   /**
    * Setting out from a landing (the stretch has one, and she hasn't left it yet): she lies there till
    * the map's done with her backing out and swinging round (`departed`), and only then gets under way.
@@ -1242,10 +1244,10 @@
         <button onclick={() => steer('starboard')}>{t('river.starboard')}</button>
       {:else if chatterNow}
         <!-- The crew talking: the white button answers them (and closes it), it doesn't skip the river. -->
-        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
+        {#if reading}<button class="ghost" onclick={() => (logOpen = false)}>{t('draw.close')}</button>{:else}<button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>{/if}
         <button onclick={() => (hushed = [...hushed, chatterIndex])}>{t('river.aye')}</button>
       {:else}
-        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
+        {#if reading}<button class="ghost" onclick={() => (logOpen = false)}>{t('draw.close')}</button>{:else}<button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>{/if}
         {#if step.type === 'shot' && step.hold}
           <!-- (Held: on when the player says, once Willie's written it.) -->
           <button onclick={skipShot}>{step.next ?? t('river.next')}</button>
@@ -1401,7 +1403,7 @@
       {:else if journey.submenu}
         <button class="ghost" onclick={() => (journey = closeMenu(journey))}>{t('river.back')}</button>
       {:else}
-        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
+        {#if reading}<button class="ghost" onclick={() => (logOpen = false)}>{t('draw.close')}</button>{:else}<button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>{/if}
       {/if}
       {#if step.type !== 'hub' && step.type !== 'fork'}
         <!-- (A page with Willie's entries on it waits till he's typed them: his last word isn't skipped.) -->
