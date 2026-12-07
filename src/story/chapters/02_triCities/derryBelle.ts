@@ -16,11 +16,13 @@ const IN_LAWS = ['finlay', 'morag'];
 const BELLE_HANDS = 6;
 /**
  * What each brings to it. You, the morning's Power (the boat as she is: her boiler, her engine, her crew fed or
- * not); Voss as much (the Belle's a fine boat), but he'd as soon not win, and plays stubborn. Finlay, the rich
- * fool, a tall stack he throws about. Morag, the best player at the table and the slimmest purse: the clever wife.
+ * not); Voss, his own boat's (the Belle's a fine boat: a scrappy upstart comes aboard with half as much, and
+ * upgrades and hard work are the remedy), but he'd as soon not win, and plays stubborn. Finlay, the rich fool, a
+ * tall stack he throws about. Morag, the best player at the table and the slimmest purse: the clever wife.
  */
+const VOSS_STACK = 34;
 const FINLAY_STACK = 45;
-const MORAG_STACK = 10;
+const MORAG_STACK = 15;
 
 export const belleGame = (state?: JourneyState): EncounterDef => {
   const power = state ? morningStrength(state) : 18;
@@ -28,7 +30,7 @@ export const belleGame = (state?: JourneyState): EncounterDef => {
     id: 'derryBelle',
     stake: 'strength',
     rivals: [
-      { id: 'voss', ai: 'stubborn', money: power },
+      { id: 'voss', ai: 'stubborn', money: VOSS_STACK },
       { id: 'morag', ai: 'careful', money: MORAG_STACK },
       // The way to Morag is through Finlay: Trust that comes to him while he's charmed, he hands to her (even out of the game).
       { id: 'finlay', ai: 'anarchist', money: FINLAY_STACK, passes: [{ snag: BELLE_SNAGS.trust, while: BELLE_SNAGS.charm, to: 'morag' }] },
