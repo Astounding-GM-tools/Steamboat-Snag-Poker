@@ -8,7 +8,7 @@
 VOSS
 Captain! Jack Voss, of the Belle. Come aboard.
 
-These are my wife’s people, Finlay and Morag. I’m taking them up to Dubuque.
+These are my esteemed passengers, Finlay and Morag. Close friends of the owner of the Semper May Belle Line, on whose behalf I am taking them up to Dubuque.
 
 ## On the deal: first hand, not first visit
 
@@ -33,7 +33,7 @@ Do you really mean that, Captain?
 
 === no
 YOU
-Forget I said anything. I would not dream of coming between you lovely folks and your son-in-law.
+Forget I said anything. I would not dream of robbing you of their company.
 
 ## After the hand: last hand, not in-laws won
 

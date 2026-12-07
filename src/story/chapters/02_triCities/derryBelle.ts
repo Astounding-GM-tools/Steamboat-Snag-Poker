@@ -31,7 +31,7 @@ export const belleGame = (_state?: JourneyState): EncounterDef => ({
 });
 
 export const derryBelle = (state: JourneyState): Step[] => [
-  { type: 'caption', lines: [], log: [{ text: 'Rowed across to the Derry Belle, for cards with Captain Voss and his in-laws.', kind: 'record' }] },
+  { type: 'caption', lines: [], log: [{ text: 'The Captain rowed across to the Derry Belle, for cards with Captain Voss.', kind: 'record' }] },
   {
     type: 'encounter',
     encounter: belleGame(state),
@@ -44,7 +44,7 @@ export const derryBelle = (state: JourneyState): Step[] => [
           {
             type: 'caption',
             lines: mapLines(BELLE_TALK, 'passengers'),
-            log: [{ text: 'Captain Voss’s in-laws, Finlay and Morag, came aboard, bound for Dubuque and the President’s rally.', kind: 'record' }],
+            log: [{ text: 'Finlay, a gentleman of leisure, and his wife Morag came aboard, bound for Dubuque. I think they are the in-laws of someone important. They are going to see the President!', kind: 'record' }],
           },
         ],
       },

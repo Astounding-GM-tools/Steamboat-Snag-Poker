@@ -111,7 +111,7 @@ No way out of that contract?
 GAYLORD
 Can’t wiggle out of the contract itself.
 
-But there still might be a way. Jack’s only going up to get his in-laws up to Dubuque, for the President’s rally.
+But there might still be a way. Jack’s only going up to take a pair of priority passengers to Dubuque, for the President’s rally. It is an obligation laid on him by the line’s owners.
 + Deal -> hm
 + Teddy -> teddy
 
