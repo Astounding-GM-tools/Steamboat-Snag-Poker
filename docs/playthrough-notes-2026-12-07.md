@@ -24,6 +24,9 @@ content (wording, tuning, the story) is only noted, for the author.
 - Cattle Ferry does not pay out. Not even a little game. And also: The boat does not end up on the other bank; Willie notes the job in the log, but the boat just sits on the bank. Maybe we can make the job a little game where the payout is what the captain ends the game with, but we make it so that the captain gets to play with buttons, but the cattle plays with coins. Or, perhaps even better: there is no ante at all, meaning that the captain is all in already from the first card is dealt. So the job only pays at all if the player wins; that's pretty easy and quite fun.
 - Boat movement: in the hub area, the boat slides and moves sideways and even backwards; I think we need to take a few moments to turn the boat in the right direction before moving anywhere. 
 
+### Additional authors notes
+- Managed to get stuck on broke again! 
+
 ### What became of them (Claude, 2026-12-07)
 
 - Bill's tie: nothing to fix.
@@ -65,7 +68,8 @@ say nothing about tuning).
   Captain decides to push again or turn back without seeing how much coal is left (the old page showed it).
   Gus says it between pushes at the table ("Spent a load of coal, Captain. 5 left."), but not at the fork.
   Either the status bar stays up over conversations on the chart, or Gus's line at the fork says the coal.
-  (Not changed: a choice for you.)
+  **Done (the author's choice):** the status bar (the day and the figures) stays up over every conversation on
+  the chart.
 
 Stopped here for the day (usage). Still to do in the pane: Campbell's cleared, the Long Reach with Aunt Callie
 at the wheel, and the top (LeClaire, the chapter's end).

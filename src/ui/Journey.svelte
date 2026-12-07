@@ -1122,6 +1122,25 @@
 {#if onRiver && leg}
   <RiverBackdrop bind:project talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
+{#snippet figures()}
+  <span class="figures">
+    <span>${journey.purse}</span>
+    <span>{t('river.strength')} {journey.strength}</span>
+    <span>{t('river.control')} {controlToday(journey)}</span>
+    <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
+    <span>{t('river.hold', { n: journey.cargo?.length ?? 0, max: holdSize(journey.parts) })}</span>
+  </span>
+{/snippet}
+<!-- Over a conversation on the chart: the day and the figures, as on the town's page (a choice made there, Push
+     again or Turn back, is made knowing the coal). -->
+{#snippet talkStatus()}
+  <div class="talk-status">
+    <div class="status">
+      <span class="day">{heading}</span>
+      {@render figures()}
+    </div>
+  </div>
+{/snippet}
 {#if journey.done || !step}
   <div class="page">
     <div class="panel intertitle">
@@ -1151,11 +1170,13 @@
   {/key}
 {:else if speech}
   <!-- Lines someone says over the chart (a caption's, a push's, a game's last word): a conversation, a line at a time. -->
+  {@render talkStatus()}
   {#key `${journey.day}:${journey.step}:${journey.pending.length}:${step.type}:${enc?.outcome ?? ''}`}
     <Conversation lines={speech} name={speakerName} ontalk={spokenAnswer} onjolt={jolt} ondone={onwards} />
   {/key}
 {:else if step.type === 'talk'}
   <!-- A conversation, no game: said over the chart where she is, the Captain answering. -->
+  {@render talkStatus()}
   {#key `${journey.day}:${journey.step}:${journey.pending.length}:${step.talk}`}
     <Conversation lines={conversation(step.talk)} name={speakerName} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} ondone={() => (journey = proceed(journey, RIVER))} />
   {/key}
@@ -1225,13 +1246,7 @@
     <div class="status opens" class:unseen={!journey.mornings} role="button" tabindex="0" aria-label={t('log.open')} onclick={() => journey.log?.length && (logOpen = !logOpen)}>
       <span class="day">{heading}{#if step.type === 'hub'}&nbsp;· {t(`river.slot.${journey.time}`)}{/if}</span>
       <!-- The figures, on one line, under the title (above Willie's typing: a wrapped line of his moves nothing). -->
-      <span class="figures">
-        <span>${journey.purse}</span>
-        <span>{t('river.strength')} {journey.strength}</span>
-        <span>{t('river.control')} {controlToday(journey)}</span>
-        <span>{t('river.coal')} {t('river.coalLoads', { n: journey.coal, max: BOAT.bunker })}</span>
-        <span>{t('river.hold', { n: journey.cargo?.length ?? 0, max: holdSize(journey.parts) })}</span>
-      </span>
+      {@render figures()}
       <span class="entry">{dockedEntry ?? ''}</span>
 
       <button class="ghost wheel" aria-label={t('ship.open')} onclick={() => (shipOpen = true)}>
@@ -1531,6 +1546,18 @@
   }
   .page > :global(*) {
     --u: clamp(1rem, 3.7cqw, 1.7rem);
+  }
+  /* The figures over a conversation on the chart: where the town's page has them, above the conversation's layer. */
+  .talk-status {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 52;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1rem;
+    pointer-events: none;
   }
   /* In a shop: its page fills the screen under the heading, the ad at the top and the buttons at the bottom (a pick, or the other page, moves nothing). */
   .page:has(> .shopping) {
