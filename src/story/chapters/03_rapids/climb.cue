@@ -30,7 +30,7 @@ Campbell’s is behind us. Tell your first mate to breathe.
 ## On the deal: long reach, first push
 
 CALLIE
-Get a line ashore, to the ring on the bank. Wrap it 'round the capstan.
+Get a line ashore, to the ring on the bank. Wrap it ’round the capstan.
 
 We’ll haul her up.
 

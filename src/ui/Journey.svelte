@@ -1071,6 +1071,42 @@
     return obstacle ? enc.session.seats[0].jokers.filter((j) => !enc.brought?.includes(j.id)).map((j) => snagTitle(j.index)) : [];
   });
   const carried = $derived(journey.snags.map((j) => snagTitle(j.index)));
+  /**
+   * Lines over the chart that someone says (a caption's, a push's, a game's closing lines): played as a conversation,
+   * a line at a time, the speaker's portrait in its corner; a speaker's paragraphs in a row are one line's beats.
+   * Only when every line has a speaker (narration stays on its page), and nothing else is on the page to read.
+   */
+  function spoken(lines: StoryLine[]): SpeechLine[] | null {
+    if (!lines.length || lines.some((l) => !l.who)) return null;
+    const out: SpeechLine[] = [];
+    for (const l of lines) {
+      const last = out.at(-1);
+      if (last && last.who === l.who) last.text = [...(Array.isArray(last.text) ? last.text : [last.text]), l.text];
+      else out.push({ size: 'scene', who: l.who!, text: l.text });
+    }
+    return out;
+  }
+  const speech = $derived.by((): SpeechLine[] | null => {
+    if (!step || stuckNote) return null;
+    if (step.type === 'caption' && !step.title) return spoken(step.lines);
+    if (step.type === 'fork') {
+      // (Its question put on the last line: turn back, or push again.)
+      const lines = spoken(step.lines);
+      if (!lines) return null;
+      const last = lines.at(-1)!;
+      lines[lines.length - 1] = { ...last, replies: [{ label: t('river.turnBack'), effect: 'turn back' }, { label: t('river.pushAgain'), effect: 'push again' }] };
+      return lines;
+    }
+    if (step.type === 'encounter' && enc?.outcome && !enc.iou && !taken.length && !enc.fixed.length) return spoken(closingLines(journey, step, enc.outcome));
+    return null;
+  });
+  /** An answer in such a conversation: the push's question. */
+  function spokenAnswer(effect: string): boolean {
+    if (effect === 'turn back') journey = turnBack(journey, RIVER);
+    else if (effect === 'push again') journey = pushAgain(journey, RIVER);
+    else return false;
+    return true;
+  }
   const troubles = $derived(journey.snags.filter((j) => snagDef(j.index).kind === 'trouble').length);
   /**
    * Docked (the hub, a council, a caption): no typing. His latest entry is simply there, whole, in a box of
@@ -1089,7 +1125,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project talking={step?.type === 'talk'} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#if journey.done || !step}
   <div class="page">
@@ -1117,6 +1153,11 @@
     <div class="over" class:river={onRiver} bind:this={overEl} class:jolt={step?.type === 'encounter' && step.jolt} class:lifting class:arriving inert={lifting || settling}>
       <Table table={view ?? last.view!} onplay={play} onnext={next} {onmenu} script={talkNow()} said={saidOnce} onsaid={sayOnce} ontalk={talked} onjolt={jolt} moods={crewMoods} {arriving} leaving={lifting} />
     </div>
+  {/key}
+{:else if speech}
+  <!-- Lines someone says over the chart (a caption's, a push's, a game's last word): a conversation, a line at a time. -->
+  {#key `${journey.day}:${journey.step}:${journey.pending.length}:${step.type}:${enc?.outcome ?? ''}`}
+    <Conversation lines={speech} name={speakerName} ontalk={spokenAnswer} onjolt={jolt} ondone={onwards} />
   {/key}
 {:else if step.type === 'talk'}
   <!-- A conversation, no game: said over the chart where she is, the Captain answering. -->
