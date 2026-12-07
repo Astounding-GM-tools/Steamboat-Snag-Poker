@@ -703,7 +703,7 @@
    * coming round from the bank at the start and into it at the end.
    */
   /** Her pace across town (map px a second): a steady paddle, unhurried, as seen in close. */
-  const CROSSING_SPEED = 140;
+  const CROSSING_SPEED = 100;
   /** Sailing across town: the view stays in close and goes with her (drawing back and coming in again is a chapter's opening shot's). */
   let sailing = false;
   function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route?: Pt[] | null) {
@@ -723,7 +723,7 @@
      */
     const backShare = Math.min(0.12, 160 / (total || 1));
     const backMs = 1600, turnMs = 1400, landMs = 1200;
-    const runMs = Math.max(3500, Math.min(26000, (total * (1 - backShare) / CROSSING_SPEED) * 1000));
+    const runMs = Math.max(3500, Math.min(36000, (total * (1 - backShare) / CROSSING_SPEED) * 1000));
     const ms = backMs + turnMs + runMs + landMs;
     const faced = tangent(backShare);
     departWheel = 'astern';
