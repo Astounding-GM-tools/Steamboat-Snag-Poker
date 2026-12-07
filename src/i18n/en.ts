@@ -25,7 +25,7 @@ export const en = {
   // A chapter's title, lettered on the chart (RiverBackdrop): the story's name, then the chapter's.
   'chapter.story': 'The Best Intentions',
   'chapter.story.lines': 'The Best\nIntentions',
-  'chapter.1.number': 'Chapter One',
+  'chapter.1.number': 'Chapter\nOne',
   'chapter.1.name': 'Grease and Sand',
   // The title menu: each a name, and a line under it.
   'title.tutorial': 'Tutor',

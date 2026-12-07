@@ -26,6 +26,9 @@ content (wording, tuning, the story) is only noted, for the author.
 
 ### Additional authors notes
 - Managed to get stuck on broke again! Did the cattle ferry, got to the mercantile, sold some valvage, and then - being stupid I guess - went to bettendorf and got fleeced by the very gamblers Steamboat Bill told me to stay away from! Reduced to $0, I again had no money to lose to the striking miners, and no more cattle freighting to do; it is gone from the menu now!
+- I'm not imaginging it: there is a content shift on the Long Press Alert. Looks like the button content is changing width or something, it's pretty quick, but something is happenening there.
+
+
 
 ### What became of them (Claude, 2026-12-07)
 
@@ -37,6 +40,14 @@ content (wording, tuning, the story) is only noted, for the author.
 - "Needs coal" on the Pilot Games: small, in two short lines, not a button as big as the rest.
 - Too fast across the Tri-Cities: a steady pace now (140 map px a second), so a long way takes longer (up to about 26 s), not a fixed few seconds.
 - Sliding sideways and backwards: she backs off her berth stern first, turns in the water to face her way, steams along it bow first, and comes in bow first. (Not watched in the pane yet: check on the phone.)
+- **Squiggles in her course, Muscatine to the Tri-Cities, and the view jumping ahead of her:** rows of small hand
+  nudges there each pushed further than their reach, folding the line (23 kinks over 25° on the leg). Smoothed
+  now, as up the rapids, wherever small nudges cluster (sail.ts): 1 left, a real bend at an island passage; the
+  line at most ~130 map px from where it was. In the pane, sailing on from Muscatine, she stayed in view
+  throughout (the camera re-aims when her heading swings: the squiggles swung it). Worth a look on the phone.
+- **Chapter One** lettered on two lines ("Chapter / One"). "Grease and Sand" is lettered in the middle of the
+  next view the chart slides to: with the view jumping ahead, that was ahead of her; it should land now. Not
+  yet seen in the pane.
 - Stuck again, broke (the card sharps at Bettendorf): the cattle freight, once found, now comes back three days after a run, without Willie having to find it again (it was gone till the next evening at anchor). The first time is still found by anchoring of an evening.
 - The cattle ferry, no pay and no crossing: **a design choice for you** (a little game: buttons against coins, or all in from the first card, paid only if won?). Not touched yet.
 
