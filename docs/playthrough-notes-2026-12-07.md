@@ -38,4 +38,25 @@ content (wording, tuning, the story) is only noted, for the author.
 
 ## Claude's, in the pane
 
--
+Started at the rapids (the dev jump "The Rapids: Moline Chain"), at phone size. Hands played by a helper
+that checks and calls and picks the best hand at the River (it never swaps: a weak captain, so losses here
+say nothing about tuning).
+
+- **The way up from Davenport:** smooth; Willie's log as she goes ("We are under steam, headed up.", "Mr.
+  Klemm says this will be a hard day.").
+- **The story's title lettered over Davenport** ("The Best / Intentions"): a dev-jump artefact (the jump's
+  state has never lettered it, so it's done at the first camera slide); in a real voyage it's already on the
+  chart out of Muscatine. It fits the phone's width now. Low priority; not fixed.
+- **The Moline chain (Molly):** Aunt Callie's "every pound of steam" and Gus's "Every push burns a load" before
+  the deal; the climb's lines on a win ("The wheel bites! Up she goes.", "A boat's length gained!", "She
+  claws up another yard!", "She gains! A little further up."). Between pushes, Gus: "Spent a load of coal,
+  Captain. 5 left." and "Halfway up the chain, Captain!", at the table, and the next push went on by itself.
+  Cleared on the second push; Aunt Callie: "And that's the Moline chain passed. That was the easy one." Log:
+  "We passed the Moline Chain. Spent two loads of coal." All as it should be.
+- **On to Campbell's chain:** about 36 s of steaming; Aunt Callie: "Campbell's chain up ahead. Louisville and
+  Little Eagle broke up here, on the standing wave." Playing it (Campbell and Duckie): snags piling up on
+  the Captain (two Busted Boilers, Fatigue), as losing hands go.
+- (Checked earlier today: Aunt Callie at Hampton, four captions, timed; the Long Reach's table follows.)
+
+To do next in the pane: the end of Campbell's push (does the Turn back / Push again conversation come up
+between days?), the Long Reach with Aunt Callie at the wheel, and the top (LeClaire, the chapter's end).
