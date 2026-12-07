@@ -704,7 +704,7 @@
    */
   /** Her pace across town (map px a second): a steady paddle, unhurried, as seen in close. */
   const CROSSING_SPEED = 140;
-  /** Sailing across town: the view draws back halfway to the river's height for the crossing, and comes down to her new berth. */
+  /** Sailing across town: the view stays in close and goes with her (drawing back and coming in again is a chapter's opening shot's). */
   let sailing = false;
   function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route?: Pt[] | null) {
     cancelAnimationFrame(berthRaf);
@@ -729,9 +729,8 @@
     departWheel = 'astern';
     departEffort = 0.4;
     sailing = true;
-    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: Math.min(ms * 0.4, 4000), easing: cubicInOut });
+    zoom.set(voyage.dockZoom, { duration: 800, easing: cubicInOut });
     const t0 = performance.now();
-    let landing = false;
     const frame = (now: number) => {
       const t = now - t0;
       let p: Pt, heading: number;
@@ -754,7 +753,6 @@
       }
       boat = { p, heading };
       cam.set(p, { duration: 0 });
-      if (!landing && t > ms - Math.min(ms * 0.4, 4000)) (landing = true), zoom.set(voyage.dockZoom, { duration: Math.min(ms * 0.4, 4000), easing: cubicInOut });
       if (t < ms) berthRaf = requestAnimationFrame(frame);
       else (departWheel = 'still'), (departEffort = 0), (sailing = false);
     };
