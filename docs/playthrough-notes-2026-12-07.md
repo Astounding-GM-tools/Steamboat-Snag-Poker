@@ -25,7 +25,7 @@ content (wording, tuning, the story) is only noted, for the author.
 - Boat movement: in the hub area, the boat slides and moves sideways and even backwards; I think we need to take a few moments to turn the boat in the right direction before moving anywhere. 
 
 ### Additional authors notes
-- Managed to get stuck on broke again! 
+- Managed to get stuck on broke again! Did the cattle ferry, got to the mercantile, sold some valvage, and then - being stupid I guess - went to bettendorf and got fleeced by the very gamblers Steamboat Bill told me to stay away from! Reduced to $0, I again had no money to lose to the striking miners, and no more cattle freighting to do; it is gone from the menu now!
 
 ### What became of them (Claude, 2026-12-07)
 
@@ -37,6 +37,7 @@ content (wording, tuning, the story) is only noted, for the author.
 - "Needs coal" on the Pilot Games: small, in two short lines, not a button as big as the rest.
 - Too fast across the Tri-Cities: a steady pace now (140 map px a second), so a long way takes longer (up to about 26 s), not a fixed few seconds.
 - Sliding sideways and backwards: she backs off her berth stern first, turns in the water to face her way, steams along it bow first, and comes in bow first. (Not watched in the pane yet: check on the phone.)
+- Stuck again, broke (the card sharps at Bettendorf): the cattle freight, once found, now comes back three days after a run, without Willie having to find it again (it was gone till the next evening at anchor). The first time is still found by anchoring of an evening.
 - The cattle ferry, no pay and no crossing: **a design choice for you** (a little game: buttons against coins, or all in from the first card, paid only if won?). Not touched yet.
 
 ## Claude's, in the pane

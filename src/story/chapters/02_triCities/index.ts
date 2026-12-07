@@ -42,6 +42,25 @@ const job = (id: string, place: PlaceName, text: string, pays: number, flag?: st
   steps: [{ type: 'caption', lines: [], log: [{ text, kind: 'record' }], effects: { purse: pays, ...(coal ? { coal: -coal } : {}), ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
 });
 
+/** Days the cattle freight rests after a run, before the yards have stock again. */
+const CATTLE_REST = 3;
+const cattleFreight: HubOption = {
+  ...job('cattle', 'cattle ferry', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, undefined, 0),
+  // (Found by Willie ashore the first time; known for good once it's been run.)
+  anyFlag: [FLAG.jobFound, 'cattleRun:'],
+  notDuring: { since: 'cattleRun', days: CATTLE_REST },
+  steps: (state: JourneyState): Step[] => [
+    {
+      type: 'caption',
+      lines: [],
+      log: [{ text: 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', kind: 'record' }],
+      // (The day of this run: known from now on, and resting a while from today.)
+      effects: { purse: JOB_PAY.cattle, flag: `cattleRun:${state.mornings}`, clear: FLAG.jobFound },
+    },
+    { type: 'slot' },
+  ],
+};
+
 /**
  * Salvage camping: tied up below the Moline chain for the slot, no coal burned, fishing out what the
  * rapids took off the boats that tried them that day. A hand a piece, for the crew's strength (idle at
@@ -129,8 +148,9 @@ export const triCities: Hub = {
       menu: [
         job('timber', 'bridge piers', 'Herded timber rafts off the bridge piers.', JOB_PAY.timber, FLAG.jobFound),
         // (No coal: across the river and back on the current, poled more than steamed. The way out for a captain broke and
-        // out of coal, never boxed in: anchor of an evening for Willie to find it, ferry cattle in the morning, a little in hand.)
-        job('cattle', 'cattle ferry', 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', JOB_PAY.cattle, FLAG.jobFound, 0),
+        // out of coal, never boxed in: anchor of an evening for Willie to find it, ferry cattle in the morning, a little in hand.
+        // Found once, it's known: after a run it rests a few days, the yards gathering more stock, and it's back.)
+        cattleFreight,
         job('mail', 'rock river', 'Mail run, up Rock river. Gus grumbles about the price of coal. Says we’re burning money.', JOB_PAY.mail),
         { id: 'job:salvage', place: 'salvage camp', times: DAYTIME, steps: salvageCamp },
       ],

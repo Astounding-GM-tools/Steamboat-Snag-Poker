@@ -739,6 +739,14 @@ describe('the Tri-Cities', () => {
     expect(s.coal).toBe(0);
   });
 
+  it('brings the cattle freight back a few days after a run, without Willie finding it again', () => {
+    const run = proceed(goTo(goTo({ ...at('morning', ['jobFound']), coal: 0, purse: 0 }, RIVER, 'jobs'), RIVER, 'job:cattle'), RIVER);
+    const cattleOn = (day: number) => ids(goTo({ ...run, mornings: day, time: 'morning', flags: run.flags.filter((f) => f !== 'jobFound') }, RIVER, 'jobs')).includes('job:cattle');
+    const day = run.mornings;
+    expect([day, day + 1, day + 2].map(cattleOn)).toEqual([false, false, false]);
+    expect(cattleOn(day + 3)).toBe(true);
+  });
+
   it('always has the mail and salvage camping, and only the salvage without coal', () => {
     const s = goTo({ ...at('morning'), coal: 0 }, RIVER, 'jobs');
     expect(hubOptions(s, RIVER).map((o) => [o.option.id, o.open])).toEqual([

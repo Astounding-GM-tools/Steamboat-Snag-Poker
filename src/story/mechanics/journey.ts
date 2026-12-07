@@ -313,6 +313,8 @@ export interface HubOption {
   cost?: number;
   /** Only with this flag up. */
   flag?: string;
+  /** Only with one of these up (in place of `flag`); one ending in `:` stands for any flag that begins so (`cattleRun:` for a run on any day). */
+  anyFlag?: string[];
   /** Not with any of these flags up. */
   notFlag?: string[];
   /** Only from this day of the voyage, and until this one. */
@@ -320,6 +322,8 @@ export interface HubOption {
   to?: number;
   /** Only for these days, counted from a day the voyage remembers (Gaylord's ten at bingo). */
   during?: Stay;
+  /** Not for these days, counted from the last time the voyage remembers (a job done: it rests a while). */
+  notDuring?: Stay;
   /** Only with this much coal aboard. */
   coal?: number;
   /** Only while you hold this snag (the strikers' pamphlets, to hand out). */
@@ -800,6 +804,8 @@ export function hubOptions(state: JourneyState, story: StoryDef): { option: HubO
       (option) =>
         (!option.times || option.times.includes(state.time)) &&
         (!option.flag || state.flags.includes(option.flag)) &&
+        (!option.anyFlag || option.anyFlag.some((f) => (f.endsWith(':') ? state.flags.some((x) => x.startsWith(f)) : state.flags.includes(f)))) &&
+        (!option.notDuring || !staying(state, option.notDuring)) &&
         !option.notFlag?.some((f) => state.flags.includes(f)) &&
         state.mornings >= (option.from ?? 0) &&
         state.mornings <= (option.to ?? Infinity) &&
@@ -1407,7 +1413,8 @@ export interface Stay {
   days: number;
 }
 export function staying(state: JourneyState, stay: Stay): boolean {
-  const f = state.flags.find((x) => x.startsWith(`${stay.since}:`));
+  // (The last it was begun: a job done again starts its rest again.)
+  const f = [...state.flags].reverse().find((x) => x.startsWith(`${stay.since}:`));
   if (!f) return false;
   const from = Number(f.slice(stay.since.length + 1));
   return state.mornings >= from && state.mornings < from + stay.days;
