@@ -17,6 +17,7 @@ export const en = {
   'title.tagline.10': 'As Decreed by the River Code',
   'title.tagline.11': 'Card Sharps, Shallow Waters, Stinking Hides',
   // On an iPhone in the browser, under the tagline, till tapped.
+  'title.homeTip': 'Prefer full screen',
   'title.homeHint': 'To play full screen, add Snag Poker to your Home Screen: tap Share, then Add to Home Screen. Open the game from the shortcut this creates.',
   // The topics the Captain can ask the crew about at the deck game, the same three always (the questions are in crew.cue).
   'deck.topic.engine': 'Engine',

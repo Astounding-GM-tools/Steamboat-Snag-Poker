@@ -30,21 +30,17 @@
   let confirmAbandon = $state(false);
 
   /**
-   * On an iPhone in the browser (not opened from the home screen): a word on playing it full screen. An
-   * iPhone won't let a page take the whole screen, but a home-screen icon opens it without the browser's
-   * bars (the manifest asks for full screen). Until tapped away; then never again on this phone.
+   * On an iPhone in the browser (not opened from the home screen): a tip on playing it full screen, two words
+   * under the tagline; a tap brings up how, as a caption over the card, and a tap puts it away. An iPhone
+   * won't let a page take the whole screen, but a home-screen icon opens it without the browser's bars (the
+   * manifest asks for full screen).
    */
-  const HOME_HINT_KEY = 'wwr.homeHint';
   const onIphone = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent);
   const installed =
     typeof window !== 'undefined' &&
     ((navigator as Navigator & { standalone?: boolean }).standalone === true || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
-  let homeHint = $state(false);
-  try {
-    homeHint = onIphone && !installed && localStorage.getItem(HOME_HINT_KEY) !== 'seen';
-  } catch {
-    homeHint = onIphone && !installed;
-  }
+  const homeHint = onIphone && !installed;
+  let homeTip = $state(false);
   /**
    * The story's newest chapter, and whether this player has begun it: Story is marked New till they do (a new
    * chapter released, the number goes up, and it's New again).
@@ -66,15 +62,6 @@
     }
     onstory(afresh);
   }
-  function seenHint() {
-    homeHint = false;
-    try {
-      localStorage.setItem(HOME_HINT_KEY, 'seen');
-    } catch {
-      // (Not remembered: it'll say so again next time.)
-    }
-  }
-
   function newVoyage() {
     if (savedMonth) confirmAbandon = true;
     else onstart();
@@ -99,7 +86,8 @@
       <span class="line-2">{t('title.line2')}</span>
     </h1>
     <p class="tagline">{t(`title.tagline.${tagline}`)}</p>
-    {#if homeHint}<button class="home-hint" onclick={seenHint}>{t('title.homeHint')}</button>{/if}
+    {#if homeHint}<button class="ladder-link home-hint" onclick={() => (homeTip = true)}>{t('title.homeTip')}</button>{/if}
+    {#if homeTip}<button class="home-tip" onclick={() => (homeTip = false)}>{t('title.homeHint')}</button>{/if}
   </div>
   </div>
 
@@ -246,18 +234,36 @@
     font-style: italic;
     color: var(--grey);
   }
-  /* A note, not a menu button: small, under the tagline, gone at a tap. */
+  /* A tip, not a menu button: two words under the tagline, dotted underneath, as a hand's name is at the table. */
   .home-hint {
     display: block;
-    margin: 0.8rem auto 0;
-    padding: 0.35em 0.7em;
-    background: none;
-    border: 1px dashed var(--grey);
-    color: var(--paper);
+    margin: 0.6rem auto 0;
+    color: var(--grey);
     font-family: var(--body-font);
     font-size: 0.8rem;
-    line-height: 1.35;
+  }
+  .menu:has(> .home-tip) > .icon {
+    visibility: hidden;
+  }
+  /* How: a caption over the card (the caption's frame, as at the table), gone at a tap. */
+  .home-tip {
+    position: absolute;
+    inset: 0.5rem;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 1rem 1.4rem;
+    background: #0c0c0b;
+    border: 2px solid var(--paper);
+    border-radius: 0;
+    outline: 1px solid var(--paper);
+    outline-offset: 4px;
+    color: var(--paper);
+    font-family: var(--body-font);
+    font-size: 1rem;
+    line-height: 1.4;
     text-wrap: balance;
+    white-space: normal;
     cursor: pointer;
   }
   .menu {
