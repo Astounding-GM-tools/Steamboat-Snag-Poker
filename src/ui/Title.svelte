@@ -45,6 +45,27 @@
   } catch {
     homeHint = onIphone && !installed;
   }
+  /**
+   * The story's newest chapter, and whether this player has begun it: Story is marked New till they do (a new
+   * chapter released, the number goes up, and it's New again).
+   */
+  const CHAPTER = 1;
+  const CHAPTER_KEY = 'wwr.chapterBegun';
+  let begun = 0;
+  try {
+    begun = Number(localStorage.getItem(CHAPTER_KEY) ?? 0);
+  } catch {
+    // (Not known: New till it's begun here.)
+  }
+  const chapterNew = $derived(!storySaved && begun < CHAPTER);
+  function begin(afresh?: boolean) {
+    try {
+      localStorage.setItem(CHAPTER_KEY, String(CHAPTER));
+    } catch {
+      // (Not remembered: New again next time.)
+    }
+    onstory(afresh);
+  }
   function seenHint() {
     homeHint = false;
     try {
@@ -107,7 +128,7 @@
           {#if import.meta.env.DEV && storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
           <!-- Until the launch, in every build (a phone too): the page fetched afresh, new files and all. Out before release (docs/next.md). -->
           <button class="ghost" onclick={() => location.reload()}>Reload game (dev)</button>
-          <button class="ghost" onclick={() => onstory()}>{storySaved ? t('title.storyContinue') : t('title.story')}</button>
+          <button class="ghost" onclick={() => begin()}>{storySaved ? t('title.storyContinue') : t('title.story')}{#if chapterNew}<span class="new">{t('title.new')}</span>{/if}</button>
           {#if savedMonth}
             <button class="ghost" onclick={newVoyage}>{t('title.league')}</button>
             <button onclick={oncontinue}>{t('title.continue')}</button>
@@ -268,6 +289,19 @@
   }
   .menu {
     padding-bottom: 1.5rem;
+  }
+  /* A chapter not yet begun: a small stamp on Story. */
+  .new {
+    display: inline-block;
+    margin-left: 0.6em;
+    padding: 0.05em 0.4em;
+    font-size: 0.7em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 0.15em;
+    color: var(--ink);
+    background: var(--paper);
+    border-radius: 2px;
   }
   .game-title {
     line-height: 1;
