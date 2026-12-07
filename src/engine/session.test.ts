@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { legalActions } from './round';
 import { Rng } from './rng';
 import { DEFAULT_CONFIG } from './config';
+import { jokerCard } from './cards';
 import { newSession, nextSessionHand, playOn, submit, waitingFor, type TableSession } from './session';
 
 const players = [
@@ -93,5 +94,23 @@ describe('an ally at an attrition table', () => {
     }
     expect(sideWon).toBeGreaterThan(0);
     expect(chainWon).toBeGreaterThan(0);
+  });
+});
+
+describe('a seat that hands a snag on', () => {
+  it('never ends a hand holding both: the one goes to whoever it is meant for, even out of the game', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      let s = newSession(seed, [
+        { id: 'a', ai: 'careful', money: 20 },
+        { id: 'b', ai: 'careful', money: 1, jokers: [] },
+        { id: 'c', ai: 'stubborn', money: 40, jokers: [jokerCard(29), jokerCard(30)], passes: [{ snag: 29, while: 30, to: 'b' }] },
+      ], { ...DEFAULT_CONFIG, totalJokers: 0, jokerForfeit: 1 });
+      while (s.phase === 'hand') s = playOn(s);
+      const c = s.seats.find((p) => p.id === 'c')!;
+      const both = [29, 30].every((i) => c.jokers.some((j) => j.index === i));
+      expect(both, `seed ${seed}`).toBe(false);
+      // (Wherever Trust went, it's still at the table: handed on, not lost.)
+      expect(s.seats.some((p) => p.jokers.some((j) => j.index === 29)), `seed ${seed}`).toBe(true);
+    }
   });
 });

@@ -19,7 +19,7 @@ import { BOAT, CREW, GIVE_UP_CHAIR, HELM_STEADY, HIRE_DAYS, ITEMS, STARTING_CREW
 import { Rng } from '../../engine/rng';
 import type { PlaceName } from '../map/places';
 import type { Action, RoundResult, RoundState } from '../../engine/round';
-import { newSession, nextSessionHand, playOn, seatOf, submit, waitingFor, type TableSession } from '../../engine/session';
+import { newSession, nextSessionHand, playOn, seatOf, submit, waitingFor, type Pass, type TableSession } from '../../engine/session';
 import { FIXABLE, REPAIRABLE, SNAGS, coveredHands, snagDef } from './snags';
 
 /** A line said in a caption: by someone (a character's id, `willie`, `you`), or the intertitle's own words (no `who`). */
@@ -54,6 +54,8 @@ export interface Rival {
   ally?: boolean;
   /** A pilot at your wheel (Ellie): her stack is the crew's Power, and this much more for each tier of helm above stock (`pilotStack`), not `money`. */
   pilot?: number;
+  /** Snags they hand on to someone else at the table (engine `passes`). */
+  passes?: Pass[];
 }
 
 export interface EncounterDef {
@@ -1162,6 +1164,7 @@ function seat(state: JourneyState, def: EncounterDef) {
           jokers: distinctSnags((r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard), taken),
           ...(r.obstacle ? { obstacle: true } : {}),
           ...(r.ally ? { ally: true } : {}),
+          ...(r.passes ? { passes: r.passes } : {}),
         }));
   const session = newSession(seed, [me, ...rivals, ...guests, ...joined], { ...STORY_CONFIG, ...def.rules });
   state.rngState = rng.state;

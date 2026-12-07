@@ -1104,11 +1104,11 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(ids(at(4, 'evening', ['met:deckIntel', 'said:inLaws', 'passengers:inLaws']))).not.toContain('derryBelle');
   });
 
-  it('deals Trust and Charm aboard the Belle, for that table only, on a stack of its own; both on the in-laws, and the question’s put', () => {
+  it('deals Trust and Charm aboard the Belle, for that table only, on the morning’s Power; both on the in-laws, and the question’s put', () => {
     let s = proceed(goTo(at(4, 'evening', ['met:deckIntel', 'met:bingo', 'said:inLaws']), RIVER, 'derryBelle'), RIVER);
     expect(s.encounter?.def.id).toBe('derryBelle');
     const me = s.encounter!.session.seats[0];
-    expect(me.money).toBe(12);
+    expect(me.money).toBe(morningStrength(s));
     expect(me.jokers.map((j) => j.index).sort()).toEqual([29, 30]);
     const power = s.strength;
     // Both on the in-laws (as if lost to them): the question comes at the verdict, Passengers among the answers.

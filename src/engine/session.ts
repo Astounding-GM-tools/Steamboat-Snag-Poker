@@ -20,6 +20,9 @@
  * - **fixes**: snags a seat will see to (a crew member who fixes them): when
  *   one comes to it, it says so (`settled.absorbed`), and holds it like any
  *   snag till the table's done. What happens to it then is the story's.
+ * - **passes**: a snag that comes to a seat while it holds another goes on to
+ *   someone else at the table, as the hand settles (the Derry Belle: Trust on
+ *   a charmed Finlay is Morag's).
  */
 import { chooseAction, viewFor } from './ai';
 import { isJoker, jokerCard, type JokerCard } from './cards';
@@ -45,6 +48,15 @@ export interface SessionSeat {
   cover?: number[];
   /** Snag indices this seat fixes: noted when they come to it, held like any snag till the table's done. */
   fixes?: number[];
+  /** Snags this seat hands on: `snag`, held while it holds `while`, goes to the seat `to` (by id) as a hand settles. */
+  passes?: Pass[];
+}
+
+/** A snag a seat hands on: see `passes`. */
+export interface Pass {
+  snag: number;
+  while: number;
+  to: string;
 }
 
 export interface TableSession {
@@ -79,6 +91,7 @@ export interface SessionPlayer {
   ally?: boolean;
   cover?: number[];
   fixes?: number[];
+  passes?: Pass[];
 }
 
 /** A new table: the players in their seats, everyone with the same purse unless given one, and the first hand dealt. */
@@ -99,6 +112,7 @@ export function newSession(seed: number, players: SessionPlayer[], config: Rules
       ...(p.ally ? { ally: true } : {}),
       ...(p.cover ? { cover: p.cover } : {}),
       ...(p.fixes ? { fixes: p.fixes } : {}),
+      ...(p.passes ? { passes: p.passes } : {}),
     })),
     button: rng.int(players.length),
     pool: Array.from({ length: config.totalJokers }, (_, i) => jokerCard(i)),
@@ -234,6 +248,15 @@ function settle(session: TableSession) {
     for (const j of now.slice(had)) absorbed.push({ seat: k, snag: j.index });
     p.jokers = seat.jokers;
   });
+  // Snags handed on: one that's come to a seat while it holds another goes on to whoever it's meant for.
+  for (const p of session.seats)
+    for (const pass of p.passes ?? []) {
+      const to = session.seats.find((q) => q.id === pass.to);
+      const k = p.jokers.findIndex((j) => j.index === pass.snag);
+      // (Even to someone gone from the table: it's freely given, not won.)
+      if (!to || k < 0 || !p.jokers.some((j) => j.index === pass.while)) continue;
+      to.jokers.push(...p.jokers.splice(k, 1));
+    }
   session.settled = { covered, absorbed };
   session.pool.push(...res.returnedToPool);
   for (const p of session.seats) if (!p.out && p.money <= 0) p.out = true;

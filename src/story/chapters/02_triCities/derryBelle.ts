@@ -5,30 +5,40 @@
  * and they'll listen. Take them up to Dubuque, and Voss has no need of Gaylord: noon is Snag again.
  * What's said is in derryBelle.cue.
  */
-import { BELLE_SNAGS, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
+import { BELLE_SNAGS, morningStrength, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { FLAG } from '../../flags';
 import { mapLines, placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
 
 /** The in-laws, at the table. */
 const IN_LAWS = ['finlay', 'morag'];
-/** How long the evening's game goes on, and what each brings to it. */
+/** How long the evening's game goes on. */
 const BELLE_HANDS = 6;
-const BELLE_STACK = 12;
+/**
+ * What each brings to it. You, the morning's Power (the boat as she is: her boiler, her engine, her crew fed or
+ * not); Voss as much (the Belle's a fine boat), but he'd as soon not win, and plays stubborn. Finlay, the rich
+ * fool, a tall stack he throws about. Morag, the best player at the table and the slimmest purse: the clever wife.
+ */
+const FINLAY_STACK = 45;
+const MORAG_STACK = 10;
 
-export const belleGame = (_state?: JourneyState): EncounterDef => ({
-  id: 'derryBelle',
-  stake: 'strength',
-  rivals: [
-    { id: 'voss', ai: 'careful', money: BELLE_STACK },
-    { id: 'morag', ai: 'careful', money: BELLE_STACK },
-    { id: 'finlay', ai: 'loose', money: BELLE_STACK },
-  ],
-  goal: { type: 'evening' },
-  hands: BELLE_HANDS,
-  stack: BELLE_STACK,
-  dealt: [BELLE_SNAGS.trust, BELLE_SNAGS.charm],
-});
+export const belleGame = (state?: JourneyState): EncounterDef => {
+  const power = state ? morningStrength(state) : 18;
+  return {
+    id: 'derryBelle',
+    stake: 'strength',
+    rivals: [
+      { id: 'voss', ai: 'stubborn', money: power },
+      { id: 'morag', ai: 'careful', money: MORAG_STACK },
+      // The way to Morag is through Finlay: Trust that comes to him while he's charmed, he hands to her (even out of the game).
+      { id: 'finlay', ai: 'anarchist', money: FINLAY_STACK, passes: [{ snag: BELLE_SNAGS.trust, while: BELLE_SNAGS.charm, to: 'morag' }] },
+    ],
+    goal: { type: 'evening' },
+    hands: BELLE_HANDS,
+    stack: power,
+    dealt: [BELLE_SNAGS.trust, BELLE_SNAGS.charm],
+  };
+};
 
 export const derryBelle = (state: JourneyState): Step[] => [
   { type: 'caption', lines: [], log: [{ text: 'The Captain rowed across to the Derry Belle, for cards with Captain Voss.', kind: 'record' }] },
