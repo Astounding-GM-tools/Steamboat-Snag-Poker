@@ -4,7 +4,7 @@
    * (docs/map.md, "How to nudge"). Drag the red line to pull it where it should go: that's a nudge, a
    * spot, a push and a reach. Each shows as a dot (its spot) and a handle (where it pushes the line
    * to): drag the handle to change the push, the dot to move the spot; the wheel over either, or
-   * [ and ], to change the reach. Freeze holds the view still (she steams on out of it) while you work.
+   * , and . (or 1 and 2, or [ and ]), to change the reach. Freeze holds the view still (she steams on out of it) while you work.
    * Delete takes the one picked away. Save writes them to the repo
    * (src/story/map/nudges.json, through the dev server); Copy puts them on the clipboard instead.
    *
@@ -113,8 +113,9 @@
   function key(e: KeyboardEvent) {
     if (picked === null || (e.target as HTMLElement)?.closest?.('input, textarea')) return;
     if (e.key === 'Delete' || e.key === 'Backspace') remove(picked);
-    else if (e.key === ']') resize(picked, 1.1);
-    else if (e.key === '[') resize(picked, 1 / 1.1);
+    // (Keys without Shift on any keyboard, a Norwegian one too: , and . or 1 and 2; [ and ] as well.)
+    else if (e.key === ']' || e.key === '.' || e.key === '2') resize(picked, 1.1);
+    else if (e.key === '[' || e.key === ',' || e.key === '1') resize(picked, 1 / 1.1);
     else if (e.key === 'Escape') picked = null;
     else return;
     e.preventDefault();
@@ -176,7 +177,7 @@
 
 <div class="panel">
   <strong>{label}: {store.list.length}{dirty ? ' (unsaved)' : ''}</strong>
-  <p>Drag the line to bend it. Drag a handle to push, a dot to move; wheel or [ ] for the reach; Delete removes.</p>
+  <p>Drag the line to bend it. Drag a handle to push, a dot to move; wheel, or , and . (1 and 2) for the reach; Delete removes.</p>
   <div class="row">
     <button onclick={save} disabled={!dirty}>Save to repo</button>
     <button onclick={copy}>Copy</button>

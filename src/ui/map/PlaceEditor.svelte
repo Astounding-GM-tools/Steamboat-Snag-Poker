@@ -3,7 +3,7 @@
    * Development only (`?places` in the address): the places on the chart (src/story/map/places.json),
    * shown and moved over it. Each place set is a dot (where she lies, or what the view looks at) with its
    * name; a mooring's view spot is a square, tied to it. Drag either. Pick a place in the list to go to it;
-   * one not set yet is put in the middle of the view with Put it here. For a mooring, [ and ] turn her
+   * one not set yet is put in the middle of the view with Put it here. For a mooring, , and . (or 1 and 2, or [ and ]) turn her
    * (5° at a time) and the arrow keys shift her (2 px; with Shift, 10): she lies there as you go. Hold the
    * view to look round the chart freely (drag to pan, the wheel to zoom); let go and it follows her again.
    * Save writes the file through the dev server; Copy puts it on the clipboard instead.
@@ -118,8 +118,9 @@
   function key(e: KeyboardEvent) {
     if ((e.target as HTMLElement)?.closest?.('input, textarea, select')) return;
     const step = e.shiftKey ? 10 : 2;
-    if (e.key === '[') turn(-TURN_STEP);
-    else if (e.key === ']') turn(TURN_STEP);
+    // (Keys without Shift on any keyboard, a Norwegian one too: , and . or 1 and 2; [ and ] as well.)
+    if (e.key === '[' || e.key === ',' || e.key === '1') turn(-TURN_STEP);
+    else if (e.key === ']' || e.key === '.' || e.key === '2') turn(TURN_STEP);
     else if (e.key === 'ArrowLeft') shift(-step, 0);
     else if (e.key === 'ArrowRight') shift(step, 0);
     else if (e.key === 'ArrowUp') shift(0, -step);
@@ -198,7 +199,7 @@
       <p><strong>{picked}</strong></p>
       {#if pickedPlace}
         <p>At {pickedPlace.at.map(Math.round).join(', ')}{pickedPlace.look ? `; view on ${pickedPlace.look.map(Math.round).join(', ')}` : ''}</p>
-        <p>Turned {deg(pickedPlace.turn)}° ([ ]), shifted {(pickedPlace.shift ?? [0, 0]).join(', ')} (arrows)</p>
+        <p>Turned {deg(pickedPlace.turn)}° (, and .), shifted {(pickedPlace.shift ?? [0, 0]).join(', ')} (arrows)</p>
         <p>
           <button onclick={putHere}>Move here</button>
           {#if pickedPlace.look}<button onclick={noLook}>No view spot</button>{:else}<button onclick={lookHere}>View spot here</button>{/if}
