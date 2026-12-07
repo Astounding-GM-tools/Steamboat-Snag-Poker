@@ -144,11 +144,19 @@ function spur(course: readonly Pt[], node: Pt, berth: Berth): Pt[] {
   const a = course[Math.max(0, i - 3)], b = course[Math.min(course.length - 1, i + 3)];
   const tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   let t: Pt = [(b[0] - a[0]) / tl, (b[1] - a[1]) / tl];
-  if ((berth.moored[0] - node[0]) * t[0] + (berth.moored[1] - node[1]) * t[1] < 0) t = [-t[0], -t[1]];
+  const ahead = (berth.moored[0] - node[0]) * t[0] + (berth.moored[1] - node[1]) * t[1];
+  if (ahead < 0) t = [-t[0], -t[1]];
   const k = Math.hypot(berth.moored[0] - node[0], berth.moored[1] - node[1]);
-  const p1: Pt = [node[0] + t[0] * k * 0.4, node[1] + t[1] * k * 0.4];
+  // Along the river only as far as the berth lies along it: one just across from its node isn't overshot and hooked back to.
+  const pull = Math.max(k * 0.1, Math.min(k * 0.4, Math.abs(ahead) * 0.7));
+  const p1: Pt = [node[0] + t[0] * pull, node[1] + t[1] * pull];
   const reach = Math.min(250, k * 0.3);
-  const p2: Pt = [berth.moored[0] + berth.out[0] * reach, berth.moored[1] + berth.out[1] * reach];
+  // In from the channel: from the nearest of her course to the berth (how she lies there is reckoned for the whole
+  // leg, and at a berth across the river from it, like the Derry Belle's, comes in from the wrong side and curls).
+  const c = course[nearestOn(course, berth.moored)];
+  const cl = Math.hypot(c[0] - berth.moored[0], c[1] - berth.moored[1]);
+  const from: Pt = cl > 1 ? [(c[0] - berth.moored[0]) / cl, (c[1] - berth.moored[1]) / cl] : berth.out;
+  const p2: Pt = [berth.moored[0] + from[0] * reach, berth.moored[1] + from[1] * reach];
   return sampled(node, p1, p2, berth.moored);
 }
 
