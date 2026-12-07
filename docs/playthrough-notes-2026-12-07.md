@@ -58,5 +58,14 @@ say nothing about tuning).
   the Captain (two Busted Boilers, Fatigue), as losing hands go.
 - (Checked earlier today: Aunt Callie at Hampton, four captions, timed; the Long Reach's table follows.)
 
-To do next in the pane: the end of Campbell's push (does the Turn back / Push again conversation come up
-between days?), the Long Reach with Aunt Callie at the wheel, and the top (LeClaire, the chapter's end).
+- **The end of a push at Campbell's:** the fork now plays as a conversation over the chart: Gus, "Halfway up
+  the chain, Captain!", answered Turn back | Push again; the boat in view above it. Push again: straight back
+  to the table, another load burned. Works.
+- **Question for you: the coal count at the fork.** Over the chart a conversation hides the status bar, so the
+  Captain decides to push again or turn back without seeing how much coal is left (the old page showed it).
+  Gus says it between pushes at the table ("Spent a load of coal, Captain. 5 left."), but not at the fork.
+  Either the status bar stays up over conversations on the chart, or Gus's line at the fork says the coal.
+  (Not changed: a choice for you.)
+
+Stopped here for the day (usage). Still to do in the pane: Campbell's cleared, the Long Reach with Aunt Callie
+at the wheel, and the top (LeClaire, the chapter's end).
