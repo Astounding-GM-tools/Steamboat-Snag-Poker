@@ -19,13 +19,17 @@
   let { entries, today, onclose }: Props = $props();
 
   const days = $derived([...new Set(entries.map((e) => e.day))].sort((a, b) => a - b));
-  let day = $state(untrack(() => today));
+  /** Where it opens: today's page, or, nothing written on it yet, the last he wrote on (last night's, say). */
+  const opening = (on: number) => (entries.some((e) => e.day === on) ? on : (days.filter((d) => d < on).at(-1) ?? on));
+  let day = $state(untrack(() => opening(today)));
   // A new day begun while it's open: turn to it.
   $effect(() => {
-    day = today;
+    day = opening(today);
   });
   const page = $derived(entries.filter((e) => e.day === day));
-  const at = $derived(days.indexOf(day));
+  /** The pages either side of this one (by day: an empty page has none of its own). */
+  const earlier = $derived(days.filter((d) => d < day).at(-1));
+  const later = $derived(days.find((d) => d > day));
   /** How many lines were on the page when it was opened (or turned to): any after are new, and type themselves. */
   let known = $state(untrack(() => entries.filter((e) => e.day === today).length));
   $effect(() => {
@@ -44,9 +48,9 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="log" role="dialog" tabindex="-1" aria-label={t('log.title')} onclick={(e) => e.stopPropagation()}>
   <header>
-    <button class="turn" disabled={at <= 0} onclick={() => (day = days[at - 1])} aria-label={t('log.earlier')}>‹</button>
+    <button class="turn" disabled={earlier === undefined} onclick={() => earlier !== undefined && (day = earlier)} aria-label={t('log.earlier')}>‹</button>
     <h2>{t('log.page', { day })}</h2>
-    <button class="turn" disabled={at < 0 || at >= days.length - 1} onclick={() => (day = days[at + 1])} aria-label={t('log.later')}>›</button>
+    <button class="turn" disabled={later === undefined} onclick={() => later !== undefined && (day = later)} aria-label={t('log.later')}>›</button>
     <button class="close" onclick={onclose} aria-label={t('log.close')}>×</button>
   </header>
   <div class="sheet" bind:this={sheet}>
