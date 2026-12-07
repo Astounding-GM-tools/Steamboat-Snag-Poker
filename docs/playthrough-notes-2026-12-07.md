@@ -26,7 +26,6 @@ content (wording, tuning, the story) is only noted, for the author.
 
 ### Additional authors notes
 - Managed to get stuck on broke again! Did the cattle ferry, got to the mercantile, sold some valvage, and then - being stupid I guess - went to bettendorf and got fleeced by the very gamblers Steamboat Bill told me to stay away from! Reduced to $0, I again had no money to lose to the striking miners, and no more cattle freighting to do; it is gone from the menu now!
-- I'm not imaginging it: there is a content shift on the Long Press Alert. Looks like the button content is changing width or something, it's pretty quick, but something is happenening there.
 
 
 

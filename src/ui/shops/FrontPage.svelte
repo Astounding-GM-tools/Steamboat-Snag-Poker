@@ -176,9 +176,14 @@
     cursor: pointer;
     transition: transform 0.12s;
   }
-  .ad:hover,
   .ad:focus-visible {
     transform: rotate(-0.8deg) scale(1.02);
+  }
+  /* (Where a pointer really hovers: on a touch screen a tapped ad stayed tilted.) */
+  @media (hover: hover) {
+    .ad:hover {
+      transform: rotate(-0.8deg) scale(1.02);
+    }
   }
   .ad > span {
     display: block;

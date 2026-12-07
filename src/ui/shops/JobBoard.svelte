@@ -58,9 +58,14 @@
     text-align: center;
     transition: transform 0.12s;
   }
-  .job:hover:not(:disabled),
   .job:focus-visible {
     transform: rotate(-0.8deg) scale(1.02);
+  }
+  /* (Where a pointer really hovers: on a touch screen a tapped job stayed tilted.) */
+  @media (hover: hover) {
+    .job:hover:not(:disabled) {
+      transform: rotate(-0.8deg) scale(1.02);
+    }
   }
   .job:disabled {
     cursor: default;

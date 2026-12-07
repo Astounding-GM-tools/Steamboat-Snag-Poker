@@ -162,8 +162,11 @@
   .face.passive {
     cursor: default;
   }
-  .face:hover:not(.passive) {
-    transform: translateY(-4px) rotate(-1deg);
+  /* (Where a pointer really hovers: on a touch screen a tapped card stayed lifted.) */
+  @media (hover: hover) {
+    .face:hover:not(.passive) {
+      transform: translateY(-4px) rotate(-1deg);
+    }
   }
   .selected {
     transform: translateY(-10px) rotate(-2deg) !important;
