@@ -1,17 +1,17 @@
 # For the morning
 
-## 2026-12-03
+## 2026-12-07
 
-1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the titles on the chart ("The Best / Intentions" out of Muscatine, "Chapter One" as The Sandbar lifts, "Grease and Sand" at the next slide), how often pots ride now kickers are gone ("Pot rides", "Pot rides again"), Gus after a river snag, the cattle freight as the way out when broke and out of coal.
-2. **Your words:** the home-screen hint (a draft).
-3. **Launch day:** take out "Reload game (dev)", last thing. Push.
+1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the crossings in the Tri-Cities (by entry points now: no sharp turns?), the Derry Belle as a set piece (your stack the morning's Power; Trust and Charm kept between evenings; the Passengers talk when it ends with none on your side), the spoken captions over the chart (one at a time, timed), the smoothed climb up the rapids, the titles on the chart, Gus after a river snag (and a lost crate's).
+2. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
-**Before launch: chapter one's content, all of it** (the author, 2026-12-06). Chapter two can wait for anything else; chapter one ships finished:
-- **The Tri-Cities, upbound:** every line worded (the dialogue pass below: Gaylord, bingo's verdicts, false calls, Aunt Callie at noon, the Help Wanted ads, the crew's reports).
-- **The Derry Belle:** Voss's welcome, Morag's line, Voss's "That's the evening", the blurb (and play it through: Trust and Charm onto the in-laws).
-- **The rapids:** the climb's course on the chart is laid; smooth it (a clean curve, not dozens of slightly uneven points).
-- **The Tri-Cities' short paths** between the landings (below, under Later: now for launch), and the odd jobs' routes.
-- The "wins the hand" verdict lines (no pot) are drafts too.
+**Before launch: chapter one's words** (all else for chapter one is done):
+- **The Tri-Cities' dialogue pass** (in `docs/manuscript.md`): Gaylord's thanks at Bettendorf, and his "Bingo, Captain. She said bingo. To me." for later evenings; bingo's verdicts (and Gaylord's tenth-day win: a line of its own?); the false calls; Aunt Callie's noon intro ("whoever wins this table" doesn't fit a bingo noon); the Help Wanted ads.
+- **Drafts of mine to word:** the "wins the hand" verdict lines at a table with no pot (`hr.*.hand` in en.ts).
+
+Maybe, if wanted: the cattle-ferry job actually running her across to the Iowa bank and back (today the job sails her to the ferry landing).
+
+Done (2026-12-06/07): talk out of the table; the Derry Belle (lines, quips, stacks, Trust via Finlay, snags kept between evenings); the climb's course smoothed; the Tri-Cities crossings (places moved, entry points); spoken captions over the chart as conversations.
 
 Chapter two or later: the status bar's gauges; the small cards on very short screens (rarer now).
 
