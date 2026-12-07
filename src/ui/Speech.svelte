@@ -173,6 +173,15 @@
     return () => clearTimeout(id);
   });
 
+  // The notch glides only once the caption's been up a moment (its first place taken at once).
+  let glide = $state(false);
+  $effect(() => {
+    void line;
+    glide = false;
+    const id = setTimeout(() => (glide = true), 120);
+    return () => clearTimeout(id);
+  });
+
   // Swiped aside: a line that can be passed by (it has no answer to wait for) goes the way it's flung.
   const SWIPE_PX = 70;
   let drag = $state<{ x: number; y: number } | null>(null);
@@ -228,6 +237,7 @@
   style:translate={dx ? `${dx}px 0` : null}
   style:opacity={dx ? Math.max(0.3, 1 - Math.abs(dx) / 300) : null}
   class:dragging={drag !== null}
+  class:glide
   role="status"
   aria-live="polite"
 >
@@ -279,6 +289,11 @@
     cursor: pointer;
     touch-action: pan-y;
     transition: translate 0.2s ease-out, opacity 0.2s ease-out;
+  }
+  /* Once it's up, the notch glides to its place as the table settles under it, slowly: never a jump. (Not as it
+     comes up: then its first place is taken at once, not glided to from the last caption's.) */
+  .glide {
+    transition: translate 0.2s ease-out, opacity 0.2s ease-out, --notch 1.2s ease-in-out;
   }
   .dragging {
     transition: none;

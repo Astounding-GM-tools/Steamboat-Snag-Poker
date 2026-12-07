@@ -20,7 +20,7 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { sailLine } from './sail';
-  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, walker, type Berth } from './crossing';
+  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, upstreamAt, walker, type Berth } from './crossing';
   import { crossingNudges, nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
@@ -702,32 +702,60 @@
    * Bézier through her way out from each berth, both drawn down the river: her bow follows the curve,
    * coming round from the bank at the start and into it at the end.
    */
-  const SAIL_MS = 5600;
+  /** Her pace across town (map px a second): a steady paddle, unhurried, as seen in close. */
+  const CROSSING_SPEED = 140;
   /** Sailing across town: the view draws back halfway to the river's height for the crossing, and comes down to her new berth. */
   let sailing = false;
   function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route?: Pt[] | null) {
     cancelAnimationFrame(berthRaf);
     // (The way across: by the town's nodes, or reckoned; bent by the crossings' own nudges where it would cut over land.)
     const { at, total } = walker(route ?? crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list));
-    // (A longer way takes longer: the lower town to the upper is a good sail.)
-    const ms = SAIL_MS * Math.max(0.8, Math.min(2.2, total / 1500));
     const short = (d: number) => ((((d % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     const blend = (from: number, to: number, k: number) => from + short(to - from) * k;
-    departWheel = 'ahead';
-    departEffort = 0.5;
+    const tangent = (share: number) => {
+      const p = at(share), q = at(Math.min(1, share + 0.01));
+      return Math.atan2(q[1] - p[1], q[0] - p[0]);
+    };
+    /**
+     * As a boat does it: off the berth stern first (bow still to the bank), round in the water to face her way,
+     * along it bow first at a steady pace (a long way takes longer: the lower town to the upper is a good sail),
+     * and in to the next berth bow first. Never sideways, never backwards along her way.
+     */
+    const backShare = Math.min(0.12, 160 / (total || 1));
+    const backMs = 1600, turnMs = 1400, landMs = 1200;
+    const runMs = Math.max(3500, Math.min(26000, (total * (1 - backShare) / CROSSING_SPEED) * 1000));
+    const ms = backMs + turnMs + runMs + landMs;
+    const faced = tangent(backShare);
+    departWheel = 'astern';
+    departEffort = 0.4;
     sailing = true;
-    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: ms * 0.4, easing: cubicInOut });
+    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: Math.min(ms * 0.4, 4000), easing: cubicInOut });
     const t0 = performance.now();
     let landing = false;
     const frame = (now: number) => {
-      const f = Math.min(1, (now - t0) / ms), e = ease(f);
-      const p = at(e), q = at(Math.min(1, e + 0.01));
-      const along = Math.atan2(q[1] - p[1], q[0] - p[0]);
-      const heading = e < 0.2 ? blend(a.heading, along, e / 0.2) : e > 0.85 ? blend(along, b.heading, (e - 0.85) / 0.15) : along;
+      const t = now - t0;
+      let p: Pt, heading: number;
+      if (t < backMs) {
+        // Backing off: out along the way, stern first, her bow still on the bank's side.
+        p = at(backShare * ease(t / backMs));
+        heading = a.heading;
+      } else if (t < backMs + turnMs) {
+        // Round, in the water, to face her way.
+        departWheel = 'ahead';
+        p = at(backShare);
+        heading = blend(a.heading, faced, ease((t - backMs) / turnMs));
+      } else {
+        const f = Math.min(1, (t - backMs - turnMs) / runMs);
+        const share = backShare + (1 - backShare) * ease(f);
+        p = at(share);
+        // (Coming in, the last of it: her bow round to lie as she lies there.)
+        const into = t - backMs - turnMs - runMs;
+        heading = into > 0 ? blend(tangent(0.999), b.heading, Math.min(1, into / landMs)) : tangent(Math.min(0.995, share));
+      }
       boat = { p, heading };
       cam.set(p, { duration: 0 });
-      if (!landing && f > 0.6) (landing = true), zoom.set(voyage.dockZoom, { duration: ms * 0.4, easing: cubicInOut });
-      if (f < 1) berthRaf = requestAnimationFrame(frame);
+      if (!landing && t > ms - Math.min(ms * 0.4, 4000)) (landing = true), zoom.set(voyage.dockZoom, { duration: Math.min(ms * 0.4, 4000), easing: cubicInOut });
+      if (t < ms) berthRaf = requestAnimationFrame(frame);
       else (departWheel = 'still'), (departEffort = 0), (sailing = false);
     };
     berthRaf = requestAnimationFrame(frame);
@@ -746,7 +774,10 @@
     const town = TRI_CITIES;
     for (const name of [...Object.values(town.nodes).flat(), ...(town.links ?? []).flat()]) {
       const p = places.list[name as keyof typeof places.list];
-      if (p) berths[name] = berthPose(p.at as Pt, up, start, length, p as { turn?: number; shift?: Pt });
+      if (!p) continue;
+      const pose = berthPose(p.at as Pt, up, start, length, p as { turn?: number; shift?: Pt });
+      // (At anchor: right at the spot, as she lies there.)
+      berths[name] = (town.anchored ?? []).includes(name) ? { ...pose, moored: [(p.at as Pt)[0] + ((p as { shift?: Pt }).shift?.[0] ?? 0), (p.at as Pt)[1] + ((p as { shift?: Pt }).shift?.[1] ?? 0)] } : pose;
     }
     return townRoute(town, from, to, berths, s.line, [-Math.cos(up), -Math.sin(up)], crossingNudges.list);
   }
@@ -780,7 +811,14 @@
     const ux = Math.cos(up), uy = Math.sin(up);
     const lies = berthPose(landing, up, start, length, berth);
     const [nx, ny] = lies.out;
-    const moored = lies.moored, into = lies.into;
+    // At anchor (out in the stream, not alongside): right there, bow upstream into the current (turned as set by eye).
+    const anchoredHere = (TRI_CITIES.anchored ?? []).some((n) => {
+      const p = places.list[n as keyof typeof places.list];
+      return !!p && p.at[0] === landing[0] && p.at[1] === landing[1];
+    });
+    const shiftBy = berth?.shift ?? [0, 0];
+    const moored: Pt = anchoredHere ? [landing[0] + shiftBy[0], landing[1] + shiftBy[1]] : lies.moored;
+    const into = anchoredHere ? upstreamAt(s.line, landing) + (berth?.turn ?? 0) : lies.into;
     // Coming round: the stern swings downstream, so the bow turns the short way past the bank's normal.
     const swing = ((((up - into) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
     /** Off the levee, and down the river: she backs out over the backing, and drifts down until the wheel turns ahead. */

@@ -106,6 +106,8 @@ export interface Town {
   nodes: Record<string, string[]>;
   /** Places joined to each other directly: the first is on her course's ways, the second reached only from it. */
   links?: [string, string][];
+  /** Places she lies at anchor, out in the stream, not alongside a bank: there she lies bow upstream, into the current. */
+  anchored?: string[];
 }
 
 /** The Tri-Cities: the lower town (the Mercantile, the anchorage), the middle (the landing, the depot, the bridge), the upper (Bettendorf, and the way out). */
@@ -116,7 +118,19 @@ export const TRI_CITIES: Town = {
     'upper tri-cities': ['bettendorf saloon', 'salvage camp', 'moline chain foot'],
   },
   links: [['cattle ferry', 'iowa bank']],
+  anchored: ['anchorage', 'derry belle'],
 };
+
+/** Up the river at a spot (radians): her course's heading at its nearest point there (the current runs the other way). */
+export function upstreamAt(course: readonly Pt[], q: Pt): number {
+  let best = 0, d = Infinity;
+  for (let i = 0; i < course.length; i++) {
+    const e = Math.hypot(course[i][0] - q[0], course[i][1] - q[1]);
+    if (e < d) (d = e), (best = i);
+  }
+  const a = course[Math.max(0, best - 5)], b = course[Math.min(course.length - 1, best + 5)];
+  return Math.atan2(b[1] - a[1], b[0] - a[0]);
+}
 
 /** A berth, as the way across needs it: where she lies, and her way out from it (and into it, arriving). */
 export interface Berth {

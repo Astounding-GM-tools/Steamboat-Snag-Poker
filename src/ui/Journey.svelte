@@ -1311,7 +1311,7 @@
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
             <li>
               <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}</small></span>
-              <button class="ghost" disabled={!open} onclick={() => (journey = goTo(journey, RIVER, option.id))}>{option.cost ? `$${option.cost}` : !open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}</button>
+              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => (journey = goTo(journey, RIVER, option.id))}>{option.cost ? `$${option.cost}` : !open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}</button>
             </li>
           {/each}
         </ul>
@@ -1678,6 +1678,14 @@
   .trader button {
     font-size: 0.95rem;
     padding: 0.3em 0.8em;
+  }
+  /* Shut for want of coal: says so small, in two short lines, not a button as big as the rest. */
+  .trader button.needs {
+    font-size: 0.72rem;
+    line-height: 1.15;
+    max-width: 5.5em;
+    white-space: normal;
+    padding: 0.25em 0.5em;
   }
   .warn,
   .note,

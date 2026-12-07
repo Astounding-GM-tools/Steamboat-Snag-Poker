@@ -13,9 +13,28 @@ How notes are kept: what happened, where (the day, the place, the table), and wh
 Bugs Claude finds are fixed and committed as it goes (noted here with the commit); anything about
 content (wording, tuning, the story) is only noted, for the author.
 
-## The author's, on the phone
+## The author's, on the phone (and a bit in the pane, it is a mix)
+- Tie in Bill's game: Tie ignored, pot does not ride (but then again there is no pot). Actually not a problem at all; it just progresses. We don't need to fix anything here, but I did notice it.
+- Reload game on the phone seems not to work, still old save.
+- Overlaying caption over the menu, which is not nestled up to the action buttons. So I was thinking we had the old code, but it is strange, because I do get the new button texts (Free to play and no way to pay) on the main menu buttons.
+- When anchoring on the river, the boat is always bow pointing upstream. Only when the gangplank is down, when it is moored on the bank or a dock, can the boat rest at 90 degrees against the current. But NEVER with the wheel towards the shore, only the bow, and only when moored on the bank or dock, never when "anchored downstream". The good thing is that we know what direction the current is flowing in, because it is in the same direction as the centreline, which we have!
+- Notch on the caption moves a bit after the caption loads. Doesnt look terrible, actually, but it would look better if it either dodnt happen at all, or happened a lot slower
+- Davenport Pilot Games menu option "Needs Coal" is a very big "sub-button"
+- Boat moves way, way too fast when zoomed in on tri cities
+- Cattle Ferry does not pay out. Not even a little game. And also: The boat does not end up on the other bank; Willie notes the job in the log, but the boat just sits on the bank. Maybe we can make the job a little game where the payout is what the captain ends the game with, but we make it so that the captain gets to play with buttons, but the cattle plays with coins. Or, perhaps even better: there is no ante at all, meaning that the captain is all in already from the first card is dealt. So the job only pays at all if the player wins; that's pretty easy and quite fun.
+- Boat movement: in the hub area, the boat slides and moves sideways and even backwards; I think we need to take a few moments to turn the boat in the right direction before moving anywhere. 
 
--
+### What became of them (Claude, 2026-12-07)
+
+- Bill's tie: nothing to fix.
+- Reload on the phone: it does fetch the new game (no service worker, and the live site revalidates); it keeps the saved voyage, by design. "Restart Story (dev)" is now on the title menu in every build till launch (docs/next.md), to start a fresh one on the phone.
+- The caption over the menu, not nestled up to the buttons: **which screen?** (The home-screen hint under the tagline, on an iPhone in the browser? Or Willie's word on the Tri-Cities page?) Not touched yet.
+- Anchoring: the anchorage and the Derry Belle are anchorages now (crossing.ts, `anchored`): she lies right at the spot, bow upstream into the current. Moored at a bank or a dock, bow to the bank as before. (Seen at the Derry Belle in the pane.) Worth a look: the Davenport landing has a 90° turn set by eye; check the wheel isn't to the bank.
+- The notch: it now glides to its place, slowly (1.2 s), once the caption's up, instead of jumping as the table settles.
+- "Needs coal" on the Pilot Games: small, in two short lines, not a button as big as the rest.
+- Too fast across the Tri-Cities: a steady pace now (140 map px a second), so a long way takes longer (up to about 26 s), not a fixed few seconds.
+- Sliding sideways and backwards: she backs off her berth stern first, turns in the water to face her way, steams along it bow first, and comes in bow first. (Not watched in the pane yet: check on the phone.)
+- The cattle ferry, no pay and no crossing: **a design choice for you** (a little game: buttons against coins, or all in from the first card, paid only if won?). Not touched yet.
 
 ## Claude's, in the pane
 

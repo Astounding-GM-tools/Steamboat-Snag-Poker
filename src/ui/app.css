@@ -365,6 +365,13 @@ button.ghost {
  * calc(n * var(--u)) where they'd say n rem). Registered, so it settles to a length where it's set
  * and is inherited as one (a seat's own container doesn't change it).
  */
+/* Where a caption's notch points up from (Speech.svelte): registered, so it can glide rather than jump. */
+@property --notch {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 @property --u {
   syntax: '<length>';
   inherits: true;
