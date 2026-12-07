@@ -64,6 +64,7 @@ All of these are in `docs/manuscript.md`:
 - **Chapter two:**
   - The in-laws pay their way (buttons, Power and Control, a few dollars a day), and become part of the crew.
   - They come aboard from LeClaire if the Captain didn't take them on (`docs/bingo.md`).
+  - Maybe mix up the deck game's reports: one a hand (after an answer, on to the deal), so the whole picture means lasting at the table. Kept as is for chapter one (the author, 2026-12-07).
 - **Lane calls:** back in a later chapter, made engaging (`StoryDef.laneCalls`).
 - **Locked snags:** an idea, set aside. Snags that can't be played, only raise the ante. The strike pamphlets are a candidate.
 - **Aunt Callie's snags, knocked out on the Long Reach:** they leave with her, and she comes back clean for the next push. Kept on purpose: it's what makes the Long Reach easier for a captain who doesn't make it on the first push.
