@@ -20,7 +20,7 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { sailLine } from './sail';
-  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, walker } from './crossing';
+  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, walker, type Berth } from './crossing';
   import { crossingNudges, nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
@@ -705,30 +705,55 @@
   const SAIL_MS = 5600;
   /** Sailing across town: the view draws back halfway to the river's height for the crossing, and comes down to her new berth. */
   let sailing = false;
-  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt) {
+  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route?: Pt[] | null) {
     cancelAnimationFrame(berthRaf);
-    // (The way across, bent by the crossings' own nudges where it would cut over land.)
-    const { at } = walker(crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list));
+    // (The way across: by the town's nodes, or reckoned; bent by the crossings' own nudges where it would cut over land.)
+    const { at, total } = walker(route ?? crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list));
+    // (A longer way takes longer: the lower town to the upper is a good sail.)
+    const ms = SAIL_MS * Math.max(0.8, Math.min(2.2, total / 1500));
     const short = (d: number) => ((((d % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     const blend = (from: number, to: number, k: number) => from + short(to - from) * k;
     departWheel = 'ahead';
     departEffort = 0.5;
     sailing = true;
-    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: SAIL_MS * 0.4, easing: cubicInOut });
+    zoom.set((voyage.dockZoom + voyage.steamZoom) / 2, { duration: ms * 0.4, easing: cubicInOut });
     const t0 = performance.now();
     let landing = false;
     const frame = (now: number) => {
-      const f = Math.min(1, (now - t0) / SAIL_MS), e = ease(f);
+      const f = Math.min(1, (now - t0) / ms), e = ease(f);
       const p = at(e), q = at(Math.min(1, e + 0.01));
       const along = Math.atan2(q[1] - p[1], q[0] - p[0]);
       const heading = e < 0.2 ? blend(a.heading, along, e / 0.2) : e > 0.85 ? blend(along, b.heading, (e - 0.85) / 0.15) : along;
       boat = { p, heading };
       cam.set(p, { duration: 0 });
-      if (!landing && f > 0.6) (landing = true), zoom.set(voyage.dockZoom, { duration: SAIL_MS * 0.4, easing: cubicInOut });
+      if (!landing && f > 0.6) (landing = true), zoom.set(voyage.dockZoom, { duration: ms * 0.4, easing: cubicInOut });
       if (f < 1) berthRaf = requestAnimationFrame(frame);
       else (departWheel = 'still'), (departEffort = 0), (sailing = false);
     };
     berthRaf = requestAnimationFrame(frame);
+  }
+  /**
+   * The way between two of a town's places by its nodes (crossing.ts), if both are in it: each place's berth
+   * worked out as she'd lie there, the nodes where they're set, her course between them.
+   */
+  function townWay(fromAt: Pt, toAt: Pt, up: number, start: Pt, length: number): Pt[] | null {
+    const s = sailed;
+    if (!s) return null;
+    const named = (q: Pt) => Object.entries(places.list).find(([, v]) => v && v.at[0] === q[0] && v.at[1] === q[1])?.[0];
+    const [from, to] = [named(fromAt), named(toAt)];
+    if (!from || !to) return null;
+    const berths: Record<string, Berth> = {};
+    const nodes: Record<string, Pt> = {};
+    const town = TRI_CITIES;
+    for (const name of [...Object.values(town.nodes).flat(), ...(town.links ?? []).flat()]) {
+      const p = places.list[name as keyof typeof places.list];
+      if (p) berths[name] = berthPose(p.at as Pt, up, start, length, p as { turn?: number; shift?: Pt });
+    }
+    for (const node of Object.keys(town.nodes)) {
+      const p = places.list[node as keyof typeof places.list];
+      if (p) nodes[node] = p.at as Pt;
+    }
+    return townRoute(town, from, to, berths, nodes, s.line, [-Math.cos(up), -Math.sin(up)], crossingNudges.list);
   }
   let departEffort = $state(0);
   let departWheel = $state<'ahead' | 'astern' | 'still'>('still');
@@ -782,7 +807,7 @@
       const sailing = !!from && !!was;
       if (from && was) {
         const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
-        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy]);
+        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length));
       } else if (from) glide(from, { p: moored, heading: into }, BERTH_MS);
       else boat = { p: moored, heading: into };
       // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).

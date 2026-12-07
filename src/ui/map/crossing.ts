@@ -93,3 +93,106 @@ export function walker(line: readonly Pt[]) {
   };
   return { total, at };
 }
+
+/**
+ * A town's ways by water, as nodes on her course (the river's centreline): each place served by one node, and a
+ * few places joined directly (a ferry and its far landing). She sails out from her berth along a gentle spur to
+ * its node, along her course to the other place's node, and in along that node's spur.
+ */
+export interface Town {
+  /** Each node (a place on her course) and the places it serves. */
+  nodes: Record<string, string[]>;
+  /** Places joined to each other directly, not by a node: the first is served by a node, the second only by it. */
+  links?: [string, string][];
+}
+
+/** The Tri-Cities: the lower town (the Mercantile, the anchorage), the middle (the landing, the depot, the bridge), the upper (Bettendorf, and the way out). */
+export const TRI_CITIES: Town = {
+  nodes: {
+    'lower tri-cities': ['anchorage', 'derry belle', 'mercantile', 'cattle ferry', 'rock river'],
+    'central tri-cities': ['coal depot', 'bridge piers', 'davenport landing'],
+    'upper tri-cities': ['bettendorf saloon', 'salvage camp', 'moline chain foot'],
+  },
+  links: [['cattle ferry', 'iowa bank']],
+};
+
+/** A berth, as the way across needs it: where she lies, and her way out from it (and into it, arriving). */
+export interface Berth {
+  moored: Pt;
+  out: Pt;
+}
+
+const sampled = (a: Pt, p1: Pt, p2: Pt, b: Pt, n = 60): Pt[] =>
+  Array.from({ length: n + 1 }, (_, i): Pt => {
+    const t = i / n, u = 1 - t;
+    return [u * u * u * a[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * b[0], u * u * u * a[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * b[1]];
+  });
+
+/** The point of her course nearest `q` (its index). */
+function nearestOn(course: readonly Pt[], q: Pt): number {
+  let best = 0, d = Infinity;
+  for (let i = 0; i < course.length; i++) {
+    const e = Math.hypot(course[i][0] - q[0], course[i][1] - q[1]);
+    if (e < d) (d = e), (best = i);
+  }
+  return best;
+}
+
+/** A node's spur to a berth: off along the river towards the berth's side, curving in to lie alongside it. */
+function spur(course: readonly Pt[], node: Pt, berth: Berth): Pt[] {
+  const i = nearestOn(course, node);
+  const a = course[Math.max(0, i - 3)], b = course[Math.min(course.length - 1, i + 3)];
+  const tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  let t: Pt = [(b[0] - a[0]) / tl, (b[1] - a[1]) / tl];
+  if ((berth.moored[0] - node[0]) * t[0] + (berth.moored[1] - node[1]) * t[1] < 0) t = [-t[0], -t[1]];
+  const k = Math.hypot(berth.moored[0] - node[0], berth.moored[1] - node[1]);
+  const p1: Pt = [node[0] + t[0] * k * 0.4, node[1] + t[1] * k * 0.4];
+  const reach = Math.min(250, k * 0.3);
+  const p2: Pt = [berth.moored[0] + berth.out[0] * reach, berth.moored[1] + berth.out[1] * reach];
+  return sampled(node, p1, p2, berth.moored);
+}
+
+/**
+ * The way from one of a town's places to another, by its nodes: null if either isn't in the town (the
+ * reckoned crossing does then). `berths` and `nodes` say where each lies; `course` is her course through it.
+ */
+export function townRoute(town: Town, from: string, to: string, berths: Record<string, Berth>, nodes: Record<string, Pt>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[] | null {
+  if (from === to) return null;
+  const nodeOf = (place: string) => Object.keys(town.nodes).find((n) => town.nodes[n].includes(place));
+  /** A place reached only by a link: the place it hangs off. */
+  const via = (place: string) => (nodeOf(place) ? null : (town.links ?? []).find(([, far]) => far === place)?.[0] ?? null);
+  const direct = (town.links ?? []).some(([a, b]) => (a === from && b === to) || (a === to && b === from));
+  const across = (a: string, b: string) => {
+    const [p, q] = [berths[a], berths[b]];
+    return p && q ? crossing(p.moored, p.out, q.moored, q.out, down) : null;
+  };
+  if (direct) return bend(across(from, to) ?? [], nudges);
+  // Out of a place reached by a link: across to where it hangs off first (and in, the other way, last).
+  const [start, end] = [via(from) ?? from, via(to) ?? to];
+  const [na, nb] = [nodeOf(start), nodeOf(end)];
+  if (!na || !nb || !berths[start] || !berths[end] || !nodes[na] || !nodes[nb]) return null;
+  const out = spur(course, nodes[na], berths[start]).reverse();
+  let trunk: Pt[] = [];
+  if (na !== nb) {
+    const [i, j] = [nearestOn(course, nodes[na]), nearestOn(course, nodes[nb])];
+    trunk = i <= j ? course.slice(i, j + 1) : course.slice(j, i + 1).reverse();
+  }
+  const inn = start === end ? [] : spur(course, nodes[nb], berths[end]);
+  const first = via(from) ? (across(from, start) ?? []) : [];
+  const last = via(to) ? (across(end, to) ?? []) : [];
+  const path = [...first, ...(start === end ? [] : [...out, ...trunk, ...inn]), ...last];
+  return path.length > 1 ? bend(path, nudges) : null;
+}
+
+/** A town's ways drawn piece by piece (the nudge bench): its trunk between the nodes, each node's spurs, its links. */
+export function townLines(town: Town, berths: Record<string, Berth>, nodes: Record<string, Pt>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[][] {
+  const out: Pt[][] = [];
+  const at = Object.keys(town.nodes)
+    .filter((n) => nodes[n])
+    .map((n) => ({ n, i: nearestOn(course, nodes[n]) }))
+    .sort((a, b) => a.i - b.i);
+  for (let k = 1; k < at.length; k++) out.push(course.slice(at[k - 1].i, at[k].i + 1));
+  for (const [n, served] of Object.entries(town.nodes)) for (const place of served) if (nodes[n] && berths[place]) out.push(spur(course, nodes[n], berths[place]));
+  for (const [a, b] of town.links ?? []) if (berths[a] && berths[b]) out.push(crossing(berths[a].moored, berths[a].out, berths[b].moored, berths[b].out, down));
+  return out.map((l) => bend(l, nudges));
+}

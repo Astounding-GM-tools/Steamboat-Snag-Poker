@@ -4,8 +4,8 @@
    * one's leg on the chart, nothing of the game over it: the course she sails drawn bold, every place marked
    * by name, the view free to roam (drag to pan, wheel to zoom, the buttons to jump). The nudge editor lies
    * over it as in the game (`?nudge`): drag the red line to bend it, the handles to push, Save to repo.
-   * Crossings: the ways across the Tri-Cities from berth to berth, every pair, with nudges of their own
-   * (src/story/map/crossings.json), to bend them off the land where the reckoned curve cuts over it.
+   * Crossings: the ways across the Tri-Cities, by its nodes (her course between them, a spur out to each
+   * berth), with nudges of their own (src/story/map/crossings.json), to bend a spur off the land.
    */
   import TileMap from '../ui/map/TileMap.svelte';
   import NudgeEditor from '../ui/map/NudgeEditor.svelte';
@@ -14,10 +14,8 @@
   import { bendLeg } from '../ui/map/nudges';
   import { sailLine } from '../ui/map/sail';
   import { crossingNudges, nudges } from '../ui/map/nudgeStore.svelte';
-  import { berthPose, crossing, dockLength, upAlong } from '../ui/map/crossing';
+  import { berthPose, dockLength, townLines, TRI_CITIES, upAlong, type Berth } from '../ui/map/crossing';
   import { voyage } from '../ui/map/tuning.svelte';
-  import { RIVER } from '../story/river';
-  import { hubPlaces } from '../story/mechanics';
   import { places } from '../ui/map/placeStore.svelte';
 
   const LEG = 'chapter-1-upbound';
@@ -43,26 +41,25 @@
   /** What's on the bench: the course and its nudges, or the crossings across town and theirs. */
   let mode = $state<'course' | 'crossings'>('course');
   /**
-   * Every way across the Tri-Cities, berth to berth, as the game sails it (crossing.ts): her berth at each
-   * of the town's places, worked out as at the landing, and the curve between each pair, bent by its nudges.
+   * The ways across the Tri-Cities as the game sails them (crossing.ts): her course between the town's nodes,
+   * each node's spurs out to the berths it serves, and the ferry's link; bent by their nudges.
    */
   const crossings = $derived.by((): Pt[][] => {
     if (mode !== 'crossings' || !line.length) return [];
     const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
     const up = upAlong(line, length);
     const down: Pt = [-Math.cos(up), -Math.sin(up)];
-    const berths = hubPlaces(RIVER.hubs!.triCities).flatMap((name) => {
-      const p = places.list[name];
-      if (!p) return [];
-      const pose = berthPose(p.at as Pt, up, line[0], length, p as { turn?: number; shift?: Pt });
-      // (Her way out as the game reckons it, leaving: from the landing to where she lies.)
-      const ox = pose.moored[0] - pose.landing[0], oy = pose.moored[1] - pose.landing[1], ol = Math.hypot(ox, oy) || 1;
-      return [{ pose, leaving: [ox / ol, oy / ol] as Pt }];
-    });
-    const out: Pt[][] = [];
-    for (let i = 0; i < berths.length; i++)
-      for (let j = i + 1; j < berths.length; j++) out.push(crossing(berths[i].pose.moored, berths[i].leaving, berths[j].pose.moored, berths[j].pose.out, down, crossingNudges.list));
-    return out;
+    const berths: Record<string, Berth> = {};
+    const nodes: Record<string, Pt> = {};
+    for (const name of [...Object.values(TRI_CITIES.nodes).flat(), ...(TRI_CITIES.links ?? []).flat()]) {
+      const p = places.list[name as keyof typeof places.list];
+      if (p) berths[name] = berthPose(p.at as Pt, up, line[0], length, p as { turn?: number; shift?: Pt });
+    }
+    for (const node of Object.keys(TRI_CITIES.nodes)) {
+      const p = places.list[node as keyof typeof places.list];
+      if (p) nodes[node] = p.at as Pt;
+    }
+    return townLines(TRI_CITIES, berths, nodes, line, down, crossingNudges.list);
   });
   const crossingPoints = $derived(crossings.map((l) => l.map((q) => `${q[0]},${q[1]}`).join(' ')));
 
