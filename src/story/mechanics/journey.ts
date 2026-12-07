@@ -80,8 +80,13 @@ export interface EncounterDef {
   counted?: boolean;
   /** One push: it burns a load of coal, and the crew come to it fresh. */
   push?: boolean;
-  /** Snags dealt to the Captain at this table only: whoever holds them when it's over, they stay here (the Derry Belle's Trust and Charm). */
+  /**
+   * Snags of this table only (the Derry Belle's Trust and Charm): dealt to the Captain the first time; whoever holds
+   * them when it's over keeps them here, and has them again next time (`JourneyState.tableSnags`).
+   */
   dealt?: number[];
+  /** Once none of the table's own snags is left with the Captain, when it's over they sort them out among themselves: each to its seat. */
+  sortsOut?: Record<number, string>;
   /** The Captain's buttons for this table, not the day's Power (and it leaves the Power as it was): an evening's game aboard someone else's boat. */
   stack?: number;
   /** Who else may be here, by the day of the voyage (they keep to their calendar, whatever you do). */
@@ -417,6 +422,8 @@ export interface JourneyState {
   comfort: number;
   /** Snags carried: cargo, duties, troubles. */
   snags: JokerCard[];
+  /** Who holds a table's own snags (`EncounterDef.dealt`), by table and snag, since it was last played: absent, the Captain. */
+  tableSnags?: Record<string, Record<number, string>>;
   flags: string[];
   encounter: Encounter | null;
   /** Today's draw: who's at your table, and who came through the other tables. */
@@ -1142,7 +1149,10 @@ function seat(state: JourneyState, def: EncounterDef) {
   // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
   // volunteers among them also cover their hands against an obstacle).
   const obstacle = def.rivals !== 'crew' && def.rivals.some((r) => r.obstacle);
-  const jokers = distinctSnags([...(def.proxy ? [] : def.rivals === 'crew' ? fixable : state.snags), ...(def.dealt ?? []).map(jokerCard)]);
+  // (The table's own snags with whoever held them last time: all yours, the first time.)
+  const holder = (snag: number) => state.tableSnags?.[def.id]?.[snag] ?? PLAYER_ID;
+  const heldBy = (id: string) => (def.dealt ?? []).filter((i) => holder(i) === id);
+  const jokers = distinctSnags([...(def.proxy ? [] : def.rivals === 'crew' ? fixable : state.snags), ...heldBy(PLAYER_ID).map(jokerCard)]);
   const randomHand = 1 + rng.int(def.hands);
   const me = {
     id: PLAYER_ID,
@@ -1163,7 +1173,7 @@ function seat(state: JourneyState, def: EncounterDef) {
           id: r.id,
           ai: r.ai,
           money: r.pilot !== undefined ? pilotStack(state, r.pilot) : r.money,
-          jokers: distinctSnags((r.jokers ?? []).filter((i) => !spared(state).includes(i)).map(jokerCard), taken),
+          jokers: distinctSnags([...(r.jokers ?? []).filter((i) => !spared(state).includes(i)), ...heldBy(r.id)].map(jokerCard), taken),
           ...(r.obstacle ? { obstacle: true } : {}),
           ...(r.ally ? { ally: true } : {}),
           ...(r.passes ? { passes: r.passes } : {}),
@@ -1317,12 +1327,27 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   // The buttons the Captain turns in with go to tomorrow's Power and Control, on top of what the crew and the
   // boat make: a captain who runs the table, the crew trust the orders (docs/playtest_feedback.md).
   if (e.def.rivals === 'crew') state.tomorrow += Math.max(0, mine.money);
-  // (The table's own snags stay at the table, whoever has them.)
-  else state.snags = mine.jokers.filter((j) => !e.def.dealt?.includes(j.index));
+  // (The table's own snags stay at the table, whoever has them: and with none left on your side, they sort them out.)
+  else {
+    state.snags = mine.jokers.filter((j) => !e.def.dealt?.includes(j.index));
+    if (e.def.dealt?.length) state.tableSnags = { ...state.tableSnags, [e.def.id]: tableSnagsAfter(e) };
+  }
   // (A stage of the climb cleared: the next one starts where this one left the crew.)
   if (e.def.push && outcome === 'solved') state.pressedOn = true;
   e.outcome = outcome;
   return state;
+}
+
+/**
+ * Who holds a table's own snags as it ends: as they lie; but once none is left with the Captain, sorted out among
+ * the rest (`sortsOut`), each to whoever it suits.
+ */
+export function tableSnagsAfter(e: Encounter): Record<number, string> {
+  const dealt = e.def.dealt ?? [];
+  const at = (snag: number) => e.session.seats.find((p) => p.jokers.some((j) => j.index === snag))?.id ?? PLAYER_ID;
+  const held = Object.fromEntries(dealt.map((i) => [i, at(i)])) as Record<number, string>;
+  const mineLeft = dealt.some((i) => held[i] === PLAYER_ID);
+  return !mineLeft && e.def.sortsOut ? { ...held, ...e.def.sortsOut } : held;
 }
 
 /** What's read after an encounter (nothing: straight on). */

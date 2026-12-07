@@ -5,13 +5,11 @@
  * and they'll listen. Take them up to Dubuque, and Voss has no need of Gaylord: noon is Snag again.
  * What's said is in derryBelle.cue.
  */
-import { BELLE_SNAGS, morningStrength, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
+import { BELLE_SNAGS, PLAYER_ID, morningStrength, type EncounterDef, type JourneyState, type RoundScript, type Step, type TalkContext } from '../../mechanics';
 import { FLAG } from '../../flags';
 import { mapLines, placeRound, readPlace } from '../../cue';
 import { CUES } from '../../cues';
 
-/** The in-laws, at the table. */
-const IN_LAWS = ['finlay', 'morag'];
 /** How long the evening's game goes on. */
 const BELLE_HANDS = 6;
 /**
@@ -39,6 +37,8 @@ export const belleGame = (state?: JourneyState): EncounterDef => {
     hands: BELLE_HANDS,
     stack: power,
     dealt: [BELLE_SNAGS.trust, BELLE_SNAGS.charm],
+    // None left with the Captain, when it's over: Charm suits Finlay, and Trust is Morag's.
+    sortsOut: { [BELLE_SNAGS.charm]: 'finlay', [BELLE_SNAGS.trust]: 'morag' },
   };
 };
 
@@ -72,10 +72,17 @@ function holders(journey: JourneyState): Record<number, string | undefined> {
   return { [BELLE_SNAGS.trust]: at(BELLE_SNAGS.trust), [BELLE_SNAGS.charm]: at(BELLE_SNAGS.charm) };
 }
 
-/** Both on the in-laws: they've warmed to the Captain. */
-export function inLawsWon(journey: JourneyState): boolean {
-  const h = holders(journey);
-  return [BELLE_SNAGS.trust, BELLE_SNAGS.charm].every((snag) => IN_LAWS.includes(h[snag] ?? ''));
+/**
+ * The game's ending with neither of the table's snags on the Captain's side (played to them, tonight or an evening
+ * before): they've warmed to the Captain, and the question can be put. (Its last hand, or the Captain's out, or
+ * everyone else is.)
+ */
+export function inLawsWon(journey: JourneyState, hand: number): boolean {
+  const s = journey.encounter?.session;
+  const me = s?.seats.find((p) => p.id === PLAYER_ID);
+  if (!s || !me) return false;
+  const ending = hand >= BELLE_HANDS || s.phase === 'over' || me.out;
+  return ending && !me.jokers.some((j) => j.index === BELLE_SNAGS.trust || j.index === BELLE_SNAGS.charm);
 }
 
 /** What's said aboard (derryBelle.cue; what it turns on, in cues.ts). */
@@ -98,7 +105,7 @@ export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript
     'first hand': hand === 1,
     'first visit': !met,
     // Both of the table's snags on the in-laws: they've warmed to the Captain, and the question can be put.
-    'in-laws won': inLawsWon(journey),
+    'in-laws won': inLawsWon(journey, hand),
     // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.
     'last hand': hand === BELLE_HANDS,
   }, { day });
