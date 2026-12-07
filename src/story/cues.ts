@@ -59,7 +59,7 @@ export const CUES = {
   derryBelle: cuePlace({
     file: 'derryBelle',
     text: DERRY_BELLE,
-    conditions: ['first hand', 'first visit', 'in-laws won', 'last hand', 'morag trusts', 'morag charmed', 'finlay trusts', 'finlay charmed', 'voss charmed'],
+    conditions: ['first hand', 'first visit', 'in-laws won', 'last hand', 'morag trusts', 'finlay hands trust', 'morag charmed', 'finlay trusts', 'finlay charmed', 'voss charmed'],
     effects: ['passengers'],
     captions: ['passengers'],
   }),

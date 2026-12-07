@@ -76,7 +76,7 @@ export interface TableSession {
   /** 'hand' while it's played, 'handEnd' when it's done, 'over' when one captain is left with money. */
   phase: 'hand' | 'handEnd' | 'over';
   /** What the last hand's end did beyond the pot: losses given back (seats at its table), snags absorbed. */
-  settled?: { covered: number[]; absorbed: { seat: number; snag: number }[] };
+  settled?: { covered: number[]; absorbed: { seat: number; snag: number }[]; passed?: { from: string; to: string; snag: number }[] };
 }
 
 const clone = <T>(x: T): T => structuredClone(x);
@@ -249,6 +249,7 @@ function settle(session: TableSession) {
     p.jokers = seat.jokers;
   });
   // Snags handed on: one that's come to a seat while it holds another goes on to whoever it's meant for.
+  const passed: { from: string; to: string; snag: number }[] = [];
   for (const p of session.seats)
     for (const pass of p.passes ?? []) {
       const to = session.seats.find((q) => q.id === pass.to);
@@ -256,8 +257,9 @@ function settle(session: TableSession) {
       // (Even to someone gone from the table: it's freely given, not won.)
       if (!to || k < 0 || !p.jokers.some((j) => j.index === pass.while)) continue;
       to.jokers.push(...p.jokers.splice(k, 1));
+      passed.push({ from: p.id, to: to.id, snag: pass.snag });
     }
-  session.settled = { covered, absorbed };
+  session.settled = { covered, absorbed, ...(passed.length ? { passed } : {}) };
   session.pool.push(...res.returnedToPool);
   for (const p of session.seats) if (!p.out && p.money <= 0) p.out = true;
   session.phase = session.seats.filter((p) => !p.out).length <= 1 ? 'over' : 'handEnd';

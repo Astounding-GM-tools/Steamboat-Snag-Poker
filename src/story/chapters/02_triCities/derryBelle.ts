@@ -83,8 +83,12 @@ export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript
   // Who holds the table's own snags: each in-law, and Voss, has a word as one comes to them (once an evening).
   const h = holders(journey);
   const has = (id: string, snag: number) => h[snag] === id;
+  // Trust Morag has from Finlay (this hand, or earlier tonight), not from the Captain's cards.
+  const e = journey.encounter;
+  const handed = [...(e?.handedOn ?? []), ...(e?.session.settled?.passed ?? [])].some((p) => p.to === 'morag' && p.snag === BELLE_SNAGS.trust);
   return placeRound(BELLE_TALK, {
-    'morag trusts': has('morag', BELLE_SNAGS.trust),
+    'morag trusts': has('morag', BELLE_SNAGS.trust) && !handed,
+    'finlay hands trust': has('morag', BELLE_SNAGS.trust) && handed,
     'morag charmed': has('morag', BELLE_SNAGS.charm),
     'finlay trusts': has('finlay', BELLE_SNAGS.trust),
     'finlay charmed': has('finlay', BELLE_SNAGS.charm),

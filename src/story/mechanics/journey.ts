@@ -378,6 +378,8 @@ export interface Encounter {
   brought?: string[];
   /** Troubles fixed along the way (snag indices): bestowed on whoever fixes them. */
   fixed: number[];
+  /** Snags handed on at this table so far (a seat's `passes`): from whom, to whom. */
+  handedOn?: { from: string; to: string; snag: number }[];
 }
 
 export interface JourneyState {
@@ -1242,6 +1244,7 @@ export function handDone(prev: JourneyState, story: StoryDef): JourneyState {
   const mine = s.seats[0];
   const won = me >= 0 && res.winners.includes(me);
   e.fixed.push(...(s.settled?.absorbed.map((a) => a.snag) ?? []));
+  if (s.settled?.passed) e.handedOn = [...(e.handedOn ?? []), ...s.settled.passed];
   e.lostAtShowdown += lostAtThisShowdown(round, me);
   const goal = e.def.goal;
   const lastHand = s.hand >= e.def.hands;
