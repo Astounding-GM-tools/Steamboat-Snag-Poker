@@ -9,7 +9,7 @@
 **Before launch: chapter one's content, all of it** (the author, 2026-12-06). Chapter two can wait for anything else; chapter one ships finished:
 - **The Tri-Cities, upbound:** every line worded (the dialogue pass below: Gaylord, bingo's verdicts, false calls, Aunt Callie at noon, the Help Wanted ads, the crew's reports).
 - **The Derry Belle:** Voss's welcome, Morag's line, Voss's "That's the evening", the blurb (and play it through: Trust and Charm onto the in-laws).
-- **The rapids:** the climb's lines nailed down.
+- **The rapids:** the climb's course on the chart is laid; smooth it (a clean curve, not dozens of slightly uneven points).
 - **The Tri-Cities' short paths** between the landings (below, under Later: now for launch), and the odd jobs' routes.
 - The "wins the hand" verdict lines (no pot) are drafts too.
 
