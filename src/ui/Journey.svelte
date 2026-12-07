@@ -1674,6 +1674,10 @@
     padding: 1.5rem 1.25rem;
     text-align: left;
   }
+  /* A list to pick from (the town's, the trader's): one line round it, not the card's two. */
+  .panel:has(> .trader) {
+    outline: none;
+  }
   .panel h2 {
     text-align: center;
   }
