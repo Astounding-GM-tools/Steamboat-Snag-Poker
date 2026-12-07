@@ -31,7 +31,7 @@ export const en = {
   'title.tutorial': 'Tutor',
   'title.tutorialSub': 'Learn Snag Poker',
   'title.league': 'League',
-  'title.leagueSub': 'Offline only. Free to play.',
+  'title.leagueSub': 'Offline. Free to play, no way to pay.',
   'title.story': 'Story',
   'title.storySub': 'The Best Intentions, Ch. 1',
   // On Story while its newest chapter hasn't been begun (a new chapter released: new again).
