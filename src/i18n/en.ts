@@ -27,10 +27,13 @@ export const en = {
   'chapter.story.lines': 'The Best\nIntentions',
   'chapter.1.number': 'Chapter One',
   'chapter.1.name': 'Grease and Sand',
+  // The title menu: each a name, and a line under it.
   'title.tutorial': 'Tutor',
-  'title.league': 'League (offline)',
-  'title.story': 'Story – Ch. 1',
-  'title.storyContinue': 'Story – Ch. 1',
+  'title.tutorialSub': 'Learn Snag Poker',
+  'title.league': 'League',
+  'title.leagueSub': 'Offline only. Free to play.',
+  'title.story': 'Story',
+  'title.storySub': 'The Best Intentions, Ch. 1',
   // On Story while its newest chapter hasn't been begun (a new chapter released: new again).
   'title.new': 'New',
   'title.continue': 'Continue',

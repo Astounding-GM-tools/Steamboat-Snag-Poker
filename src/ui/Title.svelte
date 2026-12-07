@@ -116,7 +116,7 @@
         <!-- One button for each thing to do, stacked; the likeliest (white) nearest the thumb: Continue, if there's a
              voyage to pick up, else League. (Story will come in above League.) -->
         <div class="menu">
-          <button class="ghost" onclick={ontutorial}>{t('title.tutorial')}</button>
+          <button class="ghost two" onclick={ontutorial}>{t('title.tutorial')}<small>{t('title.tutorialSub')}</small></button>
           {#if scenes.length}
             <select class="scenes" onchange={(e) => onscene(Number(e.currentTarget.value))}>
               <option selected disabled>Jump to scene (dev)</option>
@@ -128,12 +128,12 @@
           {#if import.meta.env.DEV && storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
           <!-- Until the launch, in every build (a phone too): the page fetched afresh, new files and all. Out before release (docs/next.md). -->
           <button class="ghost" onclick={() => location.reload()}>Reload game (dev)</button>
-          <button class="ghost" onclick={() => begin()}>{storySaved ? t('title.storyContinue') : t('title.story')}{#if chapterNew}<span class="new">{t('title.new')}</span>{/if}</button>
+          <button class="ghost two" onclick={() => begin()}><span>{t('title.story')}{#if chapterNew}<span class="new">{t('title.new')}</span>{/if}</span><small>{t('title.storySub')}</small></button>
           {#if savedMonth}
-            <button class="ghost" onclick={newVoyage}>{t('title.league')}</button>
+            <button class="ghost two" onclick={newVoyage}>{t('title.league')}<small>{t('title.leagueSub')}</small></button>
             <button onclick={oncontinue}>{t('title.continue')}</button>
           {:else}
-            <button onclick={onstart}>{t('title.league')}</button>
+            <button class="two" onclick={onstart}>{t('title.league')}<small>{t('title.leagueSub')}</small></button>
           {/if}
         </div>
       {/if}
@@ -289,6 +289,15 @@
   }
   .menu {
     padding-bottom: 1.5rem;
+  }
+  /* A name, and a line under it in the page's own type: what it is. */
+  .two small {
+    display: block;
+    margin-top: 0.15em;
+    font-family: var(--body-font, inherit);
+    font-size: 0.62em;
+    letter-spacing: 0.02em;
+    opacity: 0.8;
   }
   /* A chapter not yet begun: a small stamp on Story. */
   .new {
