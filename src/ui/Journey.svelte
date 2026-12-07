@@ -1315,7 +1315,7 @@
         <!-- (On the chart, the map is the picture: she's on it, moored.) -->
         {#if !onRiver}<div class="boat"><BoatScene /></div>{/if}
         <!-- A word from the crew pops in over her, and goes by itself (or at a tap). -->
-        {#if popped}<Speech line={popped} name={called(popped.who)} kind="centre" top={24} bottom={24} onnext={() => (popped = null)} />{/if}
+        {#if popped}<Speech line={popped} name={called(popped.who)} kind="centre" top={24} bottom={24} fit={onRiver} onnext={() => (popped = null)} />{/if}
       </div>
     {/if}
 
@@ -1657,9 +1657,16 @@
     color: var(--paper);
     font-size: 1rem;
   }
-  /* On the chart, the town's list (and the like) sits down by the buttons: a word from the crew pops in up top, clear of it. */
-  .page.charted .panel {
-    align-self: end;
+  /* On the chart, the town's list (and the like) sits down on the buttons; the room above it is the scene's, where a
+     word from the crew pops in, at its foot, as wide as the list: never over it. */
+  .page.charted:has(> .scene) {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    align-content: stretch;
+  }
+  .page.charted > .scene {
+    display: grid;
+    align-content: end;
+    padding-bottom: 0.5rem;
   }
   .panel {
     align-self: center;

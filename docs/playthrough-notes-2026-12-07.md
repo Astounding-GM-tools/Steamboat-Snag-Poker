@@ -33,7 +33,7 @@ content (wording, tuning, the story) is only noted, for the author.
 
 - Bill's tie: nothing to fix.
 - Reload on the phone: it does fetch the new game (no service worker, and the live site revalidates); it keeps the saved voyage, by design. "Restart Story (dev)" is now on the title menu in every build till launch (docs/next.md), to start a fresh one on the phone.
-- The caption over the menu, not nestled up to the buttons: **which screen?** (The home-screen hint under the tagline, on an iPhone in the browser? Or Willie's word on the Tri-Cities page?) Not touched yet.
+- The caption over the menu, not nestled up to the buttons: the Tri-Cities page (any town page on the chart). Fixed: the town's list sits on the Menu button now, and the room above it is where a word from the crew pops in, at its foot, as wide as the list, never over it. (Seen in the pane.)
 - Anchoring: the anchorage and the Derry Belle are anchorages now (crossing.ts, `anchored`): she lies right at the spot, bow upstream into the current. Moored at a bank or a dock, bow to the bank as before. (Seen at the Derry Belle in the pane.) Worth a look: the Davenport landing has a 90° turn set by eye; check the wheel isn't to the bank.
 - The notch: it now glides to its place, slowly (1.2 s), once the caption's up, instead of jumping as the table settles.
 - "Needs coal" on the Pilot Games: small, in two short lines, not a button as big as the rest.
@@ -43,7 +43,7 @@ content (wording, tuning, the story) is only noted, for the author.
   nudges there each pushed further than their reach, folding the line (23 kinks over 25° on the leg). Smoothed
   now, as up the rapids, wherever small nudges cluster (sail.ts): 1 left, a real bend at an island passage; the
   line at most ~130 map px from where it was. In the pane, sailing on from Muscatine, she stayed in view
-  throughout (the camera re-aims when her heading swings: the squiggles swung it). Worth a look on the phone.
+  throughout (the camera re-aims when her heading swings: the squiggles swung it). **Done:** smooth on the phone.
 - **Chapter One** lettered on two lines ("Chapter / One"). "Grease and Sand" is lettered in the middle of the
   next view the chart slides to: with the view jumping ahead, that was ahead of her; it should land now. Not
   yet seen in the pane.
