@@ -506,7 +506,7 @@ export const en = {
   'hub.pamphlets.name': 'Hand Out Pamphlets',
   'hub.pamphlets.desc': 'Willie spends an afternoon handing out pamplets for the strikers',
   'hub.tournament.name': 'Davenport Pilot Games',
-  'hub.tournament.desc': 'Win the aide of a professional pilot to brave the rapids.',
+  'hub.tournament.desc': 'Win the aid of a professional pilot to brave the rapids.',
   'hub.job:timber.name': 'Job: Timber herding',
   'hub.seat.name': 'Davenport Pilot Games',
   'hub.seat.desc': 'Gaylord plays your seat today',
