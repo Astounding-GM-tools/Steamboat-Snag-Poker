@@ -21,7 +21,7 @@ export const MOMENTS: Record<string, Trigger> = {
 };
 
 /**
- * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`, or `once tonight`);
+ * What a line's tags do: `aside` a short remark; `once` said once a voyage (`once: key`), or `once tonight` (that line, once an evening);
  * `when: lost` only after that outcome of the hand (won, lost, dumped, kept, wonAll, lostAll); the rest, as their names say.
  */
 const LINE_TAGS = ['aside', 'quip', 'once', 'when', 'you hold', 'they hold', 'move', 'show me', 'stays', 'jolt', 'show', 'dealing'] as const;
@@ -226,7 +226,7 @@ export function cueLines(section: CueSection, file: string, day = 0, snags?: Rec
       ...(replies.length ? { replies } : {}),
       ...(l.inPart ? { branch: true } : {}),
       ...(next ? { next } : {}),
-      ...(once ? { once: once.value === 'tonight' ? `${file}:${day}` : (once.value ?? own(i)) } : {}),
+      ...(once ? { once: once.value === 'tonight' ? `${own(i)}:${day}` : (once.value ?? own(i)) } : {}),
       ...(when ? { when: outcomesOf(when.value).length > 1 ? outcomesOf(when.value) : outcomesOf(when.value)[0] } : {}),
       ...(tag('move') ? { require: move(tag('move')!.value) } : {}),
       ...(tag('show me') ? { names: cards(tag('show me')!.value) } : {}),

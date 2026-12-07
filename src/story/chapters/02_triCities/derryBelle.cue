@@ -1,7 +1,8 @@
 # The Derry Belle
 // Captain Jack Voss and his in-laws, Finlay and Morag, of an evening (docs/bingo.md).
 // The Captain's lines are the author's; the rest are drafts.
-// Conditions: first hand, first visit, in-laws won (Trust and Charm both on them), last hand.
+// Conditions: first hand, first visit, in-laws won (Trust and Charm both on them), last hand; and who holds
+// Trust or Charm now (morag trusts, morag charmed, finlay trusts, finlay charmed, voss charmed).
 
 ## On the deal: first hand, first visit
 
@@ -14,6 +15,34 @@ These are my esteemed passengers, Finlay and Morag. Close friends of the owner o
 
 VOSS
 Welcome back aboard! Deal the good Captain in, Morag.
+
+// As Trust or Charm comes to them: a word from whoever has it (each line once an evening). The author's lines.
+
+## After the hand: morag trusts
+
+MORAG [aside, once tonight]
+So you weren’t bluffing! Well played, Captain.
+
+## After the hand: morag charmed
+
+MORAG [aside, once tonight]
+A quick smile and a keen wit. I must applaud, Captain.
+
+## After the hand: finlay trusts
+
+FINLAY [aside, once tonight]
+A firm hand wins the round. Do you manage your boat as deftly?
+
+## After the hand: finlay charmed
+
+FINLAY [aside, once tonight]
+You sport a handsome game, Captain.
+
+## After the hand: voss charmed
+// (The wrong man: gracious, and unmoved.)
+
+VOSS [aside, once tonight]
+A flattering suit of cards. The pot is yours.
 
 ## After the hand: in-laws won
 

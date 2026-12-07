@@ -23,7 +23,9 @@ describe('cue scripts at the table', () => {
 
   it('runs a branch: an answer to a part, its lines in turn, the last ending it', () => {
     const [asked, offer, really, sorry] = cueRound(belle, 'derryBelle', { ...all, 'in-laws won': true, 'last hand': true }, { day: 4 }).verdict!;
-    expect(asked).toMatchObject({ who: 'morag', once: 'derryBelle:4' });
+    // (Once tonight: its key carries the day.)
+    expect(asked.who).toBe('morag');
+    expect(asked.once).toMatch(/:4$/);
     expect(asked.branch).toBeUndefined();
     expect(asked.replies).toEqual([
       { label: 'Good night', end: true },

@@ -1116,10 +1116,24 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     const seats = s.encounter!.session.seats.map((p) => (p.id === 'morag' ? { ...p, jokers: [jokerCard(29), jokerCard(30)] } : p.id === 'captain' ? { ...p, jokers: [] } : p));
     const warmed = { ...s, encounter: { ...s.encounter!, session: { ...s.encounter!.session, seats } } };
     const verdict = talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: warmed }).verdict!;
-    expect(verdict[0].replies?.map((r) => r.label)).toEqual(['Good night', 'Passengers']);
+    // (After whatever they say as the snags come to them.)
+    expect(verdict.find((l) => l.replies)?.replies?.map((r) => r.label)).toEqual(['Good night', 'Passengers']);
     expect(verdict.flatMap((l) => l.replies ?? []).find((r) => r.label === 'Yes')?.effect).toBe('passengers');
     // Not yet warmed: no question.
     expect(talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey: s }).verdict).toBeUndefined();
+    // As each comes to someone, whoever has it has a word, each its own once an evening; nothing for Trust on Voss.
+    const holding = (who: Record<string, number[]>) => {
+      const seats = s.encounter!.session.seats.map((p) => ({ ...p, jokers: (who[p.id] ?? []).map(jokerCard) }));
+      const journey = { ...s, encounter: { ...s.encounter!, session: { ...s.encounter!.session, seats } } };
+      return talk({ hand: 2, pile: 0, seed: 1, fixed: [], day: 4, trips: false, lost: 0, foldedOut: false, met: true, attempt: 1, journey }).verdict ?? [];
+    };
+    expect(holding({ morag: [29], captain: [30] }).map((l) => l.who)).toEqual(['morag']);
+    expect(holding({ finlay: [30], captain: [29] }).map((l) => l.who)).toEqual(['finlay']);
+    expect(holding({ voss: [30], captain: [29] }).map((l) => l.who)).toEqual(['voss']);
+    expect(holding({ voss: [29], captain: [30] })).toEqual([]);
+    const said = holding({ morag: [29], finlay: [30] }).flatMap((l) => (l.once && l.size === 'aside' ? [l.once] : []));
+    expect(said.length).toBe(2);
+    expect(new Set(said).size).toBe(said.length);
     // "Yes": the in-laws aboard, and Gaylord's free; the table's snags stay there, and the day's Power as it was.
     s = choose(s, RIVER, 'passengers');
     expect(s.flags).toContain('passengers:inLaws');

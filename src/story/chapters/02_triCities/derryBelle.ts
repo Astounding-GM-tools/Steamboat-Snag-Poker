@@ -70,7 +70,15 @@ export function inLawsWon(journey: JourneyState): boolean {
 const BELLE_TALK = readPlace(CUES.derryBelle);
 
 export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript {
+  // Who holds the table's own snags: each in-law, and Voss, has a word as one comes to them (once an evening).
+  const h = holders(journey);
+  const has = (id: string, snag: number) => h[snag] === id;
   return placeRound(BELLE_TALK, {
+    'morag trusts': has('morag', BELLE_SNAGS.trust),
+    'morag charmed': has('morag', BELLE_SNAGS.charm),
+    'finlay trusts': has('finlay', BELLE_SNAGS.trust),
+    'finlay charmed': has('finlay', BELLE_SNAGS.charm),
+    'voss charmed': has('voss', BELLE_SNAGS.charm),
     'first hand': hand === 1,
     'first visit': !met,
     // Both of the table's snags on the in-laws: they've warmed to the Captain, and the question can be put.
