@@ -228,9 +228,11 @@ export function heavy(row: HTMLElement) {
     const list = buttons();
     if (e.key === 'ArrowLeft') {
       // Giving up takes no time at all.
+      // (Unless it's held itself: leaving the game, say.)
       if (list.length > 1) {
         e.preventDefault();
-        list[0].click();
+        if (weighty(list[0])) start(list[0], list[0].clientWidth / 2, list[0].clientHeight / 2, e.key);
+        else list[0].click();
       }
       return;
     }

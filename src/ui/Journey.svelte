@@ -102,6 +102,24 @@
    * what came of it is read after. The voyage is saved at every step.
    */
   let { onmenu, onrestart, fresh = false }: { onmenu: () => void; onrestart?: () => void; fresh?: boolean } = $props();
+  /** The buttons under the chart (in town, under way), and how to press a held one let go too soon (as at the table). */
+  let dockEl = $state<HTMLElement | undefined>();
+  let steamDockEl = $state<HTMLElement | undefined>();
+  let holdHint = $state<string | null>(null);
+  $effect(() => {
+    const rows = [dockEl, steamDockEl];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const short = (e: Event) => {
+      holdHint = t('hold.hint', { action: (e as CustomEvent<string>).detail });
+      clearTimeout(timer);
+      timer = setTimeout(() => (holdHint = null), 3200);
+    };
+    for (const row of rows) row?.addEventListener('holdshort', short);
+    return () => {
+      for (const row of rows) row?.removeEventListener('holdshort', short);
+      clearTimeout(timer);
+    };
+  });
   /** The credits' Start again: asking first. */
   let confirmRestart = $state(false);
 
@@ -1217,16 +1235,17 @@
         <div class="chatter"><Speech line={chatterNow} name={called(chatterNow.who)} kind="centre" top={0} bottom={0} onnext={() => (hushed = [...hushed, chatterIndex])} /></div>
       {/key}
     {/if}
-    <div class="dock" use:heavy>
+    <div class="dock" use:heavy bind:this={steamDockEl}>
+      {#if holdHint}<p class="hold-hint" role="status">{holdHint}</p>{/if}
       {#if forkAhead}
         <button class="ghost" onclick={() => steer('port')}>{t('river.port')}</button>
         <button onclick={() => steer('starboard')}>{t('river.starboard')}</button>
       {:else if chatterNow}
         <!-- The crew talking: the white button answers them (and closes it), it doesn't skip the river. -->
-        <button class="ghost" onclick={onmenu}>{t('river.pause')}</button>
+        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
         <button onclick={() => (hushed = [...hushed, chatterIndex])}>{t('river.aye')}</button>
       {:else}
-        <button class="ghost" onclick={onmenu}>{t('river.pause')}</button>
+        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
         {#if step.type === 'shot' && step.hold}
           <!-- (Held: on when the player says, once Willie's written it.) -->
           <button onclick={skipShot}>{step.next ?? t('river.next')}</button>
@@ -1373,14 +1392,16 @@
     {/if}
     {#if logOpen && journey.log?.length}<LogView entries={journey.log} today={Math.max(1, journey.mornings)} onclose={() => (logOpen = false)} />{/if}
     {#if !shopping}
-    <div class="dock">
+    <!-- (Pause, to the title, is held, as a move at the table is: a tap there by mistake would take her out of the game.) -->
+    <div class="dock" use:heavy bind:this={dockEl}>
+      {#if holdHint}<p class="hold-hint" role="status">{holdHint}</p>{/if}
       {#if step.type === 'fork'}
         <button class="ghost" onclick={() => (journey = turnBack(journey, RIVER))}>{t('river.turnBack')}</button>
         <button onclick={() => (journey = pushAgain(journey, RIVER))}>{t('river.pushAgain')}</button>
       {:else if journey.submenu}
         <button class="ghost" onclick={() => (journey = closeMenu(journey))}>{t('river.back')}</button>
       {:else}
-        <button class="ghost" onclick={onmenu}>{t('river.menu')}</button>
+        <button class="ghost" data-heavy="true" onclick={onmenu}>{t('river.pause')}</button>
       {/if}
       {#if step.type !== 'hub' && step.type !== 'fork'}
         <!-- (A page with Willie's entries on it waits till he's typed them: his last word isn't skipped.) -->
@@ -1761,7 +1782,31 @@
     margin: 0;
     line-height: 1.35;
   }
-  .dock > :only-child {
+  .dock {
+    position: relative;
+  }
+  /* How to press a held button let go too soon: over the row, as at the table (ActionBar). */
+  .dock > .hold-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.6rem);
+    z-index: 60;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92%;
+    margin: 0;
+    padding: 0.45em 0.8em;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px #0c0c0b;
+  }
+  .dock > :only-child,
+  .dock > .hold-hint + :last-child {
     grid-column: 1 / -1;
   }
   .dock button {
