@@ -11,19 +11,26 @@
    * It lies over everything, but only the line and the handles take the pointer: the game's own
    * controls work round them as ever.
    */
+  import { untrack } from 'svelte';
   import { formatNudges, type Nudge } from './nudges';
   import { nudges } from './nudgeStore.svelte';
   import type { Pt } from './route';
 
   interface Props {
-    /** The course as she sails it (map px), to grab. */
-    line: readonly Pt[];
+    /** The course as she sails it (map px), to grab; or several lines (the crossings across a town). */
+    line?: readonly Pt[];
+    lines?: readonly (readonly Pt[])[];
     center: Pt;
     scale: number;
     width: number;
     height: number;
+    /** Whose nudges: the course's (default), or the crossings' (and where they're saved, and what they're called). */
+    store?: { list: Nudge[] };
+    route?: string;
+    file?: string;
+    label?: string;
   }
-  let { line, center, scale, width, height }: Props = $props();
+  let { line, lines, center, scale, width, height, store = nudges, route = '/__nudges', file = 'src/story/map/nudges.json', label = 'Nudges' }: Props = $props();
 
   const ox = $derived(width / 2 - center[0] * scale);
   const oy = $derived(height / 2 - center[1] * scale);
@@ -34,8 +41,9 @@
   /** The reach a new nudge gets: the last one set. 300 px is 600 m, about the river's width. */
   let reach = $state(300);
   let status = $state('');
-  let saved = $state(formatNudges(nudges.list));
-  const dirty = $derived(formatNudges(nudges.list) !== saved);
+  // (As the editor opens: one for each set, keyed by the bench.)
+  let saved = $state(untrack(() => formatNudges(store.list)));
+  const dirty = $derived(formatNudges(store.list) !== saved);
   /** Shown when the clipboard won't take it (served over the network, not localhost). */
   let paste = $state<string | null>(null);
 
@@ -46,7 +54,7 @@
   let frame = 0;
 
   function set(i: number, n: Nudge) {
-    nudges.list[i] = n;
+    store.list[i] = n;
   }
   function apply() {
     frame = 0;
@@ -62,14 +70,14 @@
     e.stopPropagation();
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     picked = i;
-    drag = { i, part, grab: toMap(e), was: $state.snapshot(nudges.list[i]) as Nudge };
+    drag = { i, part, grab: toMap(e), was: $state.snapshot(store.list[i]) as Nudge };
   }
   /** Grabbing the line: a new nudge there, its push dragged out from nothing. */
   function grabLine(e: PointerEvent) {
     if (e.button !== 0) return;
     const at = toMap(e);
-    nudges.list.push({ at, push: [0, 0], reach });
-    start(e, nudges.list.length - 1, 'push');
+    store.list.push({ at, push: [0, 0], reach });
+    start(e, store.list.length - 1, 'push');
   }
   function move(e: PointerEvent) {
     if (!drag) return;
@@ -81,18 +89,18 @@
     if (frame) cancelAnimationFrame(frame);
     pending = toMap(e);
     apply();
-    const n = nudges.list[drag.i];
+    const n = store.list[drag.i];
     // A click on the line, not a drag: nothing to keep.
     if (n && Math.hypot(n.push[0], n.push[1]) * scale < 2) remove(drag.i);
     drag = null;
     pending = null;
   }
   function remove(i: number) {
-    nudges.list.splice(i, 1);
+    store.list.splice(i, 1);
     picked = null;
   }
   function resize(i: number, by: number) {
-    const n = nudges.list[i];
+    const n = store.list[i];
     if (!n) return;
     reach = Math.max(10, Math.min(20000, Math.round(n.reach * by)));
     set(i, { ...$state.snapshot(n), reach } as Nudge);
@@ -113,21 +121,21 @@
   }
 
   async function save() {
-    const text = formatNudges(nudges.list);
+    const text = formatNudges(store.list);
     try {
-      const r = await fetch('/__nudges', { method: 'POST', headers: { 'content-type': 'application/json' }, body: text });
+      const r = await fetch(route, { method: 'POST', headers: { 'content-type': 'application/json' }, body: text });
       if (!r.ok) throw new Error(await r.text());
       saved = text;
-      status = `Saved ${nudges.list.length} to src/story/map/nudges.json`;
+      status = `Saved ${store.list.length} to ${file}`;
     } catch (err) {
       status = `Not saved (${err}): copy them instead`;
     }
   }
   async function copy() {
-    const text = formatNudges(nudges.list);
+    const text = formatNudges(store.list);
     try {
       await navigator.clipboard.writeText(text);
-      status = 'Copied: paste into src/story/map/nudges.json';
+      status = `Copied: paste into ${file}`;
       paste = null;
     } catch {
       status = 'No clipboard here: copy them from the box';
@@ -143,7 +151,7 @@
     nudges.hold = null;
   });
 
-  const points = $derived(line.map((q) => `${q[0]},${q[1]}`).join(' '));
+  const grabbable = $derived((lines ?? (line ? [line] : [])).map((l) => l.map((q) => `${q[0]},${q[1]}`).join(' ')));
 </script>
 
 <svelte:window onkeydown={key} />
@@ -151,8 +159,10 @@
 <svg class="nudges" role="application" aria-label="Nudges" {width} {height} onpointermove={move} onpointerup={end} onpointercancel={end}>
   <g transform="translate({ox} {oy}) scale({scale})">
     <!-- The line, to grab: wide and unseen over the red one. -->
-    <polyline class="grab" role="button" tabindex="-1" aria-label="The course" {points} fill="none" stroke="transparent" stroke-width="24" vector-effect="non-scaling-stroke" onpointerdown={grabLine} />
-    {#each nudges.list as n, i (i)}
+    {#each grabbable as points, k (k)}
+      <polyline class="grab" role="button" tabindex="-1" aria-label="The course" {points} fill="none" stroke="transparent" stroke-width="24" vector-effect="non-scaling-stroke" onpointerdown={grabLine} />
+    {/each}
+    {#each store.list as n, i (i)}
       {@const tip = [n.at[0] + n.push[0], n.at[1] + n.push[1]]}
       <g class:picked={picked === i}>
         <circle class="reach" cx={n.at[0]} cy={n.at[1]} r={n.reach} vector-effect="non-scaling-stroke" />
@@ -165,15 +175,15 @@
 </svg>
 
 <div class="panel">
-  <strong>Nudges: {nudges.list.length}{dirty ? ' (unsaved)' : ''}</strong>
+  <strong>{label}: {store.list.length}{dirty ? ' (unsaved)' : ''}</strong>
   <p>Drag the line to bend it. Drag a handle to push, a dot to move; wheel or [ ] for the reach; Delete removes.</p>
   <div class="row">
     <button onclick={save} disabled={!dirty}>Save to repo</button>
     <button onclick={copy}>Copy</button>
     <label><input type="checkbox" checked={!!nudges.hold} onchange={freeze} /> Freeze view</label>
-    {#if picked !== null && nudges.list[picked]}
+    {#if picked !== null && store.list[picked]}
       <button onclick={() => picked !== null && remove(picked)}>Delete</button>
-      <span>reach {Math.round(nudges.list[picked].reach)} px</span>
+      <span>reach {Math.round(store.list[picked].reach)} px</span>
     {/if}
   </div>
   {#if status}<p>{status}</p>{/if}

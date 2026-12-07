@@ -4,6 +4,7 @@
  * file through the dev server (vite.config.ts, `nudgeFile`).
  */
 import saved from '../../story/map/nudges.json';
+import savedCrossings from '../../story/map/crossings.json';
 import { parseNudges, type Nudge } from './nudges';
 import type { Pt } from './route';
 
@@ -18,5 +19,17 @@ if (import.meta.hot) {
   // made by hand to the file comes in the same way.
   import.meta.hot.accept('../../story/map/nudges.json', (m) => {
     if (m) nudges.list = parseNudges(m.default);
+  });
+}
+
+/**
+ * The crossings' own nudges (crossing.ts): where the way across a town from berth to berth would cut over land.
+ * Kept apart from the course's (src/story/map/crossings.json), so bending a crossing never bends her course.
+ */
+export const crossingNudges = $state<{ list: Nudge[] }>({ list: parseNudges(savedCrossings) });
+
+if (import.meta.hot) {
+  import.meta.hot.accept('../../story/map/crossings.json', (m) => {
+    if (m) crossingNudges.list = parseNudges(m.default);
   });
 }

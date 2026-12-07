@@ -4,6 +4,8 @@
    * one's leg on the chart, nothing of the game over it: the course she sails drawn bold, every place marked
    * by name, the view free to roam (drag to pan, wheel to zoom, the buttons to jump). The nudge editor lies
    * over it as in the game (`?nudge`): drag the red line to bend it, the handles to push, Save to repo.
+   * Crossings: the ways across the Tri-Cities from berth to berth, every pair, with nudges of their own
+   * (src/story/map/crossings.json), to bend them off the land where the reckoned curve cuts over it.
    */
   import TileMap from '../ui/map/TileMap.svelte';
   import NudgeEditor from '../ui/map/NudgeEditor.svelte';
@@ -11,7 +13,11 @@
   import { loadLeg, MAP_ROOT } from '../ui/map/legs';
   import { bendLeg } from '../ui/map/nudges';
   import { sailLine } from '../ui/map/sail';
-  import { nudges } from '../ui/map/nudgeStore.svelte';
+  import { crossingNudges, nudges } from '../ui/map/nudgeStore.svelte';
+  import { berthPose, crossing, dockLength, upAlong } from '../ui/map/crossing';
+  import { voyage } from '../ui/map/tuning.svelte';
+  import { RIVER } from '../story/river';
+  import { hubPlaces } from '../story/mechanics';
   import { places } from '../ui/map/placeStore.svelte';
 
   const LEG = 'chapter-1-upbound';
@@ -33,6 +39,32 @@
     return sailLine(forked(route(bent.path.px[0], bent.stops), LEG, bent.islands ?? [], {}).line(0, 1));
   });
   const points = $derived(line.map((q) => `${q[0]},${q[1]}`).join(' '));
+
+  /** What's on the bench: the course and its nudges, or the crossings across town and theirs. */
+  let mode = $state<'course' | 'crossings'>('course');
+  /**
+   * Every way across the Tri-Cities, berth to berth, as the game sails it (crossing.ts): her berth at each
+   * of the town's places, worked out as at the landing, and the curve between each pair, bent by its nudges.
+   */
+  const crossings = $derived.by((): Pt[][] => {
+    if (mode !== 'crossings' || !line.length) return [];
+    const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
+    const up = upAlong(line, length);
+    const down: Pt = [-Math.cos(up), -Math.sin(up)];
+    const berths = hubPlaces(RIVER.hubs!.triCities).flatMap((name) => {
+      const p = places.list[name];
+      if (!p) return [];
+      const pose = berthPose(p.at as Pt, up, line[0], length, p as { turn?: number; shift?: Pt });
+      // (Her way out as the game reckons it, leaving: from the landing to where she lies.)
+      const ox = pose.moored[0] - pose.landing[0], oy = pose.moored[1] - pose.landing[1], ol = Math.hypot(ox, oy) || 1;
+      return [{ pose, leaving: [ox / ol, oy / ol] as Pt }];
+    });
+    const out: Pt[][] = [];
+    for (let i = 0; i < berths.length; i++)
+      for (let j = i + 1; j < berths.length; j++) out.push(crossing(berths[i].pose.moored, berths[i].leaving, berths[j].pose.moored, berths[j].pose.out, down, crossingNudges.list));
+    return out;
+  });
+  const crossingPoints = $derived(crossings.map((l) => l.map((q) => `${q[0]},${q[1]}`).join(' ')));
 
   let width = $state(0);
   let height = $state(0);
@@ -88,7 +120,10 @@
 </script>
 
 {#snippet over()}
-  <polyline {points} fill="none" stroke="#d0301e" stroke-width="4" stroke-opacity="0.85" vector-effect="non-scaling-stroke" />
+  <polyline {points} fill="none" stroke="#d0301e" stroke-width="4" stroke-opacity={mode === 'course' ? 0.85 : 0.3} vector-effect="non-scaling-stroke" />
+  {#each crossingPoints as cp, k (k)}
+    <polyline points={cp} fill="none" stroke="#1e7fd0" stroke-width="3" stroke-opacity="0.85" vector-effect="non-scaling-stroke" />
+  {/each}
   {#each marked as m (m.name)}
     <circle cx={m.at[0]} cy={m.at[1]} r={5 / scale} fill={m.name.includes('chain') || m.name.includes('reach') ? '#ffd23a' : '#1e5fd0'} stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" />
     <text x={m.at[0] + 8 / scale} y={m.at[1] + 4 / scale} font-size={13 / scale} fill="#fff" stroke="#000" stroke-width={3 / scale} paint-order="stroke">{m.name}</text>
@@ -103,9 +138,16 @@
   {/if}
 </div>
 {#if sidecar && line.length}
-  <NudgeEditor {line} {center} {scale} {width} {height} />
+  {#key mode}
+    {#if mode === 'course'}
+      <NudgeEditor {line} {center} {scale} {width} {height} />
+    {:else}
+      <NudgeEditor lines={crossings} {center} {scale} {width} {height} store={crossingNudges} route="/__crossings" file="src/story/map/crossings.json" label="Crossing nudges" />
+    {/if}
+  {/key}
 {/if}
 <div class="jumps">
+  <button onclick={() => ((mode = mode === 'course' ? 'crossings' : 'course'), mode === 'crossings' && jump('tri-cities'))}>{mode === 'course' ? 'Crossings' : 'The course'}</button>
   <button onclick={() => jump('rapids')}>The rapids</button>
   <button onclick={() => jump('tri-cities')}>Tri-Cities</button>
   <button onclick={() => jump('muscatine')}>Muscatine</button>

@@ -8,16 +8,16 @@ import { publicWithoutAssets } from './scripts/public-without-assets.js';
 
 /**
  * Development only: the nudge overlay (`?nudge`) saves the course's nudges back into the repo, by a
- * POST of the whole list to `/__nudges`. Only well-formed nudges are written; the file is then
+ * POST of the whole list to `/__nudges` (and the crossings' to `/__crossings`). Only well-formed nudges are written; the file is then
  * there to commit. Not in a build: `apply: 'serve'`.
  */
-function nudgeFile(): Plugin {
+function nudgeFile(route = '/__nudges', path = 'src/story/map/nudges.json'): Plugin {
   return {
-    name: 'nudge-file',
+    name: `nudge-file${route}`,
     apply: 'serve',
     configureServer(server) {
-      const file = `${server.config.root}/src/story/map/nudges.json`;
-      server.middlewares.use('/__nudges', (incoming, res) => {
+      const file = `${server.config.root}/${path}`;
+      server.middlewares.use(route, (incoming, res) => {
         const req = incoming as unknown as DevRequest;
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -92,7 +92,7 @@ function placeFile(): Plugin {
 
 export default defineConfig({
   // The chart's tiles and the band's records stay out of the build: it fetches them from the bucket (.env.production).
-  plugins: [svelte(), nudgeFile(), placeFile(), publicWithoutAssets(['maptiles', 'music'])],
+  plugins: [svelte(), nudgeFile(), nudgeFile('/__crossings', 'src/story/map/crossings.json'), placeFile(), publicWithoutAssets(['maptiles', 'music'])],
   test: {
     include: ['src/**/*.test.ts'],
     testTimeout: 60_000,

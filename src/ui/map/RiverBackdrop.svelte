@@ -20,15 +20,14 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { sailLine } from './sail';
-  import { nudges } from './nudgeStore.svelte';
+  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, walker } from './crossing';
+  import { crossingNudges, nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
   import BoatTop from '../boat/BoatTop.svelte';
   import type { Built } from '../boat/boat';
   import { t as say } from '../../i18n';
 
-  /** The top view is drawn about 260 boat units long; the first map boat was about 40. */
-  const TOP_SCALE = 0.16;
 
   interface Props {
     leg: string;
@@ -276,7 +275,6 @@
    * In close (at a landing) she's drawn bigger, so her wheel can be seen turning, but not as much bigger
    * as the map is (she'd fill the river): at the river's height, her usual size.
    */
-  const GROWTH = 0.15;
   const growth = $derived(Math.max(1, 2 ** ((zoom.current - voyage.steamZoom) * GROWTH)));
   const scale = $derived(2 ** (places.view?.zoom ?? zoom.current));
   /** Her length on the screen (the top view is drawn about 260 units long). */
@@ -679,8 +677,6 @@
     /** The share of the backing spent pushing off the bank, before the current takes her and she comes round. */
     push: 0.45,
   };
-  /** How far her stern lies swung downstream at the landing, off square to the river (radians): she lies at 70° to the bank. */
-  const MOORED_ANGLE = (20 * Math.PI) / 180;
   /** Set out from a landing: the opening shot (the felt lifts slowly). */
   const opening = untrack(() => !!departure && openingShot);
   /** Up on her at a landing, no opening shot (Davenport): the felt lifts slowly and the view comes down to her. */
@@ -711,14 +707,8 @@
   let sailing = false;
   function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt) {
     cancelAnimationFrame(berthRaf);
-    const span = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]);
-    const drift = Math.max(120, Math.min(900, span * 0.35)), out = Math.max(60, Math.min(250, span * 0.12));
-    const p1: Pt = [a.p[0] + aOut[0] * out + down[0] * drift, a.p[1] + aOut[1] * out + down[1] * drift];
-    const p2: Pt = [b.p[0] + bOut[0] * out + down[0] * drift, b.p[1] + bOut[1] * out + down[1] * drift];
-    const at = (t: number): Pt => {
-      const u = 1 - t;
-      return [u * u * u * a.p[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * b.p[0], u * u * u * a.p[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * b.p[1]];
-    };
+    // (The way across, bent by the crossings' own nudges where it would cut over land.)
+    const { at } = walker(crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list));
     const short = (d: number) => ((((d % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     const blend = (from: number, to: number, k: number) => from + short(to - from) * k;
     departWheel = 'ahead';
@@ -761,21 +751,16 @@
     if (!landing || !s) return;
     if (pose && pose.landing[0] === landing[0] && pose.landing[1] === landing[1]) return;
     // Her length on the map, as she's drawn at the landing (in close, she's shorter on the map than at the river's height).
-    const dock = voyage.dockZoom;
-    const length = (boatOnScreen * Math.max(1, 2 ** ((dock - voyage.steamZoom) * GROWTH))) / 2 ** dock;
+    const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
     // Her bow on the bank, and the current dragging her stern downstream: she lies out from the landing
-    // towards the channel, angled down the river (MOORED_ANGLE off square to it).
+    // towards the channel, angled down the river (crossing.ts: the same for the nudge bench's crossings).
     const start = s.point(0);
     const ahead = s.point(length);
     const up = Math.atan2(ahead[1] - start[1], ahead[0] - start[0]);
     const ux = Math.cos(up), uy = Math.sin(up);
-    // Square off the river, on the channel's side of the landing.
-    const side = Math.sign(-uy * (start[0] - landing[0]) + ux * (start[1] - landing[1])) || 1;
-    const px = -uy * side, py = ux * side;
-    const nx = px * Math.cos(MOORED_ANGLE) - ux * Math.sin(MOORED_ANGLE), ny = py * Math.cos(MOORED_ANGLE) - uy * Math.sin(MOORED_ANGLE);
-    const shift = berth?.shift ?? [0, 0];
-    const moored: Pt = [landing[0] + nx * 0.5 * length + shift[0], landing[1] + ny * 0.5 * length + shift[1]];
-    const into = Math.atan2(-ny, -nx) + (berth?.turn ?? 0);
+    const lies = berthPose(landing, up, start, length, berth);
+    const [nx, ny] = lies.out;
+    const moored = lies.moored, into = lies.into;
     // Coming round: the stern swings downstream, so the bow turns the short way past the bank's normal.
     const swing = ((((up - into) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
     /** Off the levee, and down the river: she backs out over the backing, and drifts down until the wheel turns ahead. */
