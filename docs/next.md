@@ -5,9 +5,16 @@
 1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the crossings in the Tri-Cities (by entry points now: no sharp turns?), the Derry Belle as a set piece (your stack the morning's Power; Trust and Charm kept between evenings; the Passengers talk when it ends with none on your side), the spoken captions over the chart (one at a time, timed), the smoothed climb up the rapids, the titles on the chart, Gus after a river snag (and a lost crate's).
 2. **Launch day:** take out "Reload game (dev)", last thing. Push.
 
-**Before launch: chapter one's words** (all else for chapter one is done):
-- **The Tri-Cities' dialogue pass** (in `docs/manuscript.md`): Gaylord's thanks at Bettendorf, and his "Bingo, Captain. She said bingo. To me." for later evenings; bingo's verdicts (and Gaylord's tenth-day win: a line of its own?); the false calls; Aunt Callie's noon intro ("whoever wins this table" doesn't fit a bingo noon); the Help Wanted ads.
-- **Drafts of mine to word:** the "wins the hand" verdict lines at a table with no pot (`hr.*.hand` in en.ts).
+**Before launch: chapter one's words.** Checked against the game (2026-12-07); what's still marked a draft, or never worded:
+- **Bingo's verdicts and false calls** (src/ui/bingo/Bingo.svelte, written into the component, not en.ts): "That’s you, Captain. Get your hat." / "Bingo, {name}. Not today, Captain."; "{name} cries Bingo! Not so." / "Not so, Captain. Mind your sheet." Keep, or reword.
+- **Aunt Callie, noon, the first visit** (noon.cue): "Whoever wins this table. Or if I win it myself, the runner-up." Said before a bingo noon too (Gaylord at the table): it still holds (the bingo's winner goes up), so maybe fine.
+- **Aunt Callie, Snag again** (noon.cue, marked a draft): "Captains only, today. Just how I like it. Anyone for bingo? No? Good. Snag, then."
+- **The Help Wanted ads** (en.ts `jobs.*`, marked drafts): raft herding, cattle freight, the mail run, salvage.
+- **Willie on the helm** (crew.cue `gossip helm`, a draft): "She's heavy on the wheel, Captain. Takes all my weight to bring her round, and then some."
+- **My "wins the hand" lines** at a table with no pot (en.ts `hr.*.hand`).
+- **Larger copy, marked drafts:** the Tri-City Times' headlines (gazette.ts), the crates' log lines (log.ts), the tutorial's snag lesson (tutorial.cue), the Belle cast's blurbs (en.ts).
+
+Done: Gaylord's thanks at Bettendorf ("I am in your debt, Captain. But don’t expect easy winnings."); "She said bingo" is gone from the game.
 
 Maybe, if wanted: the cattle-ferry job actually running her across to the Iowa bank and back (today the job sails her to the ferry landing).
 
@@ -38,7 +45,6 @@ All of these are in `docs/manuscript.md`:
   - Voss's blurb.
 - **Gaylord:**
   - His thanks at Bettendorf ("I am in your debt, Captain…").
-  - "Bingo, Captain. She said bingo. To me." for later evenings.
 - **Bingo's verdicts:** "That's you, Captain. Get your hat." / "Bingo, {name}. Not today, Captain." Does Gaylord's win on his tenth day deserve a line of its own?
 - **False calls:** "{name} cries Bingo! Not so." / "Not so, Captain. Mind your sheet."
 - **Aunt Callie at noon:** her intro still says "Whoever wins this table. Or if I win it myself, the runner-up", which doesn't fit a bingo noon.

@@ -117,7 +117,7 @@ YOU
 Any work going ashore?
 
 ## Line: jobs
-// Toil in town: the odd jobs, and what each wants. (A draft: the author's to word.)
+// Toil in town: the odd jobs, and what each wants.
 
 WILLIE
 Timber rafts to herd off the bridge piers, Captain, and a mail run up Rock River. Both will burn about a load of coal.
@@ -158,7 +158,7 @@ GUS
 Sand’s working its way into the grease, Captain. She’s fine for now, but not for long.
 
 // Willie on the day's work: how much of the bar they've shifted (by what's left of Sandy's pile), and a tip.
-// (Drafts: the author's to word.)
+// (The author's lines.)
 
 ## Line: progress barely
 
