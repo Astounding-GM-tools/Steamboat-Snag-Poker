@@ -7,9 +7,10 @@
    */
   import TileMap from '../ui/map/TileMap.svelte';
   import NudgeEditor from '../ui/map/NudgeEditor.svelte';
-  import { course as forked, rounded, route, untangled, type Pt, type TravelSidecar } from '../ui/map/route';
+  import { course as forked, route, type Pt, type TravelSidecar } from '../ui/map/route';
   import { loadLeg, MAP_ROOT } from '../ui/map/legs';
   import { bendLeg } from '../ui/map/nudges';
+  import { sailLine } from '../ui/map/sail';
   import { nudges } from '../ui/map/nudgeStore.svelte';
   import { places } from '../ui/map/placeStore.svelte';
 
@@ -29,7 +30,7 @@
   const line = $derived.by((): Pt[] => {
     if (!sidecar) return [];
     const bent = bendLeg(sidecar, nudges.list);
-    return rounded(untangled(forked(route(bent.path.px[0], bent.stops), LEG, bent.islands ?? [], {}).line(0, 1)), 3);
+    return sailLine(forked(route(bent.path.px[0], bent.stops), LEG, bent.islands ?? [], {}).line(0, 1));
   });
   const points = $derived(line.map((q) => `${q[0]},${q[1]}`).join(' '));
 

@@ -15,10 +15,11 @@
   import { cubicInOut } from 'svelte/easing';
   import { draw, fade } from 'svelte/transition';
   import TileMap from './TileMap.svelte';
-  import { course as forked, rounded, route, untangled, type Pt, type TravelSidecar } from './route';
+  import { course as forked, route, type Pt, type TravelSidecar } from './route';
   import { loadLeg, MAP_ROOT as ROOT } from './legs';
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
+  import { sailLine } from './sail';
   import { nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
@@ -106,7 +107,7 @@
   const SAMPLES = 2000;
   const sailed = $derived.by(() => {
     if (!course) return null;
-    const line = rounded(untangled(course.line(0, 1)), 3);
+    const line = sailLine(course.line(0, 1));
     const cum = new Float64Array(line.length);
     for (let i = 1; i < line.length; i++) cum[i] = cum[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
     const drawn = cum[line.length - 1];

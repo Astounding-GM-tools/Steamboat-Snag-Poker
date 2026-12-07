@@ -208,6 +208,45 @@ export function route(line: readonly Pt[], stops: readonly Stop[]): Route {
   };
 }
 
+/**
+ * The stretch of a line between the points nearest `from` and `to` made smooth: walked at an even step and each
+ * point eased towards the average of its neighbours within `window` (map px), a few times over, so wobbles shorter
+ * than that are ironed out and the bends longer than it kept. Its ends stay where they were, and the easing fades
+ * in from them, so it joins the line either side without a kink. (Up the rapids: a channel nudged by hand at many
+ * close spots, each a little off its neighbours.)
+ */
+export function smoothedBetween(line: readonly Pt[], from: Pt, to: Pt, window: number): Pt[] {
+  const nearest = (q: Pt) => line.reduce((best, p, i) => (Math.hypot(p[0] - q[0], p[1] - q[1]) < Math.hypot(line[best][0] - q[0], line[best][1] - q[1]) ? i : best), 0);
+  const [i0, i1] = [nearest(from), nearest(to)].sort((a, b) => a - b);
+  if (i1 - i0 < 2 || !(window > 0)) return line.slice();
+  // Walked at an even step: a tenth of the window.
+  const step = window / 10;
+  const seg = line.slice(i0, i1 + 1);
+  const even: Pt[] = [seg[0]];
+  let carry = 0;
+  for (let i = 1; i < seg.length; i++) {
+    const [a, b] = [seg[i - 1], seg[i]];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let d = step - carry;
+    for (; d <= len; d += step) even.push([a[0] + ((b[0] - a[0]) * d) / len, a[1] + ((b[1] - a[1]) * d) / len]);
+    carry = len - (d - step);
+  }
+  even.push(seg[seg.length - 1]);
+  // Eased towards its neighbours' average, the ends held and the easing faded in from them.
+  const k = 5;
+  let pts = even;
+  for (let pass = 0; pass < 4; pass++) {
+    pts = pts.map((p, j) => {
+      const fade = Math.min(1, j / (2 * k), (pts.length - 1 - j) / (2 * k));
+      if (fade <= 0) return p;
+      let x = 0, y = 0, n = 0;
+      for (let m = Math.max(0, j - k); m <= Math.min(pts.length - 1, j + k); m++) (x += pts[m][0]), (y += pts[m][1]), n++;
+      return [p[0] + fade * (x / n - p[0]), p[1] + fade * (y / n - p[1])];
+    });
+  }
+  return [...line.slice(0, i0), ...pts, ...line.slice(i1 + 1)];
+}
+
 /** Corners cut off a line (Chaikin's), `rounds` times: the chart's channel as a boat would sail it, in curves. */
 export function rounded(line: readonly Pt[], rounds: number): Pt[] {
   let out = line.slice();
