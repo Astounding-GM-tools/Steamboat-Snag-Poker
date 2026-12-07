@@ -1073,12 +1073,13 @@
   const carried = $derived(journey.snags.map((j) => snagTitle(j.index)));
   /**
    * Lines over the chart that someone says (a caption's, a push's, a game's closing lines): played as a conversation,
-   * a caption at a time, the speaker's portrait in its corner: each paragraph its own caption, Next between them.
+   * a caption at a time, the speaker's portrait in its corner: each paragraph its own caption, closing by itself or on Next.
    * Only when every line has a speaker (narration stays on its page), and nothing else is on the page to read.
    */
   function spoken(lines: StoryLine[]): SpeechLine[] | null {
     if (!lines.length || lines.some((l) => !l.who)) return null;
-    return lines.map((l): SpeechLine => ({ size: 'scene', who: l.who!, text: l.text }));
+    // (Each closes by itself, in a time fitted to its words, the countdown on the speaker's portrait; Next is sooner.)
+    return lines.map((l): SpeechLine => ({ size: 'scene', who: l.who!, text: l.text, auto: true }));
   }
   const speech = $derived.by((): SpeechLine[] | null => {
     if (!step || stuckNote) return null;
@@ -1088,7 +1089,7 @@
       const lines = spoken(step.lines);
       if (!lines) return null;
       const last = lines.at(-1)!;
-      lines[lines.length - 1] = { ...last, replies: [{ label: t('river.turnBack'), effect: 'turn back' }, { label: t('river.pushAgain'), effect: 'push again' }] };
+      lines[lines.length - 1] = { ...last, auto: false, replies: [{ label: t('river.turnBack'), effect: 'turn back' }, { label: t('river.pushAgain'), effect: 'push again' }] };
       return lines;
     }
     if (step.type === 'encounter' && enc?.outcome && !enc.iou && !taken.length && !enc.fixed.length) return spoken(closingLines(journey, step, enc.outcome));
