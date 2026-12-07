@@ -1073,18 +1073,12 @@
   const carried = $derived(journey.snags.map((j) => snagTitle(j.index)));
   /**
    * Lines over the chart that someone says (a caption's, a push's, a game's closing lines): played as a conversation,
-   * a line at a time, the speaker's portrait in its corner; a speaker's paragraphs in a row are one line's beats.
+   * a caption at a time, the speaker's portrait in its corner: each paragraph its own caption, Next between them.
    * Only when every line has a speaker (narration stays on its page), and nothing else is on the page to read.
    */
   function spoken(lines: StoryLine[]): SpeechLine[] | null {
     if (!lines.length || lines.some((l) => !l.who)) return null;
-    const out: SpeechLine[] = [];
-    for (const l of lines) {
-      const last = out.at(-1);
-      if (last && last.who === l.who) last.text = [...(Array.isArray(last.text) ? last.text : [last.text]), l.text];
-      else out.push({ size: 'scene', who: l.who!, text: l.text });
-    }
-    return out;
+    return lines.map((l): SpeechLine => ({ size: 'scene', who: l.who!, text: l.text }));
   }
   const speech = $derived.by((): SpeechLine[] | null => {
     if (!step || stuckNote) return null;
