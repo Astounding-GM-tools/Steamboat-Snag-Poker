@@ -128,3 +128,21 @@ One" and "Grease and Sand" land on the chart, and the camera before The Sandbar.
 ## Committed
 
 Left uncommitted while 1Password was locked; committed and signed when the author was back (f12d7de to 381773e).
+
+## The author's answers (2026-12-08, evening), and what came of them
+
+- Aunt Callie as "Pilot" at the Long Reach: fine as it is.
+- The Exchange with nothing picked: one button, **Close**. Done.
+- "The crew stayed aboard, playing Snag for buttons. Lars sang.": dropped (it was only ever after Bettendorf;
+  the twice-a-day was the status bar still showing the night before's entry). Done.
+- The crossings: still backwards and sideways at times; wants a more physical approach (a task of its own).
+- The notch, "Chapter / One" and "Grease and Sand", the camera before The Sandbar: good now.
+- **The cattle ferry, a game now** (the author's: no ante, the Captain all in from the first card, paid only if
+  won). One hand against the herd: the Captain sits down with the stockman's dollar (nothing of the purse at
+  stake), all in on the ante; won, the pot is the pay (at least the old $4); lost, nothing. Then she takes them
+  across to the Iowa bank. The rest days after a run count won or lost. Seen in the pane: the herd at the
+  table, a run lost, $30 untouched, moored at the Iowa bank. **Drafts, for you:** the herd's seat ("Cattle",
+  "Freight", "Bound for the Davenport yards, and not keen on boats."), its face (a sleepy white-faced steer, a
+  patch over one eye), the job's terms ("Paid if the hand's won · no coal"), and Willie's line for a run lost
+  ("Ferried cattle across. The stockman found fault with the work and paid nothing."). Nobody says anything at
+  the table: a line or two of yours (Gus? the stockman?) would give it a voice.

@@ -730,21 +730,52 @@ describe('the Tri-Cities', () => {
     expect(currentStep(s, RIVER)?.type).toBe('hub');
   });
 
-  it('never boxes a captain in: broke and out of coal, the cattle freight still pays a little, burning none', () => {
+  /** The cattle freight, from broke and out of coal: its hand played out carefully, and back to the town. */
+  const cattleRun = (seed: number) => {
+    const broke = { ...at('morning', ['jobFound']), coal: 0, purse: 0, seed, rngState: seed };
+    let s = goTo(goTo(broke, RIVER, 'jobs'), RIVER, 'job:cattle');
+    const seated = s;
+    const rng = new Rng(seed);
+    for (let guard = 0; guard < 60 && currentStep(s, RIVER)?.type !== 'hub'; guard++) {
+      const e = s.encounter;
+      if (!e) s = proceed(s, RIVER);
+      else if (e.outcome) s = leaveEncounter(s, RIVER);
+      else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+      else s = handDone(s, RIVER);
+    }
+    return { seated, s };
+  };
+
+  it('never boxes a captain in: broke and out of coal, the cattle freight is open, burns none, and risks nothing of the Captain\'s', () => {
     const broke = goTo({ ...at('morning', ['jobFound']), coal: 0, purse: 0 }, RIVER, 'jobs');
     expect(hubOptions(broke, RIVER).find((o) => o.option.id === 'job:cattle')?.open).toBe(true);
-    const s = proceed(goTo(broke, RIVER, 'job:cattle'), RIVER);
-    expect(s.purse).toBe(JOB_PAY.cattle);
-    expect(JOB_PAY.cattle).toBeGreaterThan(0);
+    const { seated, s } = cattleRun(1);
+    // At the table with the stockman's stake, not the purse, and nothing owed for it.
+    expect(seated.encounter?.def.id).toBe('cattle');
+    expect(seated.encounter?.iou).toBeUndefined();
+    expect(currentStep(s, RIVER)?.type).toBe('hub');
+    expect(s.purse).toBeGreaterThanOrEqual(0);
     expect(s.coal).toBe(0);
+    expect(s.time).toBe('afternoon');
   });
 
-  it('brings the cattle freight back a few days after a run, without Willie finding it again', () => {
-    const run = proceed(goTo(goTo({ ...at('morning', ['jobFound']), coal: 0, purse: 0 }, RIVER, 'jobs'), RIVER, 'job:cattle'), RIVER);
-    const cattleOn = (day: number) => ids(goTo({ ...run, mornings: day, time: 'morning', flags: run.flags.filter((f) => f !== 'jobFound') }, RIVER, 'jobs')).includes('job:cattle');
-    const day = run.mornings;
-    expect([day, day + 1, day + 2].map(cattleOn)).toEqual([false, false, false]);
-    expect(cattleOn(day + 3)).toBe(true);
+  it('pays the cattle freight only for a hand won: the pot, and nothing for one lost; and she ends across, at the Iowa bank', () => {
+    const runs = Array.from({ length: 30 }, (_, k) => cattleRun(k + 1).s);
+    const paid = runs.filter((s) => s.purse > 0);
+    expect(paid.length).toBeGreaterThan(0);
+    expect(paid.length).toBeLessThan(runs.length);
+    for (const s of paid) expect(s.purse).toBeGreaterThanOrEqual(JOB_PAY.cattle);
+    for (const s of runs) expect(s.moored).toBe('iowa bank');
+  });
+
+  it('brings the cattle freight back a few days after a run, won or lost, without Willie finding it again', () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const run = cattleRun(seed).s;
+      const cattleOn = (day: number) => ids(goTo({ ...run, mornings: day, time: 'morning', flags: run.flags.filter((f) => f !== 'jobFound') }, RIVER, 'jobs')).includes('job:cattle');
+      const day = run.mornings;
+      expect([day, day + 1, day + 2].map(cattleOn)).toEqual([false, false, false]);
+      expect(cattleOn(day + 3)).toBe(true);
+    }
   });
 
   it('always has the mail and salvage camping, and only the salvage without coal', () => {

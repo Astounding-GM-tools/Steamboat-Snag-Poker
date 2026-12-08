@@ -42,6 +42,27 @@ const job = (id: string, place: PlaceName, text: string, pays: number, flag?: st
   steps: [{ type: 'caption', lines: [], log: [{ text, kind: 'record' }], effects: { purse: pays, ...(coal ? { coal: -coal } : {}), ...(flag ? { clear: flag } : {}) } }, { type: 'slot' }],
 });
 
+/**
+ * The cattle freight's hand (the author's: "no ante at all, the captain all in from the first card, so the job only
+ * pays if the player wins"): the Captain sits down with the stockman's dollar, not the purse, and it's all in on the
+ * ante; the herd stakes the rest. One hand, by the rules of Snag Poker: won, the pot is the pay; lost, nothing.
+ */
+const cattleHand: Step = {
+  type: 'encounter',
+  encounter: {
+    id: 'cattle',
+    stake: 'purse',
+    wage: 1,
+    rivals: [{ id: 'cattle', ai: 'stubborn', money: 2 * JOB_PAY.cattle }],
+    goal: { type: 'winPot' },
+    hands: 1,
+    // (The ante the job's old pay: a win brings in that, and the dollar back.)
+    rules: { antePast: 1 - 3 * JOB_PAY.cattle },
+  },
+  // (What Willie writes of it, won or lost: log.ts, ENCOUNTER_RECORDS.)
+  solved: [],
+};
+
 /** Days the cattle freight rests after a run, before the yards have stock again. */
 const CATTLE_REST = 3;
 const cattleFreight: HubOption = {
@@ -50,13 +71,10 @@ const cattleFreight: HubOption = {
   anyFlag: [FLAG.jobFound, 'cattleRun:'],
   notDuring: { since: 'cattleRun', days: CATTLE_REST },
   steps: (state: JourneyState): Step[] => [
-    {
-      type: 'caption',
-      lines: [],
-      log: [{ text: 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.', kind: 'record' }],
-      // (The day of this run: known from now on, and resting a while from today.)
-      effects: { purse: JOB_PAY.cattle, flag: `cattleRun:${state.mornings}`, clear: FLAG.jobFound },
-    },
+    cattleHand,
+    // Across with them, to the Iowa bank (the town's link: crossing.ts). The day of this run: known from now on, and
+    // resting a while from today, won or not.
+    { type: 'travel', coal: 0, to: 'triCities', moor: 'iowa bank', effects: { flag: `cattleRun:${state.mornings}`, clear: FLAG.jobFound } },
     { type: 'slot' },
   ],
 };

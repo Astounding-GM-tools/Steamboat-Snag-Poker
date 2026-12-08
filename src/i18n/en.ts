@@ -386,6 +386,11 @@ export const en = {
   'character.crate.nick': 'Crate',
   'character.crate.boat': 'Adrift',
   'character.crate.blurb': 'Could be anything. Worth a hand to find out.',
+  // The cattle freight's table: the herd (drafts, for the author).
+  'character.cattle.name': 'Cattle',
+  'character.cattle.called': 'Cattle',
+  'character.cattle.boat': 'Freight',
+  'character.cattle.blurb': 'Bound for the Davenport yards, and not keen on boats.',
   // The river's snags by name, "Snag" their title under it (no nickname: the seat's tag would show that over the name).
   'character.sawyer.name': 'Sawyer',
   'character.sawyer.called': 'Sawyer',
@@ -520,7 +525,7 @@ export const en = {
   'hub.jobs.desc': 'Make some money, or at least try.',
   'hub.job:timber.desc': 'Pays $10 · 1 coal',
   'hub.job:cattle.name': 'Job: Cattle freight',
-  'hub.job:cattle.desc': 'Pays $4 · no coal',
+  'hub.job:cattle.desc': 'Paid if the hand’s won · no coal',
   'hub.job:mail.name': 'Job: Mail run',
   'hub.job:mail.desc': 'Pays $9 · 1 coal',
   'hub.job:salvage.name': 'Job: Salvage camping',

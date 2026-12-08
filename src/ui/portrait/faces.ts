@@ -702,6 +702,39 @@ const sawyer: Face = {
 };
 
 /**
+ * Cattle (the cattle freight's table, a draft): a white-faced steer, short horns, ears out sideways, a broad pink
+ * muzzle with the nostrils in it, a dark patch over one eye. Placid, chewing it over: lids low, in no hurry, and
+ * unimpressed by boats.
+ */
+const cattle: Face = {
+  head: { outline: 'M30 24 C40 17 60 17 70 24 C77 32 76 48 72 60 C70 68 73 74 73 82 C73 95 62 100 50 100 C38 100 27 95 27 82 C27 74 30 68 28 60 C24 48 23 32 30 24 Z' },
+  fill: 'paper',
+  eyes: { y: 47, gap: 15, rx: 3.6, ry: 4.6 },
+  brows: { y: 39, gap: 15, length: 9, weight: 2.4, arch: 1 },
+  mouth: { y: 93, width: 11 },
+  parts: [
+    // Ears, out sideways, and the horns, short and curving up.
+    { layer: 'back', d: 'M29 36 C18 30 7 34 8 40 C14 44 23 42 30 41 Z', fill: 'paper', stroke: 'ink', width: 2.2 },
+    { layer: 'back', d: 'M71 36 C82 30 93 34 92 40 C86 44 77 42 70 41 Z', fill: 'paper', stroke: 'ink', width: 2.2 },
+    { layer: 'back', d: 'M36 23 C30 18 27 11 30 5 C33 11 37 16 42 20 Z', fill: 'tan', stroke: 'ink', width: 2 },
+    { layer: 'back', d: 'M64 23 C70 18 73 11 70 5 C67 11 63 16 58 20 Z', fill: 'tan', stroke: 'ink', width: 2 },
+    // A dark patch over one eye, and a tuft between the horns.
+    { layer: 'face', d: 'M56 32 C64 28 72 32 72 42 C72 52 66 56 58 54 C52 50 50 38 56 32 Z', fill: 'umber' },
+    { layer: 'over', d: 'M44 22 C45 16 48 19 49 14 C51 19 54 16 56 22', fill: 'none', stroke: 'ink', width: 1.8 },
+    // The broad muzzle, and the nostrils in it.
+    { layer: 'face', d: 'M31 82 C31 72 69 72 69 82 C69 94 60 99 50 99 C40 99 31 94 31 82 Z', fill: 'sand', stroke: 'ink', width: 2 },
+    { layer: 'face', d: 'M41 80 C38 79 38 85 41 85 C43 85 43 80 41 80 Z M59 80 C62 79 62 85 59 85 C57 85 57 80 59 80 Z', fill: 'ink' },
+  ],
+  blink: 6,
+  slowBlink: true,
+  temper: 0.5,
+  // Chewing it over: lids low, in no hurry. Nervous, a wide-eyed look round.
+  rest: { eyeOpen: 0.65, mouthCurve: 0.05, lean: 2 },
+  moods: { nervous: { eyeOpen: 1.1, browLift: 1.5, mouthCurve: -0.2, lookX: -0.4 } },
+  dry: true,
+};
+
+/**
  * A deadhead: a waterlogged log floating on end, the top of it a hand under the
  * surface. You see its face end-on, rings and all, with the river running over
  * its crown. Sullen and lurking: low brows, eyes looking up from under them, a
@@ -855,7 +888,7 @@ const voss: Face = {
 };
 
 /** By the id they go by at the table and in the story. */
-export const FACES = { voss, gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, quist, dunn, finlay, crate, sawyer, deadhead, driftPile };
+export const FACES = { voss, gus, willie, lars, sandbar: sandy, iceSheet, gaylord, steamboatBill, morag, konrad, harbourMaster, foreman, ellie, tripp, rourke, odds, lenny, maxMoritz, ignatz, nemo, walrus, eliza, pruitt, lund, crabb, quist, dunn, finlay, crate, sawyer, deadhead, driftPile, cattle };
 export type FaceId = keyof typeof FACES;
 
 export const hasFace = (id: string): id is FaceId => id in FACES;

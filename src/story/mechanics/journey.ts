@@ -97,6 +97,11 @@ export interface EncounterDef {
   proxy?: AiId;
   /** A tournament table: this much to sit down (and it's everyone's stack), and the table takes it all. */
   entry?: number;
+  /**
+   * A job at the table (the cattle freight): the Captain sits down with this, not the purse (nothing of the Captain's
+   * at stake), and whatever's in front of the Captain when it's over is the pay.
+   */
+  wage?: number;
   /** Who else sits down, besides `rivals`: your table in the morning, or the morning's winners at noon. */
   joined?: 'mates' | 'finalists';
   /** The story's rules, changed for this encounter (an obstacle forfeits nothing for its snags). */
@@ -216,7 +221,7 @@ export type Step =
     }
   /** Under way: it burns the coal, and you arrive. */
   // (To a hub on the map, she stays on it, made fast at `moor`, or where she last lay there, or the hub's home berth.)
-  | { type: 'travel'; coal: number; to: string; label?: string; moor?: PlaceName }
+  | { type: 'travel'; coal: number; to: string; label?: string; moor?: PlaceName; effects?: Effects }
   /** Steaming up a leg of the river on the map (`leg`), to `to` (0 the leg's start, 1 its end): the felt lifts and the boat goes on until she gets there, or something stops her. The crew's `chatter` comes up along the way, evenly spaced, each line closing a little before the next. */
   | {
       type: 'steam';
@@ -634,6 +639,7 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   }
   if (step.type === 'travel') {
     state.coal = Math.max(0, state.coal - step.coal);
+    applyEffects(state, step.effects);
     state.place = step.to;
     const hub = story.hubs?.[step.to];
     if (hub?.map) {
@@ -1132,7 +1138,7 @@ export function passIsland(prev: JourneyState, key: string): JourneyState {
  * price, you go all in, as the rules have it: you're never asked for more than you have, so it's never needed again.
  */
 function goodForIt(state: JourneyState, def: EncounterDef): number {
-  if (def.stake !== 'purse' || def.proxy || def.rules?.pot === false) return 0;
+  if (def.stake !== 'purse' || def.proxy || def.wage !== undefined || def.rules?.pot === false) return 0;
   const needed = def.entry ?? anteFor({ ...STORY_CONFIG, ...def.rules }, 1, state.snags.length);
   return Math.max(0, needed - state.purse);
 }
@@ -1149,7 +1155,7 @@ function seat(state: JourneyState, def: EncounterDef) {
   state.purse += iou - (def.proxy ? 0 : (def.entry ?? 0));
   const seed = rng.int(2 ** 31);
   const helm = def.helm ? HELM_STEADY * Math.max(0, state.parts.rudder - 1) : 0;
-  const money = (def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? DECK_STACK : (def.stack ?? state.strength)) + helm;
+  const money = (def.wage !== undefined ? def.wage : def.entry ? def.entry : def.stake === 'purse' ? state.purse : def.rivals === 'crew' ? DECK_STACK : (def.stack ?? state.strength)) + helm;
   // What the crew can see to: brought to the deck game (the rest stays aside there).
   const fixable = state.snags.filter((j) => FIXABLE.includes(j.index));
   // Your snags come to the table, obstacles' included: played, passed on and paid for, by the rules of Snag Poker (the
@@ -1321,7 +1327,7 @@ function finish(state: JourneyState, _story: StoryDef, outcome: 'solved' | 'fail
   }
   const marked = e.def.marks && e.session.seats.find((p) => p.id === e.def.marks!.rival);
   if (marked && mine.money > marked.money && !state.flags.includes(e.def.marks!.flag)) state.flags.push(e.def.marks!.flag);
-  if (e.def.entry) state.purse += mine.money;
+  if (e.def.wage !== undefined || e.def.entry) state.purse += mine.money;
   else if (e.def.stake === 'purse') state.purse = mine.money;
   // (The deck game's buttons are its own: they go to tomorrow, below, and leave the day's Power as it was.)
   else if (e.def.rivals !== 'crew' && e.def.stack === undefined) state.strength = Math.max(0, mine.money - (e.helm ?? 0));
