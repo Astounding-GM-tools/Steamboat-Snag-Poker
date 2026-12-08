@@ -9,8 +9,8 @@ and the browser throttles it to a crawl (a frame or two a second, animations fro
 page's timers off a message pump and finished animations as they started: good for the logic and the words,
 **not** for judging motion. Anything about motion is left for the phone.
 
-Bugs found are fixed as it goes. 1Password was locked, so nothing could be signed: the fixes are left
-**uncommitted** in the working tree, with the commit messages ready at the foot of this file. Content (wording,
+Bugs found are fixed as it goes. 1Password was locked, so nothing could be signed till the author was back
+(the commits are listed at the foot of this file). Content (wording,
 tuning, the story) is only noted, for the author.
 
 ## The top of the rapids, and the end of the chapter
@@ -125,19 +125,6 @@ At 375 × 667 (an iPhone SE), measured (the pane wasn't painting, so no pictures
 The crossings' motion at the new pace (back off, turn, steam, land), the notch's slow glide, where "Chapter /
 One" and "Grease and Sand" land on the chart, and the camera before The Sandbar.
 
-## Uncommitted (1Password locked): the commit messages, ready
+## Committed
 
-1. `src/ui/Table.svelte src/ui/LeagueTable.svelte src/ui/HighRollersTable.svelte src/ui/PassAndPlay.svelte src/i18n/en.ts` (the `end.pause` line):
-   "Pause at the table is held too, and says Pause (it said Menu): after a hand, a tap on the black button took
-   her out of the game to the title. (The League's and pass-and-play's own Pause the same.)"
-2. `src/ui/shops/Shop.svelte src/ui/shops/FrontPage.svelte`:
-   "Pause on the Mercantile's front page, held (it was Menu, a tap out to the title); a short tap says how."
-3. `src/ui/map/RiverBackdrop.svelte`:
-   "Turned back from the rapids (or swept back), she's at the Davenport landing on the chart too: she'd stayed
-   up on the chain, the chart still holding her berth there from the morning. Under way, the berth's forgotten;
-   back from far off she's simply at it (from close by she still glides in)."
-4. `src/ui/Title.svelte src/ui/Journey.svelte src/i18n/en.ts` (the comment):
-   "Balanced: the title's tagline, and the credits' "Chapter Two is planned…" and names (a word left alone on a
-   line)."
-5. `src/story/dev.ts`: "The Sandbar dev jump carries on up the river after the bar, not back to Muscatine."
-6. `docs/playthrough-notes-2026-12-08.md`: "Clickthrough notes, 2026-12-08."
+Left uncommitted while 1Password was locked; committed and signed when the author was back (f12d7de to 381773e).
