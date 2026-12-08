@@ -1768,6 +1768,7 @@
   }
   .next {
     margin-bottom: 1.6rem !important;
+    text-wrap: balance;
   }
   .credits {
     margin: 0;
@@ -1783,6 +1784,7 @@
   .credits dd {
     margin: 0;
     line-height: 1.35;
+    text-wrap: balance;
   }
   .dock {
     position: relative;

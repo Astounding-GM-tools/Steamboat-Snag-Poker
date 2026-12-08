@@ -233,6 +233,7 @@
   .tagline {
     font-style: italic;
     color: var(--grey);
+    text-wrap: balance;
   }
   /* A tip, not a menu button: two words under the tagline, dotted underneath, as a hand's name is at the table. */
   .home-hint {
