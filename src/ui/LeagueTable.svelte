@@ -129,7 +129,7 @@
   </div>
 {/snippet}
 {#snippet standingButtons()}
-  <button class="ghost" onclick={onmenu}>{t('end.pause')}</button>
+  <button class="ghost" data-heavy="true" onclick={onmenu}>{t('end.pause')}</button>
   <!-- Four left: on to the final table. -->
   <button onclick={onwards}>{game.finaleNext ? t('finale.go') : t('end.next')}</button>
 {/snippet}

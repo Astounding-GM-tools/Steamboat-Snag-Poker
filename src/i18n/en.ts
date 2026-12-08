@@ -119,7 +119,7 @@ export const en = {
 
   'list.and': ' and ',
   'end.next': 'Next',
-  'end.pause': 'Menu',
+  'end.pause': 'Pause',
   'end.toTitle': 'Menu',
   'end.gameOver': 'INSOLVENT!',
   'end.gameOverBody': 'Your funds are gone, and you are out of the game.',

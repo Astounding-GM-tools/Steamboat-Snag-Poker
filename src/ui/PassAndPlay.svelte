@@ -90,7 +90,7 @@
 </script>
 
 {#snippet ending()}
-  <button class="ghost" onclick={onmenu}>{t('end.pause')}</button>
+  <button class="ghost" data-heavy="true" onclick={onmenu}>{t('end.pause')}</button>
   <button onclick={again}>{t('hr.again')}</button>
 {/snippet}
 

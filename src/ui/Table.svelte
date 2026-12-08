@@ -1310,7 +1310,7 @@
       {@render buttons()}
     {:else if showHelp}
       <!-- How it works is up: Menu (the way out mid-hand) and Close. -->
-      <button class="ghost" onclick={() => ((showHelp = false), onmenu())}>{t('end.pause')}</button>
+      <button class="ghost" data-heavy="true" onclick={() => ((showHelp = false), onmenu())}>{t('end.pause')}</button>
       <button onclick={() => (showHelp = false)}>{t('draw.close')}</button>
     {:else if line?.replies && !shortcut}
       <!-- A line waiting for an answer (Replies: the same at every conversation). "Show me" waits for the cards it asks you to tap. -->
@@ -1338,7 +1338,7 @@
       <button class="ghost" onclick={skipReplay}>{t('show.skip')}</button>
       <button onclick={next}>{t('show.next')}</button>
     {:else}
-      <button class="ghost" onclick={onmenu}>{t('end.pause')}</button>
+      <button class="ghost" data-heavy="true" onclick={onmenu}>{t('end.pause')}</button>
       <button onclick={next}>{t('show.next')}</button>
     {/if}
   </ActionBar>
