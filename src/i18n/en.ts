@@ -386,11 +386,11 @@ export const en = {
   'character.crate.nick': 'Crate',
   'character.crate.boat': 'Adrift',
   'character.crate.blurb': 'Could be anything. Worth a hand to find out.',
-  // The cattle freight's table: the herd, Daisy speaking for it (the blurb a draft, for the author).
+  // The cattle freight's table: the herd, Daisy speaking for it.
   'character.cattle.name': 'Daisy',
   'character.cattle.called': 'Daisy',
   'character.cattle.boat': 'Livestock',
-  'character.cattle.blurb': 'Bound for the Davenport yards, and not keen on boats.',
+  'character.cattle.blurb': 'On a one-way trip to the Davenport yards.',
   // The river's snags by name, "Snag" their title under it (no nickname: the seat's tag would show that over the name).
   'character.sawyer.name': 'Sawyer',
   'character.sawyer.called': 'Sawyer',
