@@ -6,7 +6,7 @@ import { PAMPHLETS, snagDef, type Hub, type HubOption, type JourneyState, type S
 import { t } from '../../../i18n';
 import { deckGame, deckLines } from '../../characters/crew';
 import { FLAG } from '../../flags';
-import { capital } from '../../lines';
+import { capital, say } from '../../lines';
 import { CLIMB_COAL, DOCKING_FEE,  JOB_COAL, JOB_PAY, MORNING_ENTRY, SALVAGE_ANTE, SALVAGE_CRATES } from '../../numbers';
 import { debrisAt, debrisStep } from '../../characters/debris';
 import { tournament } from '../03_rapids';
@@ -181,6 +181,8 @@ export const triCities: Hub = {
 
 export const triCitiesTalks: Record<string, Talk> = {
   triCities: triCitiesTalk,
+  // The herd, on the deal.
+  cattle: () => ({ deal: [say('cattle', 'Mooo.')] }),
   derryBelle: belleTalk,
   ...depotTalks,
 };

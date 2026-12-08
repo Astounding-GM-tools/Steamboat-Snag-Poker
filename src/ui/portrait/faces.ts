@@ -702,7 +702,7 @@ const sawyer: Face = {
 };
 
 /**
- * Cattle (the cattle freight's table, a draft): a white-faced steer, short horns, ears out sideways, a broad pink
+ * Daisy, the cattle freight’s table (a draft): a white-faced cow, short horns, ears out sideways, a broad pink
  * muzzle with the nostrils in it, a dark patch over one eye. Placid, chewing it over: lids low, in no hurry, and
  * unimpressed by boats.
  */

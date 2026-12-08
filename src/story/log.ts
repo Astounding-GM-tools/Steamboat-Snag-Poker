@@ -21,10 +21,10 @@ export const ENCOUNTER_RECORDS: Record<string, { solved?: string; failed?: strin
   // ({purse}: what's in the strongbox after it, filled in as it's written.)
   depot: { solved: 'Cards with the strikers at the coal depot. {purse} in the strongbox.' },
   triCities: { solved: 'Captain spent the evening at the Bettendorf saloon. {purse} in the strongbox.' },
-  // The cattle freight: paid only if the hand's won. (The failed line's a draft, for the author.)
+  // The cattle freight: paid only if the hand's won.
   cattle: {
     solved: 'Ferried cattle across. Cleanup took a while, but we have manure to sell now.',
-    failed: 'Ferried cattle across. The stockman found fault with the work and paid nothing.',
+    failed: 'Ferried cattle across, but lost the fee playing snag for it.',
   },
 };
 
