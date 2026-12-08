@@ -46,6 +46,12 @@ We’re above it. That’s LeClaire, right there.
 
 CALLIE [when: lostAll]
 Your ship handles like a sodden haybale.
+
+## After the hand: long reach, not stock helm
+// The helm overhauled: Callie has nothing to say about it. Gus does.
+
+GUS [when: lostAll]
+Not our day.
 ## After the hand: not out of coal
 
 GUS [when: lostAll]

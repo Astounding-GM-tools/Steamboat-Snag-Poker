@@ -1,7 +1,8 @@
 # The Derry Belle
 // Captain Jack Voss and his passengers, Finlay and Morag, of an evening (docs/bingo.md).
 // The author's lines; Voss's "Time to call it a day" and Morag's Passengers exchange as drafted earlier.
-// Conditions: first hand, first visit, in-laws won (the game ends with neither Trust nor Charm on your side), last hand; and who holds
+// Conditions: first hand, first visit, in-laws won (the game ends with neither Trust nor Charm on your side), last hand, busted (out
+// before the last hand, Trust or Charm still on your side); and who holds
 // Trust or Charm now (morag trusts, finlay hands trust, morag charmed, finlay trusts, finlay charmed, voss charmed).
 
 ## On the deal: first hand, first visit
@@ -69,6 +70,15 @@ Do you really mean that, Captain?
 === no
 YOU
 Forget I said anything. I would not dream of robbing you of their company.
+
+## After the hand: busted
+// Out before the last hand, Trust or Charm still on the Captain's side.
+
+FINLAY
+Unlucky in cards, lucky in love, eh?
+
+Personally, I have not... uh, I mean... well, good night, Captain, it’s been a pleasure.
++ Good night -> end
 
 ## After the hand: last hand, not in-laws won
 

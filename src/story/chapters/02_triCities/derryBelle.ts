@@ -108,5 +108,7 @@ export function belleTalk({ hand, met, day, journey }: TalkContext): RoundScript
     'in-laws won': inLawsWon(journey, hand),
     // The last hand, and they haven't warmed: a good night all the same; there's always tomorrow.
     'last hand': hand === BELLE_HANDS,
+    // Out before the last hand, a snag of the table's still on the Captain's side: Finlay sees the Captain off.
+    busted: hand < BELLE_HANDS && !!journey.encounter?.session.seats.find((p) => p.id === PLAYER_ID)?.out && !inLawsWon(journey, hand),
   }, { day });
 }

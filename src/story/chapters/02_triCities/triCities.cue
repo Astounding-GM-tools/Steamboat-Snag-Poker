@@ -15,6 +15,12 @@ Don’t need much coal for this, Captain. Just patience and a boat hook.
 GUS
 {snag} wants seeing to, Captain. A night at anchor would do it.
 
+## Over the map: troubles aboard
+// More than one trouble aboard (two the same, or any two).
+
+GUS
+We’ve got snags that needs seeing to.
+
 ## Over the map: nearly broke
 
 WILLIE

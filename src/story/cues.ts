@@ -59,12 +59,12 @@ export const CUES = {
   derryBelle: cuePlace({
     file: 'derryBelle',
     text: DERRY_BELLE,
-    conditions: ['first hand', 'first visit', 'in-laws won', 'last hand', 'morag trusts', 'finlay hands trust', 'morag charmed', 'finlay trusts', 'finlay charmed', 'voss charmed'],
+    conditions: ['first hand', 'first visit', 'in-laws won', 'last hand', 'busted', 'morag trusts', 'finlay hands trust', 'morag charmed', 'finlay trusts', 'finlay charmed', 'voss charmed'],
     effects: ['passengers'],
     captions: ['passengers'],
   }),
   // The Tri-Cities between tables: the crew's word at the landing (one of them, the first that fits), the salvage camp.
-  triCities: cuePlace({ file: 'triCities', text: TRI_CITIES, conditions: [], effects: [], values: ['snag'], captions: ['salvage camp', 'trouble aboard', 'nearly broke', 'evening bets'] }),
+  triCities: cuePlace({ file: 'triCities', text: TRI_CITIES, conditions: [], effects: [], values: ['snag'], captions: ['salvage camp', 'trouble aboard', 'troubles aboard', 'nearly broke', 'evening bets'] }),
   // The rapids.
   // (The noon step's bingo choice: the bingo table.)
   noon: cuePlace({

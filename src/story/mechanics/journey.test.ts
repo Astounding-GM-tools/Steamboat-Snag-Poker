@@ -72,7 +72,7 @@ import { newSession, nextSessionHand, submit, type TableSession } from '../../en
 import { DOCK_FEE, FIXABLE, PAMPHLETS, STRIKE_BUTTON, TROUBLE, coveredHands, snagDef } from './snags';
 import { CRATE_ANTE, HAZARDS, crateAnteFor, debrisAt, debrisStep, debrisTalk } from '../characters/debris';
 import { GOSSIP, gossip } from '../characters/crew';
-import { namedLine, readPlace } from '../cue';
+import { mapLines, namedLine, readPlace } from '../cue';
 import { CUES } from '../cues';
 import { levee } from '../chapters/02_triCities/gazette';
 import { JOB_PAY, SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
@@ -1048,6 +1048,27 @@ describe('the climb', () => {
     s = turnBack(s, story);
     expect(s.coal).toBe(2);
     expect(currentStep(s, story)).toMatchObject({ type: 'caption', lines: [{ text: 'Swept back.' }] });
+  });
+
+  it('has Willie write down a climb called off, as one swept back', () => {
+    const tournament = RIVER.hubs!.triCities.options.find((o) => o.id === 'tournament')!;
+    const steps = (typeof tournament.steps === 'function' ? tournament.steps(newJourney(1, RIVER, RIVER_START)) : tournament.steps) as Step[];
+    const stage = steps.find((x): x is Extract<Step, { type: 'encounter' }> => x.type === 'encounter' && !!x.encounter.push)!;
+    const logged = (back: Step[] | undefined) => (back ?? []).some((x) => x.type === 'caption' && x.log?.some((e) => e.kind === 'record'));
+    expect(logged(stage.sweptBack)).toBe(true);
+    expect(logged(stage.turnedBack)).toBe(true);
+  });
+
+  it('has Gus name a trouble aboard of an evening, and speak of them all when there\'s more than one', () => {
+    const s = { ...newJourney(1, RIVER, RIVER_START), step: RIVER.days[0].steps.findIndex((x) => x.type === 'hub'), encounter: null, time: 'evening' as const, purse: 30 };
+    const plank = TROUBLE.stoveInPlank;
+    const one = RIVER.hubs!.triCities.advice({ ...s, snags: [jokerCard(plank)] });
+    const two = RIVER.hubs!.triCities.advice({ ...s, snags: [jokerCard(plank), { ...jokerCard(plank), id: 'second' }] });
+    const many = mapLines(readPlace(CUES.triCities), 'troubles aboard')[0];
+    expect(one?.who).toBe('gus');
+    expect(two?.who).toBe('gus');
+    expect(two?.text).toEqual(many.text);
+    expect(one?.text).not.toEqual(many.text);
   });
 
   it('doesn\'t nag about her strength (Gus doesn\'t press), and an overhaul doubles the work', () => {

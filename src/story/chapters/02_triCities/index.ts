@@ -100,7 +100,10 @@ export const triCities: Hub = {
   // sailing from landing to landing as the town's options are taken (places.json).
   map: { leg: CHAPTER_1, t: TRI_CITIES_AT, home: 'mercantile' },
   advice: (state) => {
-    const troubled = state.snags.find((j) => snagDef(j.index).kind === 'trouble');
+    const troubles = state.snags.filter((j) => snagDef(j.index).kind === 'trouble');
+    const troubled = troubles[0];
+    // More than one (two the same, or any two): Gus on them all.
+    if (troubles.length > 1 && state.time === 'evening') return mapLines(TRI_CITIES, 'troubles aboard')[0];
     // The first that fits (triCities.cue).
     if (troubled && state.time === 'evening') return mapLines(TRI_CITIES, 'trouble aboard', { snag: capital(t(`joker.${troubled.index}`)) })[0];
     if (state.purse < MORNING_ENTRY) return mapLines(TRI_CITIES, 'nearly broke')[0];

@@ -94,6 +94,7 @@ const turnedBack: Step[] = [
   {
     type: 'caption',
     lines: mapLines(CLIMB, 'turned back'),
+    log: [{ text: 'Turned back down for Tri-Cities. Current’s too strong today, climb too steep.', kind: 'record' }],
   },
   { type: 'nightfall' },
 ];
