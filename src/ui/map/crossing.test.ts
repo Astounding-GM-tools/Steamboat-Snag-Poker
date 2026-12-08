@@ -57,46 +57,45 @@ const lying = (x: number, y = 100): Berth => ({ moored: [x, y], out: [-Math.sin(
 const moorings: Record<string, Berth> = { a: lying(400), b: lying(700), ferry: lying(300), far: lying(300, -100), c: lying(1550), d: lying(2450), anchorage: { moored: [1000, 30], out: [0, -1] } };
 const harbour: Town = { ...town, nodes: { ...town.nodes, low: [...town.nodes.low, 'anchorage'] }, anchored: ['anchorage'] };
 const lies = (name: string): Pose => (name === 'anchorage' ? { p: moorings[name].moored, heading: 0 } : { p: moorings[name].moored, heading: Math.atan2(-moorings[name].out[1], -moorings[name].out[0]) });
-const sail = (from: string, to: string) => steer(townRoute(harbour, from, to, moorings, course, [-1, 0])!, lies(from), lies(to), [-1, 0], from === 'anchorage' ? 'anchor' : 'berth');
+const sail = (from: string, to: string) =>
+  steer(townRoute(harbour, from, to, moorings, course, [-1, 0])!, lies(from), lies(to), [-1, 0], { start: from === 'anchorage' ? 'anchor' : 'berth', anchorAt: to === 'anchorage' });
 const pairs = Object.keys(moorings).flatMap((from) => Object.keys(moorings).filter((to) => to !== from).map((to) => [from, to]));
 const settled = Math.round(STEER.settle / STEER.dt);
+const L = STEER.length;
 
-/** Her way over the ground between frames (px/s): how fast, how much of it across her heading, and how much along it. */
+/** Her way over the ground between frames (px/s): how fast, how much of it across her heading and along it, and how fast she turns. */
 function motion(frames: Frame[]) {
   return frames.slice(1).map((f, i) => {
     const vx = (f.p[0] - frames[i].p[0]) / STEER.dt, vy = (f.p[1] - frames[i].p[1]) / STEER.dt;
     const [hx, hy] = [Math.cos(f.heading), Math.sin(f.heading)];
-    return { speed: Math.hypot(vx, vy), across: Math.abs(-hy * vx + hx * vy), along: hx * vx + hy * vy };
+    const turn = Math.abs(Math.atan2(Math.sin(f.heading - frames[i].heading), Math.cos(f.heading - frames[i].heading))) / STEER.dt;
+    return { speed: Math.hypot(vx, vy), across: Math.abs(-hy * vx + hx * vy), along: hx * vx + hy * vy, turn, anchored: !!f.anchor };
   });
 }
 
 describe('her crossing, steered', () => {
-  it('never slides sideways: she goes the way her bow or stern points, set down only by the current', () => {
+  it('never slides sideways: only the current sets her across her length, and her stern swinging round her pivot', () => {
     for (const [from, to] of pairs) {
-      for (const m of motion(sail(from, to))) {
-        expect(m.across, `${from} to ${to}`).toBeLessThanOrEqual(STEER.current + 0.5);
-        if (m.speed > 30) expect((Math.asin(Math.min(1, m.across / m.speed)) * 180) / Math.PI, `${from} to ${to}`).toBeLessThan(12);
-      }
+      const m = motion(sail(from, to)).slice(0, -settled).filter((x) => !x.anchored);
+      for (const x of m) expect(x.across, `${from} to ${to}`).toBeLessThanOrEqual(STEER.current + x.turn * STEER.pivot * L + 0.5);
     }
   });
 
   it('turns only as she can, with way on her', () => {
-    for (const [from, to] of pairs) {
-      const frames = sail(from, to).slice(0, -settled);
-      for (let i = 1; i < frames.length; i++) {
-        const swing = Math.abs(Math.atan2(Math.sin(frames[i].heading - frames[i - 1].heading), Math.cos(frames[i].heading - frames[i - 1].heading)));
-        expect(swing, `${from} to ${to}`).toBeLessThanOrEqual(STEER.maxTurn * STEER.dt + 1e-9);
-      }
-    }
+    for (const [from, to] of pairs) for (const x of motion(sail(from, to)).slice(0, -settled)) expect(x.turn, `${from} to ${to}`).toBeLessThanOrEqual(STEER.maxTurn + 1e-6);
   });
 
-  it('backs off a berth stern first, then goes ahead and never astern again', () => {
+  it('backs off a berth stern first, set down the river by the current, then goes ahead and never astern again', () => {
     for (const [from, to] of pairs.filter(([f]) => f !== 'anchorage')) {
-      const m = motion(sail(from, to));
+      const frames = sail(from, to), m = motion(frames);
       const first = m.findIndex((x) => x.speed > 5);
       expect(m[first].along, `${from} to ${to}`).toBeLessThan(0);
       const ahead = m.findIndex((x) => x.along > 20);
       expect(m.slice(ahead).every((x) => x.along > -STEER.current), `${from} to ${to}`).toBe(true);
+      // (The river runs down to the left: backing out, she's carried further that way than she'd go in still water.)
+      const still = steer(townRoute(harbour, from, to, moorings, course, [-1, 0])!, lies(from), lies(to), [0, 0], { anchorAt: to === 'anchorage' });
+      const backed = Math.min(...[frames, still].map((fs) => fs.findIndex((f) => f.wheel === 'ahead')));
+      expect(frames[backed].p[0], `${from} to ${to}`).toBeLessThan(still[backed].p[0] - 2);
     }
   });
 
@@ -104,14 +103,31 @@ describe('her crossing, steered', () => {
     for (const to of Object.keys(moorings).filter((n) => n !== 'anchorage')) expect(motion(sail('anchorage', to)).every((x) => x.along > -STEER.current)).toBe(true);
   });
 
-  it('comes in bow first and lies as she lies there, with only the last of it taken up making fast', () => {
-    for (const [from, to] of pairs) {
+  it('comes in to a landing bow first and lies as she lies there, with only the last of it taken up making fast', () => {
+    for (const [from, to] of pairs.filter(([, t]) => t !== 'anchorage')) {
       const frames = sail(from, to);
       const end = lies(to), last = frames.at(-1)!, before = frames.at(-1 - settled)!;
       expect(last.p).toEqual(end.p);
       expect(last.heading).toBe(end.heading);
       expect(Math.hypot(before.p[0] - end.p[0], before.p[1] - end.p[1]), `${from} to ${to}`).toBeLessThan(3);
       expect(Math.abs(Math.atan2(Math.sin(before.heading - end.heading), Math.cos(before.heading - end.heading))), `${from} to ${to}`).toBeLessThan(0.1);
+    }
+  });
+
+  it('at an anchorage, lets go her anchor and the current swings her round it, about her bow, to ride bow upstream', () => {
+    for (const from of Object.keys(moorings).filter((n) => n !== 'anchorage')) {
+      const frames = sail(from, 'anchorage');
+      const riding = frames.filter((f) => f.anchor);
+      const bow = (f: Frame): Pt => [f.p[0] + (Math.cos(f.heading) * L) / 2, f.p[1] + (Math.sin(f.heading) * L) / 2];
+      // She swings a good way round, her bow held at her anchor all the while, and comes to lie as she lies there.
+      expect(Math.abs(riding[0].heading - lies('anchorage').heading), from).toBeGreaterThan(0.2);
+      for (const f of riding) expect(Math.hypot(bow(f)[0] - f.anchor![0], bow(f)[1] - f.anchor![1]), from).toBeLessThan(1e-6);
+      // (Her cable paid out a little as she swings, no more.)
+      expect(Math.hypot(riding[0].anchor![0] - riding.at(-1)!.anchor![0], riding[0].anchor![1] - riding.at(-1)!.anchor![1]), from).toBeLessThan(8);
+      expect(Math.abs(Math.atan2(Math.sin(riding.at(-1)!.heading), Math.cos(riding.at(-1)!.heading))), from).toBeLessThan(0.01);
+      const before = frames.at(-1 - settled)!;
+      expect(Math.hypot(before.p[0] - lies('anchorage').p[0], before.p[1] - lies('anchorage').p[1]), from).toBeLessThan(0.5);
+      expect(frames.at(-1)!.p).toEqual(lies('anchorage').p);
     }
   });
 

@@ -20,8 +20,8 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { sailLine } from './sail';
-  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, upstreamAt, type Berth } from './crossing';
-  import { steer, STEER } from './steer';
+  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, upstreamAt, flowAlong, type Berth } from './crossing';
+  import { steer, STEER, type Steering } from './steer';
   import { crossingNudges, nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
   import { creepZoom } from './creep';
@@ -687,17 +687,20 @@
   let berthRaf = 0;
   /**
    * Across from one berth to another (the Tri-Cities' landings), steered as a boat is (steer.ts): off the berth
-   * stern first, her bow coming round in the stream; along the way bow first, at a steady paddle, turning only
-   * as she can with way on her and set down a little by the current; and in to the next berth bow first. Never
-   * sideways, never backwards along her way. The way across is by the town's nodes, or reckoned (crossing.ts);
+   * stern first (the current setting her down as she backs), her bow coming round in the stream; along the way bow
+   * first, at a steady paddle, turning only as she can with way on her, about a pivot forward of her middle, her bow
+   * laid into the current; and in to the next berth bow first; or up to an anchorage, where she lets go and the
+   * current swings her round her anchor, about her bow, to ride bow upstream. Never slid sideways or backwards. The way across is by the town's nodes, or reckoned (crossing.ts);
    * her motion is worked out ahead, so the same way is always the same crossing. The view goes with her.
    */
   /** Sailing across town: the view stays in close and goes with her (drawing back and coming in again is a chapter's opening shot's). */
   let sailing = false;
-  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route?: Pt[] | null, start: 'berth' | 'anchor' | 'under way' = 'berth') {
+  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route: Pt[] | null | undefined, steering: Steering) {
     cancelAnimationFrame(berthRaf);
     // (The way across: by the town's nodes, or reckoned; bent by the crossings' own nudges where it would cut over land.)
-    const frames = steer(route ?? crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list), a, b, down, start);
+    const way = route ?? crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list);
+    // (The current runs down the river's centreline: her course's, the other way.)
+    const frames = steer(way, a, b, sailed ? flowAlong(sailed.line, way) : down, steering);
     const ms = (frames.length - 1) * STEER.dt * 1000;
     sailing = true;
     zoom.set(voyage.dockZoom, { duration: 800, easing: cubicInOut });
@@ -799,8 +802,8 @@
       const sailing = !!from;
       if (from && was) {
         const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
-        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), was.anchored ? 'anchor' : 'berth');
-      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], [from.p, moored], 'under way');
+        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), { start: was.anchored ? 'anchor' : 'berth', anchorAt: anchoredHere, length });
+      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], [from.p, moored], { start: 'under way', anchorAt: anchoredHere, length });
       else boat = { p: moored, heading: into };
       // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).
       if (!from && fadingIn) zoom.set(voyage.dockZoom, { duration: 0 });

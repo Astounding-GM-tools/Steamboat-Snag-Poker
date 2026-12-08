@@ -132,6 +132,26 @@ export function upstreamAt(course: readonly Pt[], q: Pt): number {
   return Math.atan2(b[1] - a[1], b[0] - a[0]);
 }
 
+/**
+ * The way the current runs at a spot (a unit vector, down the river): along her course's nearest point there, the
+ * other way. Only the course round `around` (within `margin` px of it) is looked at: quick enough to ask often.
+ */
+export function flowAlong(course: readonly Pt[], around: readonly Pt[], margin = 600): (q: Pt) => Pt {
+  const xs = around.map((p) => p[0]), ys = around.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs) - margin, Math.max(...xs) + margin, Math.min(...ys) - margin, Math.max(...ys) + margin];
+  const near = course.flatMap((p, i) => (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 ? [i] : []));
+  return (q: Pt): Pt => {
+    let best = 0, d = Infinity;
+    for (const i of near) {
+      const e = Math.hypot(course[i][0] - q[0], course[i][1] - q[1]);
+      if (e < d) (d = e), (best = i);
+    }
+    const a = course[Math.min(course.length - 1, best + 3)], b = course[Math.max(0, best - 3)];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  };
+}
+
 /** A berth, as the way across needs it: where she lies, and her way out from it (and into it, arriving). */
 export interface Berth {
   moored: Pt;

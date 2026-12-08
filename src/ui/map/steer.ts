@@ -1,9 +1,13 @@
 /**
  * Sailing across a town as a boat does (the Tri-Cities' landings): not slid along her way, but steered along it.
  * She has a heading she can only change while she has way on her (on a circle no tighter than `radius`), and her
- * wheel drives her ahead or astern along that heading, never sideways; the current sets her down the river,
- * slack by the banks. A pilot follows the way: off a berth stern first (her bow coming round to her way), ahead
- * along it bow first, and slowing in to the next berth bow first, where she's made fast as she lies there.
+ * wheel, at her stern, drives her ahead or astern along that heading, never sideways, and turning she swings about a
+ * pivot ahead of her middle (going astern, behind it). The current runs down the river's centreline and sets the
+ * whole of her down, the same out in the stream, slack only right in by a landing. A pilot follows the way: off a
+ * berth stern first (set down by the current as she backs out, her bow coming round to her way), ahead along it bow
+ * first, her bow laid into the current to make her way good, and slowing in to the next berth bow first, where she's
+ * made fast as she lies there; or up to an anchorage, where she lets go her anchor and the current swings her round
+ * it, about her bow, until she rides bow upstream.
  * Worked out ahead, a frame at a time at a fixed step: the same way, the same motion.
  */
 import type { Pt } from './route';
@@ -18,6 +22,8 @@ export interface Pose {
 export interface Frame extends Pose {
   wheel: 'ahead' | 'astern' | 'still';
   effort: number;
+  /** Riding to her anchor: where it holds her bow. */
+  anchor?: Pt;
 }
 
 export const STEER = {
@@ -32,11 +38,26 @@ export const STEER = {
   /** The tightest circle she turns on (map px: a little over a length), and her quickest swing (rad/s). */
   radius: 45,
   maxTurn: 1.6,
-  /** The current out in the stream (px/s), and how far out from a berth it's slack. */
+  /** Her length on the map (px), if she isn't told it; and her pivot, ahead of her middle going ahead (in lengths). */
+  length: 37,
+  pivot: 0.25,
+  /**
+   * The current (px/s): the same everywhere out in the stream, along the river, setting the whole of her down; slack
+   * only right in by a bank's landing (within `slack` px). How far she lays her bow into it to make good her way (sine).
+   */
   current: 10,
-  slack: 200,
-  /** How far she backs off a berth before she goes ahead, and how far out she lines up to come in. */
+  slack: 45,
+  crab: 0.6,
+  /**
+   * To an anchorage: how far off lying bow upstream she comes up to it at most, at what pace (steerage way, to lay her
+   * bow into the current), and the least of her swing round her anchor (rad/s).
+   */
+  across: (70 * Math.PI) / 180,
+  approach: 18,
+  swingMin: 0.04,
+  /** How far she backs off a berth before she goes ahead (and for how long at most, s), and how far out she lines up to come in. */
   backOut: 80,
+  backMax: 6,
   leadIn: 75,
   /** The circles the pilot plans her turns on (map px): a little wider than her tightest at full pace. */
   turns: 70,
@@ -183,20 +204,57 @@ function wayOn(route: readonly Pt[], at: Way, to: Pose, r: number): Pt[] {
   return [...turnsBetween(at, { p: route[on], heading: tangent(on) }, r), ...route.slice(on + 1, off), ...turnsBetween({ p: route[off], heading: tangent(off) }, lead, r), ...runIn];
 }
 
+/** Where she's bound and how she lies there, as the crossing needs it. */
+export interface Steering {
+  /** Off a berth (she backs out), from an anchorage (she weighs anchor and steams away), or in off the river. */
+  start?: 'berth' | 'anchor' | 'under way';
+  /** Bound for an anchorage: she drops anchor and the current swings her round it. */
+  anchorAt?: boolean;
+  /** Her length on the map (px). */
+  length?: number;
+}
+
 /**
- * Her crossing, frame by frame (`STEER.dt` apart), from `from` along `route` to `to`; `down` is down the river (a
- * unit vector). Off a berth she backs out first; from an anchorage she simply steams away; and coming in off the
- * river (`under way`) she has way on her already.
+ * Her crossing, frame by frame (`STEER.dt` apart), from `from` along `route` to `to`. `flow` is the way the current
+ * runs (a unit vector, down the river), or the way it runs at a spot (along the river's centreline there).
  */
-export function steer(route: readonly Pt[], from: Pose, to: Pose, down: Pt, start: 'berth' | 'anchor' | 'under way' = 'berth'): Frame[] {
+export function steer(route: readonly Pt[], from: Pose, to: Pose, flow: Pt | ((p: Pt) => Pt), opts: Steering = {}): Frame[] {
   const S = STEER, dt = S.dt;
+  const start = opts.start ?? 'berth', L = opts.length ?? S.length;
+  const flowAt = typeof flow === 'function' ? flow : () => flow;
   const way = route.length > 1 ? route : [from.p, to.p];
-  // Backing off a berth: out along the way, her bow coming round to the way it takes beyond.
-  const backOut = start === 'berth' ? S.backOut : 0;
   const beyond = evenly(way);
   // Her pace (a long way, steamed harder), and the circles her turns are planned on at it.
   const cruise = Math.max(S.cruise, beyond.cum[beyond.cum.length - 1] / S.longest);
   const turns = Math.max(S.turns, (cruise / S.maxTurn) * 1.1);
+  const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const dir = (h: number): Pt => [Math.cos(h), Math.sin(h)];
+  /** The current at a spot (px/s): along the river, the same out in the stream; slack only right in by a bank's landing. */
+  const current = (q: Pt): Pt => {
+    const banks = [...(start === 'berth' ? [dist(q, from.p)] : []), ...(opts.anchorAt ? [] : [dist(q, to.p)])];
+    const k = S.current * smooth(Math.min(Infinity, ...banks) / S.slack);
+    const f = flowAt(q);
+    return [f[0] * k, f[1] * k];
+  };
+  /** Across a direction (positive to its left): how much of a push lies across it. */
+  const across = (d: Pt, c: Pt) => d[0] * c[1] - d[1] * c[0];
+  /** The heading that makes good a way over the ground at a pace, the current set across it: her bow laid a little into it. */
+  const crab = (bearing: number, c: Pt, speed: number) => bearing - Math.asin(Math.max(-S.crab, Math.min(S.crab, across(dir(bearing), c) / Math.max(speed, 1))));
+
+  // Bound for an anchorage: she comes up to it across the stream as her way in lies (no more than `across` off
+  // lying bow upstream), her bow laid into the current, and lets go her anchor where her bow will ride.
+  let end = to.p, track = to.heading, rides: Pt | null = null;
+  if (opts.anchorAt) {
+    const [a, b] = [way[Math.max(0, way.length - 6)], way[way.length - 1]];
+    const coming = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    track = to.heading + Math.max(-S.across, Math.min(S.across, short(coming - to.heading)));
+    rides = [to.p[0] + (dir(to.heading)[0] * L) / 2, to.p[1] + (dir(to.heading)[1] * L) / 2];
+    const lies = crab(track, current(to.p), S.approach);
+    end = [rides[0] - (dir(lies)[0] * L) / 2, rides[1] - (dir(lies)[1] * L) / 2];
+  }
+
+  // Backing off a berth: out along the way, her bow coming round to the way it takes beyond.
+  const backOut = start === 'berth' ? S.backOut : 0;
   const backAim = (() => {
     const { pts, cum } = beyond;
     let i = 0;
@@ -206,20 +264,29 @@ export function steer(route: readonly Pt[], from: Pose, to: Pose, down: Pt, star
   })();
   let p: Pt = [from.p[0], from.p[1]], h = from.heading, v = start === 'under way' ? cruise : 0;
   const frames: Frame[] = [{ p: [p[0], p[1]], heading: h, wheel: 'still', effort: 0 }];
-  /** She goes the way her bow (or stern) points, and the current sets her down, slack by the banks. */
+  /** Where she turns about, ahead of her middle (px): her wheel's at the stern, so going ahead her stern swings out, and astern her bow does. */
+  const pivot = (speed: number) => S.pivot * L * Math.max(-1, Math.min(1, speed / 8));
+  /**
+   * A step: her wheel drives her along her length (from the stern), the current sets the whole of her down, and her
+   * helm turns her about her pivot, as fast as the way on her lets it.
+   */
   const move = (aim: number, want: number) => {
     const rate = want > v ? S.accel : S.brake;
+    const h0 = h, c = current(p);
     v += Math.max(-rate * dt, Math.min(rate * dt, want - v));
     const swing = Math.min(S.maxTurn, Math.abs(v) / S.radius) * dt;
     h += Math.max(-swing, Math.min(swing, short(aim - h)));
-    const slack = smooth(Math.min(Math.hypot(p[0] - from.p[0], p[1] - from.p[1]), Math.hypot(p[0] - to.p[0], p[1] - to.p[1])) / S.slack);
-    p = [p[0] + (Math.cos(h) * v + down[0] * S.current * slack) * dt, p[1] + (Math.sin(h) * v + down[1] * S.current * slack) * dt];
+    // (Turned about her pivot, `d` ahead of her middle; then carried along her length, and down with the current.)
+    const d = pivot(v), [a, b] = [dir(h0), dir(h)];
+    p = [p[0] + d * (a[0] - b[0]) + (b[0] * v + c[0]) * dt, p[1] + d * (a[1] - b[1]) + (b[1] * v + c[1]) * dt];
     const wheel = Math.abs(want) < 0.5 ? 'still' : want > 0 ? 'ahead' : 'astern';
     frames.push({ p: [p[0], p[1]], heading: h, wheel, effort: 0.15 + (0.55 * Math.min(Math.abs(want), S.cruise)) / S.cruise });
   };
-  while (backOut && Math.hypot(p[0] - from.p[0], p[1] - from.p[1]) < backOut && frames.length * dt < S.maxSeconds / 4) move(backAim, -S.astern);
+  // (Till she's clear, or near enough clear and come round to her way; never long.)
+  const clear = () => dist(p, from.p) >= backOut || (dist(p, from.p) >= backOut / 2 && Math.abs(short(backAim - h)) < 0.2);
+  while (backOut && !clear() && frames.length * dt < S.backMax) move(backAim, -S.astern);
   // Clear of the berth: the way from here, on circles she can turn, and the pilot keeping her to it.
-  const { pts, cum } = evenly(wayOn(way, { p, heading: h }, to, turns));
+  const { pts, cum } = evenly(wayOn(way, { p, heading: h }, { p: end, heading: track }, turns));
   const n = pts.length, total = cum[n - 1];
   const pointAt = (s: number): Pt => {
     s = Math.max(0, Math.min(total, s));
@@ -228,23 +295,50 @@ export function steer(route: readonly Pt[], from: Pose, to: Pose, down: Pt, star
     const f = cum[i] - cum[i - 1] ? (s - cum[i - 1]) / (cum[i] - cum[i - 1]) : 0;
     return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
   };
-  const end = to.p;
+  const floor = opts.anchorAt ? S.approach : 6;
   let k = 0;
   while (frames.length * dt < S.maxSeconds) {
     // Where she's got to along the way: the nearest point a little ahead of where she last was (never back).
     let best = k, bd = Infinity;
     for (let i = k; i < Math.min(n, k + 30); i++) {
-      const d = Math.hypot(pts[i][0] - p[0], pts[i][1] - p[1]);
+      const d = dist(pts[i], p);
       if (d < bd) (bd = d), (best = i);
     }
     k = best;
-    const toEnd = Math.hypot(end[0] - p[0], end[1] - p[1]);
+    const toEnd = dist(end, p);
     const left = Math.max(total - cum[k], k === n - 1 ? toEnd : 0);
     if (toEnd < 1.5 || (left <= 1 && Math.abs(v) < 2)) break;
-    // Ahead, easing as the berth comes up, to stop at it; the helm laid on the way a little ahead.
-    const want = Math.max(Math.min(cruise, Math.sqrt(2 * S.brake * Math.max(0, left - 1))), 6);
+    // (To an anchorage: she lets go as her bow comes up to where it'll ride.)
+    if (rides) {
+      const bow: Pt = [p[0] + (dir(h)[0] * L) / 2, p[1] + (dir(h)[1] * L) / 2];
+      if (dist(bow, rides) < 1.5 || (left < L && (rides[0] - bow[0]) * dir(h)[0] + (rides[1] - bow[1]) * dir(h)[1] <= 0)) break;
+    }
+    // Ahead, easing as the berth comes up (to an anchorage, keeping steerage way); the helm laid on the way a little
+    // ahead, her bow into the current as much as it takes to make that good.
+    const want = Math.max(Math.min(cruise, Math.sqrt(2 * S.brake * Math.max(0, left - 1))), floor);
     const t = pointAt(cum[k] + Math.min(S.look, Math.max(12, left)));
-    move(toEnd < 10 ? to.heading : Math.atan2(t[1] - p[1], t[0] - p[0]), want);
+    move(toEnd < 10 ? crab(track, current(p), Math.max(v, 1)) : crab(Math.atan2(t[1] - p[1], t[0] - p[0]), current(p), v), want);
+  }
+  if (rides) {
+    // Anchor down: her bow held where it bit, and the current takes her stern down the river, swinging her round
+    // her bow until she rides to it bow upstream (quickly across the stream, slowly as she comes round). As she
+    // swings, her cable's paid out to lie her where she lies there.
+    const bit: Pt = [p[0] + (dir(h)[0] * L) / 2, p[1] + (dir(h)[1] * L) / 2];
+    const swung: number[] = [];
+    for (let i = 0; i < S.maxSeconds / dt; i++) {
+      const err = short(to.heading - h);
+      if (Math.abs(err) < 0.002) break;
+      const rate = (S.current / (L / 2)) * Math.sin(err) + Math.sign(err) * S.swingMin;
+      h += Math.sign(err) * Math.min(Math.abs(err), Math.abs(rate) * dt);
+      swung.push(h);
+    }
+    swung.push(to.heading);
+    swung.forEach((hh, i) => {
+      const e = smooth((i + 1) / swung.length);
+      const bow: Pt = [bit[0] + (rides![0] - bit[0]) * e, bit[1] + (rides![1] - bit[1]) * e];
+      p = [bow[0] - (dir(hh)[0] * L) / 2, bow[1] - (dir(hh)[1] * L) / 2];
+      frames.push({ p: [p[0], p[1]], heading: hh, wheel: 'still', effort: 0, anchor: bow });
+    });
   }
   // Made fast: the last of the way taken up as she lies there.
   const last = frames[frames.length - 1];
@@ -252,8 +346,8 @@ export function steer(route: readonly Pt[], from: Pose, to: Pose, down: Pt, star
   const m = Math.round(S.settle / dt);
   for (let i = 1; i <= m; i++) {
     const e = smooth(i / m);
-    frames.push({ p: [last.p[0] + (end[0] - last.p[0]) * e, last.p[1] + (end[1] - last.p[1]) * e], heading: last.heading + turn * e, wheel: 'still', effort: 0 });
+    frames.push({ p: [last.p[0] + (to.p[0] - last.p[0]) * e, last.p[1] + (to.p[1] - last.p[1]) * e], heading: last.heading + turn * e, wheel: 'still', effort: 0 });
   }
-  frames[frames.length - 1] = { p: [end[0], end[1]], heading: to.heading, wheel: 'still', effort: 0 };
+  frames[frames.length - 1] = { p: [to.p[0], to.p[1]], heading: to.heading, wheel: 'still', effort: 0 };
   return frames;
 }
