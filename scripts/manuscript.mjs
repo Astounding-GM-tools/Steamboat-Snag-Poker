@@ -4,7 +4,7 @@
  * (docs/manuscript.md), for reading and editing the words without reading the code. Run it again after
  * changing any text:
  *
- *   node scripts/manuscript.mjs
+ *   npm run manuscript   (or: node scripts/manuscript.mjs)
  *
  * Story files are read with TypeScript's own parser: each string is listed with who says it (a line's
  * `who`, or the helper it's said through: `say('gus', …)`, `bar(…)` for Sandy), what it is (a line, a
@@ -261,7 +261,7 @@ const md = (s) => s.replace(/\n/g, '  \n> ');
 
 let doc = `# Manuscript: every word the player sees
 
-Generated from the source by \`node scripts/manuscript.mjs\` (${new Date().toISOString().slice(0, 10)}): don't edit it here, edit the
+Generated from the source by \`npm run manuscript\` (${new Date().toISOString().slice(0, 10)}): don't edit it here, edit the
 source (each line says where: the declaration, and file:line), then run it again.
 
 How to read it: **Speaker:** the line; **You** is the player (the Captain, or Bill's First Mate before
