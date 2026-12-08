@@ -19,7 +19,7 @@ GUS
 // More than one trouble aboard (two the same, or any two).
 
 GUS
-We’ve got snags that needs seeing to.
+We’ve got snags that need seeing to.
 
 ## Over the map: nearly broke
 
