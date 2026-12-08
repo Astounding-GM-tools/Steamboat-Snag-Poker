@@ -31,7 +31,6 @@ export const saloon: Step[] = [
     },
     solved: [],
   },
-  { type: 'caption', lines: [], log: [{ text: 'The crew stayed aboard, playing Snag for buttons. Lars sang.', kind: 'record' }] },
   { type: 'dawn' },
 ];
 
