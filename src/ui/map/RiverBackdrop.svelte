@@ -830,8 +830,10 @@
     /** The opening's easing: it tapers off, coming to rest gently. */
     const settle = (f: number) => 1 - (1 - f) ** 3;
     untrack(() => {
-      // Coming in to the landing under way (Davenport): she glides into her berth, the view with her.
-      const from = !opening && boat ? { ...boat } : null;
+      // Coming in to the landing under way (Davenport): she glides into her berth, the view with her. (From far off,
+      // back down from the rapids, say: the story has taken her there; she's simply there.)
+      const near = !!boat && Math.hypot(boat.p[0] - moored[0], boat.p[1] - moored[1]) < length * 25;
+      const from = !opening && boat && (near || was) ? { ...boat } : null;
       departEffort = 0;
       departWheel = 'still';
       // From one berth to another: across, down on the current and back up along the bank.
@@ -926,6 +928,8 @@
         // The way on starts here, where she is: it joins the channel over her first few lengths.
         const o = s.point(0);
         join = [boat!.p[0] - o[0], boat!.p[1] - o[1]];
+        // Under way, the berth's behind her: coming back to the same one (Davenport, a climb called off) is an arrival again.
+        pose = null;
         untrack(() => ondeparted?.());
         return;
       }
