@@ -510,7 +510,7 @@ export const en = {
   'hub.depot.name': 'Rock Island Coal Depot',
   'hub.depot.desc': 'Fill bunker ({n} of {max})',
   'hub.pamphlets.name': 'Hand Out Pamphlets',
-  'hub.pamphlets.desc': 'Willie spends an afternoon handing out pamplets for the strikers',
+  'hub.pamphlets.desc': 'Willie spends an afternoon handing out pamphlets for the strikers',
   'hub.tournament.name': 'Davenport Pilot Games',
   'hub.tournament.desc': 'Win the aid of a professional rapids pilot.',
   'hub.job:timber.name': 'Job: Timber herding',

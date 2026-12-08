@@ -74,7 +74,7 @@ From the night aground on The Sandbar (dev jump), up to the Tri-Cities, then a f
   game, won $49, no coal. As designed (the coal comes only for losing enough into the strike chest, and nobody
   says so). The foreman left the pamphlets aboard: "Hand Out Pamphlets" turned up in the afternoon. Works.
 - **For you (spelling):** the pamphlets' line on the town menu, "Willie spends an afternoon handing out
-  pamplets for the strikers": *pamphlets*. (Left for you, with the other words.)
+  pamplets for the strikers": *pamphlets*. **Fixed** (typos are fair game).
 - **Odd Jobs:** the Help Wanted page (mail run "Needs 1 coal", salvage free). **Salvage camp:** four pieces
   down the river (a crate lost: "It's just soggy cotton, boys." / "That got us the Stove-in Plank."; a crate
   won, "worth $11 at the Mercantile"; a deadhead; a drift pile cleared). Works.
