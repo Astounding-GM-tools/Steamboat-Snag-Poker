@@ -19,11 +19,15 @@ const inner = (s: Step): Step[] | null => (s.type === 'scene' ? s.steps : s.type
  */
 /** A night aground on The Sandbar: the deck game, and the bar's table waiting in the morning (half its pile gone). */
 function aground(): JourneyState {
-  const main = RIVER.days[0].steps.find((s): s is Extract<Step, { type: 'steam' }> => s.type === 'steam' && !!s.main)!.main!.steps;
+  const at = RIVER.days[0].steps.findIndex((s) => s.type === 'steam' && !!s.main);
+  const stretch = RIVER.days[0].steps[at] as Extract<Step, { type: 'steam' }>;
+  const main = stretch.main!.steps;
   const bar = main.find((s): s is Extract<Step, { type: 'encounter' }> => s.type === 'encounter' && s.encounter.id === 'sandbar')!;
   const rivals = bar.encounter.rivals === 'crew' ? 'crew' : bar.encounter.rivals.map((r) => (r.obstacle ? { ...r, money: Math.round(r.money / 2) } : r));
   const morning: Step = { ...bar, attempt: 2, encounter: { ...bar.encounter, rivals } };
-  return jumpTo({ ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT }, flags: ['said:buttonsTomorrow'] }, RIVER, [deckLines, morning]);
+  // (Afloat again, on up the stretch and the day from there: not back to Muscatine.)
+  const on: Step = { type: 'steam', leg: stretch.leg, to: stretch.to };
+  return jumpTo({ ...start(), step: at + 1, river: { leg: 'chapter-1-upbound', t: SANDBAR_AT }, flags: ['said:buttonsTomorrow'] }, RIVER, [deckLines, morning, on]);
 }
 
 const dayOne = (id: string, state: JourneyState): JourneyState => {
