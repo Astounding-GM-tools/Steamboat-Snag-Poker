@@ -71,10 +71,12 @@
   const range = (n: number) => Array.from({ length: Math.max(0, n) }, (_, k) => k);
 </script>
 
+<!-- (Nothing picked: one button, Close. A deal picked: Back, or close it.) -->
 <Shop
   {onback}
+  back={dealt ? undefined : t('shop.exchange.close')}
   effect={t('shop.exchange.after', { hold: holdAfter, holdMax: hold, coal: coalAfter, bunker })}
-  action={{ label, disabled: dealt && !affordable, onclick: close }}
+  action={dealt ? { label, disabled: !affordable, onclick: close } : undefined}
 >
   <Ad dateline={t('shop.exchange.dateline')} name={t('shop.exchange.name')}>
     {#if coalPrice !== null}
