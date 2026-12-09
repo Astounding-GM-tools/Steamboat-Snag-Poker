@@ -962,7 +962,9 @@
   }
   /** What's said at this table, as the hand stands. */
   function talkNow() {
-    const id = enc!.def.id;
+    // (The table lifting away after it's over: the encounter's gone already, and there's nothing more to say.)
+    if (!enc) return undefined;
+    const id = enc.def.id;
     const talk = RIVER_TALK[id];
     if (!talk) return undefined;
     // (The crew's lines in their moods: Gus by the engine, Willie by the rudder.)
