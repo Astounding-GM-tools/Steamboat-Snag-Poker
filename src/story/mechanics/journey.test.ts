@@ -1262,6 +1262,27 @@ describe('Gaylord, the Pilot Games and bingo', () => {
     expect(currentStep(there, RIVER)).toMatchObject({ type: 'shot', seconds: SAIL_SECONDS });
   });
 
+  it('never moves her unless the Captain orders it: in off the river she lies in the stream, berthed nowhere, and sails only when sent', () => {
+    // Steamed up to the Tri-Cities: she arrives, and stays where she came in.
+    const inStream = jumpTo({ ...at(1, 'evening', inTown), river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: undefined }, RIVER, [{ type: 'travel', coal: 0, to: 'triCities' }]);
+    expect(inStream.place).toBe('triCities');
+    expect(inStream.moored).toBeUndefined();
+    // Ordered to anchor downstream: she sails there (a moment on the map), and lies there.
+    const anchored = goTo(inStream, RIVER, 'anchor');
+    expect(anchored.moored).toBe('anchorage');
+    expect(currentStep(anchored, RIVER)).toMatchObject({ type: 'shot', seconds: SAIL_SECONDS });
+    expect(anchored.placed).toBeUndefined();
+  });
+
+  it('puts her at the Davenport landing when the story takes her there from afar (a climb called off), and sails her once she\'s ordered on', () => {
+    const back = jumpTo({ ...at(1, 'morning', inTown), river: { leg: 'chapter-1-upbound', t: 0.75 }, moored: undefined }, RIVER, [{ type: 'travel', coal: 0, to: 'triCities', moor: 'davenport landing' }]);
+    expect(back.moored).toBe('davenport landing');
+    expect(back.placed).toBe(true);
+    const on = goTo(back, RIVER, 'depot');
+    expect(on.moored).toBe('coal depot');
+    expect(on.placed).toBeUndefined();
+  });
+
   it('counts finishing a table ahead of him as beating him', () => {
     const s = goTo(at(4, 'evening', inTown), RIVER, 'bettendorf');
     expect(s.encounter?.session.seats.map((p) => p.id)).toContain('gaylord');

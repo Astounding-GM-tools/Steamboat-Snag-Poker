@@ -98,7 +98,7 @@ const salvageCamp = (state: JourneyState): Step[] => [
 export const triCities: Hub = {
   // On the chart: at the Tri-Cities on chapter one's leg, made fast at the Davenport levee on arriving, and
   // sailing from landing to landing as the town's options are taken (places.json).
-  map: { leg: CHAPTER_1, t: TRI_CITIES_AT, home: 'mercantile' },
+  map: { leg: CHAPTER_1, t: TRI_CITIES_AT },
   advice: (state) => {
     const troubles = state.snags.filter((j) => snagDef(j.index).kind === 'trouble');
     const troubled = troubles[0];

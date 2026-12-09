@@ -229,7 +229,7 @@
     }
     return !freshEntry;
   }
-  const RIVER_BREATHER_MS = 4000;
+  const RIVER_BREATHER_MS = 2500;
   // (The river doesn't wait for him: he types through anything, debris included. docs/playtest-2026-11-17.md.)
   /** How far into the entry he'd typed (lines): away at a table, he picks up there, not from the top. */
   let typedLines = $state(0);
@@ -291,8 +291,9 @@
     if (aground) return t('river.heading', { day, place: t('place.sandbar'), bound: t('river.aground') });
     if (climbing) return t('river.heading', { day, place: t('place.rapids'), bound: t('river.upbound') });
     if (!onRiver) return t('river.heading', { day, place: capital(t(`place.${journey.place}`)), bound: t(anchored ? 'river.anchored' : 'river.docked') });
-    // Coming in to a landing here (to the Pilot Games at Davenport), or tied up at it: the place, plain.
-    if ((step?.type === 'steam' && step.moor) || (journey.moored && !departing)) return t('river.moored', { day, place: capital(t(`place.${journey.place}`)) });
+    // Coming in to a landing here (to the Pilot Games at Davenport), tied up at it, or in town (lying in the stream
+    // where she came in, awaiting orders): the place, plain.
+    if ((step?.type === 'steam' && step.moor) || (journey.moored && !departing) || step?.type === 'hub') return t('river.moored', { day, place: capital(t(`place.${journey.place}`)) });
     const inbound = bound === 'upbound' && boundFor && boatT > boundFor.to / 2;
     return inbound
       ? t('river.heading', { day, place: capital(t(`place.${boundFor.place}`)), bound: t('river.inbound') })
@@ -331,7 +332,7 @@
    * A shot's line typed out, its last letter a beat ago (SHOT_BEAT_MS): on a shot the view is the point,
    * so it doesn't wait out the time to read the line, as the ticker would.
    */
-  const SHOT_BEAT_MS = 1200;
+  const SHOT_BEAT_MS = 800;
   /** The most a shot waits on Willie past its own seconds. */
   const SHOT_WAIT_MAX_MS = 10000;
   let linesTypedAt = 0;
@@ -1140,7 +1141,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} placed={!!journey.placed} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) || step?.type === 'hub' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#snippet figures()}
   <span class="figures">

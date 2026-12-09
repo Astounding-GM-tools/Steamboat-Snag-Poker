@@ -60,6 +60,8 @@
     ondeparted?: () => void;
     /** Moored when the map comes up: the voyage's opening shot, panning in to her (Muscatine), or just there (Davenport). */
     opening?: boolean;
+    /** Taken to this landing by the story from afar (a climb called off): she's simply there, not sailed in. */
+    placed?: boolean;
     /** How she lies at the landing, set by eye: turned from the reckoned berth (radians, + clockwise), and shifted (px). */
     berth?: { turn?: number; shift?: Pt } | null;
     /** Departing, the wheel turns ahead: she's about to get under way. */
@@ -79,7 +81,7 @@
     /** A conversation's up over the lower half: the view comes to rest with her in the open water above it. */
     talking?: boolean;
   }
-  let { talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
+  let { talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -680,6 +682,8 @@
   };
   /** Set out from a landing: the opening shot (the felt lifts slowly). */
   const opening = untrack(() => !!departure && openingShot);
+  /** The opening shot is the first berth's only (Muscatine's, a chapter's start): every berth after, in any town, she's just there. */
+  let openingDue = opening;
   /** Up on her at a landing, no opening shot (Davenport): the felt lifts slowly and the view comes down to her. */
   const fadingIn = untrack(() => !!departure && !openingShot);
   /** Coming in close to her at a landing: how long the view takes (half as long again). */
@@ -787,15 +791,17 @@
     /** Where she lay before (moored elsewhere in the same town): she sails across from there. */
     const was = pose;
     pose = { landing, moored, into, swing, off, down, anchored: anchoredHere };
+    // (The opening shot, if it's still to be played: this berth's, then never again.)
+    const shotHere = openingDue;
+    openingDue = false;
     /** Where the opening pan starts: due west of her, inland (the chart's x runs east). */
     const panFrom: Pt = [moored[0] - DEPART.panFrom, moored[1]];
     /** The opening's easing: it tapers off, coming to rest gently. */
     const settle = (f: number) => 1 - (1 - f) ** 3;
     untrack(() => {
-      // Coming in to the landing under way (Davenport): she's steered into her berth, the view with her. (From far off,
-      // back down from the rapids, say: the story has taken her there; she's simply there.)
-      const near = !!boat && Math.hypot(boat.p[0] - moored[0], boat.p[1] - moored[1]) < length * 25;
-      const from = !opening && boat && (near || was) ? { ...boat } : null;
+      // Ordered to a landing (from another, or from the stream where she lay), she's steered into her berth, the
+      // view with her. (Taken there by the story from afar, back down from the rapids: she's simply there.)
+      const from = !shotHere && boat && !untrack(() => placed) ? { ...boat } : null;
       departEffort = 0;
       departWheel = 'still';
       // From one berth to another (across, down on the current and back up along the bank), or in off the river.
@@ -807,7 +813,7 @@
       else boat = { p: moored, heading: into };
       // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).
       if (!from && fadingIn) zoom.set(voyage.dockZoom, { duration: 0 });
-      if (!opening) {
+      if (!shotHere) {
         shot = true;
         // (Sailing, the view goes with her, frame by frame.)
         if (!sailing) cam.set(moored, { duration: 0 });
@@ -821,7 +827,7 @@
       zoom.set(DEPART.openZoom, { duration: 0 });
       zoom.set(voyage.dockZoom, { duration: DEPART.pan * 1000, easing: (f: number) => 1 - (1 - f) ** 2 });
     });
-    if (!opening) return;
+    if (!shotHere) return;
     const t0 = performance.now();
     const frame = (now: number) => {
       const t = (now - t0) / 1000;

@@ -345,10 +345,11 @@ export const optionSteps = (option: HubOption, state: JourneyState): Step[] => (
 export interface Hub {
   options: HubOption[];
   /**
-   * The town on the chart: a spot on a leg, and the berth she makes for on arriving (`home`). With it she
-   * stays on the map at the hub, moored, and sails from landing to landing as its options are taken.
+   * The town on the chart: a spot on a leg. With it she stays on the map at the hub: arriving, she lies in the
+   * stream where she came in (the boat never moves unless the Captain orders it), and sails from there, and from
+   * landing to landing, as its options are taken.
    */
-  map?: { leg: string; t: number; home: PlaceName };
+  map?: { leg: string; t: number };
   /** Someone aboard says what's on their mind. */
   advice: (state: JourneyState) => StoryLine | null;
 }
@@ -454,6 +455,8 @@ export interface JourneyState {
   cargo?: Crate[];
   /** Tied up at a landing on the map (Davenport, for the Pilot Games), till she casts off or leaves the map. */
   moored?: PlaceName;
+  /** At that landing because the story took her there from afar (a climb called off): on the chart she's simply there, not sailed in. */
+  placed?: boolean;
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
   /** Pieces of debris met on this leg so far, of any kind (what Willie writes goes by it). */
@@ -643,9 +646,16 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
     state.place = step.to;
     const hub = story.hubs?.[step.to];
     if (hub?.map) {
-      // A town on the chart: she stays on it, made fast where the step says, or where she last lay there, or at its home berth.
+      // A town on the chart: she stays on it, made fast where the step says, or where she last lay there; else
+      // (in off the river) she lies in the stream where she came in, till the Captain orders her somewhere.
+      const far = !state.river || state.river.leg !== hub.map.leg || Math.abs(state.river.t - hub.map.t) > 0.01;
+      const moor = step.moor ?? (state.moored && hubPlaces(hub).includes(state.moored) ? state.moored : undefined);
       state.river = { leg: hub.map.leg, t: hub.map.t };
-      state.moored = step.moor ?? (state.moored && hubPlaces(hub).includes(state.moored) ? state.moored : hub.map.home);
+      if (moor) state.moored = moor;
+      else delete state.moored;
+      // (Back from afar to a landing the story names: there, not sailed in.)
+      if (step.moor && far) state.placed = true;
+      else delete state.placed;
     } else {
       // Tied up at the landing: off the river map.
       delete state.river;
@@ -841,12 +851,14 @@ export function goTo(prev: JourneyState, story: StoryDef, id: string): JourneySt
   state.submenu = null;
   state.purse -= choice.option.cost ?? 0;
   state.pending = clone(optionSteps(choice.option, prev));
-  // Done somewhere else in town: she sails there first (a moment on the map), and ties up for it.
+  // Done somewhere else in town (or she's out in the stream, as she came in): she sails there first (a moment
+  // on the map), and ties up for it. Ordered there, she's sailed, not placed.
   const place = choice.option.place;
-  if (place && state.river && state.moored && place !== state.moored) {
+  if (place && state.river) delete state.placed;
+  if (place && state.river && place !== state.moored) {
     state.moored = place;
     state.pending.unshift({ type: 'shot', seconds: SAIL_SECONDS });
-  } else if (place && state.river) state.moored = place;
+  }
   return arrive(state, story);
 }
 
@@ -856,7 +868,7 @@ export const SAIL_SECONDS = 6;
 /** Every place a hub's options are done at (its lists' too). */
 export function hubPlaces(hub: Hub): PlaceName[] {
   const all = (options: HubOption[]): PlaceName[] => options.flatMap((o) => [...(o.place ? [o.place] : []), ...(o.menu ? all(o.menu) : [])]);
-  return [hub.map?.home, ...all(hub.options)].filter((p): p is PlaceName => !!p);
+  return all(hub.options);
 }
 
 /** Out of a hub's list, back to the main one. */
