@@ -93,6 +93,7 @@
   import { musicAt } from './music/playlist';
   import { playHere } from './music/player.svelte';
   import NowPlaying from './music/NowPlaying.svelte';
+  import { setWhere } from '../report';
 
   /**
    * The story (Steamboat to St. Louis): the voyage's steps one after another
@@ -235,6 +236,11 @@
   let typedLines = $state(0);
   /** The log open over the river (the header opens it). */
   let logOpen = $state(false);
+  // Where in the story we are, for an error report (report.ts): the place, the day, the step, the table.
+  $effect(() => {
+    setWhere({ game: 'story', place: journey.place, day: journey.mornings, time: journey.time, step: step?.type, encounter: journey.encounter?.def.id, moored: journey.moored });
+    return () => setWhere({});
+  });
   /** The log open over the page: the black button closes it (not Pause, to the title). */
   const reading = $derived(logOpen && !!journey.log?.length);
   /**
