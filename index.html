@@ -23,5 +23,15 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <!-- Cloudflare Web Analytics (no cookies, no one followed): visits on the live site only, not local play. -->
+    <script>
+      if (/(^|\.)astounding\.games$/.test(location.hostname)) {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', '{"token": "7ad5f5e1f5e647e39d1ea1d1f65d59c0"}');
+        document.body.appendChild(beacon);
+      }
+    </script>
   </body>
 </html>
