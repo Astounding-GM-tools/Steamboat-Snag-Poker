@@ -54,3 +54,25 @@ export function reportErrors() {
     send('rejection', r instanceof Error ? r.message : String(r), r instanceof Error ? r.stack : undefined);
   });
 }
+
+/**
+ * Progress events (`POST /api/event`, into Workers Analytics Engine): what players do, counted, never followed.
+ * Each stands alone, with no id: what happened (`event`, up to three details), which build, and a few gauges for
+ * spreads (the day count, purse, coal, Power: behind the scenes only, the player never sees the day). Live site only.
+ */
+const MAX_EVENTS = 400;
+let events = 0;
+export interface Gauges {
+  day?: number;
+  purse?: number;
+  coal?: number;
+  power?: number;
+  hands?: number;
+}
+export function track(event: string, details: (string | number | undefined)[] = [], gauges: Gauges = {}) {
+  if (!LIVE || events >= MAX_EVENTS) return;
+  events++;
+  const body = JSON.stringify({ event, details: details.slice(0, 3).map((d) => (d === undefined ? '' : String(d).slice(0, 60))), build: build(), ...gauges });
+  if (!navigator.sendBeacon?.('/api/event', new Blob([body], { type: 'application/json' })))
+    fetch('/api/event', { method: 'POST', body, headers: { 'content-type': 'application/json' }, keepalive: true }).catch(() => {});
+}

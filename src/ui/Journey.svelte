@@ -93,7 +93,7 @@
   import { musicAt } from './music/playlist';
   import { playHere } from './music/player.svelte';
   import NowPlaying from './music/NowPlaying.svelte';
-  import { setWhere } from '../report';
+  import { setWhere, track } from '../report';
 
   /**
    * The story (Steamboat to St. Louis): the voyage's steps one after another
@@ -138,6 +138,47 @@
 
   const step = $derived(currentStep(journey, RIVER));
   const enc = $derived(journey.encounter);
+
+  // Progress events (report.ts: anonymous counts, the live site only). The gauges with each: the day count (behind
+  // the scenes only), the purse, the coal, the crew's Power.
+  const gauges = (j: JourneyState) => ({ day: j.mornings, purse: j.purse, coal: j.coal, power: j.strength });
+  /** Where the story is, for a choice's event: the table's, or the conversation's. */
+  const at = () => enc?.def.id ?? (step?.type === 'talk' ? step.talk : step?.type);
+  // A new voyage begun (not one picked up again).
+  untrack(() => fresh || !loadJourney()) && track('story start', [], gauges(untrack(() => journey)));
+  // A big hand laid at the showdown (four of a kind or better: the straight flush, and the royal one, by name).
+  let bigDone = '';
+  $effect(() => {
+    const e = journey.encounter;
+    const hand = e?.session.round?.result?.hands[mySeatAt(e)];
+    if (!e || !hand || (hand.category !== 'fourOfAKind' && hand.category !== 'straightFlush')) return;
+    const key = `${e.def.id}:${journey.mornings}:${journey.step}:${e.session.hand}:${hand.score}`;
+    if (key === bigDone) return;
+    bigDone = key;
+    const ranks = hand.cards.map((c) => c.rank);
+    const name = hand.category === 'fourOfAKind' ? 'four of a kind' : ranks.includes(14) && ranks.includes(13) ? 'royal straight flush' : 'straight flush';
+    untrack(() => track('big hand', [name, e.def.id], gauges(journey)));
+  });
+  // A place reached (not the one the voyage was picked up in), and the chapter's end.
+  let placeWas = untrack(() => journey.place);
+  $effect(() => {
+    const place = journey.place;
+    if (place === placeWas) return;
+    placeWas = place;
+    untrack(() => track('arrive', [place], gauges(journey)));
+  });
+  let ended = untrack(() => !!journey.done);
+  $effect(() => {
+    if (!journey.done || ended) return;
+    ended = true;
+    untrack(() => track('chapter end', [], gauges(journey)));
+  });
+  /** An option taken in town (not a list opened): which, and the time of day. */
+  function order(id: string) {
+    const option = hubOptions(journey, RIVER).find((o) => o.option.id === id)?.option;
+    if (option && !option.menu) track('town', [id, journey.time], gauges(journey));
+    journey = goTo(journey, RIVER, id);
+  }
   const playing = $derived(step?.type === 'encounter' && !!enc && !enc.outcome);
   /** The band plays where it plays (The Sandbar, the Bettendorf saloon): through the table and its last words, and fades as she leaves. */
   const musicHere = $derived(musicAt(step?.type === 'encounter' ? step.encounter.id : null));
@@ -928,6 +969,8 @@
   /** Up from the table: Willie logs how it went, and on. */
   function leave(j: JourneyState): JourneyState {
     const e = j.encounter;
+    // A table over (every one ends here): which, won or lost, and how many hands it took.
+    if (e?.outcome) track('table', [e.def.id, e.outcome], { ...gauges(j), hands: e.session.hand });
     // Off The Sandbar: the chapter's title goes on the chart as its table lifts (see `toLetter`).
     if (e?.def.id === 'sandbar' && e.outcome === 'solved' && !j.flags.includes(SANDBAR_PAST)) j = { ...j, flags: [...j.flags, SANDBAR_PAST] };
     // Debris: what came of it (a crate's worth, or the snag it left her with).
@@ -1002,10 +1045,12 @@
     // Passing on the deck game: the evening's over, its buttons left on the table.
     if (effect === 'pass' && step?.type === 'encounter' && enc?.def.goal.type === 'evening' && !enc.outcome) {
       // (Straight on, as an evening ends: nothing to read after it.)
+      track('choice', [at(), 'pass'], gauges(journey));
       journey = leave(passEvening(journey, RIVER));
       return true;
     }
     if ((step?.type !== 'encounter' && step?.type !== 'talk') || !step.choices?.[effect]) return false;
+    track('choice', [at(), effect], gauges(journey));
     const record = CHOICE_RECORDS[effect];
     const marked = effect === 'pay' ? { ...journey, flags: [...journey.flags, DOCK_FEE_FLAG.paid] } : journey;
     journey = choose(record ? writeLog(marked, record) : marked, RIVER, effect);
@@ -1126,10 +1171,14 @@
   });
   /** An answer in such a conversation: the push's question. */
   function spokenAnswer(effect: string): boolean {
-    if (effect === 'turn back') journey = turnBack(journey, RIVER);
-    else if (effect === 'push again') journey = pushAgain(journey, RIVER);
-    else return false;
+    if (effect !== 'turn back' && effect !== 'push again') return false;
+    fork(effect);
     return true;
+  }
+  /** At a push's end on the rapids: turn back, or push again (counted, with the stage it's at). */
+  function fork(effect: 'turn back' | 'push again') {
+    track('choice', [step?.type === 'fork' && step.stage.type === 'encounter' ? step.stage.encounter.id : 'fork', effect], gauges(journey));
+    journey = effect === 'turn back' ? turnBack(journey, RIVER) : pushAgain(journey, RIVER);
   }
   const troubles = $derived(journey.snags.filter((j) => snagDef(j.index).kind === 'trouble').length);
   /**
@@ -1292,7 +1341,7 @@
       <div class="shopping">
         <JobBoard
           jobs={hubOptions(journey, RIVER).map(({ option, open }) => ({ id: option.id, open, coal: option.coal }))}
-          onjob={(id) => (journey = goTo(journey, RIVER, id))}
+          onjob={(id) => order(id)}
           onback={() => (journey = closeMenu(journey))}
         />
       </div>
@@ -1356,7 +1405,7 @@
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
             <li>
               <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}</small></span>
-              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => (journey = goTo(journey, RIVER, option.id))}>{option.cost ? `$${option.cost}` : !open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}</button>
+              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{option.cost ? `$${option.cost}` : !open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}</button>
             </li>
           {/each}
         </ul>
@@ -1407,8 +1456,8 @@
     <div class="dock" use:heavy bind:this={dockEl}>
       {#if holdHint}<p class="hold-hint" role="status">{holdHint}</p>{/if}
       {#if step.type === 'fork'}
-        <button class="ghost" onclick={() => (journey = turnBack(journey, RIVER))}>{t('river.turnBack')}</button>
-        <button onclick={() => (journey = pushAgain(journey, RIVER))}>{t('river.pushAgain')}</button>
+        <button class="ghost" onclick={() => fork('turn back')}>{t('river.turnBack')}</button>
+        <button onclick={() => fork('push again')}>{t('river.pushAgain')}</button>
       {:else if journey.submenu}
         <button class="ghost" onclick={() => (journey = closeMenu(journey))}>{t('river.back')}</button>
       {:else}
