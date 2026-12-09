@@ -487,12 +487,14 @@ export const en = {
 
   'river.handOf': '{n} of {of}',
   /** The heading over the voyage's pages: the day, where she is, and which way she's bound. */
-  'river.heading': 'Day {day}: {place}, {bound}',
+  // (No day numbers anywhere: the river keeps no calendar, the author's. The days are counted behind the scenes only.)
+  'river.heading': '{place}, {bound}',
   'river.upbound': 'upbound',
   /** The heading while she lies at the landing, before she's under way. */
   'river.moored': '{place}',
   'log.title': 'The First Mate’s Log',
-  'log.page': 'Day {day}',
+  // Every page headed alike: a day's page, unnumbered (all of them after the first day of spring).
+  'log.page': 'The First Mate’s Log',
   'log.earlier': 'The day before',
   'log.later': 'The day after',
   'log.close': 'Close the log',

@@ -70,7 +70,7 @@ export function levee(s: JourneyState): FrontPage {
   const at = (k: number) => fit[(day + k) % fit.length];
   return {
     paper: 'Tri-City Times',
-    dateline: `Moline, Ill. · Day ${day} · One Cent`,
+    dateline: 'Moline, Ill. · One Cent',
     lead: at(0),
     briefs: [at(1), rapidsReport(s)],
   };
