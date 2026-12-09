@@ -44,7 +44,7 @@ export const muscatine: Step[] = [
   },
   // Over to the harbour master's office: Willie on the new captain as the view walks into town (he types on through the game there).
   // (It waits for him: the harbour master's table would hide what he's writing.)
-  { type: 'shot', look: 'harbour office', log: { text: NEW_FIRST_MATE }, seconds: 12, wait: true },
+  { type: 'shot', look: 'harbour office', log: { text: NEW_FIRST_MATE }, seconds: 9, wait: true },
   {
     type: 'scene',
     steps: [
