@@ -1,0 +1,11 @@
+// The Worker that serves snag.astounding.games: the built game (`npm run build` into ./dist), static files only,
+// no Worker script. Kept here so Workers Builds doesn't generate a config of its own (its automatic configuration
+// adds the Cloudflare Vite plugin, which stopped building on 2026-12-08). The custom domain is set in the dashboard:
+// no routes here, so a deploy leaves it as it is.
+{
+  "name": "snag-astounding-games",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist"
+  }
+}
