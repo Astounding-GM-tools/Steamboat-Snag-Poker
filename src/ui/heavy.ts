@@ -135,6 +135,11 @@ export function heavy(row: HTMLElement) {
     began: number;
     frame: number;
   } | null = null;
+  /**
+   * A hold just committed under a finger: the click its letting go makes is spent. (The row changes as it commits, and
+   * that click would land on whatever's come up under the finger: Next through the rivals' raises, say, unread.)
+   */
+  let spent = false;
 
   /** A button that commits you to the hand: held, not tapped. */
   const weighty = (el: Element | null | undefined): boolean =>
@@ -197,6 +202,8 @@ export function heavy(row: HTMLElement) {
   }
 
   function commit(button: HTMLButtonElement) {
+    // (Held with a key, there's no letting go of a finger to come.)
+    spent = !pressed?.key;
     pressed?.ink.wet(1);
     release(true);
     button.classList.add('committed');
@@ -206,14 +213,23 @@ export function heavy(row: HTMLElement) {
   }
 
   function down(e: PointerEvent) {
+    // A new press: whatever the last one left, its click has come or never will.
+    spent = false;
     const button = (e.target as Element).closest('button');
     if (!button || !weighty(button) || e.button !== 0) return;
     const r = button.getBoundingClientRect();
     start(button, e.clientX - r.left, e.clientY - r.top);
   }
 
-  // A pointer's own click never acts: only a finished hold does (or a click that isn't a pointer's).
+  // A pointer's own click never acts on a held button: only a finished hold does (or a click that isn't a pointer's).
+  // Nor does the click of letting go of a hold that's done, on whatever button has come up in its place.
   function click(e: MouseEvent) {
+    if (e.detail > 0 && spent) {
+      spent = false;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     if (e.detail > 0 && weighty((e.target as Element).closest('button'))) {
       e.preventDefault();
       e.stopPropagation();
