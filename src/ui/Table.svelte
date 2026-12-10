@@ -1405,7 +1405,7 @@
     max-width: 720px;
     min-height: 100svh;
     margin: 0 auto;
-    padding: 1rem 1rem 0.75rem;
+    padding: 1rem 1rem calc(0.75rem + var(--foot));
   }
   /*
    * A short screen (a phone with its browser's bars showing): the room between things taken in first, so the
@@ -1415,7 +1415,7 @@
     .table {
       row-gap: 0.35rem;
       padding-top: 0.4rem;
-      padding-bottom: 0.4rem;
+      padding-bottom: calc(0.4rem + var(--foot));
     }
   }
   .table > :not(.layer) {

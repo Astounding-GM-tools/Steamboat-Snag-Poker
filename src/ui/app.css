@@ -184,6 +184,20 @@ button.ghost {
   }
 }
 
+/*
+ * Room kept under the buttons at the foot of every screen (the table, the town, a conversation, the title):
+ * nothing in a browser, whose own bar is below; installed and full screen, clear of the swipe-up strip at the
+ * bottom edge (the room comes out of the space above the buttons).
+ */
+:root {
+  --foot: 0px;
+}
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    --foot: 1.75rem;
+  }
+}
+
 /* ---- Film effects ---- */
 
 .film {

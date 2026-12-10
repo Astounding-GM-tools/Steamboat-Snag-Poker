@@ -171,11 +171,11 @@
     max-width: 720px;
     min-height: 100svh;
     margin: 0 auto;
-    padding: 1rem 1rem 0.75rem;
+    padding: 1rem 1rem calc(0.75rem + var(--foot));
   }
   @media (max-height: 760px) {
     .conversation {
-      padding-bottom: 0.4rem;
+      padding-bottom: calc(0.4rem + var(--foot));
     }
   }
   .conversation > :global(*) {

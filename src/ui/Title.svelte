@@ -161,12 +161,12 @@
     max-width: 480px;
     min-height: 100svh;
     margin: 0 auto;
-    padding: 1rem 1rem 0.75rem;
+    padding: 1rem 1rem calc(0.75rem + var(--foot));
   }
   :global(.short) .title {
     row-gap: 0.4rem;
     padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
+    padding-bottom: calc(0.25rem + var(--foot));
   }
   .stage {
     grid-column: 1 / -1;
