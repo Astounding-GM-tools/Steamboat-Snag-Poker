@@ -77,6 +77,11 @@ import { CUES } from '../cues';
 import { levee } from '../chapters/02_triCities/gazette';
 import { JOB_PAY, SALVAGE_ANTE, SALVAGE_CRATES } from '../numbers';
 
+/** The tests' captain: careful, and at a high rollers' table, facing a raise, matches it. */
+function captain(view: Parameters<typeof chooseAction>[1], config: Parameters<typeof chooseAction>[2], rng: Rng) {
+  return view.street === 3 ? ({ type: 'match' } as const) : chooseAction('careful', view, config, rng);
+}
+
 /** Plays the voyage as a careful captain would; returns every state passed through. */
 /**
  * A voyage played by the careful AI, every choice the plainest, up to the foot of the rapids (the first push
@@ -105,7 +110,7 @@ function autopilot(seed: number, guard = 40000): { kept: JourneyState[]; last: J
       if (e.outcome) s = e.outcome === 'solved' && step.choices?.take ? choose(s, RIVER, 'take') : leaveEncounter(s, RIVER);
       else if (e.session.phase === 'hand') {
         const me = mySeatAt(e);
-        s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
+        s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
       } else s = handDone(s, RIVER);
     } else throw new Error(`Stopped at a ${step.type}`);
     if (++moves % 50 === 0) kept.push(s);
@@ -174,7 +179,7 @@ describe('the voyage', () => {
           s = leaveEncounter(s, RIVER);
         } else if (e.session.phase === 'hand') {
           const me = mySeatAt(e);
-          s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
+          s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, me, e.session.config), e.session.config, rng) : null);
         } else s = handDone(s, RIVER);
       }
       expect(cleared, `${scene}: ${pushes} pushes`).toBe(true);
@@ -191,7 +196,7 @@ describe('the voyage', () => {
     while (!s.encounter?.outcome) {
       const e = s.encounter!;
       if (e.session.phase !== 'hand') s = handDone(s, story);
-      else s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+      else s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
     }
     expect(s.encounter!.outcome).toBe('solved');
     const left = s.encounter!.session.seats[0].money;
@@ -228,7 +233,7 @@ describe('the voyage', () => {
     const rng = new Rng(3);
     while (s.encounter!.session.phase === 'hand') {
       const c = s.encounter!;
-      s = playEncounter(s, chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
+      s = playEncounter(s, captain(viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
     }
     expect(turnIn(s, story).encounter?.outcome).toBe('solved');
   });
@@ -270,7 +275,7 @@ describe('the voyage', () => {
     const rng = new Rng(3);
     while (s.encounter!.session.phase === 'hand') {
       const c = s.encounter!;
-      s = playEncounter(s, chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
+      s = playEncounter(s, captain(viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng));
     }
     const buttons = s.encounter!.session.seats[0].money;
     const after = turnIn(s, story);
@@ -285,7 +290,7 @@ describe('a table with an obstacle', () => {
   function play(s: TableSession, rng: Rng): TableSession {
     while (s.phase === 'hand') {
       const me = s.seated.indexOf(0);
-      s = submit(s, me, s.round!.result?.rides ? { type: 'ride' } : chooseAction('careful', viewFor(s.round!, me, s.config), s.config, rng));
+      s = submit(s, me, s.round!.result?.rides ? { type: 'ride' } : captain(viewFor(s.round!, me, s.config), s.config, rng));
     }
     return s;
   }
@@ -402,7 +407,7 @@ describe('debris on the river', () => {
     const rng = new Rng(9);
     for (let guard = 0; j.encounter && !j.encounter.outcome && guard < 40; guard++) {
       const e = j.encounter;
-      if (e.session.phase === 'hand') j = playEncounter(j, myMoveOwed(j) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+      if (e.session.phase === 'hand') j = playEncounter(j, myMoveOwed(j) ? captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
       else j = handDone(j, RIVER);
     }
     return j;
@@ -518,7 +523,7 @@ describe('the dock fee', () => {
     while (s.encounter?.def.id === 'bill') {
       const e = s.encounter;
       if (e.outcome) s = leaveEncounter(s, RIVER);
-      else if (e.session.phase === 'hand') s = playEncounter(s, chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng));
+      else if (e.session.phase === 'hand') s = playEncounter(s, captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng));
       else s = handDone(s, RIVER);
     }
     // The walk over to the harbour master's office (a shot on the map, Willie typing).
@@ -671,7 +676,7 @@ describe('the pilot\'s tournament', () => {
     while (s.encounter!.session.phase === 'hand') {
       const c = s.encounter!;
       const me = mySeatAt(c);
-      s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(c.session.round!, me, c.session.config), c.session.config, rng) : null);
+      s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(c.session.round!, me, c.session.config), c.session.config, rng) : null);
     }
     s = structuredClone(s);
     const session = s.encounter!.session;
@@ -740,7 +745,7 @@ describe('the Tri-Cities', () => {
       const e = s.encounter;
       if (!e) s = proceed(s, RIVER);
       else if (e.outcome) s = leaveEncounter(s, RIVER);
-      else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+      else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
       else s = handDone(s, RIVER);
     }
     return { seated, s };
@@ -839,7 +844,7 @@ describe('the Tri-Cities', () => {
         pieces++;
         if (e.outcome === 'solved' && e.def.id === 'crate') won += e.def.worth!;
         s = leaveEncounter(s, RIVER);
-      } else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+      } else if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
       else s = handDone(s, RIVER);
     }
     expect(pieces).toBe(SALVAGE_CRATES);
@@ -1082,7 +1087,7 @@ describe('the climb', () => {
     let s = newSession(5, [{ id: 'captain', money: 40 }, { id: 'stage', ai: 'stubborn', money: 15, obstacle: true }], { ...STORY_CONFIG, attrition: true });
     for (let h = 0; h < 6 && s.phase !== 'over'; h++) {
       const before = s.seats[1].money;
-      while (s.phase === 'hand') s = submit(s, s.seated.indexOf(0), s.round!.result?.rides ? { type: 'ride' } : chooseAction('careful', viewFor(s.round!, s.seated.indexOf(0), s.config), s.config, rng));
+      while (s.phase === 'hand') s = submit(s, s.seated.indexOf(0), s.round!.result?.rides ? { type: 'ride' } : captain(viewFor(s.round!, s.seated.indexOf(0), s.config), s.config, rng));
       expect(s.seats[1].money).toBeLessThanOrEqual(before);
       if (s.phase === 'handEnd') s = nextSessionHand(s);
     }
@@ -1294,7 +1299,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
         const c = g.encounter!;
         // (A high rollers' table now: facing a raise, match it.)
         const r = c.session.round!;
-        g = playEncounter(g, myMoveOwed(g) ? (r.street === 3 ? { type: 'match' } : chooseAction('careful', viewFor(r, mySeatAt(c), c.session.config), c.session.config, rng)) : null);
+        g = playEncounter(g, myMoveOwed(g) ? (r.street === 3 ? { type: 'match' } : captain(viewFor(r, mySeatAt(c), c.session.config), c.session.config, rng)) : null);
       }
       g = structuredClone(g);
       g.encounter!.session.seats[0].money = mine;
@@ -1376,7 +1381,7 @@ describe('"I\'m good for it"', () => {
       const rng = new Rng(seed);
       for (let guard = 0; guard < 200 && s.encounter && !s.encounter.outcome; guard++) {
         const e = s.encounter;
-        if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? chooseAction('careful', viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
+        if (e.session.phase === 'hand') s = playEncounter(s, myMoveOwed(s) ? captain(viewFor(e.session.round!, mySeatAt(e), e.session.config), e.session.config, rng) : null);
         else s = handDone(s, story);
       }
       const won = s.encounter!.session.seats[0].money;

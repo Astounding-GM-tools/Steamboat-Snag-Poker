@@ -128,8 +128,11 @@ function depthOf(cast: Rival[]): number {
   return cast.reduce((a, r) => a + (r.obstacle ? r.money : 0), 0);
 }
 
-/** A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down (every chain at it). */
-const stage = (id: string, rivals: Rival[]): Step => ({
+/**
+ * A stage of the climb: as many pushes as the coal allows, the crew fresh for each, and it can only be worn down
+ * (every chain at it). `raising`: a high rollers' table (the Long Reach, the pilot in on your side).
+ */
+const stage = (id: string, rivals: Rival[], raising = false): Step => ({
   type: 'encounter',
   encounter: {
     id,
@@ -140,7 +143,7 @@ const stage = (id: string, rivals: Rival[]): Step => ({
     // (Not counted on the board: a push goes on till the river or the crew is spent; its hands are only a ceiling.)
     push: true,
     // (An attrition game, the river's: each pot goes down the river.)
-    rules: { attrition: true },
+    rules: { attrition: true, ...(raising ? { raising: true } : {}) },
     // (Played by the rules of Snag Poker, as every table: the river pays for every snag it holds, so wearing it down means not taking them.)
   },
   jolt: true,
@@ -193,6 +196,8 @@ export const tournament: Step[] = [
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'lastStanding', host: 'ellie' },
       hands: TOURNAMENT_HANDS,
+      // The Games' final, the winners and the pilot: a high rollers' table, the raise on the River.
+      rules: { raising: true },
     },
     solved: mapLines(NOON, 'won'),
     failed: mapLines(NOON, 'lost'),
@@ -208,7 +213,7 @@ export const tournament: Step[] = [
   stage('campbellsChain', CASTS.campbellsChain),
   upTo(RAPIDS_AT.campbellsChain, RAPIDS_AT.hampton),
   { type: 'caption', lines: mapLines(CLIMB, 'hampton'), log: [{ text: 'Hampton. Deep water close in to the shore, and the only breather on the way up.', kind: 'record' }] },
-  stage('longReach', CASTS.longReach),
+  stage('longReach', CASTS.longReach, true),
   upTo(RAPIDS_AT.hampton, RAPIDS_AT.leClaire),
   { type: 'travel', coal: 0, to: 'leClaire' },
   { type: 'leave' },
