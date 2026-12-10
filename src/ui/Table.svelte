@@ -37,7 +37,8 @@
   import { handLabel, twoLines } from './handNames';
   import { cardPrefs } from './cards.svelte';
   import { CoinFlow, FACE_DOWN_MS, FACE_UP_MS, FLOP_MS, thrownCard } from './coinflow.svelte';
-  import { moneyText, moveLabel, priceText, type Currency } from './prices';
+  import { moneyText, moveLabel, type Currency } from './prices';
+  import CostStack from './CostStack.svelte';
   import { tick, untrack, type Snippet } from 'svelte';
 
   /**
@@ -165,7 +166,6 @@
   /** You have a move to make this street. */
   const myTurn = $derived(meIn && (round.street !== 3 || answering));
   const money = (n: number) => moneyText(n, table.currency);
-  const price = (n: number) => priceText(n, table.currency);
 
   // --- What's being shown -------------------------------------------------
   /**
@@ -224,7 +224,8 @@
   );
   /** What you have left to put in this hand: a price beyond it is everything, all in. */
   const left = $derived(me >= 0 ? roundLeft(round, me) : 0);
-  const goLabel = $derived(table.proxy ?? moveLabel({ composing, answering, swaps: tappedCards.length, cost, left, currency: table.currency }));
+  // (Its cost as a stack of coins beside the word, never a figure: CostStack.)
+  const move = $derived(table.proxy ? { label: table.proxy, cost: 0 } : moveLabel({ composing, answering, swaps: tappedCards.length, cost, left, currency: table.currency }));
 
   /** On the River, your hand is laid (Play hand): what's left is to raise, or not (Next). A tap picks it back up. */
   let laid = $state(false);
@@ -1079,7 +1080,8 @@
     return new Set(hand ? hand.cards.map((c) => c.id) : []);
   });
   /** Folding gives up what you've put in so far: the black button says so, while you may fold at all. */
-  const foldLabel = $derived(mine && round.potMode && round.bets[me] && canFold(round, me) ? t('draw.foldIn', { amount: price(round.bets[me]) }) : t('draw.fold'));
+  // (Just Fold: how deep you're in isn't counted at the table.)
+  const foldLabel = t('draw.fold');
   function fold() {
     if (!canFold(round, me)) return;
     if (line?.require === 'fold') nextLine();
@@ -1323,16 +1325,16 @@
     {:else if view === 'choose' && myTurn && composing && round.raise && laid}
       <!-- The River, your hand laid: raise on it, or let it stand. Either commits you. -->
       <!-- All in already: nothing left to raise with. -->
-      <button class="ghost" onclick={() => go(true)} data-heavy="true" disabled={left === 0}>{round.raise > left && left > 0 ? t('draw.allIn', { amount: price(left) }) : t('hr.raise', { amount: price(round.raise) })}</button>
+      <button class="ghost" onclick={() => go(true)} data-heavy="true" disabled={left === 0}>{round.raise > left && left > 0 ? t('draw.allIn') : t('hr.raise')}<CostStack amount={round.raise > left && left > 0 ? left : round.raise} currency={table.currency} /></button>
       <button onclick={() => go()} data-heavy="true">{t('show.next')}</button>
     {:else if view === 'choose' && myTurn && composing && round.raise}
       <!-- The River, first: lay your hand (held: high stakes, heavy decisions; then Raise or Next commits it). -->
       <button class="ghost" disabled>{t('draw.fold')}</button>
-      <button onclick={() => (laid = true)} data-heavy="true">{goLabel}</button>
+      <button onclick={() => (laid = true)} data-heavy="true">{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
     {:else if view === 'choose' && myTurn}
       <!-- A line asking for a move: only that move will do (no folding your way out of a lesson). -->
       <button class="ghost" onclick={fold} disabled={!!table.proxy || dealtHand !== part || !canFold(round, me) || (line?.require ? line.require !== 'fold' : !complies)}>{foldLabel}</button>
-      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{goLabel}</button>
+      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
     {:else if view === 'replay'}
       <!-- The rivals' turns: Next through them, one by one, or Skip to the end. -->
       <button class="ghost" onclick={skipReplay}>{t('show.skip')}</button>
