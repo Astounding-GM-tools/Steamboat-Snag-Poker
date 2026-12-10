@@ -530,6 +530,7 @@ export const en = {
   'hub.job:salvage.name': 'Job: Salvage camping',
   'hub.job:salvage.desc': 'No coal · Crates for the crew’s power',
   'river.needsCoal': 'Needs {n} coal',
+  'river.fullBunker': 'Full bunker recommended',
   'river.heldGround': 'You hold your ground! The sand drifts away.',
   'river.gainedGround': 'She gains! A little further up.',
   // Won a hand against the river (in place of "You take the pot!"), by what she's up against: one of

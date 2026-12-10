@@ -715,10 +715,12 @@ describe('the Tri-Cities', () => {
     expect(ids(at('morning', ['met:deckIntel']))).toEqual(['mercantile', 'depot', 'tournament', 'jobs']);
   });
 
-  it('won\'t have you at the tournament without the coal for the climb', () => {
+  it('lets you to the tournament short of the coal for the climb (a full bunker only recommended)', () => {
     const s = { ...at('morning', ['met:deckIntel']), coal: 5 };
-    expect(hubOptions(s, RIVER).find((o) => o.option.id === 'tournament')?.open).toBe(false);
-    expect(() => goTo(s, RIVER, 'tournament')).toThrow();
+    const games = hubOptions(s, RIVER).find((o) => o.option.id === 'tournament');
+    expect(games?.open).toBe(true);
+    expect(games?.option.recommendCoal).toBeGreaterThan(s.coal);
+    expect(() => goTo(s, RIVER, 'tournament')).not.toThrow();
   });
 
   it('opens the jobs for free, and a job fills the slot and burns its coal', () => {

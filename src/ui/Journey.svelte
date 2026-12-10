@@ -1403,9 +1403,11 @@
       {#if step.type === 'hub'}
         <ul class="trader">
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
+            <!-- (Short of coal it would be wise to have, the Pilot Games' full bunker: it says so, small, and still goes.) -->
+            {@const short = open && !!option.recommendCoal && journey.coal < option.recommendCoal}
             <li>
               <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}</small></span>
-              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}{/if}</button>
+              <button class="ghost" class:needs={(!open && !option.cost && !!option.coal) || short} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : short ? t('river.fullBunker') : t('river.go')}{/if}</button>
             </li>
           {/each}
         </ul>
@@ -1797,7 +1799,7 @@
   /* Every button on the list the same size (Go, the Mercantile's coins, "Needs coal"): a column, all aligned. */
   .trader button {
     font-size: 0.95rem;
-    width: 4.8rem;
+    width: 5.8rem;
     height: 2.2rem;
     padding: 0 0.3rem;
     display: inline-grid;
@@ -1805,7 +1807,8 @@
   }
   /* Shut for want of coal: says so small, in two short lines, in the same size of button. */
   .trader button.needs {
-    font-size: 0.72rem;
+    font-size: 0.64rem;
+    letter-spacing: 0;
     line-height: 1.15;
     white-space: normal;
   }

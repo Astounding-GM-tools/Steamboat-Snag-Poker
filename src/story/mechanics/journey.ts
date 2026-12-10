@@ -331,6 +331,8 @@ export interface HubOption {
   notDuring?: Stay;
   /** Only with this much coal aboard. */
   coal?: number;
+  /** Open whatever's aboard, but this much coal is wise (the climb: a full bunker); short of it, the menu says so. */
+  recommendCoal?: number;
   /** Only while you hold this snag (the strikers' pamphlets, to hand out). */
   holding?: number;
   /** What it plays: set steps, or steps drawn as it's taken (from the voyage's seed and the day, say). */
