@@ -48,9 +48,13 @@ export interface BerthPose {
 
 /**
  * Her berth at a landing: bow on the bank, lying out towards the channel, angled down the river; turned and
- * shifted as set by eye (`berth`). `up` is up the river; `channel` a point out in it (which side the bank is).
+ * shifted as set by eye (`berth`). `up` is up the river; `channel` a point out in it (which side the bank is), or her
+ * course, the nearest of it to the landing taken (a point far off, the leg's start, said the wrong side for half the
+ * town's landings: the Iowa bank's had her looping round over the land to come in).
  */
-export function berthPose(landing: Pt, up: number, channel: Pt, length: number, berth?: { turn?: number; shift?: Pt } | null): BerthPose {
+export function berthPose(landing: Pt, up: number, channel: Pt | readonly Pt[], length: number, berth?: { turn?: number; shift?: Pt } | null): BerthPose {
+  if (typeof channel[0] !== 'number') channel = nearestOn(channel as readonly Pt[], landing);
+  channel = channel as Pt;
   const ux = Math.cos(up), uy = Math.sin(up);
   const side = Math.sign(-uy * (channel[0] - landing[0]) + ux * (channel[1] - landing[1])) || 1;
   const px = -uy * side, py = ux * side;
@@ -58,6 +62,16 @@ export function berthPose(landing: Pt, up: number, channel: Pt, length: number, 
   const shift = berth?.shift ?? [0, 0];
   const moored: Pt = [landing[0] + nx * 0.5 * length + shift[0], landing[1] + ny * 0.5 * length + shift[1]];
   return { landing, moored, into: Math.atan2(-ny, -nx) + (berth?.turn ?? 0), out: [nx, ny] };
+}
+
+/** The nearest point of a line to a spot. */
+export function nearestOn(line: readonly Pt[], q: Pt): Pt {
+  let best = line[0], d = Infinity;
+  for (const p of line) {
+    const e = Math.hypot(p[0] - q[0], p[1] - q[1]);
+    if (e < d) (d = e), (best = p);
+  }
+  return best;
 }
 
 /** Points along the way across: enough that its bends (and the nudges' bends) come out as curves. */
@@ -278,13 +292,20 @@ export function townRoute(town: Town, from: string, to: string, berths: Record<s
  * course where she is, along it, and off it a little before the berth lies abeam, curving in. Never straight across:
  * the river bends, and a straight line would cut over the land.
  */
+/** How far off a berth she lines up to come straight in to it (map px). */
+const LINE_UP = 80;
+
 export function streamRoute(course: readonly Pt[], from: Pt, to: Berth, nudges: readonly Nudge[] = []): Pt[] {
   const c = along(course);
   const [sa, sb] = [c.at(from), c.at(to.moored)];
   const dir = sb >= sa ? 1 : -1;
   const off = sb - dir * lead(to, c);
-  // (Near enough abreast already: straight in.)
-  if ((off - sa) * dir <= 0) return [from, to.moored];
+  // (Near enough abreast already: straight over, lined up a little off the berth to come in bow first, not round in a loop.)
+  if ((off - sa) * dir <= 0) {
+    const reach = Math.min(LINE_UP, Math.hypot(to.moored[0] - from[0], to.moored[1] - from[1]) / 2);
+    const lineUp: Pt = [to.moored[0] + to.out[0] * reach, to.moored[1] + to.out[1] * reach];
+    return reach > 1 && (to.out[0] || to.out[1]) ? [from, lineUp, to.moored] : [from, to.moored];
+  }
   return bend([from, ...c.between(sa, off), ...entry(c, to, off, -dir).reverse()], nudges);
 }
 

@@ -76,9 +76,9 @@ const cattleFreight: HubOption = {
   // (Found by Willie ashore the first time; known for good once it's been run.)
   anyFlag: [FLAG.jobFound, 'cattleRun:'],
   notDuring: { since: 'cattleRun', days: CATTLE_REST },
-  // Loaded at the ferry, then slowly across with them to the Iowa bank as the hand's played (the town's link:
-  // crossing.ts), and on, slowly, back up to the lower town, where she stops in the stream.
-  work: { way: ['iowa bank', 'lower tri-cities'] },
+  // Loaded at the ferry (a moment there), then slowly across with them to the Iowa bank as the hand's played (the
+  // town's link: crossing.ts), and on, slowly, back up to the lower town, where she stops in the stream.
+  work: { way: ['iowa bank', 'lower tri-cities'], pause: 6 },
   steps: (state: JourneyState): Step[] => [
     cattleHand,
     // The day of this run: known from now on, and resting a while from today, won or not. (Out in the stream, wherever

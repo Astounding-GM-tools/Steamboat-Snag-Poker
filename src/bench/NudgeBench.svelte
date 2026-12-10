@@ -52,7 +52,7 @@
     const berths: Record<string, Berth> = {};
     for (const name of [...Object.values(TRI_CITIES.nodes).flat(), ...(TRI_CITIES.links ?? []).flat()]) {
       const p = places.list[name as keyof typeof places.list];
-      if (p) berths[name] = berthPose(p.at as Pt, up, line[0], length, p as { turn?: number; shift?: Pt });
+      if (p) berths[name] = berthPose(p.at as Pt, up, line, length, p as { turn?: number; shift?: Pt });
     }
     return townLines(TRI_CITIES, berths, line, down, crossingNudges.list);
   });

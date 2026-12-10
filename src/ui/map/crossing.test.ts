@@ -165,7 +165,13 @@ describe('the way in from the stream', () => {
     expect(offCourse(r)).toBeLessThanOrEqual(100);
   });
 
-  it('goes straight in to a berth that lies abreast of her', () => {
-    expect(streamRoute(bent, [700, 0], { moored: [700, 100], out: [0, -1] })).toEqual([[700, 0], [700, 100]]);
+  it('goes straight over to a berth that lies abreast of her, lined up off it to come in bow first', () => {
+    const r = streamRoute(bent, [700, -300], { moored: [700, 100], out: [0, -1] });
+    expect(r[0]).toEqual([700, -300]);
+    expect(r.at(-1)).toEqual([700, 100]);
+    // (The last of the way runs square in to the bank: no loop round to come at it.)
+    const [a, b] = [r.at(-2)!, r.at(-1)!];
+    expect(Math.abs(b[0] - a[0])).toBeLessThan(1);
+    expect(r.length).toBeLessThanOrEqual(3);
   });
 });

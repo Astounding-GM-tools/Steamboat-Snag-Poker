@@ -473,7 +473,7 @@
     const w = journey.work;
     if (!w) return null;
     const done = (w.steps - journey.pending.length) / Math.max(1, w.steps);
-    return { key: w.key, way: w.way, hold: w.hold?.at, release: !w.hold || done >= w.hold.until };
+    return { key: w.key, way: w.way, pause: w.pause, hold: w.hold?.at, release: !w.hold || done >= w.hold.until };
   });
   /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
   let project = $state<((p: Pt) => number) | null>(null);

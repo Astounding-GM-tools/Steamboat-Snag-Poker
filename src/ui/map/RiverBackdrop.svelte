@@ -84,7 +84,7 @@
      * A job worked under way (the story's `work`): she goes slowly by its places in turn (once a key), the river kept
      * moving behind the job; held at `hold` (an index into `way`) till `release`. A new order leaves it off.
      */
-    work?: { key: string; way: string[]; hold?: number; release: boolean } | null;
+    work?: { key: string; way: string[]; pause?: number; hold?: number; release: boolean } | null;
   }
   let { work = null, talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
@@ -749,35 +749,56 @@
   let seenLanding: Pt | null = null;
   /** Waiting at the work's hold: go on (called when the job's far enough along). */
   let held: (() => void) | null = null;
-  function goToWork(w: NonNullable<typeof work>) {
+  /** The work under way, and the leg of it she's on (none: done, or left off). */
+  let working: { w: NonNullable<typeof work>; i: number } | null = null;
+  /**
+   * Her work from where she is: at its working pace, or (`pace` null: the job over, won or lost) at her own, steaming
+   * on to the end of it.
+   */
+  function goToWork(w: NonNullable<typeof work>, pace: number | null = WORK_PACE) {
     const s = sailed;
     if (!s || !boat) return;
     const run = ++workRun;
+    held = null;
     adrift = true;
     const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
     const start = s.point(0), ahead = s.point(length);
     const up = Math.atan2(ahead[1] - start[1], ahead[0] - start[0]);
+    // How she lies as each leg begins: at a landing she backs off it, at anchor she weighs it, else she's in the stream.
+    const at0 = pose && Math.hypot(boat.p[0] - pose.moored[0], boat.p[1] - pose.moored[1]) < 2 ? pose : null;
+    let lay: Steering['start'] = at0 ? (at0.anchored ? 'anchor' : 'berth') : 'under way';
+    /** The landing she's leaving, if she lies at one (from one landing to another, she goes the town's way between). */
+    let from: Pt | null = at0 ? at0.landing : null;
     const leg = (i: number) => {
-      if (run !== workRun || i >= w.way.length || !boat) return;
+      if (run !== workRun || !boat) return;
+      if (i >= w.way.length) return void (working = null);
+      working = { w, i };
       const place = places.list[w.way[i] as keyof typeof places.list];
       if (!place) return leg(i + 1);
       const at = place.at as Pt;
       // A part of town (a node on her course): out in the stream there, bow upstream. A landing: as she'd lie at it.
       const node = Object.keys(TRI_CITIES.nodes).includes(w.way[i]);
       const anchored = (TRI_CITIES.anchored ?? []).includes(w.way[i]);
-      const lies = berthPose(at, up, start, length, place as { turn?: number; shift?: Pt });
+      const lies = berthPose(at, up, s.line, length, place as { turn?: number; shift?: Pt });
       const shift = (place as { shift?: Pt }).shift ?? [0, 0];
       const to = node ? { p: at, heading: upstreamAt(s.line, at) } : anchored ? { p: [at[0] + shift[0], at[1] + shift[1]] as Pt, heading: upstreamAt(s.line, at) + ((place as { turn?: number }).turn ?? 0) } : { p: lies.moored, heading: lies.into };
-      const way = node ? streamRoute(s.line, boat.p, { moored: at, out: [0, 0] }, crossingNudges.list) : streamRoute(s.line, boat.p, { moored: to.p, out: lies.out }, crossingNudges.list);
+      // (Landing to landing: the town's own way, a ferry's crossing straight over, say; else onto her course and along.)
+      const town = from && !node ? townWay(from, at, up, start, length) : null;
+      const way = town ?? (node ? streamRoute(s.line, boat.p, { moored: at, out: [0, 0] }, crossingNudges.list) : streamRoute(s.line, boat.p, { moored: to.p, out: lies.out }, crossingNudges.list));
       const next = () => {
         if (run !== workRun) return;
+        lay = node ? 'under way' : anchored ? 'anchor' : 'berth';
+        from = node ? null : at;
         // (The hold: there till the job's far enough along, or done.)
         if (w.hold === i && untrack(() => work?.key === w.key && !work.release)) held = () => leg(i + 1);
         else leg(i + 1);
       };
-      sailTo({ ...boat }, [0, 0], to, lies.out, [-Math.cos(up), -Math.sin(up)], way, { start: 'under way', anchorAt: anchored, length, pace: WORK_PACE }, next);
+      sailTo({ ...boat }, [0, 0], to, lies.out, [-Math.cos(up), -Math.sin(up)], way, { start: lay, anchorAt: anchored, length, pace: pace ?? undefined }, next);
     };
-    leg(0);
+    working = { w, i: 0 };
+    // (A moment where she lies first, if the job says: loading the stock, say.)
+    if (w.pause && pace) setTimeout(() => leg(0), w.pause * 1000);
+    else leg(0);
   }
   // A job worked under way: begun once (after any sailing to its landing), and let go on from its hold when the job's far enough along.
   $effect(() => {
@@ -789,12 +810,21 @@
     requestAnimationFrame(waitFor);
   });
   $effect(() => {
-    const go = !work || work.release;
-    if (go && held) {
-      const h = held;
-      held = null;
-      untrack(h);
-    }
+    const w = work;
+    untrack(() => {
+      // The job over (won or lost): she powers up, and steams on to the end of her work at her own pace.
+      if (!w && working) {
+        const { w: was, i } = working;
+        working = null;
+        return goToWork({ ...was, way: was.way.slice(i), hold: undefined, pause: undefined }, null);
+      }
+      // Far enough along: on from the hold.
+      if (w?.release && held) {
+        const h = held;
+        held = null;
+        h();
+      }
+    });
   });
   /**
    * The way between two of a town's places (crossing.ts), if both are in it: each place's berth worked out as
@@ -811,7 +841,7 @@
     for (const name of [...Object.values(town.nodes).flat(), ...(town.links ?? []).flat()]) {
       const p = places.list[name as keyof typeof places.list];
       if (!p) continue;
-      const pose = berthPose(p.at as Pt, up, start, length, p as { turn?: number; shift?: Pt });
+      const pose = berthPose(p.at as Pt, up, s.line, length, p as { turn?: number; shift?: Pt });
       // (At anchor: right at the spot, as she lies there.)
       berths[name] = (town.anchored ?? []).includes(name) ? { ...pose, moored: [(p.at as Pt)[0] + ((p as { shift?: Pt }).shift?.[0] ?? 0), (p.at as Pt)[1] + ((p as { shift?: Pt }).shift?.[1] ?? 0)] } : pose;
     }
@@ -850,7 +880,7 @@
     const ahead = s.point(length);
     const up = Math.atan2(ahead[1] - start[1], ahead[0] - start[0]);
     const ux = Math.cos(up), uy = Math.sin(up);
-    const lies = berthPose(landing, up, start, length, berth);
+    const lies = berthPose(landing, up, s.line, length, berth);
     const [nx, ny] = lies.out;
     // At anchor (out in the stream, not alongside): right there, bow upstream into the current (turned as set by eye).
     const anchoredHere = (TRI_CITIES.anchored ?? []).some((n) => {
@@ -883,6 +913,7 @@
       const fromStream = adrift;
       workRun++;
       held = null;
+      working = null;
       adrift = false;
       departEffort = 0;
       departWheel = 'still';

@@ -357,6 +357,8 @@ export interface HubOption {
  */
 export interface Work {
   way: PlaceName[];
+  /** Seconds she lies where she is before she sets off (loading the stock, say). */
+  pause?: number;
   hold?: { at: number; until: number };
 }
 
