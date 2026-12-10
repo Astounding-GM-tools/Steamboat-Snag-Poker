@@ -1799,7 +1799,7 @@
   /* Every button on the list the same size (Go, the Mercantile's coins, "Needs coal"): a column, all aligned. */
   .trader button {
     font-size: 0.95rem;
-    width: 5.8rem;
+    width: 4.5rem;
     height: 2.2rem;
     padding: 0 0.3rem;
     display: inline-grid;
