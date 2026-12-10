@@ -212,6 +212,8 @@ export interface Steering {
   anchorAt?: boolean;
   /** Her length on the map (px). */
   length?: number;
+  /** At work (a job worked under way): this pace (map px a second), however long the way, and as long as it takes. */
+  pace?: number;
 }
 
 /**
@@ -225,7 +227,8 @@ export function steer(route: readonly Pt[], from: Pose, to: Pose, flow: Pt | ((p
   const way = route.length > 1 ? route : [from.p, to.p];
   const beyond = evenly(way);
   // Her pace (a long way, steamed harder), and the circles her turns are planned on at it.
-  const cruise = Math.max(S.cruise, beyond.cum[beyond.cum.length - 1] / S.longest);
+  const cruise = opts.pace ?? Math.max(S.cruise, beyond.cum[beyond.cum.length - 1] / S.longest);
+  const maxSeconds = opts.pace ? S.maxSeconds + (2 * beyond.cum[beyond.cum.length - 1]) / opts.pace : S.maxSeconds;
   const turns = Math.max(S.turns, (cruise / S.maxTurn) * 1.1);
   const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const dir = (h: number): Pt => [Math.cos(h), Math.sin(h)];
@@ -297,7 +300,7 @@ export function steer(route: readonly Pt[], from: Pose, to: Pose, flow: Pt | ((p
   };
   const floor = opts.anchorAt ? S.approach : 6;
   let k = 0;
-  while (frames.length * dt < S.maxSeconds) {
+  while (frames.length * dt < maxSeconds) {
     // Where she's got to along the way: the nearest point a little ahead of where she last was (never back).
     let best = k, bd = Infinity;
     for (let i = k; i < Math.min(n, k + 30); i++) {

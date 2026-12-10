@@ -80,8 +80,13 @@
     onletter?: (key: string, p: Pt) => void;
     /** A conversation's up over the lower half: the view comes to rest with her in the open water above it. */
     talking?: boolean;
+    /**
+     * A job worked under way (the story's `work`): she goes slowly by its places in turn (once a key), the river kept
+     * moving behind the job; held at `hold` (an index into `way`) till `release`. A new order leaves it off.
+     */
+    work?: { key: string; way: string[]; hold?: number; release: boolean } | null;
   }
-  let { talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
+  let { work = null, talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -699,7 +704,7 @@
    */
   /** Sailing across town: the view stays in close and goes with her (drawing back and coming in again is a chapter's opening shot's). */
   let sailing = false;
-  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route: Pt[] | null | undefined, steering: Steering) {
+  function sailTo(a: { p: Pt; heading: number }, aOut: Pt, b: { p: Pt; heading: number }, bOut: Pt, down: Pt, route: Pt[] | null | undefined, steering: Steering, done?: () => void) {
     cancelAnimationFrame(berthRaf);
     // (The way across: by the town's nodes, or reckoned; bent by the crossings' own nudges where it would cut over land.)
     const way = route ?? crossing(a.p, aOut, b.p, bOut, down, crossingNudges.list);
@@ -720,10 +725,77 @@
       departEffort = x.effort;
       cam.set(p, { duration: 0 });
       if (now - t0 < ms) berthRaf = requestAnimationFrame(frame);
-      else (departWheel = 'still'), (departEffort = 0), (sailing = false);
+      else {
+        (departWheel = 'still'), (departEffort = 0), (sailing = false);
+        done?.();
+      }
     };
     berthRaf = requestAnimationFrame(frame);
   }
+
+  /**
+   * At work under way (a job's `work`): slowly, at a working boat's pace, by its places in turn from wherever she is
+   * (each a berth as she'd lie there, or a part of town: a spot on her course, bow upstream), waiting at the hold till
+   * the job's far enough along; and stopped at the last, out in the stream. Off her berth now: the next order sails
+   * her from where she is. Any other sailing leaves the work off where it's got to.
+   */
+  const WORK_PACE = 24;
+  /** The work begun (by its key: once each); a count bumped by every other sailing, which leaves the work off. */
+  let worked: string | null = null;
+  let workRun = 0;
+  /** Her work's taken her off her berth: the next order sails her from the stream, not from the landing. */
+  let adrift = false;
+  /** The landing she was last sent to, as last seen (none: tied up nowhere). */
+  let seenLanding: Pt | null = null;
+  /** Waiting at the work's hold: go on (called when the job's far enough along). */
+  let held: (() => void) | null = null;
+  function goToWork(w: NonNullable<typeof work>) {
+    const s = sailed;
+    if (!s || !boat) return;
+    const run = ++workRun;
+    adrift = true;
+    const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
+    const start = s.point(0), ahead = s.point(length);
+    const up = Math.atan2(ahead[1] - start[1], ahead[0] - start[0]);
+    const leg = (i: number) => {
+      if (run !== workRun || i >= w.way.length || !boat) return;
+      const place = places.list[w.way[i] as keyof typeof places.list];
+      if (!place) return leg(i + 1);
+      const at = place.at as Pt;
+      // A part of town (a node on her course): out in the stream there, bow upstream. A landing: as she'd lie at it.
+      const node = Object.keys(TRI_CITIES.nodes).includes(w.way[i]);
+      const anchored = (TRI_CITIES.anchored ?? []).includes(w.way[i]);
+      const lies = berthPose(at, up, start, length, place as { turn?: number; shift?: Pt });
+      const shift = (place as { shift?: Pt }).shift ?? [0, 0];
+      const to = node ? { p: at, heading: upstreamAt(s.line, at) } : anchored ? { p: [at[0] + shift[0], at[1] + shift[1]] as Pt, heading: upstreamAt(s.line, at) + ((place as { turn?: number }).turn ?? 0) } : { p: lies.moored, heading: lies.into };
+      const way = node ? streamRoute(s.line, boat.p, { moored: at, out: [0, 0] }, crossingNudges.list) : streamRoute(s.line, boat.p, { moored: to.p, out: lies.out }, crossingNudges.list);
+      const next = () => {
+        if (run !== workRun) return;
+        // (The hold: there till the job's far enough along, or done.)
+        if (w.hold === i && untrack(() => work?.key === w.key && !work.release)) held = () => leg(i + 1);
+        else leg(i + 1);
+      };
+      sailTo({ ...boat }, [0, 0], to, lies.out, [-Math.cos(up), -Math.sin(up)], way, { start: 'under way', anchorAt: anchored, length, pace: WORK_PACE }, next);
+    };
+    leg(0);
+  }
+  // A job worked under way: begun once (after any sailing to its landing), and let go on from its hold when the job's far enough along.
+  $effect(() => {
+    const w = work, s = sailed, b = boat;
+    if (!w || !s || !b || worked === w.key) return;
+    worked = w.key;
+    // (A frame on, so any sailing to the job's landing, ordered with it, is under way first; and once she's there.)
+    const waitFor = () => (sailing ? requestAnimationFrame(waitFor) : goToWork(w));
+    requestAnimationFrame(waitFor);
+  });
+  $effect(() => {
+    const go = !work || work.release;
+    if (go && held) {
+      const h = held;
+      held = null;
+      untrack(h);
+    }
+  });
   /**
    * The way between two of a town's places (crossing.ts), if both are in it: each place's berth worked out as
    * she'd lie there, and her course through the town, joined and left in the way she's going.
@@ -763,8 +835,13 @@
   // Moored at the landing: she lies bow-first on the bank, still; the opening shot pans and zooms in to her.
   $effect(() => {
     const landing = departure, s = sailed;
+    // (The landing as last seen here: at work, she's off it, but still on the story's books there till the job's done;
+    // only a new order, a landing named afresh, sails her.)
+    const seen = seenLanding;
+    seenLanding = landing;
     if (!landing || !s) return;
-    if (pose && pose.landing[0] === landing[0] && pose.landing[1] === landing[1]) return;
+    const again = !!seen && seen[0] === landing[0] && seen[1] === landing[1];
+    if (pose && (adrift ? again : pose.landing[0] === landing[0] && pose.landing[1] === landing[1])) return;
     // Her length on the map, as she's drawn at the landing (in close, she's shorter on the map than at the river's height).
     const length = dockLength(voyage.boatSize, voyage.steamZoom, voyage.dockZoom);
     // Her bow on the bank, and the current dragging her stern downstream: she lies out from the landing
@@ -802,11 +879,16 @@
       // Ordered to a landing (from another, or from the stream where she lay), she's steered into her berth, the
       // view with her. (Taken there by the story from afar, back down from the rapids: she's simply there.)
       const from = !shotHere && boat && !untrack(() => placed) ? { ...boat } : null;
+      // (Ordered elsewhere: any work under way is left off where it's got to, and she sails on from there.)
+      const fromStream = adrift;
+      workRun++;
+      held = null;
+      adrift = false;
       departEffort = 0;
       departWheel = 'still';
       // From one berth to another (across, down on the current and back up along the bank), or in off the river.
       const sailing = !!from;
-      if (from && was) {
+      if (from && was && !fromStream) {
         const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
         sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), { start: was.anchored ? 'anchor' : 'berth', anchorAt: anchoredHere, length });
       } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], streamRoute(s.line, from.p, { moored, out: [nx, ny] }, crossingNudges.list), { start: 'under way', anchorAt: anchoredHere, length });

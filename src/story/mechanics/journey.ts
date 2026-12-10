@@ -221,7 +221,8 @@ export type Step =
     }
   /** Under way: it burns the coal, and you arrive. */
   // (To a hub on the map, she stays on it, made fast at `moor`, or where she last lay there, or the hub's home berth.)
-  | { type: 'travel'; coal: number; to: string; label?: string; moor?: PlaceName; effects?: Effects }
+  // (`adrift`: she's left out in the stream wherever her work took her, tied up nowhere.)
+  | { type: 'travel'; coal: number; to: string; label?: string; moor?: PlaceName; adrift?: boolean; effects?: Effects }
   /** Steaming up a leg of the river on the map (`leg`), to `to` (0 the leg's start, 1 its end): the felt lifts and the boat goes on until she gets there, or something stops her. The crew's `chatter` comes up along the way, evenly spaced, each line closing a little before the next. */
   | {
       type: 'steam';
@@ -344,6 +345,19 @@ export interface HubOption {
   steps: Step[] | ((state: JourneyState) => Step[]);
   /** Where it's done, on the hub's map: she sails there first (from where she lies), and ties up for it. */
   place?: PlaceName;
+  /** The job worked under way, on the hub's map (the river kept moving behind it): see `Work`. */
+  work?: Work;
+}
+
+/**
+ * A job worked under way: she goes slowly, at a working boat's pace, by these places in turn (landings, or a part of
+ * town out in the stream), from where she lies (or from `place`, once she's there), and stops at the last, out in the
+ * stream. Held at `hold.at` (an index into `way`) till the job is `hold.until` of the way through (a share of its steps).
+ * On the chart only: the story's own course is unchanged by it, and she's tied up nowhere after.
+ */
+export interface Work {
+  way: PlaceName[];
+  hold?: { at: number; until: number };
 }
 
 /** A hub option's steps, as taken now. */
@@ -464,6 +478,8 @@ export interface JourneyState {
   moored?: PlaceName;
   /** At that landing because the story took her there from afar (a climb called off): on the chart she's simply there, not sailed in. */
   placed?: boolean;
+  /** A job being worked under way (`HubOption.work`): which (`key`, once a slot), and how many steps it began with. */
+  work?: Work & { key: string; steps: number };
   /** Crates fished out on this leg of the river so far (counted; the ante no longer climbs with them). */
   cratesMet?: { leg: string; n: number };
   /** Pieces of debris met on this leg so far, of any kind (what Willie writes goes by it). */
@@ -626,6 +642,8 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
   }
   if (step.type === 'slot') {
     state.time = state.time === 'morning' ? 'afternoon' : 'evening';
+    // (The job's done: whatever's left of her work goes on on the chart, as it was going.)
+    delete state.work;
     return advance(state, story);
   }
   if (step.type === 'caption' && step.log) {
@@ -656,7 +674,7 @@ function arrive(state: JourneyState, story: StoryDef): JourneyState {
       // A town on the chart: she stays on it, made fast where the step says, or where she last lay there; else
       // (in off the river) she lies in the stream where she came in, till the Captain orders her somewhere.
       const far = !state.river || state.river.leg !== hub.map.leg || Math.abs(state.river.t - hub.map.t) > 0.01;
-      const moor = step.moor ?? (state.moored && hubPlaces(hub).includes(state.moored) ? state.moored : undefined);
+      const moor = step.adrift ? undefined : (step.moor ?? (state.moored && hubPlaces(hub).includes(state.moored) ? state.moored : undefined));
       state.river = { leg: hub.map.leg, t: hub.map.t };
       if (moor) state.moored = moor;
       else delete state.moored;
@@ -866,6 +884,12 @@ export function goTo(prev: JourneyState, story: StoryDef, id: string): JourneySt
     state.moored = place;
     state.pending.unshift({ type: 'shot', seconds: SAIL_SECONDS });
   }
+  // Worked under way: she leaves where she lay (if the job has no landing of its own), slowly, as the job goes on.
+  const work = choice.option.work;
+  if (work && state.river) {
+    state.work = { ...clone(work), key: `${id}:${prev.mornings}:${prev.time}`, steps: state.pending.length };
+    if (!place) delete state.moored;
+  } else delete state.work;
   return arrive(state, story);
 }
 

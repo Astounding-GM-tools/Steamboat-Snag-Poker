@@ -465,6 +465,16 @@
     if ((journey.lettered ?? []).some((l) => l.key === key)) return;
     journey = { ...journey, lettered: [...(journey.lettered ?? []), { key, leg, p: [p[0], p[1]] }] };
   }
+  /**
+   * A job worked under way, for the chart: its places, and whether it's past its hold yet (that share of the job's
+   * steps played).
+   */
+  const chartWork = $derived.by(() => {
+    const w = journey.work;
+    if (!w) return null;
+    const done = (w.steps - journey.pending.length) / Math.max(1, w.steps);
+    return { key: w.key, way: w.way, hold: w.hold?.at, release: !w.hold || done >= w.hold.until };
+  });
   /** Set by the backdrop once her course is known: a spot on the chart to the leg's t. */
   let project = $state<((p: Pt) => number) | null>(null);
   /**
@@ -1198,7 +1208,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} placed={!!journey.placed} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) || step?.type === 'hub' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project work={chartWork} talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} placed={!!journey.placed} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) || step?.type === 'hub' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#snippet figures()}
   <span class="figures">

@@ -779,13 +779,40 @@ describe('the Tri-Cities', () => {
     expect(s.time).toBe('afternoon');
   });
 
-  it('pays the cattle freight only for a hand won: the pot, and nothing for one lost; and she ends across, at the Iowa bank', () => {
+  it('pays the cattle freight only for a hand won: the pot, and nothing for one lost; and she ends out in the stream, tied up nowhere', () => {
     const runs = Array.from({ length: 30 }, (_, k) => cattleRun(k + 1).s);
     const paid = runs.filter((s) => s.purse > 0);
     expect(paid.length).toBeGreaterThan(0);
     expect(paid.length).toBeLessThan(runs.length);
     for (const s of paid) expect(s.purse).toBeGreaterThanOrEqual(JOB_PAY.cattle);
-    for (const s of runs) expect(s.moored).toBe('iowa bank');
+    for (const s of runs) expect(s.moored).toBeUndefined();
+  });
+
+  it('works the odd jobs under way: she goes from where she lay (the cattle from the ferry), held at the salvage camp till half the crates are in, and her work done with the job', () => {
+    const lying = { ...at('morning', ['jobFound']), river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: 'mercantile' as const };
+    const menu = goTo(lying, RIVER, 'jobs');
+    for (const id of ['job:salvage', 'job:mail', 'job:timber']) {
+      const s = goTo(menu, RIVER, id);
+      // Off from where she lay, no sailing to a landing first; tied up nowhere while she works.
+      expect(s.work?.way.length, id).toBeGreaterThan(1);
+      expect(s.moored, id).toBeUndefined();
+      expect(currentStep(s, RIVER)?.type, id).not.toBe('shot');
+    }
+    const salvage = goTo(menu, RIVER, 'job:salvage').work!;
+    expect(salvage.hold).toEqual({ at: 0, until: 0.5 });
+    expect(salvage.way[0]).toBe('salvage camp');
+    // The cattle: sailed to the ferry first, as before, and worked from there.
+    const cattle = goTo(menu, RIVER, 'job:cattle');
+    expect(cattle.moored).toBe('cattle ferry');
+    expect(currentStep(cattle, RIVER)).toMatchObject({ type: 'shot' });
+    expect(cattle.work?.way).toContain('iowa bank');
+    // Each job's work is its own, once a slot; and it's over with the job.
+    expect(goTo(menu, RIVER, 'job:mail').work?.key).not.toBe(cattle.work?.key);
+    const mail = goTo(menu, RIVER, 'job:mail');
+    let after = mail;
+    for (let guard = 0; guard < 10 && currentStep(after, RIVER)?.type !== 'hub'; guard++) after = proceed(after, RIVER);
+    expect(after.time).toBe('afternoon');
+    expect(after.work).toBeUndefined();
   });
 
   it('brings the cattle freight back a few days after a run, won or lost, without Willie finding it again', () => {
@@ -1275,7 +1302,7 @@ describe('Gaylord, the Pilot Games and bingo', () => {
   it('keeps the town on the chart, sailing from landing to landing', () => {
     // (Made fast at the Davenport levee, on the chart: as arriving leaves her.)
     const s = { ...at(4, 'evening', inTown), river: { leg: 'chapter-1-upbound', t: 0.6429 }, moored: 'mercantile' as const };
-    expect(hubPlaces(RIVER.hubs!.triCities)).toEqual(expect.arrayContaining(['mercantile', 'bettendorf saloon', 'derry belle', 'coal depot', 'rock river']));
+    expect(hubPlaces(RIVER.hubs!.triCities)).toEqual(expect.arrayContaining(['mercantile', 'bettendorf saloon', 'derry belle', 'coal depot', 'cattle ferry']));
     // Over to Bettendorf: a moment on the map while she sails, then the saloon's table, made fast there.
     const there = goTo(s, RIVER, 'bettendorf');
     expect(there.moored).toBe('bettendorf saloon');
