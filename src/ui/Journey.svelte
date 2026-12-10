@@ -1407,7 +1407,7 @@
             {@const short = open && !!option.recommendCoal && journey.coal < option.recommendCoal}
             <li>
               <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}{#if short}<br />{t('river.fullBunker')}{/if}</small></span>
-              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}{/if}</button>
+              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{#if option.cost || option.stake}<CostStack amount={(option.cost ?? 0) + (option.stake ?? 0)} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}{/if}</button>
             </li>
           {/each}
         </ul>
@@ -1623,7 +1623,7 @@
     gap: 1rem;
     max-width: 480px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 1rem 1rem calc(1rem + var(--foot));
     position: relative;
     z-index: 51;
   }
@@ -1751,8 +1751,11 @@
     align-content: end;
     padding-bottom: 0.5rem;
   }
+  /* Edge to edge, as wide as the buttons below and a caption above (the card's auto margins would shrink it to its words). */
   .panel {
     align-self: center;
+    width: 100%;
+    box-sizing: border-box;
     box-shadow: none;
     padding: 1.5rem 1.25rem;
     text-align: left;
