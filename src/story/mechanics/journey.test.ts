@@ -1292,7 +1292,9 @@ describe('Gaylord, the Pilot Games and bingo', () => {
       let g = s;
       while (g.encounter!.session.phase === 'hand') {
         const c = g.encounter!;
-        g = playEncounter(g, myMoveOwed(g) ? chooseAction('careful', viewFor(c.session.round!, mySeatAt(c), c.session.config), c.session.config, rng) : null);
+        // (A high rollers' table now: facing a raise, match it.)
+        const r = c.session.round!;
+        g = playEncounter(g, myMoveOwed(g) ? (r.street === 3 ? { type: 'match' } : chooseAction('careful', viewFor(r, mySeatAt(c), c.session.config), c.session.config, rng)) : null);
       }
       g = structuredClone(g);
       g.encounter!.session.seats[0].money = mine;

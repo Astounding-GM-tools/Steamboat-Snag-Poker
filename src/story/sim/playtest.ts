@@ -342,6 +342,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
 
   /** The captain's move at a table. */
   function move(view: SeatView, config: RulesConfig, encId: string): Action {
+    // (At a high rollers' table, Bettendorf's: facing a raise, match it.)
+    if (view.street === 3) return { type: 'match' };
     const throwIt = encId === 'depot' && persona.depot === 'learn' && depotVisits > 1;
     if (throwIt) {
       // Worked out what the foreman wants: stand pat, never fold, play nothing of your own.

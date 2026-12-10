@@ -22,6 +22,11 @@ export interface RulesConfig {
    * the Captain's side), when one of that side wins, the whole side takes back its own stakes.
    */
   attrition?: boolean;
+  /**
+   * A table's side rule, a high rollers' table: one raise on the River (the table ante), the rest matching it or
+   * folding (the League's final table, and in the story the Bettendorf Highrollers).
+   */
+  raising?: boolean;
   /** The ante is ceil(crossing / anteEvery). */
   anteEvery: number;
   /** Crossings played before the pot came in (a lesson's), not counted towards the ante. */

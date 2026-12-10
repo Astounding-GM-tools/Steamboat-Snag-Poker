@@ -30,6 +30,7 @@ import type { AiId } from './characters';
 import { DEFAULT_CONFIG, type RulesConfig } from './config';
 import { Rng } from './rng';
 import { createRound, isLegal, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
+import { raiseChance, wantsMatch, wantsRaise } from './raise';
 
 export interface SessionSeat {
   /** A captain's id (a person may play any captain). */
@@ -134,7 +135,7 @@ function deal(session: TableSession): TableSession {
     session.pool,
     session.config,
     rng,
-    { first: session.button },
+    { first: session.button, raising: !!session.config.raising },
   );
   session.pending = session.seated.map(() => null);
   session.phase = 'hand';
@@ -188,10 +189,20 @@ function resolve(session: TableSession): TableSession {
   const rng = new Rng(session.rngState);
   const round = session.round!;
   const moving = movers(round);
-  const actions = round.seats.map((_, s): Action | null => {
+  const pot = round.bets.reduce((a, b) => a + b, 0);
+  const actions = round.seats.map((seat, s): Action | null => {
     if (!moving.includes(s)) return null;
     const ai = session.seats[session.seated[s]].ai;
-    return ai === null ? session.pending[s] : chooseAction(ai, viewFor(round, s, session.config), session.config, rng);
+    if (ai === null) return session.pending[s];
+    // At a high rollers' table (`raising`), as at the League's final one: facing a raise, match it or fold; laying a
+    // hand on the River, raise on it or not.
+    if (round.raise && round.street === 3) return wantsMatch(ai, raiseChance(round, s, seat.played, rng), round.raise, pot) ? { type: 'match' } : { type: 'fold' };
+    const action = chooseAction(ai, viewFor(round, s, session.config), session.config, rng);
+    if (action.type === 'compose' && round.raise) {
+      const laid = [...action.cardIds.map((id) => seat.hand.find((c) => c.id === id)!), ...Array.from({ length: action.jokers }, () => null)];
+      return { ...action, raise: wantsRaise(ai, raiseChance(round, s, laid, rng), rng) };
+    }
+    return action;
   });
   resolveStreet(round, actions, session.config);
   session.pending = session.seated.map(() => null);

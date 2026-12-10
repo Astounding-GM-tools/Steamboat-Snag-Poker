@@ -28,6 +28,8 @@ export const saloon: Step[] = [
       marks: { rival: 'gaylord', flag: FLAG.beatGaylord },
       goal: { type: 'trips' },
       hands: TRI_CITIES_HANDS,
+      // The Highrollers: a high rollers' table, a raise on the River (as at the League's final table).
+      rules: { raising: true },
     },
     solved: [],
   },
