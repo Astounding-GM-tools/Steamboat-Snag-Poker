@@ -20,7 +20,7 @@
   import { voyage } from './tuning.svelte';
   import { bendLeg } from './nudges';
   import { sailLine } from './sail';
-  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, upstreamAt, flowAlong, type Berth } from './crossing';
+  import { berthPose, crossing, dockLength, GROWTH, TOP_SCALE, TRI_CITIES, townRoute, streamRoute, upstreamAt, flowAlong, type Berth } from './crossing';
   import { steer, STEER, type Steering } from './steer';
   import { crossingNudges, nudges } from './nudgeStore.svelte';
   import { places } from './placeStore.svelte';
@@ -809,7 +809,7 @@
       if (from && was) {
         const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
         sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), { start: was.anchored ? 'anchor' : 'berth', anchorAt: anchoredHere, length });
-      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], [from.p, moored], { start: 'under way', anchorAt: anchoredHere, length });
+      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], streamRoute(s.line, from.p, { moored, out: [nx, ny] }, crossingNudges.list), { start: 'under way', anchorAt: anchoredHere, length });
       else boat = { p: moored, heading: into };
       // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).
       if (!from && fadingIn) zoom.set(voyage.dockZoom, { duration: 0 });

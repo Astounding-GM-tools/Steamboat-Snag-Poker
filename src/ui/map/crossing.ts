@@ -273,6 +273,21 @@ export function townRoute(town: Town, from: string, to: string, berths: Record<s
   return path.length > 1 ? bend(path, nudges) : null;
 }
 
+/**
+ * The way to a berth from out in the stream (where she lay as she came in, or where her work left her): onto her
+ * course where she is, along it, and off it a little before the berth lies abeam, curving in. Never straight across:
+ * the river bends, and a straight line would cut over the land.
+ */
+export function streamRoute(course: readonly Pt[], from: Pt, to: Berth, nudges: readonly Nudge[] = []): Pt[] {
+  const c = along(course);
+  const [sa, sb] = [c.at(from), c.at(to.moored)];
+  const dir = sb >= sa ? 1 : -1;
+  const off = sb - dir * lead(to, c);
+  // (Near enough abreast already: straight in.)
+  if ((off - sa) * dir <= 0) return [from, to.moored];
+  return bend([from, ...c.between(sa, off), ...entry(c, to, off, -dir).reverse()], nudges);
+}
+
 /** A town's ways drawn piece by piece (the nudge bench): her course through it, each place's two entries (from up the river and from down), its links. */
 export function townLines(town: Town, berths: Record<string, Berth>, course: readonly Pt[], down: Pt, nudges: readonly Nudge[] = []): Pt[][] {
   const c = along(course);

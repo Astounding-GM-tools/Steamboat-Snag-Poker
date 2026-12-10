@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { townRoute, type Berth, type Town } from './crossing';
+import { streamRoute, townRoute, type Berth, type Town } from './crossing';
 import { steer, STEER, turnsBetween, type Frame, type Pose } from './steer';
 import type { Pt } from './route';
 
@@ -149,5 +149,23 @@ describe('her crossing, steered', () => {
       expect(b).toEqual([50, 20]);
       expect(Math.abs(Math.atan2(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) - heading), Math.cos(Math.atan2(b[1] - a[1], b[0] - a[0]) - heading)))).toBeLessThan(0.15);
     }
+  });
+});
+
+describe('the way in from the stream', () => {
+  // A river with a bend: east along y = 0, then north (up the chart) from x = 1500.
+  const bent: Pt[] = [...Array.from({ length: 151 }, (_, i): Pt => [i * 10, 0]), ...Array.from({ length: 150 }, (_, i): Pt => [1500, -(i + 1) * 10])];
+  const offCourse = (line: Pt[]) => Math.max(...line.map((q) => Math.min(...bent.map((p) => Math.hypot(p[0] - q[0], p[1] - q[1])))));
+
+  it('follows the river round its bend, never across the land inside it', () => {
+    const r = streamRoute(bent, [300, 0], { moored: [1600, -1200], out: [-1, 0] });
+    expect(r[0]).toEqual([300, 0]);
+    expect(r.at(-1)).toEqual([1600, -1200]);
+    // (A straight line from there would pass some 750 px inside the bend.)
+    expect(offCourse(r)).toBeLessThanOrEqual(100);
+  });
+
+  it('goes straight in to a berth that lies abreast of her', () => {
+    expect(streamRoute(bent, [700, 0], { moored: [700, 100], out: [0, -1] })).toEqual([[700, 0], [700, 100]]);
   });
 });
