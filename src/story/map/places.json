@@ -1,7 +1,7 @@
 {
   "muscatine levee": { "at": [26639, 76467] },
   "harbour office": { "at": [26420, 76300] },
-  "davenport landing": { "at": [46218, 70410], "look": [46200, 70290], "turn": 0.8727, "shift": [0.4, -48.6] },
+  "davenport landing": { "at": [46218, 70410], "look": [46200, 70290], "turn": 0.4133, "shift": [8.8, -48.8] },
   "mercantile": { "at": [45207.6, 71264.1] },
   "coal depot": { "at": [46326.4, 70751.6] },
   "bettendorf saloon": { "at": [47695.6, 69858.4] },

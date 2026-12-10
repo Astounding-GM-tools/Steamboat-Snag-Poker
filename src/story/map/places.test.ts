@@ -7,7 +7,7 @@ import type { Step } from '../mechanics';
 describe('places on the chart', () => {
   it('reads the file as it writes it, and back', () => {
     expect(parsePlaces(JSON.parse(formatPlaces(PLACES)))).toEqual(PLACES);
-    expect(PLACES['davenport landing']).toEqual({ at: [46218, 70410], look: [46200, 70290], turn: 0.8727, shift: [0.4, -48.6] });
+    expect(PLACES['davenport landing']).toEqual({ at: [46218, 70410], look: [46200, 70290], turn: 0.4133, shift: [8.8, -48.8] });
   });
 
   it('takes only well-formed places, and leaves the rest unset', () => {

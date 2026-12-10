@@ -50,10 +50,15 @@ export interface BerthPose {
  * Her berth at a landing: bow on the bank, lying out towards the channel, angled down the river; turned and
  * shifted as set by eye (`berth`). `up` is up the river; `channel` a point out in it (which side the bank is), or her
  * course, the nearest of it to the landing taken (a point far off, the leg's start, said the wrong side for half the
- * town's landings: the Iowa bank's had her looping round over the land to come in).
+ * town's landings: the Iowa bank's had her looping round over the land to come in), and the river's way there for `up`
+ * (the leg's way at its start had her lying at a slant to the coal depot's bank, backing up onto it).
  */
 export function berthPose(landing: Pt, up: number, channel: Pt | readonly Pt[], length: number, berth?: { turn?: number; shift?: Pt } | null): BerthPose {
-  if (typeof channel[0] !== 'number') channel = nearestOn(channel as readonly Pt[], landing);
+  // (Given her course: the river's own way beside the landing, not the leg's way at its start, far off.)
+  if (typeof channel[0] !== 'number') {
+    up = upstreamAt(channel as readonly Pt[], landing);
+    channel = nearestOn(channel as readonly Pt[], landing);
+  }
   channel = channel as Pt;
   const ux = Math.cos(up), uy = Math.sin(up);
   const side = Math.sign(-uy * (channel[0] - landing[0]) + ux * (channel[1] - landing[1])) || 1;
