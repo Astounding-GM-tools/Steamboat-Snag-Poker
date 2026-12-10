@@ -23,7 +23,6 @@
     <div class="flourish">❦ ❦ ❦</div>
     {#if game.phase === 'gameOver'}
       <h1>{t('end.gameOver')}</h1>
-      <p>{t('end.gameOverBody')}</p>
       <p>{rivalsLeft.length === 1 ? t('end.gameOverKing', { name: shortName(rivalsLeft[0].id) }) : t('end.gameOverMany')}</p>
     {:else}
       <h1>{t('end.winGame')}</h1>

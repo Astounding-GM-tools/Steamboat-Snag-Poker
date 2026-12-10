@@ -61,7 +61,7 @@ export const en = {
   // How it works is Morag's pamphlet against the game: the rules, accurately, and her opinion of them.
   'howto.title': 'A Warning to the Decent Folk of the River',
   'howto.subtitle': 'concerning the Vile Game of Snag Poker',
-  'howto.byline': 'by Morag, Governess',
+  'howto.byline': 'by Morag, Tutor',
   'howto.intro':
     'Wherever two steamboat captains cross paths on the river, they sit down to a hand of Snag Poker, and their money, their boats and their good names go into the pot. So that you may know the game when you see it, and walk away, I set down its workings here. Learn first the hands by which captains ruin themselves:',
   'howto.body':
@@ -122,7 +122,6 @@ export const en = {
   'end.pause': 'Pause',
   'end.toTitle': 'Menu',
   'end.gameOver': 'INSOLVENT!',
-  'end.gameOverBody': 'Your funds are gone, and you are out of the game.',
   'end.gameOverKing': '{name} is the KING OF THE RIVER!',
   'end.gameOverMany': 'You can’t afford the ante for the next round. Better luck next time!',
   'end.winGame': 'KING OF THE RIVER!',
