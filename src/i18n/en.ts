@@ -733,7 +733,7 @@ export const en = {
   'shop.done': 'Done',
   'shop.exchange.name': 'The Mercantile Exchange',
   'shop.exchange.dateline': 'Rock Island, Ill. · On the Levee · Cash Paid',
-  'shop.exchange.sellSalvage': 'Sell Salvage',
+  'shop.exchange.sellSalvage': 'Sell Goods\n& Salvage',
   'shop.exchange.sellSalvageDesc': 'No inquiries pertaining to provenance',
   'shop.exchange.buyGoods': 'Buy Goods',
   'shop.exchange.buyGoodsDesc': 'Fresh from the farms or the river',

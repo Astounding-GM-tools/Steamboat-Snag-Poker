@@ -108,7 +108,7 @@
       {/if}
     {/if}
     <hr class="rule" />
-    <p class="hand-head">{t('shop.exchange.sellSalvage')} <small>{t('shop.exchange.sellSalvageDesc')}</small></p>
+    <p class="hand-head"><span class="lines">{t('shop.exchange.sellSalvage')}</span> <small>{t('shop.exchange.sellSalvageDesc')}</small></p>
     {#if cargo.length}
       <div class="hand">
         {#each cargo as crate, k}
@@ -153,6 +153,11 @@
 
 <style>
   /* A hand's heading: its name in the display face, its line in the typewriter's, set apart. */
+  /* A heading set on two lines, where the words say, and only there (the small print beside it gives way). */
+  .hand-head .lines {
+    white-space: pre;
+    flex: none;
+  }
   .hand-head {
     display: flex;
     justify-content: space-between;
