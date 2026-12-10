@@ -248,7 +248,7 @@ const konrad: Face = {
   rest: { browTilt: -0.4, mouthCurve: 0.2 },
 };
 
-/** Morag, the Governess: greying hair, a bun that won't keep to the frame, half-moon spectacles, a high collar, a mouth pursed against the whole business. */
+/** Morag, the Tutor: greying hair, a bun that won't keep to the frame, half-moon spectacles, a high collar, a mouth pursed against the whole business. */
 const morag: Face = {
   head: { width: 25, top: 13, jaw: 80, chin: 16, bottom: 88 },
   eyes: { y: 45, gap: 12, rx: 3, ry: 4.4 },
