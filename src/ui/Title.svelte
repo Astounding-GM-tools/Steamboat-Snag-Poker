@@ -132,7 +132,7 @@
     <div class="overlay">
       <div class="intertitle">
         <h2>{t('title.abandon')}</h2>
-        <p>{t('title.abandonBody', { month: savedMonth ?? 0 })}</p>
+        <p>{t('title.abandonBody')}</p>
         <div class="buttons">
           <button onclick={() => ((confirmAbandon = false), onstart())}>{t('title.abandonYes')}</button>
           <button class="ghost" onclick={() => (confirmAbandon = false)}>{t('title.abandonNo')}</button>

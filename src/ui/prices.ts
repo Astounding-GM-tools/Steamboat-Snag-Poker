@@ -32,8 +32,8 @@ export interface Move {
  */
 export function moveLabel({ composing, answering = false, swaps, cost, left }: Move): { label: string; cost: number } {
   // (Nothing left to put in: a swap still says it's a swap.)
-  if (cost > left) return left > 0 ? { label: t('draw.allIn'), cost: left } : { label: swaps ? t('draw.discard', { n: swaps }) : t('draw.check'), cost: 0 };
+  if (cost > left) return left > 0 ? { label: t('draw.allIn'), cost: left } : { label: swaps ? t('draw.discard') : t('draw.check'), cost: 0 };
   if (answering) return { label: t('hr.match'), cost };
   if (composing) return { label: t('draw.play'), cost: 0 };
-  return { label: swaps ? t('draw.discard', { n: swaps }) : cost ? t('draw.call') : t('draw.check'), cost };
+  return { label: swaps ? t('draw.discard') : cost ? t('draw.call') : t('draw.check'), cost };
 }

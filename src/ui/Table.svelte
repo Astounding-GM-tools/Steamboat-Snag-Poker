@@ -37,7 +37,7 @@
   import { handLabel, twoLines } from './handNames';
   import { cardPrefs } from './cards.svelte';
   import { CoinFlow, FACE_DOWN_MS, FACE_UP_MS, FLOP_MS, thrownCard } from './coinflow.svelte';
-  import { moneyText, moveLabel, type Currency } from './prices';
+  import { moveLabel, type Currency } from './prices';
   import CostStack from './CostStack.svelte';
   import { tick, untrack, type Snippet } from 'svelte';
 
@@ -167,7 +167,6 @@
   const answering = $derived(me >= 0 && isAnswering(round, me));
   /** You have a move to make this street. */
   const myTurn = $derived(meIn && (round.street !== 3 || answering));
-  const money = (n: number) => moneyText(n, table.currency);
 
   // --- What's being shown -------------------------------------------------
   /**
@@ -782,11 +781,11 @@
   /** What a rival did, in a word or two. */
   function moveText(action: Action): string {
     if (action.type === 'fold') return t('hr.move.fold');
-    if (action.type === 'compose') return t('hr.move.raise', { amount: money(round.raise) });
-    if (action.type === 'match') return t('hr.move.match', { amount: money(round.raise) });
-    if (action.type === 'draw' && action.cardIds.length) return t('hr.move.swap', { n: action.cardIds.length });
+    if (action.type === 'compose') return t('hr.move.raise');
+    if (action.type === 'match') return t('hr.move.match');
+    if (action.type === 'draw' && action.cardIds.length) return t('hr.move.swap');
     const fee = feeFor(round, table.config, (round.history.at(-1)?.street ?? 0) + 1);
-    return fee ? t('hr.move.call', { amount: money(fee) }) : t('hr.move.check');
+    return fee ? t('hr.move.call') : t('hr.move.check');
   }
   /** Settled purses show only at the verdict; until then, what each had at the start of the hand, less what's in the pot. */
   const settled = $derived(view === 'verdict' && !round.result?.rides);
@@ -1035,7 +1034,7 @@
   function rivalLine(seat: number): string {
     if (view === 'replay' && focus === seat) return moveText(queue[at].action);
     // While the rest answer a raise, the raisers keep saying so.
-    if (view === 'choose' && round.street === 3 && round.raisers.includes(seat)) return t('hr.raised', { amount: money(round.raise) });
+    if (view === 'choose' && round.street === 3 && round.raisers.includes(seat)) return t('hr.raised');
     if (turnedUp(seat) && handName(seat)) return twoLines(handName(seat)!.call);
     return seen(seat).seats[seat].folded ? t('hr.folded') : '';
   }
@@ -1230,7 +1229,7 @@
   <div class="felt" bind:this={feltEl}>
     <!-- The Last Hand says so over the street's name (it plays for double). -->
     <!-- Only when the stakes are up (a hand starts that way, so nothing moves mid-hand). -->
-    {#if round.stakes > 1}<p class="last-hand">{t('hr.lastHand', { n: round.stakes })}</p>{/if}
+    {#if round.stakes > 1}<p class="last-hand">{t('hr.lastHand')}</p>{/if}
     <div class="river-head">
       <!-- Which crossing, and the snags in the deck (face down: how many is public, which ones isn't). -->
       <span class="crossing">
@@ -1252,7 +1251,7 @@
       <!-- The Last Hand: its moment, before the antes. -->
       <div class="title-card" aria-live="polite">
         <p class="big">{t('hr.lastHandTitle')}</p>
-        <p class="small">{t('hr.lastHandStakes', { n: round.stakes })}</p>
+        <p class="small">{t('hr.lastHandStakes')}</p>
       </div>
     {/if}
     <!-- Between hands, whatever comes then (the standings, a captain's details) takes the board's place; it stays, hidden, so nothing moves. -->
@@ -1282,7 +1281,7 @@
             <button class="call ladder-link" class:long={callout.call.length > 30} onclick={() => (cardPrefs.ladder = preview?.category ?? 'all')}>{callout.call}</button>
             <span class="lingo">{callout.lingo ?? ''}</span>
             <span class="note">
-              {#if tappedSnags.length === 1}{t('draw.ridingOne', { cost: money(table.config.jokerForfeit ?? 0) })}{:else if tappedSnags.length}{t('draw.riding', { n: t(`number.${tappedSnags.length}`), cost: money(tappedSnags.length * (table.config.jokerForfeit ?? 0)) })}{:else if !tapped.length}{t('draw.boardOnly')}{/if}
+              {#if tappedSnags.length === 1}{t('draw.ridingOne')}{:else if tappedSnags.length}{t('draw.riding', { n: t(`number.${tappedSnags.length}`) })}{:else if !tapped.length}{t('draw.boardOnly')}{/if}
             </span>
           </div>
         {/if}

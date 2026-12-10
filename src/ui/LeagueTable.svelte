@@ -54,7 +54,6 @@
       money: ids.map((id) => player(game, id).money),
       phase: playing ? 'hand' : 'handEnd',
       currency: game.currency,
-      label: t('table.crossing', { month: game.month }),
       heading: showStandings ? t('street.standings') : undefined,
       ending: game.phase === 'victory' ? 'wonAll' : game.phase === 'gameOver' ? 'lostAll' : undefined,
     };

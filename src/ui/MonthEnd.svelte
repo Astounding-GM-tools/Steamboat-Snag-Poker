@@ -26,7 +26,7 @@
       <p>{rivalsLeft.length === 1 ? t('end.gameOverKing', { name: shortName(rivalsLeft[0].id) }) : t('end.gameOverMany')}</p>
     {:else}
       <h1>{t('end.winGame')}</h1>
-      <p>{t('end.lastStanding', { month: game.month })}</p>
+      <p>{t('end.lastStanding')}</p>
     {/if}
 
     <div class="buttons">

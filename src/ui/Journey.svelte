@@ -85,6 +85,7 @@
   import { heavy } from './heavy';
   import ShipPage from './ShipPage.svelte';
   import Speech, { autoMs, type SpeechLine } from './Speech.svelte';
+  import CostStack from './CostStack.svelte';
   import Table, { type TableView } from './Table.svelte';
   import Conversation from './Conversation.svelte';
   import { called, snagTitle, tagName } from './format';
@@ -1404,7 +1405,7 @@
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
             <li>
               <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}</small></span>
-              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{option.cost ? `$${option.cost}` : !open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}</button>
+              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}{/if}</button>
             </li>
           {/each}
         </ul>
@@ -1793,17 +1794,20 @@
   .item small {
     color: var(--grey);
   }
+  /* Every button on the list the same size (Go, the Mercantile's coins, "Needs coal"): a column, all aligned. */
   .trader button {
     font-size: 0.95rem;
-    padding: 0.3em 0.8em;
+    width: 4.8rem;
+    height: 2.2rem;
+    padding: 0 0.3rem;
+    display: inline-grid;
+    place-items: center;
   }
-  /* Shut for want of coal: says so small, in two short lines, not a button as big as the rest. */
+  /* Shut for want of coal: says so small, in two short lines, in the same size of button. */
   .trader button.needs {
     font-size: 0.72rem;
     line-height: 1.15;
-    max-width: 5.5em;
     white-space: normal;
-    padding: 0.25em 0.5em;
   }
   .warn,
   .note,

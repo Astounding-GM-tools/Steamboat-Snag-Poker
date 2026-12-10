@@ -7,7 +7,8 @@
    * ten, two towers at most (more than twenty shows as twenty: a lot). Each card more to swap is a coin more. The box
    * keeps its size whatever it holds, so the button's word never moves. (A screen reader still hears the sum.)
    */
-  let { amount, currency }: { amount: number; currency?: Currency } = $props();
+  /** `snug`: only as tall and wide as its coins, no room kept (a small fixed price: the Mercantile's fee on the town's menu). */
+  let { amount, currency, snug = false }: { amount: number; currency?: Currency; snug?: boolean } = $props();
 
   const TOWER = 10;
   const coins = $derived(Math.max(0, Math.min(2 * TOWER, Math.round(amount))));
@@ -15,7 +16,7 @@
 </script>
 
 {#if coins}
-  <span class="cost" role="img" aria-label={moneyText(amount, currency)}>
+  <span class="cost" class:snug role="img" aria-label={moneyText(amount, currency)} style:--n={Math.min(coins, TOWER)}>
     {#each towers as n, t (t)}
       <span class="tower">
         {#each Array.from({ length: n }, (_, i) => i) as i (i)}<span class="coin" style:--i={i}></span>{/each}
@@ -38,6 +39,14 @@
     height: calc(var(--h) + 9 * var(--step));
     margin-left: 0.4em;
     vertical-align: -0.3em;
+  }
+  .cost.snug {
+    --w: 1.4em;
+    --step: 0.26em;
+    width: auto;
+    height: calc(var(--h) + (var(--n) - 1) * var(--step));
+    margin-left: 0;
+    vertical-align: middle;
   }
   .tower {
     position: relative;
