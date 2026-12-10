@@ -11,6 +11,7 @@
   import Title from './Title.svelte';
   import { loadBest, loadGame, loadJourney, recordResult, saveGame, saveJourney, setOnRiver, wasOnRiver } from './storage';
   import { SCENES } from '../story/dev';
+  import { bigHand, setWhere, track } from '../report';
   import { giveButtons, newTutorial, rematch, skipToButtons, skipToHands, tutorialScript, TUTORIAL } from '../story/chapters/00_tutorial/tutorial';
   import { roundScript, type Script } from '../story/mechanics/script';
 
@@ -42,12 +43,20 @@
     }
   }
 
+  // Events from the League and the lessons (report.ts: anonymous counts, the live site only). Which mode it is
+  // (`league`, or the lesson's script id), the crossing it's at, and your purse.
+  const mode = (g: GameState) => g.story ?? 'league';
+  const you = (g: GameState) => g.players.find((p) => p.ai === null);
+  const gaugesOf = (g: GameState) => ({ day: g.month, purse: you(g)?.money });
+
   function start() {
+    track('league start');
     ended = false;
     newVoyage(newGame(Date.now() >>> 0, DEFAULT_CONFIG));
   }
 
   function startTutorial() {
+    track('tutor start');
     ended = false;
     newVoyage(newTutorial(Date.now() >>> 0));
   }
@@ -86,6 +95,12 @@
   if (wasOnRiver() && loadJourney()) river = { fresh: false };
   else if (untrack(() => saved)) resume();
   $effect(() => setOnRiver(!!river));
+  // Where we are, for an error report: the League or a lesson, and its crossing (the story keeps its own).
+  $effect(() => {
+    if (river) return;
+    const g = game;
+    setWhere(g ? { game: mode(g), crossing: g.month, phase: g.phase } : { game: passPlay ? 'pass and play' : highRollers ? 'high rollers' : 'title' });
+  });
   if (import.meta.env.DEV) {
     const w = window as unknown as Record<string, unknown>;
     w.startTutorial = startTutorial;
@@ -121,6 +136,8 @@
 
   /** Something an answer in a conversation set going. */
   function talkEffect(effect: string) {
+    // (A lesson's steps: the rematch, out come the buttons, done.)
+    if (game?.story) track('tutor step', [effect], gaugesOf(game));
     if (effect === 'end') pause();
     else if (effect === 'next') next();
     else if (effect === 'rematch' && game) {
@@ -144,7 +161,16 @@
 
   function act(action: Action) {
     if (!game) return;
+    const was = game;
     const g = submitAction(game, action);
+    // A hand settled: a big one laid (four of a kind or better), and the crossing or the voyage over.
+    const result = g.round?.result;
+    if (result && result !== was.round?.result) {
+      const me = g.round!.seats.findIndex((seat) => seat.playerId === you(g)?.id);
+      const name = bigHand(me >= 0 ? result.hands[me] : null);
+      if (name) track('big hand', [name, mode(g)], gaugesOf(g));
+    }
+    if (g.phase !== was.phase && (g.phase === 'monthEnd' || g.phase === 'gameOver' || g.phase === 'victory')) track(g.phase === 'monthEnd' ? 'crossing end' : `${mode(g)} ${g.phase === 'victory' ? 'won' : 'lost'}`, [mode(g)], gaugesOf(g));
     if (!g.story && (g.phase === 'gameOver' || g.phase === 'victory')) best = recordResult(g.month, g.phase === 'victory');
     setGame(g);
   }
@@ -163,6 +189,7 @@
   /** The final table is over: the voyage is finished, recorded, and it's back to the title. */
   function finished(result: HighRollersResult) {
     if (!game) return;
+    track('league finale', [String(result.place)], { day: game.month, purse: result.score });
     const g = finishFinale(game, result);
     best = recordResult(g.month, result.place === 0, result.score);
     setGame(g);

@@ -93,7 +93,7 @@
   import { musicAt } from './music/playlist';
   import { playHere } from './music/player.svelte';
   import NowPlaying from './music/NowPlaying.svelte';
-  import { setWhere, track } from '../report';
+  import { bigHand, setWhere, track } from '../report';
 
   /**
    * The story (Steamboat to St. Louis): the voyage's steps one after another
@@ -151,12 +151,11 @@
   $effect(() => {
     const e = journey.encounter;
     const hand = e?.session.round?.result?.hands[mySeatAt(e)];
-    if (!e || !hand || (hand.category !== 'fourOfAKind' && hand.category !== 'straightFlush')) return;
+    const name = bigHand(hand);
+    if (!e || !hand || !name) return;
     const key = `${e.def.id}:${journey.mornings}:${journey.step}:${e.session.hand}:${hand.score}`;
     if (key === bigDone) return;
     bigDone = key;
-    const ranks = hand.cards.map((c) => c.rank);
-    const name = hand.category === 'fourOfAKind' ? 'four of a kind' : ranks.includes(14) && ranks.includes(13) ? 'royal straight flush' : 'straight flush';
     untrack(() => track('big hand', [name, e.def.id], gauges(journey)));
   });
   // A place reached (not the one the voyage was picked up in), and the chapter's end.

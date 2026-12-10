@@ -76,3 +76,12 @@ export function track(event: string, details: (string | number | undefined)[] = 
   if (!navigator.sendBeacon?.('/api/event', new Blob([body], { type: 'application/json' })))
     fetch('/api/event', { method: 'POST', body, headers: { 'content-type': 'application/json' }, keepalive: true }).catch(() => {});
 }
+
+/** A hand worth counting when it's laid (four of a kind or better), by name; else null. */
+export function bigHand(hand: { category: string; cards: { rank: number }[] } | null | undefined): string | null {
+  if (!hand) return null;
+  if (hand.category === 'fourOfAKind') return 'four of a kind';
+  if (hand.category !== 'straightFlush') return null;
+  const ranks = hand.cards.map((c) => c.rank);
+  return ranks.includes(14) && ranks.includes(13) ? 'royal straight flush' : 'straight flush';
+}
