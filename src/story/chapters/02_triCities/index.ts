@@ -161,7 +161,7 @@ export const triCities: Hub = {
     { id: 'bettendorf', place: 'bettendorf saloon', times: ['evening'], steps: saloon },
     // Once Gaylord's let slip why Voss holds him to his contract; till the in-laws are aboard.
     { id: 'derryBelle', place: 'derry belle', times: ['evening'], flag: FLAG.inLawsTip, notFlag: [FLAG.inLaws], steps: derryBelle },
-    { id: 'tournament', place: 'davenport landing', times: ['morning'], flag: FLAG.heardOfPilot, recommendCoal: CLIMB_COAL, steps: tournament },
+    { id: 'tournament', place: 'davenport landing', times: ['morning'], flag: FLAG.heardOfPilot, recommendCoal: CLIMB_COAL, stake: MORNING_ENTRY, steps: tournament },
     {
       id: 'jobs',
       times: DAYTIME,

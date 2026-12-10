@@ -715,6 +715,19 @@ describe('the Tri-Cities', () => {
     expect(ids(at('morning', ['met:deckIntel']))).toEqual(['mercantile', 'depot', 'tournament', 'jobs']);
   });
 
+  it('won\'t have you at the tournament without its entry in the strongbox, and takes it once', () => {
+    const broke = { ...at('morning', ['met:deckIntel']), coal: 6, purse: 0 };
+    expect(hubOptions(broke, RIVER).find((o) => o.option.id === 'tournament')?.open).toBe(false);
+    expect(() => goTo(broke, RIVER, 'tournament')).toThrow();
+    const entry = hubOptions(broke, RIVER).find((o) => o.option.id === 'tournament')!.option.stake!;
+    const s = goTo({ ...broke, purse: entry }, RIVER, 'tournament');
+    // (The entry's paid at the table, not at the door too: nothing owed to the house.)
+    const seated = proceed(s, RIVER);
+    expect(seated.encounter?.def.id).toBe('morning');
+    expect(seated.encounter?.iou).toBeUndefined();
+    expect(seated.purse).toBe(0);
+  });
+
   it('lets you to the tournament short of the coal for the climb (a full bunker only recommended)', () => {
     const s = { ...at('morning', ['met:deckIntel']), coal: 5 };
     const games = hubOptions(s, RIVER).find((o) => o.option.id === 'tournament');

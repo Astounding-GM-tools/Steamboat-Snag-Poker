@@ -331,6 +331,11 @@ export interface HubOption {
   notDuring?: Stay;
   /** Only with this much coal aboard. */
   coal?: number;
+  /**
+   * What it costs to sit down there, paid at the table (the Pilot Games' entry): shown on the menu as coins, and
+   * closed unless the strongbox holds it (no house loan for an entry: an empty strongbox doesn't get in).
+   */
+  stake?: number;
   /** Open whatever's aboard, but this much coal is wise (the climb: a full bunker); short of it, the menu says so. */
   recommendCoal?: number;
   /** Only while you hold this snag (the strikers' pamphlets, to hand out). */
@@ -830,7 +835,7 @@ export function hubOptions(state: JourneyState, story: StoryDef): { option: HubO
         (!option.during || staying(state, option.during)) &&
         (option.holding === undefined || state.snags.some((j) => j.index === option.holding)),
     )
-    .map((option) => ({ option, open: state.purse >= (option.cost ?? 0) && state.coal >= (option.coal ?? 0) }));
+    .map((option) => ({ option, open: state.purse >= (option.cost ?? 0) && state.purse >= (option.stake ?? 0) && state.coal >= (option.coal ?? 0) }));
 }
 
 /** In development: straight to these steps, whatever's going on (the scene list on the title). */
