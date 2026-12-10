@@ -15,13 +15,16 @@ Code: `src/devMode.ts` (`isDev`), used in `src/ui/Title.svelte`.
 
 ## Self-update
 
-The live game reloads itself when a new build has gone out. No service worker.
+The live game reloads itself when a new **release** is out. No service worker.
 
-- Every deploy gives the bundle a new name (`/assets/index-<hash>.js`).
+- The release is a number in `index.html`: `<meta name="game-version" content="1" />`.
+  **Raise it by hand only when a release is worth a reload.** Not on every commit or deploy: smaller deploys reach
+  players the next time they open the game afresh.
 - When the game comes back on screen (`visibilitychange` to visible), it fetches `/` with `cache: 'no-store'`,
-  reads the bundle name out of the page, and compares it with the script it's running. Different: `location.reload()`.
+  reads the version from the page, and compares it with the one it loaded as. Different: `location.reload()`.
 - At most one check a minute. Live site only (`*.astounding.games`); offline, it tries again next time.
 - The voyage and the League are saved on every change, so the reload picks up where the player was.
+- The game is one script, so a page left running on an older deploy keeps working until it reloads.
 
 Code: `src/selfUpdate.ts`, started from `src/main.ts`.
 
