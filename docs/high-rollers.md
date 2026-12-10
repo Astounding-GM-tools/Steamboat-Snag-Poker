@@ -27,8 +27,9 @@ What you walk away with is your score.
   the snags. If everyone else folds, the last captain in takes the pot.
 - **The River raise:** first **Play hand** (held) lays your hand (nothing is
   committed yet: tap a card to pick it back up); then **Raise** (black) or
-  **Next** (white) commits it. The raise is the table ante (times the
-  stakes). Raises made at the same moment don't stack: every raiser is in
+  **Next** (white) commits it. The raise is three times the table ante (times
+  the stakes: the ante on the Flop, a double one were there anything on the
+  Turn, a triple one on the River). Bettendorf's Highrollers raise too. Raises made at the same moment don't stack: every raiser is in
   once. Then everyone else still in **matches or folds** (black: Fold, white:
   Match), in secret, at once; one raise, no re-raising. If everyone folds to a raise,
   the raiser takes the pot unseen.

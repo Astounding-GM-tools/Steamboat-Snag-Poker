@@ -140,7 +140,10 @@ export interface RoundOptions {
   first?: number;
   /** The ante, fees and raise are this many times the usual. */
   stakes?: number;
-  /** Raising on the River is allowed (one raise: the table ante, times the stakes). */
+  /**
+   * Raising on the River is allowed (one raise: three times the table ante, times the stakes; the author's: the
+   * ante on the Flop, a double one were there anything on the Turn, a triple one on the River).
+   */
   raising?: boolean;
   /** The Turn and River fees as the table ante over these (default: the rules'). */
   feeDivisors?: [number, number];
@@ -165,6 +168,9 @@ function stackDeck(order: string[] | undefined, rng: Rng): Card[] {
  * at a time round the table from `first`. Snags from `pool` (mutated) may be
  * shuffled into the deck; an arranged deck keeps its order.
  */
+/** A River raise is this many table antes (times the stakes). */
+export const RAISE_ANTES = 3;
+
 export function createRound(
   month: number,
   players: RoundPlayer[],
@@ -185,7 +191,7 @@ export function createRound(
     potMode,
     stakes,
     feeDivisors,
-    raise: potMode && raising ? baseAnte(config, month) * stakes : 0,
+    raise: potMode && raising ? RAISE_ANTES * baseAnte(config, month) * stakes : 0,
     raisers: [],
     discards: [],
     history: [],

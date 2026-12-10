@@ -23,7 +23,7 @@ export interface RulesConfig {
    */
   attrition?: boolean;
   /**
-   * A table's side rule, a high rollers' table: one raise on the River (the table ante), the rest matching it or
+   * A table's side rule, a high rollers' table: one raise on the River (three times the table ante), the rest matching it or
    * folding (the League's final table, and in the story the Bettendorf Highrollers).
    */
   raising?: boolean;
