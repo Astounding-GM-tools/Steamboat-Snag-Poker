@@ -3,7 +3,7 @@
 ## 2026-12-07
 
 1. **A full playthrough on the phone**, Muscatine up through the rapids. Watch for: the crossings in the Tri-Cities (by entry points now: no sharp turns?), the Derry Belle as a set piece (your stack the morning's Power; Trust and Charm kept between evenings; the Passengers talk when it ends with none on your side), the spoken captions over the chart (one at a time, timed), the smoothed climb up the rapids, the titles on the chart, Gus after a river snag (and a lost crate's).
-2. **Launch day:** take out "Reload game (dev)" and "Restart Story (dev)" (both on the title menu, in every build till then), last thing. Push.
+2. **Launch day:** "Reload game (dev)" and "Restart Story (dev)" show only on a device that has opened the game with `?isDev` (`?isDev=0` forgets it); take them out or leave them hidden. Push.
 
 **Before launch: chapter one's words.** Checked against the game (2026-12-07); what's still marked a draft, or never worded:
 - **Bingo's verdicts and false calls** (src/ui/bingo/Bingo.svelte, written into the component, not en.ts): "That’s you, Captain. Get your hat." / "Bingo, {name}. Not today, Captain."; "{name} cries Bingo! Not so." / "Not so, Captain. Mind your sheet." Keep, or reword.

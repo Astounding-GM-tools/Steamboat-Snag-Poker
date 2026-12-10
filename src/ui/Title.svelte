@@ -4,6 +4,7 @@
   import HowTo from './HowTo.svelte';
   import Options from './Options.svelte';
   import { heavy } from './heavy';
+  import { isDev } from '../devMode';
 
   interface Props {
     /** Month of the voyage in progress, if any. */
@@ -112,10 +113,11 @@
             </select>
           {/if}
           <!-- (No Start again here: it's on the credits, at the end. A voyage gone wrong is sailed on.) -->
-          <!-- Until the launch, in every build (a phone on the live site too): throw the story in progress away. Out before release (docs/next.md). -->
-          {#if storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
-          <!-- Until the launch, in every build (a phone too): the page fetched afresh, new files and all. Out before release (docs/next.md). -->
-          <button class="ghost" onclick={() => location.reload()}>Reload game (dev)</button>
+          <!-- The author's, on a device that has seen ?isDev (devMode.ts): throw the story in progress away, and fetch the page afresh. -->
+          {#if isDev}
+            {#if storySaved}<button class="ghost" onclick={() => onstory(true)}>Restart Story (dev)</button>{/if}
+            <button class="ghost" onclick={() => location.reload()}>Reload game (dev)</button>
+          {/if}
           <button class="ghost two" onclick={() => begin()}><span>{t('title.story')}{#if chapterNew}<span class="new">{t('title.new')}</span>{/if}</span><small>{t('title.storySub')}</small></button>
           {#if savedMonth}
             <button class="ghost two" onclick={newVoyage}>{t('title.league')}<small>{t('title.leagueSub')}</small></button>

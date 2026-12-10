@@ -3,6 +3,7 @@ import App from './ui/App.svelte';
 import { filmCadence } from './ui/cadence';
 import { keepFullscreen } from './ui/fullscreen';
 import { reportErrors } from './report';
+import { selfUpdate } from './selfUpdate';
 import './ui/app.css';
 import './ui/table.css';
 
@@ -16,3 +17,4 @@ reportErrors();
 mount(App, { target: document.getElementById('app')! });
 filmCadence();
 keepFullscreen();
+selfUpdate();
