@@ -1403,11 +1403,11 @@
       {#if step.type === 'hub'}
         <ul class="trader">
           {#each hubOptions(journey, RIVER) as { option, open } (option.id)}
-            <!-- (Short of coal it would be wise to have, the Pilot Games' full bunker: it says so, small, and still goes.) -->
+            <!-- (Short of coal it would be wise to have, the Pilot Games' full bunker: its description says so, on a line of its own.) -->
             {@const short = open && !!option.recommendCoal && journey.coal < option.recommendCoal}
             <li>
-              <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}</small></span>
-              <button class="ghost" class:needs={(!open && !option.cost && !!option.coal) || short} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : short ? t('river.fullBunker') : t('river.go')}{/if}</button>
+              <span class="item"><strong>{t(`hub.${option.id}.name`)}</strong><small>{t(`hub.${option.id}.desc`, { n: journey.coal, max: BOAT.bunker })}{#if short}<br />{t('river.fullBunker')}{/if}</small></span>
+              <button class="ghost" class:needs={!open && !option.cost && !!option.coal} disabled={!open} onclick={() => order(option.id)}>{#if option.cost}<CostStack amount={option.cost} snug />{:else}{!open && option.coal ? t('river.needsCoal', { n: option.coal }) : t('river.go')}{/if}</button>
             </li>
           {/each}
         </ul>
