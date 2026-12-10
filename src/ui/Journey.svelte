@@ -896,7 +896,7 @@
       currency: enc.def.stake === 'strength' ? 'buttons' : undefined,
       ...(enc.def.neat ? { neat: true } : {}),
       // Which hand of how many, where it matters (the day's in Willie's log now, not on the board).
-      label: enc.def.counted ? t('river.handOf', { n: s.hand, of: enc.def.hands }) : undefined,
+      ...(enc.def.counted ? { rounds: { at: Math.min(s.hand, enc.def.hands), of: enc.def.hands } } : {}),
       ...(s.seats.some((p) => p.obstacle) ? { winLine: winLine(enc.def.id, s.hand) } : {}),
       ...(enc.def.proxy ? { proxy: t('river.proxy') } : {}),
       // (Over, or every chain cleared with an ally still at the table: Ellie's on your side, not one to beat.)

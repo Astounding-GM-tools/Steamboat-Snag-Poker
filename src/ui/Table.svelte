@@ -86,6 +86,8 @@
     neat?: boolean;
     /** Beside the street's name: which crossing this is. */
     label?: string;
+    /** Or, where the count of hands matters (a timed table): which hand of how many, as dots, not figures. */
+    rounds?: { at: number; of: number };
     /** In place of the street's name (what covers the board: the standings). */
     heading?: string;
     /** The game is over with this hand: all the money yours, or all of it theirs (for what's said after it). */
@@ -1231,7 +1233,14 @@
     {#if round.stakes > 1}<p class="last-hand">{t('hr.lastHand', { n: round.stakes })}</p>{/if}
     <div class="river-head">
       <!-- Which crossing, and the snags in the deck (face down: how many is public, which ones isn't). -->
-      <span class="crossing">{table.label ?? ''}<DeckSnags count={deckSnags} /></span>
+      <span class="crossing">
+        <!-- Which hand of how many, without a figure: a dot a hand, white to come, black (white-rimmed) once reached, left to right. -->
+        {#if table.rounds}
+          <span class="rounds" role="img" aria-label={t('river.handOf', { n: table.rounds.at, of: table.rounds.of })}>
+            {#each Array.from({ length: table.rounds.of }, (_, i) => i) as i (i)}<span class="round" class:reached={i < table.rounds.at}></span>{/each}
+          </span>
+        {:else}{table.label ?? ''}{/if}<DeckSnags count={deckSnags} />
+      </span>
       <span class="street">
         {table.heading ?? (round.part ? t(`street.part.${Math.min(round.part, 2)}`) : t(`street.${streetName}`))}
         <!-- Every street has a second line, so nothing moves. -->
@@ -1576,6 +1585,34 @@
       height: calc(3 * var(--u, 1rem));
       margin-bottom: calc(0.2 * var(--u, 1rem));
     }
+  }
+  /* The hands as dots on a thread, all of them always there (nothing moves as one fills). */
+  .rounds {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.28em;
+    height: 1em;
+  }
+  .rounds::before {
+    content: '';
+    position: absolute;
+    left: 0.2em;
+    right: 0.2em;
+    top: 50%;
+    border-top: 1px solid var(--grey);
+  }
+  .round {
+    position: relative;
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: var(--paper);
+    box-sizing: border-box;
+  }
+  .round.reached {
+    background: #0c0c0b;
+    border: 1.5px solid var(--paper);
   }
   .crossing {
     display: flex;
