@@ -14,7 +14,10 @@ document.documentElement.classList.toggle('short', window.innerHeight <= 740);
 // (First: an error while the game starts is worth knowing about too.)
 reportErrors();
 
-mount(App, { target: document.getElementById('app')! });
+// Development: the shared link's picture (`?og`, src/ui/OgCard.svelte), alone, to be photographed (npm run og).
+const og = import.meta.env.DEV && new URLSearchParams(location.search).has('og');
+if (og) import('./ui/OgCard.svelte').then((m) => mount(m.default, { target: document.getElementById('app')! }));
+else mount(App, { target: document.getElementById('app')! });
 filmCadence();
 keepFullscreen();
 selfUpdate();
