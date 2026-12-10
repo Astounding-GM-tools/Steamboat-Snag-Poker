@@ -10,7 +10,7 @@ import { chooseAction, viewFor } from './ai';
 import { jokerCard, type JokerCard } from './cards';
 import { HUMAN_ID, ROSTER, type AiId } from './characters';
 import { DEFAULT_CONFIG, type RulesConfig } from './config';
-import { createRound, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
+import { HIGH_ROLLERS_FEES, createRound, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
 import { Rng } from './rng';
 import { raiseChance, wantsMatch, wantsRaise, type Standing } from './raise';
 
@@ -70,8 +70,7 @@ export interface HighRollersSetup {
   raising?: boolean;
 }
 
-/** The table's street fees: half the ante to see the Turn, the full ante to see the River. */
-export const HIGH_ROLLERS_FEES: [number, number] = [2, 1];
+export { HIGH_ROLLERS_FEES } from './round';
 
 /** The standalone table's purses: about five to eight hands before The Last Hand is over. */
 export const HIGH_ROLLERS_PURSE = 160;

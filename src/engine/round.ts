@@ -170,6 +170,11 @@ function stackDeck(order: string[] | undefined, rng: Rng): Card[] {
  */
 /** A River raise is this many table antes (times the stakes). */
 export const RAISE_ANTES = 3;
+/**
+ * A high rollers' table's street fees, as divisors of the ante: half the ante to see the Turn, double the ante to
+ * see the River (the author's: the ante, a double one, then the triple raise on the River). With the swaps on top.
+ */
+export const HIGH_ROLLERS_FEES: [number, number] = [2, 0.5];
 
 export function createRound(
   month: number,

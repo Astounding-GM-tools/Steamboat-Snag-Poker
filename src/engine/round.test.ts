@@ -200,7 +200,7 @@ describe('the River raise', () => {
   });
 
   it('nobody pays more than they have: short of the price, a captain is all in and stays in the hand', () => {
-    // Hand 30: the ante is 10, the Turn 5 more, the River 10, the raise 30; the queens have 12.
+    // Hand 30: the ante is 10, the Turn 5 more, the River 20, the raise 30; the queens have 12.
     const purses = [100, 12, 100, 100];
     const round = table(30, players(4).map((p, i) => ({ ...p, money: purses[i] })), 1, unpaired, { raising: true });
     resolveStreet(round, [stand, stand, stand, stand], config);

@@ -29,7 +29,7 @@ import { isJoker, jokerCard, type JokerCard } from './cards';
 import type { AiId } from './characters';
 import { DEFAULT_CONFIG, type RulesConfig } from './config';
 import { Rng } from './rng';
-import { createRound, isLegal, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
+import { HIGH_ROLLERS_FEES, createRound, isLegal, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
 import { raiseChance, wantsMatch, wantsRaise } from './raise';
 
 export interface SessionSeat {
@@ -135,7 +135,8 @@ function deal(session: TableSession): TableSession {
     session.pool,
     session.config,
     rng,
-    { first: session.button, raising: !!session.config.raising },
+    // (A high rollers' table, Bettendorf's: its fees too, as the League's final table's.)
+    { first: session.button, raising: !!session.config.raising, ...(session.config.raising ? { feeDivisors: HIGH_ROLLERS_FEES } : {}) },
   );
   session.pending = session.seated.map(() => null);
   session.phase = 'hand';

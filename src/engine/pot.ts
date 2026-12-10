@@ -20,7 +20,7 @@ export function upkeepFor(config: RulesConfig, month: number): number {
   return baseAnte(config, month);
 }
 
-/** Fee to see the next street (1 = Turn, 2 = River): the table ante (times the stakes) over a divisor. */
+/** Fee to see the next street (1 = Turn, 2 = River): the table ante (times the stakes) over a divisor (½: double the ante). */
 export function streetFee(config: RulesConfig, month: number, nextStreet: number, stakes = 1, divisors = config.streetFeeDivisors ?? [3, 2]): number {
   const divisor = divisors[nextStreet - 1];
   return divisor ? Math.floor((baseAnte(config, month) * stakes) / divisor) : 0;
