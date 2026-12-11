@@ -280,6 +280,7 @@ export const en = {
   'hr.raised': 'Raised',
   // A held button let go too soon (heavy.ts): {action} is the button's own words.
   'hold.hint': 'Long press required. Hold the button firmly down to {action}.',
+  'hold.tapFirst': 'Tap cards first, then {action}.',
   'hr.lastHand': 'Last Hand. Double stakes.',
   'hr.lastHandNext': 'Next: The Last Hand.',
   'hr.lastHandTitle': 'The Last Hand',

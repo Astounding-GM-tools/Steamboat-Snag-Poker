@@ -25,19 +25,25 @@
   /** A held button let go too soon: how to press it, a moment over the row (the commonest stumble). */
   let hint = $state<string | null>(null);
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
-  function short(e: Event) {
-    // (The move's words, without its price: "Swap 1", not "Swap 1 · $1".)
-    const action = (e as CustomEvent<string>).detail.split(' · ')[0];
-    if (!action) return;
-    hint = t('hold.hint', { action });
+  function show(text: string) {
+    hint = text;
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => (hint = null), 3200);
   }
+  function short(e: Event) {
+    // (The move's words, without its price: "Swap 1", not "Swap 1 · $1".)
+    const action = (e as CustomEvent<string>).detail.split(' · ')[0];
+    if (action) show(t('hold.hint', { action }));
+  }
+  /** Whatever else the row should say over it, a moment (`hint`, its words): tap the cards first, say. */
+  const said = (e: Event) => show((e as CustomEvent<string>).detail);
   $effect(() => {
     const row = el;
     row?.addEventListener('holdshort', short);
+    row?.addEventListener('hint', said);
     return () => {
       row?.removeEventListener('holdshort', short);
+      row?.removeEventListener('hint', said);
       clearTimeout(hintTimer);
     };
   });

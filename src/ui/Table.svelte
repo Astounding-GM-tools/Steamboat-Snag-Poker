@@ -490,6 +490,14 @@
     if (want === 'fold' || want === 'help') return false;
     return tappedAre(want);
   });
+  /**
+   * A line asking for cards tapped, and they aren't yet: the white button looks shut, but a tap on it says what to do
+   * (the commonest stumble after holding: pressing on without tapping the cards; read as the game frozen).
+   */
+  const cardsFirst = $derived(!complies && Array.isArray(line?.require) && line.require.length > 0);
+  function tapCardsFirst() {
+    actionsEl?.dispatchEvent(new CustomEvent('hint', { detail: t('hold.tapFirst', { action: composing ? t('draw.play') : t('draw.discard') }) }));
+  }
   /** "Show me": the line wants cards tapped to see what they make (no move); its replies wait for them. */
   const naming = $derived(!!line?.names);
   const named = $derived(!!line?.names && tappedAre(line.names));
@@ -1342,7 +1350,7 @@
     {:else if view === 'choose' && myTurn}
       <!-- A line asking for a move: only that move will do (no folding your way out of a lesson). -->
       <button class="ghost" onclick={fold} disabled={!!table.proxy || dealtHand !== part || !canFold(round, me) || (line?.require ? line.require !== 'fold' : !complies)}>{foldLabel}</button>
-      <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
+      <button onclick={() => (cardsFirst ? tapCardsFirst() : go())} class:shut={cardsFirst} aria-disabled={cardsFirst || undefined} disabled={dealtHand !== part || (!complies && !cardsFirst)} data-heavy={!cardsFirst && (composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line) ? 'true' : undefined}>{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
     {:else if view === 'replay'}
       <!-- The rivals' turns: Next through them, one by one, or Skip to the end. -->
       <button class="ghost" onclick={skipReplay}>{t('show.skip')}</button>
