@@ -130,17 +130,17 @@ Tap your queen and your deuce.
 
 ## After the hand: first lesson
 
-MORAG
+MORAG [quip]
 Well, there you go. The mighty aces brought low by a flock of ducks.
 + Ducks??
 
-MORAG
+MORAG [quip]
 Deuces, or Ducks, when they come in pairs.
 
 Because they look a bit like ducks, swimming on the river.
 + Aces, then?
 
-MORAG
+MORAG [quip]
 A pair of aces are Bullets, and so on.
 
 Knowing how ducks can beat bullets is how you know when to fold and when to call.
@@ -175,7 +175,7 @@ Knowing when to quit is the core of the game. Most players never master it.
 
 ## After the hand: second lesson
 
-MORAG [show]
+MORAG [quip, show]
 Wise. My queen of hearts made the best flush this board allows.
 + Best?
 
@@ -321,7 +321,7 @@ Now play your four threes.
 
 ## After the hand: the hands
 
-MORAG
+MORAG [quip]
 Four threes beat my full house. Now you know your hands.
 + Thank you, ma’am
 
@@ -378,7 +378,7 @@ Hmph. Grudging Respect, landed on me.
 I suppose you’ve earned it.
 + Next
 
-MORAG [when: kept]
+MORAG [quip, when: kept]
 A full house is a fine hand, but it has no room to carry a snag.
 
 You take the pot, but you keep the grudging respect.
