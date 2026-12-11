@@ -24,15 +24,12 @@
   let { savedMonth, onstart, oncontinue, ontutorial, onstory, storySaved, scenes, onscene }: Props = $props();
   let showHowTo = $state(false);
   let showOptions = $state(false);
-  /** How many taglines the language file has (title.tagline.0 … n-1); one is picked per visit. */
-  const TAGLINES = 12;
-  const tagline = Math.floor(Math.random() * TAGLINES);
 
   let confirmAbandon = $state(false);
 
   /**
    * On an iPhone in the browser (not opened from the home screen): a tip on playing it full screen, two words
-   * under the tagline; a tap brings up how, as a caption over the card, and a tap puts it away. An iPhone
+   * under the title; a tap brings up how, as a caption over the card, and a tap puts it away. An iPhone
    * won't let a page take the whole screen, but a home-screen icon opens it without the browser's bars (the
    * manifest asks for full screen).
    */
@@ -86,7 +83,6 @@
       <span class="line-1">{t('title.line1')}</span>
       <span class="line-2">{t('title.line2')}</span>
     </h1>
-    <p class="tagline">{t(`title.tagline.${tagline}`)}</p>
     {#if homeHint}<button class="ladder-link home-hint" onclick={() => (homeTip = true)}>{t('title.homeTip')}</button>{/if}
     {#if homeTip}<button class="home-tip" onclick={() => (homeTip = false)}>{t('title.homeHint')}</button>{/if}
   </div>
@@ -232,12 +228,7 @@
     color: var(--paper);
     border: 1px solid var(--paper);
   }
-  .tagline {
-    font-style: italic;
-    color: var(--grey);
-    text-wrap: balance;
-  }
-  /* A tip, not a menu button: two words under the tagline, dotted underneath, as a hand's name is at the table. */
+  /* A tip, not a menu button: two words under the title, dotted underneath, as a hand's name is at the table. */
   .home-hint {
     display: block;
     margin: 0.6rem auto 0;
