@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { anteFor, bestHand, nextMonth, streetFee, submitAction } from '../../../engine';
-import { OATH, RESPECT, giveButtons, newTutorial, rematch, skipToButtons, skipToHands } from './tutorial';
+import { OATH, RESPECT, giveButtons, newTutorial, rematch, skipToButtons, skipToHands, tutorialScript } from './tutorial';
 
 describe('the tutorial', () => {
   it('round one plays as scripted: Ducks full of Ladies beat aces and deuces', () => {
@@ -142,5 +142,24 @@ describe('the tutorial', () => {
   it('is the same deal whatever the seed', () => {
     const deal = (seed: number) => newTutorial(seed).round!.seats.map((s) => s.hand.map((c) => c.id));
     expect(deal(2)).toEqual(deal(99));
+  });
+
+  it('asks how many cards make a hand on the first River, and goes on only on the right answer: a wrong one (a number drawn at the table) asks again, for as long as it takes', () => {
+    const river = tutorialScript.rounds[0].river!;
+    const byId = (id?: string) => river.find((l) => l.id === id);
+    const quiz = river.filter((l) => l.replies?.some((r) => r.label === '{guess}'));
+    expect(quiz.length).toBeGreaterThanOrEqual(2);
+    for (const l of quiz) {
+      const [right, wrong] = l.replies!;
+      // A wrong answer: back to a line asking again (no way on but the right one); and not the same words twice running.
+      const again = byId(wrong.go);
+      expect(again?.replies?.some((r) => r.label === '{guess}')).toBe(true);
+      expect(again).not.toBe(l);
+      // The right one (the black button: the first): on, out of the quiz, to the move.
+      const on = byId(right.go);
+      expect(on?.replies?.some((r) => r.label === '{guess}')).toBeFalsy();
+    }
+    // Past it, the River's move is still asked for.
+    expect(river.some((l) => Array.isArray(l.require) && l.require.length > 0)).toBe(true);
   });
 });

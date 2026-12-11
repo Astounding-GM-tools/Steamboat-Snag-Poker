@@ -148,5 +148,7 @@ export const CUES = {
     conditions: ['first lesson', 'second lesson', 'the hands', 'snag lesson', 'on to the snags', 'knockout'],
     effects: ['next', 'buttons', 'rematch'],
     snags: { respect: RESPECT, oath: OATH },
+    // (Her quiz's: filled at the table as each line comes up, a number drawn for a wrong answer. Table.svelte.)
+    values: ['guess'],
   }),
 };

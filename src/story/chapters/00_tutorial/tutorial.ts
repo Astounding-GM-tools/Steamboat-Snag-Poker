@@ -134,7 +134,8 @@ export function newTutorial(seed: number): GameState {
 /** What Morag says (tutorial.cue), lesson by lesson; and the knockout after. */
 const LESSONS = readPlace(CUES.tutorial);
 const NONE = { 'first lesson': false, 'second lesson': false, 'the hands': false, 'snag lesson': false, 'on to the snags': false, knockout: false };
-const lesson = (now: Partial<typeof NONE>): RoundScript => placeRound(LESSONS, { ...NONE, ...now });
+// (Her quiz's `{guess}` goes through as written: the table draws it as the line comes up. Table.svelte.)
+const lesson = (now: Partial<typeof NONE>): RoundScript => placeRound(LESSONS, { ...NONE, ...now }, { values: { guess: '{guess}' } });
 
 export const tutorialScript: Script = {
   rounds: [

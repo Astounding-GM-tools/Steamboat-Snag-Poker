@@ -622,6 +622,16 @@
     exitDir = dir;
     nextLine();
   }
+  /**
+   * A quiz in the talk (Morag's "how many cards make a hand?"): a line's `{guess}` is a number drawn as it comes up (6 to
+   * 52, a wrong answer on a button). Anything else in braces stays.
+   */
+  const guess = $derived.by(() => {
+    void line;
+    return 6 + Math.floor(Math.random() * 47);
+  });
+  const fillIn = (text: string) => text.replace(/\{guess\}/g, String(guess));
+  const filled = $derived(line ? { ...line, text: Array.isArray(line.text) ? line.text.map(fillIn) : fillIn(line.text), replies: line.replies?.map((r) => ({ ...r, ...(r.label ? { label: fillIn(r.label) } : {}) })) } : null);
   function answer(reply: Reply) {
     exitDir = -1;
     // Shown, not played: the taps go.
@@ -1202,7 +1212,7 @@
     {#key line}
     <div class="speech-slot" class:over-buttons={kind === 'ours'} in:fly|global={{ x: 70, duration: 260, opacity: 0 }} out:fly={{ x: 90 * exitDir, duration: 220, opacity: 0 }}>
     <Speech
-      {line}
+      line={filled ?? line}
       name={speakerName(line.who)}
       kind={kind ?? 'centre'}
       top={speechAt.top}
@@ -1350,7 +1360,7 @@
       <button onclick={() => (showHelp = false)}>{t('draw.close')}</button>
     {:else if line?.replies && !shortcut}
       <!-- A line waiting for an answer (Replies: the same at every conversation). "Show me" waits for the cards it asks you to tap. -->
-      <Replies replies={line.replies} onanswer={answer} disabled={naming && !named} stacked={stackReplies} />
+      <Replies replies={filled?.replies ?? line.replies} onanswer={answer} disabled={naming && !named} stacked={stackReplies} />
     {:else if holding}
       <!-- A scene to read: skip the conversation, or on to the next line. -->
       <!-- (Next black too, while they talk: the play's white button that follows reads as a different one.) -->

@@ -100,10 +100,33 @@ MORAG [aside, quip]
 This is The River.
 
 Pick cards to go with the ones in the middle.
-+ Five?
+
+// A quiz, for those who'd tap past: Five (always the black button) goes on; anything else (a number drawn at
+// random, 6 to 52, as {guess}) and she tries again, two ways in turn, for as
+// long as it takes.
+MORAG
+Tell me, how many cards make up a poker hand?
++ Five -> five
++ {guess} -> wrong
+
+=== wrong
+MORAG
+Wrong. I’ll give you a hint. Count the fingers on your own hand.
++ Five -> five
++ {guess} -> shenanigans
+
+=== shenanigans
+MORAG
+Shenanigans, how amusing. How many cents make a dime, do you know?
++ Five -> five
++ {guess} -> wrong
+
+=== five
+MORAG
+Correct! Five cards make a poker hand, just like five fingers make a human hand.
 
 MORAG [aside, move: Q 2]
-Five make a hand. Tap your queen and your deuce.
+Tap your queen and your deuce.
 
 ## After the hand: first lesson
 
