@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluate, parseCard } from '../engine';
-import { describeHand, handLabel, tiebreak } from './handNames';
+import { describeHand, handLabel, shortCall, tiebreak } from './handNames';
 
 const hand = (codes: string) => evaluate(codes.split(' ').map(parseCard));
 
@@ -69,5 +69,22 @@ describe('handLabel', () => {
   it('gives flushes and high cards the call only', () => {
     expect(label('Ah 9h 7h 5h 3h')).toEqual({ call: 'Flush, Hearts, Ace high', lingo: null });
     expect(label('Ah 9s 7h 5d 3c')).toEqual({ call: 'High card, Ace', lingo: null });
+  });
+});
+
+describe('the short call, under the board', () => {
+  const hands = ['As 9d 7c 5h 3c', 'As Ad 7c 5h 3c', 'As Ad 7c 7h 3c', 'Js Jd Jc 5h 3c', 'Td 9c 8h 7s 6d', 'As 2d 3c 4h 5s', 'Ks Qs 9s 7s 4s', 'Ks Kd Kc 2h 2s', 'Qs Qd Qc Qh 3s', '9h 8h 7h 6h 5h', 'Ah Kh Qh Jh Th'].map(hand);
+
+  it('never runs longer than the full call, nor past what a phone fits beside nothing', () => {
+    for (const h of hands) {
+      expect(shortCall(h).length, shortCall(h)).toBeLessThanOrEqual(handLabel(h).call.length);
+      expect(shortCall(h).length, shortCall(h)).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it('leaves the ranks to the board where they take a list, and keeps a top card where it is the hand', () => {
+    expect(shortCall(hand('As Ad 7c 7h 3c'))).toBe(shortCall(hand('Ks Kd 2c 2h 3c')));
+    expect(shortCall(hand('Ks Kd Kc 2h 2s'))).toBe(shortCall(hand('3s 3d 3c Ah As')));
+    expect(shortCall(hand('Ks Qs 9s 7s 4s'))).not.toBe(shortCall(hand('As Qs 9s 7s 4s')));
   });
 });

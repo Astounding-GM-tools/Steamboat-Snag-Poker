@@ -117,6 +117,30 @@ function label(hand: HandValue): HandLabel {
   }
 }
 
+/**
+ * A hand's short call, for a tight place (under the board on the River): what it is, and its top card only where
+ * that's the whole of it ("Two pair", "Full house", "Flush, Ace high"); the board says the rest.
+ */
+export function shortCall(hand: HandValue): string {
+  if (!hand.cards.length) return cap(t('hand.nothing'));
+  const g = groups(hand);
+  const r = hand.cards.map((c) => c.rank);
+  const top = hand.category !== 'flush' && r[0] === 14 && r[1] === 5 ? 5 : r[0];
+  switch (hand.category) {
+    case 'highCard':
+      return t('call.high', { rank: single(g[0][0]) });
+    case 'pair':
+      return t('call.pair', { rank: plural(g[0][0]) });
+    case 'straight':
+    case 'flush':
+      return t(`short.${hand.category}`, { rank: single(top) });
+    case 'straightFlush':
+      return r[0] === 14 && r[1] === 13 ? t('short.royal') : t('short.straightFlush');
+    default:
+      return t(`short.${hand.category}`);
+  }
+}
+
 /** A traditional (or house) nickname, if the hand has one. */
 export function nickname(hand: HandValue): string | null {
   const g = groups(hand);

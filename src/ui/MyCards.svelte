@@ -33,8 +33,10 @@
     onsnag?: (card: Card) => void;
     discarded: StdCard[];
     flopDiscards?: number;
+    /** Your cards asking to be tapped (the River, a new player, none tapped yet): a little shudder now and then. */
+    beckon?: boolean;
   }
-  let { played, hand, look, ontap, thrown, snags, snagLook, onsnag, discarded, flopDiscards }: Props = $props();
+  let { played, hand, look, ontap, thrown, snags, snagLook, onsnag, discarded, flopDiscards, beckon = false }: Props = $props();
 
   /**
    * Where each card was held, remembered until the hand's played: then the cards played stay in their
@@ -55,7 +57,7 @@
   <div class="discard-cell"><DiscardChips tall cards={discarded} flop={flopDiscards} title={t('draw.yourDiscards')} /></div>
 </div>
 <div class="hand-row">
-  <div class="hand-cell">
+  <div class="hand-cell" class:beckon>
     {#each played as card, k (card.id)}<span class="held" style="--slot: {slotOf(card, k)}"><CardView {card} selected /></span>{/each}
     {#each hand as { card, slot } (card.id)}
       {@const l = look(card)}
@@ -106,6 +108,38 @@
     position: absolute;
     bottom: 0;
     left: calc(var(--slot) * (var(--hand-w) + var(--gap)));
+  }
+  /*
+   * Your cards asking to be tapped: every few seconds a small shudder, card after card, as if they'd been nudged. (Not
+   * for those who'd rather the screen kept still.)
+   */
+  .hand-cell.beckon .held {
+    animation: shudder 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--slot) * 0.12s + 0.6s);
+  }
+  @keyframes shudder {
+    0%,
+    82%,
+    100% {
+      transform: none;
+    }
+    85% {
+      transform: translateY(-3px) rotate(-2deg);
+    }
+    88% {
+      transform: translateY(-3px) rotate(2deg);
+    }
+    91% {
+      transform: translateY(-1px) rotate(-1deg);
+    }
+    94% {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hand-cell.beckon .held {
+      animation: none;
+    }
   }
   /* The snags beside the hand, fanned into its last three columns. */
   .fan-cell {

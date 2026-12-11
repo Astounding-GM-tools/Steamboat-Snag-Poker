@@ -34,7 +34,7 @@
   import { rankLabel, winnerOf } from '../engine';
   import type { MoodBlend } from './portrait/faces';
   import type { RoundScript, Trigger } from '../story/mechanics/script';
-  import { handLabel, twoLines } from './handNames';
+  import { handLabel, shortCall, twoLines } from './handNames';
   import { cardPrefs } from './cards.svelte';
   import { CoinFlow, FACE_DOWN_MS, FACE_UP_MS, FLOP_MS, thrownCard } from './coinflow.svelte';
   import { moveLabel, type Currency } from './prices';
@@ -321,8 +321,31 @@
     afterReplay();
   }
 
+  /**
+   * A new player's River: their cards shudder now and then till one's tapped (from a player who never found out that
+   * making a hand means tapping the cards for it). For the first dozen Rivers played on this device, then no more.
+   */
+  const BECKON_RIVERS = 12;
+  const RIVERS_KEY = 'wwr.riversPlayed';
+  let riversPlayed = $state(
+    (() => {
+      try {
+        return Number(localStorage.getItem(RIVERS_KEY) ?? 0);
+      } catch {
+        return BECKON_RIVERS;
+      }
+    })(),
+  );
   function go(raise = false) {
     if (!mine) return;
+    if (composing && riversPlayed < BECKON_RIVERS) {
+      riversPlayed++;
+      try {
+        localStorage.setItem(RIVERS_KEY, String(riversPlayed));
+      } catch {
+        // (Not remembered: the shudder lasts a little longer.)
+      }
+    }
     // The move a line was waiting for closes it as it's made; so does any table talk still up: play comes first.
     // Made while its replies still stood, it skips past the line that would have asked for it.
     const skip = shortcut;
@@ -784,6 +807,8 @@
     return () => clearTimeout(id);
   });
 
+  /** Your cards beckon (a new player's River, none tapped, nobody talking): see BECKON_RIVERS. */
+  const beckonCards = $derived(view === 'choose' && myTurn && composing && !laid && tapped.length === 0 && riversPlayed < BECKON_RIVERS && !line);
   /** The hand your taps make: on the River, or when a line asks you to show it. */
   const preview = $derived(
     view === 'choose' && myTurn && (composing || (naming && tapped.length)) ? bestHand([...tappedCards, ...tappedSnags], round.community, { min: tapped.length, max: tapped.length }) : null,
@@ -1309,6 +1334,14 @@
   <!-- Your side, as in a duel: your money nearest the pot, then your cards, your snags and your discards. -->
   <!-- (Stepping aside while a stack of answers rises over it: a question's being put, not a card asked for.) -->
   <div class="mine" class:hushed={!!line?.replies && (line.replies.length > 2 || stackReplies) && !shortcut && !line.names && !line.require}>
+    {#if mine && !shownTo(me) && preview && (naming || !lessonAhead)}
+      <!-- On the River (or when a line asks you to show it) the hand you're making, named under the board, short ("Two
+           pair": the board says the rest), its nickname under it where there's room. Your coins and discards stay. -->
+      <div class="hand-call" aria-live="polite">
+        <button class="call ladder-link" onclick={() => (cardPrefs.ladder = preview?.category ?? 'all')}>{shortCall(preview)}</button>
+        {#if callout?.lingo}<span class="lingo">{callout.lingo}</span>{/if}
+      </div>
+    {/if}
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
         {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy neat={table.neat} />{/if}
@@ -1317,15 +1350,6 @@
         {#if shownTo(me) && myCall}
           <!-- At the showdown your hand's name, one line above your coins (the pot may fly to them). -->
           <button class="my-hand ladder-link" onclick={() => (cardPrefs.ladder = round.result?.hands[me]?.category ?? 'all')}>{myCall.lingo ?? twoLines(myCall.call)}</button>
-        {:else if preview && callout && (naming || !lessonAhead)}
-          <!-- On the River (or when a line asks you to show it) the hand you're making is called over your coins, with the snags riding along and their forfeit. Fixed size: it never shifts as you tap. -->
-          <div class="callout" aria-live="polite">
-            <button class="call ladder-link" class:long={callout.call.length > 30} onclick={() => (cardPrefs.ladder = preview?.category ?? 'all')}>{callout.call}</button>
-            <span class="lingo">{callout.lingo ?? ''}</span>
-            <span class="note">
-              {#if tappedSnags.length === 1}{t('draw.ridingOne')}{:else if tappedSnags.length}{t('draw.riding', { n: t(`number.${tappedSnags.length}`) })}{:else if !tapped.length}{t('draw.boardOnly')}{/if}
-            </span>
-          </div>
         {/if}
       {:else}
         <p class="my-hand">{t('hr.youAreOut')}</p>
@@ -1352,6 +1376,7 @@
         onsnag={view === 'choose' && meIn && composing ? tap : undefined}
         discarded={mine.discarded}
         flopDiscards={mine.flopDiscards}
+        beckon={beckonCards}
       />
     {/if}
   </div>
@@ -1519,9 +1544,8 @@
     opacity: 0;
   }
   /*
-   * The purse's row: your coins and, while you make your hand, its name (the callout); your discards
-   * (MyCards) on the right, under the callout while it's up. (A row of their own put the short phones'
-   * buttons off the screen.)
+   * The purse's row: your coins; your discards (MyCards) on the right, on every street. (The hand you're making is
+   * named over it, under the board: `.hand-call`.)
    */
   .my-purse {
     position: relative;
@@ -1541,10 +1565,6 @@
   }
   .mine > :global(.side-row) {
     grid-row: 1;
-  }
-  /* The callout up: the discards wait under it (the snags stay to be tapped). */
-  .mine:has(.callout) :global(.discard-cell) {
-    visibility: hidden;
   }
   :global(.short) .my-purse {
     min-height: 56px;
@@ -1736,22 +1756,29 @@
     right: 0;
     z-index: 30;
   }
-  .callout {
+  /*
+   * The hand you're making, under the board: in the gap over your row, anchored to its foot (no box: the felt shows
+   * through). The nickname under it only where there's room for it (not on a short screen).
+   */
+  .mine {
+    position: relative;
+  }
+  .hand-call {
     position: absolute;
-    inset: -4px 0;
-    display: grid;
-    grid-template-rows: 1fr 1fr auto;
+    bottom: calc(100% + 0.2 * var(--u, 1rem));
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-items: center;
-    padding: 4px calc(0.5 * var(--u, 1rem));
-    /* (Solid: the coins under it showed through, faintly, and read as a smudge.) */
-    background: #0c0c0b;
-    border: 3px double var(--paper);
+    gap: 0.1em;
     text-align: center;
-    overflow: hidden;
+    pointer-events: none;
     animation: callout-in 0.2s ease-out;
   }
-  .callout span {
+  .hand-call > * {
+    pointer-events: auto;
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
@@ -1762,20 +1789,14 @@
     font-size: calc(1.1 * var(--u, 1rem));
     line-height: 1.1;
   }
-  /* "Straight flush, Diamonds, Queen high" still fits a phone. */
-  .call.long {
-    font-size: calc(0.9 * var(--u, 1rem));
-  }
   .lingo {
     font-style: italic;
     font-size: calc(0.95 * var(--u, 1rem));
     line-height: 1.1;
-  }
-  .note {
-    font-size: calc(0.75 * var(--u, 1rem));
     color: var(--grey);
-    min-height: 1em;
-    line-height: 1;
+  }
+  :global(.short) .hand-call .lingo {
+    display: none;
   }
   @keyframes callout-in {
     from { opacity: 0; }
