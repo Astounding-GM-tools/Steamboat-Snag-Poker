@@ -804,7 +804,11 @@ describe('the Tri-Cities', () => {
     // The cattle: sailed to the ferry first, as before, and worked from there.
     const cattle = goTo(menu, RIVER, 'job:cattle');
     expect(cattle.moored).toBe('cattle ferry');
-    expect(currentStep(cattle, RIVER)).toMatchObject({ type: 'shot' });
+    // (The table waits till she's made fast at the ferry, not the sail's usual moment: else she seems to vanish under it.)
+    expect(currentStep(cattle, RIVER)).toMatchObject({ type: 'shot', berth: true });
+    const market = goTo(lying, RIVER, 'depot');
+    expect(currentStep(market, RIVER)).toMatchObject({ type: 'shot' });
+    expect((currentStep(market, RIVER) as { berth?: boolean }).berth).toBeUndefined();
     expect(cattle.work?.way).toContain('iowa bank');
     // Each job's work is its own, once a slot; and it's over with the job.
     expect(goTo(menu, RIVER, 'job:mail').work?.key).not.toBe(cattle.work?.key);

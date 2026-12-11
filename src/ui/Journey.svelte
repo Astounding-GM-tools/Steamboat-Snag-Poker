@@ -364,9 +364,21 @@
    * A shot on, till its seconds (the view's pan with them) have passed, and Willie's typed what it wrote
    * if it waits for him; then on. The player can skip it.
    */
+  /** Made fast at the landing she was sent to (the chart says so): a shot that waits for it (`berth`) goes on. */
+  let berthed = $state(false);
+  /** The most a shot waits for her to make fast (a sail longer than any in town, or the chart not there to say). */
+  const BERTH_WAIT_MAX_MS = 60000;
   $effect(() => {
     if (step?.type !== 'shot' || step.hold) return;
     const st = step, began = performance.now();
+    if (st.berth) {
+      // (This sail's arrival, not an earlier one's.)
+      berthed = false;
+      const timer = setInterval(() => {
+        if (berthed || performance.now() - began >= BERTH_WAIT_MAX_MS) skipShot();
+      }, 250);
+      return () => clearInterval(timer);
+    }
     const timer = setInterval(() => {
       const passed = performance.now() - began, due = (st.seconds ?? 6) * 1000;
       // (Waiting for Willie, but not for ever: with older entries still typing, or another written after the
@@ -1208,7 +1220,7 @@
 
 <NowPlaying />
 {#if onRiver && leg}
-  <RiverBackdrop bind:project work={chartWork} talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} placed={!!journey.placed} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) || step?.type === 'hub' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
+  <RiverBackdrop bind:project work={chartWork} onberthed={() => (berthed = true)} talking={step?.type === 'talk' || !!speech} labels={chartLabels} {toLetter} onletter={letter} {leg} t={boatT} {lanes} marks={legMarks} {racing} effort={engineEffort} departure={dock?.landing ?? (departing && step?.type === 'steam' ? ((placeOf(step.landing)?.at as Pt | undefined) ?? null) : ((placeOf(journey.moored)?.at as Pt | undefined) ?? null))} look={lookHeld ?? (departing ? null : ((placeOf(journey.moored)?.look as Pt | undefined) ?? null))} cast={departing} ondeparted={departed} opening={!!dock?.opening} placed={!!journey.placed} berth={placeOf(journey.moored) ? { turn: placeOf(journey.moored)!.turn, shift: placeOf(journey.moored)!.shift as Pt | undefined } : null} ahead={RIVER.laneCalls && islandNear && !racing ? islandMid(islandNear.island) : null} mode={step?.type === 'steam' || step?.type === 'shot' || step?.type === 'talk' || !!speech || (!!journey.moored && (step?.type === 'hub' || step?.type === 'caption' || step?.type === 'council' || step?.type === 'fork')) || step?.type === 'hub' ? 'steam' : 'play'} jolt={jolted || (step?.type === 'encounter' && !!step.jolt)} />
 {/if}
 {#snippet figures()}
   <span class="figures">

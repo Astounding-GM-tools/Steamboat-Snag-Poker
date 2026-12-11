@@ -85,8 +85,10 @@
      * moving behind the job; held at `hold` (an index into `way`) till `release`. A new order leaves it off.
      */
     work?: { key: string; way: string[]; pause?: number; hold?: number; release: boolean } | null;
+    /** Sent to a landing in town, she's made fast there (or simply put there): the story can go on. */
+    onberthed?: () => void;
   }
-  let { work = null, talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
+  let { onberthed, work = null, talking = false, leg, t, mode, jolt = false, lanes = {}, marks = [], ahead = null, built = {}, racing = false, effort = 1, departure = null, look = null, cast = false, ondeparted, opening: openingShot = true, placed = false, berth = null, onturn, onopened, project = $bindable(null), labels = [], toLetter = [], onletter }: Props = $props();
 
   let sidecar = $state<TravelSidecar | null>(null);
   $effect(() => {
@@ -921,9 +923,12 @@
       const sailing = !!from;
       if (from && was && !fromStream) {
         const ox = was.moored[0] - was.landing[0], oy = was.moored[1] - was.landing[1], ol = Math.hypot(ox, oy) || 1;
-        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), { start: was.anchored ? 'anchor' : 'berth', anchorAt: anchoredHere, length });
-      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], streamRoute(s.line, from.p, { moored, out: [nx, ny] }, crossingNudges.list), { start: 'under way', anchorAt: anchoredHere, length });
-      else boat = { p: moored, heading: into };
+        sailTo(from, [ox / ol, oy / ol], { p: moored, heading: into }, [nx, ny], [-ux, -uy], townWay(was.landing, landing, up, start, length), { start: was.anchored ? 'anchor' : 'berth', anchorAt: anchoredHere, length }, () => onberthed?.());
+      } else if (from) sailTo(from, [0, 0], { p: moored, heading: into }, [nx, ny], [-ux, -uy], streamRoute(s.line, from.p, { moored, out: [nx, ny] }, crossingNudges.list), { start: 'under way', anchorAt: anchoredHere, length }, () => onberthed?.());
+      else {
+        boat = { p: moored, heading: into };
+        onberthed?.();
+      }
       // Up on her at the landing: just there, as the chart fades in (the pan and zoom are a chapter's opening shot's).
       if (!from && fadingIn) zoom.set(voyage.dockZoom, { duration: 0 });
       if (!shotHere) {

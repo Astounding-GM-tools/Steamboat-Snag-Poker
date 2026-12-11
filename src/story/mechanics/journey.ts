@@ -149,7 +149,8 @@ export type Step =
    * (out of the black, the view pans and zooms in to her).
    */
   // (`hold`: it waits for the player to go on, Willie's lines typed, instead of going on by itself; `next`, the button's
-  // word for it; `say`, a line said over the map meanwhile.)
+  // word for it; `say`, a line said over the map meanwhile; `berth`: sailing to a landing in town, it goes on once she's
+  // made fast there, as the chart says, not after `seconds`.)
   | {
       type: 'shot';
       /** Where the view looks meanwhile (a place on the chart, by name). */
@@ -159,6 +160,7 @@ export type Step =
       wait?: boolean;
       opening?: boolean;
       hold?: boolean;
+      berth?: boolean;
       next?: string;
       say?: { who: string; text: string | string[] };
     }
@@ -884,7 +886,9 @@ export function goTo(prev: JourneyState, story: StoryDef, id: string): JourneySt
   if (place && state.river) delete state.placed;
   if (place && state.river && place !== state.moored) {
     state.moored = place;
-    state.pending.unshift({ type: 'shot', seconds: SAIL_SECONDS });
+    // (A job worked under way from its landing waits till she's there: begun as she sails, the table would come up
+    // over a boat still on her way, and look like she'd vanished. The cattle freight.)
+    state.pending.unshift({ type: 'shot', seconds: SAIL_SECONDS, ...(choice.option.work ? { berth: true } : {}) });
   }
   // Worked under way: she leaves where she lay (if the job has no landing of its own), slowly, as the job goes on.
   const work = choice.option.work;
