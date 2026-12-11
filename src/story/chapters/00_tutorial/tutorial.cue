@@ -117,7 +117,7 @@ Wrong. I’ll give you a hint. Count the fingers on your own hand.
 
 === shenanigans
 MORAG
-Shenanigans, how amusing. How many cents make a dime, do you know?
+Shenanigans, how amusing. How many cents make a nickel, do you know?
 + Five -> five
 + {guess} -> wrong
 
