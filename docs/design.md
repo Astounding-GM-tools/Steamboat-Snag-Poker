@@ -141,6 +141,13 @@ felt, and the winner takes it (dead level, it rides: see Hand ranking).
 The pot sits left of the board; coins fly in from each side as captains pay,
 and every button shows its price ("Discard 2 · $4").
 
+**No way out before the Flop (a decision, 2026-12-12).** The ante clinks
+straight to the pot at the deal: the cost of being in the game, asking nothing
+of the player. There's no leaving a hand once it's dealt, nor a game once it's
+begun: a game has its set conditions and goes on until they're met, the purses
+empty or the rounds counted. Decided deliberately, not overlooked; an exit
+before the Flop might be worth revisiting for some kinds of game.
+
 
 
 ## Hand ranking
