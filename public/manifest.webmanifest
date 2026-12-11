@@ -1,7 +1,7 @@
 {
   "name": "Steamboat Snag Poker",
   "short_name": "Snag Poker",
-  "description": "Sharp cards, deep water, stinking hides: a card game for river captains.",
+  "description": "Card sharps, shallow waters, stinking hides: a card game for river captains.",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
