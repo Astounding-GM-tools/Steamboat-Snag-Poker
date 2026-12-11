@@ -42,6 +42,12 @@ export function flyInto(from: Element, spot: HTMLElement, delay: number, classNa
   return flyCoin(from.getBoundingClientRect(), spot.getBoundingClientRect(), delay, { className, duration }).then(() => spot.classList.remove('landing'));
 }
 
+/** A coin flies to a spot from where another stood (`from`: its place, taken before it went). */
+export function flyFromRect(from: DOMRect, spot: HTMLElement, delay: number, className?: string, duration?: number) {
+  spot.classList.add('landing');
+  return flyCoin(from, spot.getBoundingClientRect(), delay, { className, duration }).then(() => spot.classList.remove('landing'));
+}
+
 /** Every coin in the air lands at once (a tap to hurry the table along). */
 export function landAll() {
   for (const a of document.getAnimations()) {

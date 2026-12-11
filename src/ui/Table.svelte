@@ -6,6 +6,7 @@
     isJoker,
     isAnswering,
     roundLeft,
+    forfeitFor,
     canFold,
     isComposing,
     feeFor,
@@ -30,6 +31,7 @@
   import { captionKind, placeCaption, type CaptionBox } from './captions';
   import { called, cardLabel, jokerList, name, tagName } from './format';
   import { flight } from './flight.svelte';
+  import { flyFromRect } from './coins';
   import { fly } from 'svelte/transition';
   import { rankLabel, winnerOf } from '../engine';
   import type { MoodBlend } from './portrait/faces';
@@ -1129,6 +1131,53 @@
    */
   const snagsOf = (seat: number) => (view === 'reveal' && before ? before : seen(seat)).seats[seat].jokers;
   const mySnags = $derived(mine ? snagsOf(me) : []);
+
+  // --- Your snags' forfeit, staked ----------------------------------------
+  /**
+   * The snags in your hand on the River (tapped, then played), until the verdict: what losing with them would
+   * cost you (the engine's rule) is set aside from your purse in a stack over the fan. A snag tapped sends its
+   * coins over, one untapped sends them home; at the verdict they're paid (lost) or home again (won).
+   */
+  const stakedSnags = $derived(!meIn || settled ? 0 : composing && view === 'choose' ? tappedSnags.length : myPlayedSnags.size);
+  const staked = $derived(me >= 0 ? forfeitFor(round, me, stakedSnags, table.config) : 0);
+  let stakeShown = 0;
+  /** Your purse's coins still on show, in spending order (the next to go first). */
+  const purseCoins = () =>
+    [...(purseEl(me)?.querySelectorAll<HTMLElement>('.coin[data-d]:not(.spent):not(.held)') ?? [])].sort((a, b) => Number(a.dataset.d) - Number(b.dataset.d));
+  const stakeCoin = (k: number) => rootEl?.querySelector<HTMLElement>(`[data-stake] [data-s="${k}"]`) ?? null;
+  const coinClass = () => (table.currency === 'buttons' ? 'flying-coin button' : undefined);
+  // (Before the screen changes: where the coins that are about to go stood.)
+  $effect.pre(() => {
+    const now = staked;
+    untrack(() => {
+      const was = stakeShown;
+      stakeShown = now;
+      if (now === was || coins.still || !round.potMode) return;
+      const gap = 60;
+      if (now > was) {
+        // Over to the stack: the purse's next coins, from where they stand, each onto its spot.
+        const from = purseCoins()
+          .slice(0, now - was)
+          .map((c) => c.getBoundingClientRect());
+        void tick().then(() =>
+          from.forEach((rect, i) => {
+            const spot = stakeCoin(was + i);
+            if (spot) void flyFromRect(rect, spot, i * gap, coinClass());
+          }),
+        );
+      } else if (!(settled && (round.result?.forfeit[me] ?? 0) > 0)) {
+        // Home again (unless they've just been lost): the top coin first, back onto the purse's next spots.
+        const from = Array.from({ length: was - now }, (_, i) => stakeCoin(now + i)?.getBoundingClientRect() ?? null);
+        void tick().then(() => {
+          const spots = purseCoins().slice(0, was - now);
+          from.forEach((rect, i) => {
+            const spot = spots[i];
+            if (rect && spot) void flyFromRect(rect, spot, (was - now - 1 - i) * gap, coinClass());
+          });
+        });
+      }
+    });
+  });
   const myCall = $derived(preview ? handLabel(preview) : mine && shownTo(me) ? handName(me) : null);
 
   const callout = $derived(preview ? handLabel(preview) : null);
@@ -1344,7 +1393,7 @@
     {/if}
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
-        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} tidy neat={table.neat} />{/if}
+        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} held={staked} tidy neat={table.neat} />{/if}
         <!-- (Once your cards are coming: before the deal it sat alone, a white dot with nothing beside it.) -->
         {#if dealer === me && holeDealt(me) > 0}<span class="button own" title={t('hr.dealer')}></span>{/if}
         {#if shownTo(me) && myCall}
@@ -1377,6 +1426,7 @@
         discarded={mine.discarded}
         flopDiscards={mine.flopDiscards}
         beckon={beckonCards}
+        {staked}
       />
     {/if}
   </div>

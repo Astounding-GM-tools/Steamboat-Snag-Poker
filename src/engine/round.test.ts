@@ -4,7 +4,7 @@ import { chooseAction, viewFor } from './ai';
 import { DEFAULT_CONFIG } from './config';
 import { Rng } from './rng';
 import { baseAnte } from './pot';
-import { RAISE_ANTES, createRound, feeFor, isAnswering, resolveStreet, rideOn, type Action, type RoundOptions, type RoundPlayer, type RoundState } from './round';
+import { RAISE_ANTES, createRound, feeFor, forfeitFor, roundLeft, isAnswering, resolveStreet, rideOn, type Action, type RoundOptions, type RoundPlayer, type RoundState } from './round';
 import { HIGH_ROLLERS_FEES, highRollersResult, mySeat, newHighRollers, nextHighRollersHand, placings, playHighRollers } from './highrollers';
 
 const config = DEFAULT_CONFIG;
@@ -142,6 +142,43 @@ describe('a hand at a table of four', () => {
     expect(round.seats[3].jokers).toHaveLength(1); // a loser keeps its own…
     expect(res.forfeit[3]).toBe(config.jokerForfeit); // …and pays for it
     expect(res.share[1]).toBe(res.pot + config.jokerForfeit);
+  });
+});
+
+describe('the forfeit of the snags in a hand', () => {
+  const unpaired = [...order.slice(0, 15), '7c', '6d'];
+  const toRiver = (seated: RoundPlayer[], cfg = config) => {
+    const round = createRound(1, seated, [], cfg, new Rng(1), { first: 1, arranged: unpaired, feeDivisors: HIGH_ROLLERS_FEES });
+    resolveStreet(round, [stand, stand, stand, stand], cfg);
+    resolveStreet(round, [stand, stand, stand, stand], cfg);
+    return round;
+  };
+  const river = (snags: number[]) => (['9', 'Q', 'J', 'T'] as const).map((r, seat) => ({ type: 'compose' as const, cardIds: [`${r}h`, `${r}s`, `${r}c`], jokers: snags[seat] }));
+
+  it('staged on the River, it is what a loser pays at the showdown', () => {
+    const round = toRiver(players(4, [0, 0, 0, 2]));
+    const staged = forfeitFor(round, 3, 2, config);
+    expect(staged).toBeGreaterThan(0);
+    expect(forfeitFor(round, 3, 1, config)).toBeLessThan(staged); // a snag fewer, less at stake
+    expect(forfeitFor(round, 3, 0, config)).toBe(0); // none, nothing
+    resolveStreet(round, river([0, 0, 0, 2]), config);
+    expect(round.result!.winners).not.toContain(3);
+    expect(round.result!.forfeit[3]).toBe(staged);
+  });
+
+  it('a snag that costs nothing stakes nothing', () => {
+    const free = { ...config, jokerForfeit: 0 };
+    const round = toRiver(players(4, [0, 0, 0, 2]), free);
+    expect(forfeitFor(round, 3, 2, free)).toBe(0);
+  });
+
+  it('no more than is left in the purse', () => {
+    const round = toRiver(players(4, [0, 0, 0, 2]).map((p, i) => ({ ...p, money: i === 3 ? 6 : 100 })));
+    const staged = forfeitFor(round, 3, 2, config);
+    expect(staged).toBe(roundLeft(round, 3));
+    expect(staged).toBeLessThan(2 * config.jokerForfeit);
+    resolveStreet(round, river([0, 0, 0, 2]), config);
+    expect(round.result!.forfeit[3]).toBe(staged);
   });
 });
 

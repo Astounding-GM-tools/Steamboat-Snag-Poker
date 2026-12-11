@@ -276,6 +276,11 @@ export function roundLeft(round: RoundState, seat: number): number {
   return Math.max(0, (round.purses?.[seat] ?? Infinity) - round.bets[seat]);
 }
 
+/** What a seat forfeits for losing with `snags` snags in its hand: so much a snag, as far as its purse goes (a lesson without a pot, nothing). */
+export function forfeitFor(round: RoundState, seat: number, snags: number, config: RulesConfig): number {
+  return round.potMode ? Math.min(snags * (config.jokerForfeit ?? 0), roundLeft(round, seat)) : 0;
+}
+
 /** The fee to see the next street (1 the Turn, 2 the River), at this table's stakes. */
 export function feeFor(round: RoundState, config: RulesConfig, nextStreet: number): number {
   return round.potMode ? streetFee(config, round.month, nextStreet, round.stakes, round.feeDivisors) : 0;
@@ -454,7 +459,7 @@ function showdown(round: RoundState, config: RulesConfig) {
   const played = round.seats.map((s) => s.played.filter(isJoker));
   const boardSnags = round.community.filter(isJoker);
   // A loser's forfeits, as far as its purse goes (a lesson without a pot has none).
-  const forfeit = round.seats.map((_, i) => (round.potMode && losers.includes(i) ? Math.min(played[i].length * (config.jokerForfeit ?? 0), roundLeft(round, i)) : 0));
+  const forfeit = round.seats.map((_, i) => (losers.includes(i) ? forfeitFor(round, i, played[i].length, config) : 0));
   // A winner's played snags (and the board's, and any that rode with the pot) go to the weakest hand; a loser keeps its own.
   // If everyone still in tied (only without a pot), there's no weakest: each keeps its own, and the board's go back to the pool.
   const dumped = weakest === null ? [] : [...winners.flatMap((i) => played[i]), ...(round.staked ?? [])];
@@ -496,7 +501,7 @@ export function rideOn(round: RoundState, config: RulesConfig) {
     if (res.winners.includes(i)) staked.push(...snags);
     else if (!s.folded) {
       s.jokers.push(...snags);
-      round.bets[i] += Math.min(snags.length * (config.jokerForfeit ?? 0), roundLeft(round, i));
+      round.bets[i] += forfeitFor(round, i, snags.length, config);
       s.folded = true;
     }
     s.hand = [];

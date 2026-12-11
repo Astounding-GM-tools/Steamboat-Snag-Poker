@@ -37,6 +37,7 @@
     tidy = false,
     neat = false,
     rise = false,
+    held = 0,
   }: {
     amount: number;
     /** The purse at the start of the round, which sets the picture. */
@@ -58,6 +59,8 @@
     neat?: boolean;
     /** One row's room, the rows behind rising out of the top of it (a rival's: up, behind their name). */
     rise?: boolean;
+    /** Coins set aside, not yet paid (your snags' forfeit, staked on the River): the next to be spent, out of the purse while they're away. */
+    held?: number;
   } = $props();
 
   const DEPLETED = 10;
@@ -294,6 +297,7 @@
         class="coin"
         class:flat={c.flat}
         class:spent={keptCoins ? 'spent' in c && !!c.spent : c.d < spent}
+        class:held={g === undefined && c.d >= (keptCoins ? paid : spent) && c.d < (keptCoins ? paid : spent) + held}
         data-d={g === undefined ? c.d : undefined}
         data-g={g}
         style="left: {c.fromLeft ? `${c.x}px` : `calc(var(--focus) + ${c.x}px)`}; bottom: {c.y}px; --tilt: {c.tilt ?? 0}deg"
@@ -384,7 +388,8 @@
     transform: translateX(-50%) rotate(var(--tilt));
   }
   /* Gone into the pot; it keeps its place so its flight can start from there. */
-  .spent {
+  .spent,
+  .held {
     visibility: hidden;
   }
 
