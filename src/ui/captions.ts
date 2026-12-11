@@ -50,6 +50,11 @@ export interface Anchors {
   /** Your side: the foot of your hand's name, and of your purse. */
   yourName: number;
   yourPurse: number;
+  /**
+   * Something the line points at, to stay in view (How it works's "?", in the heading): the caption goes under it, down
+   * over the board to your purse (above it, between the speaker's cards and the heading, there's no room for a sentence).
+   */
+  keep?: { top: number; bottom: number };
 }
 
 /** A caption's place, in px from its layer's edges (sides only when narrower than the layer); and the notch's x from its left. */
@@ -85,6 +90,8 @@ export function placeCaption(kind: CaptionKind, a: Anchors): CaptionBox {
   const out = OUTLINE + CLEAR;
   const face = a.speaker?.face;
   const notch = face ? { notch: (face.left + face.right) / 2 - layer.left } : {};
+  // (Never over what the line points at: under it, whatever its kind but the whole screen's.)
+  if (a.keep && kind !== 'full') return box(a.keep.bottom + out, Math.max(a.yourPurse, a.keep.bottom + 120) + out);
   switch (kind) {
     case 'full':
       return box(a.top, a.buttons - out);

@@ -576,6 +576,8 @@
             },
       board: boardEl.getBoundingClientRect(),
       heading: (feltEl.querySelector('.river-head') ?? feltEl).getBoundingClientRect().top,
+      // (A line pointing at How it works: the heading, its "?" in it, stays in view.)
+      ...(line.require === 'help' ? { keep: (feltEl.querySelector('.river-head') ?? feltEl).getBoundingClientRect() } : {}),
       yourName: myPurseEl.querySelector('.my-hand')?.getBoundingClientRect().bottom ?? purse.top,
       yourPurse: purse.bottom,
     });
@@ -1281,7 +1283,11 @@
         <!-- Every street has a second line, so nothing moves. -->
         <span class="street-sub">{table.heading ? '' : round.part ? t(`street.${streetName}`) : round.result ? '' : t(`street.sub.${composing && streetName === 'river' ? 'compose' : streetName}`)}</span>
       </span>
-      <button class="ghost icon" class:beckon={helpWanted && !showHelp} onclick={openHelp} aria-label={t('title.howTo')}>?</button>
+      <span class="help-spot">
+        <!-- (A lesson pointing at it: a hand points too, as the papers' notices do. Text, not an emoji.) -->
+        {#if helpWanted && !showHelp}<span class="point" aria-hidden="true">{'\u261E\uFE0E'}</span>{/if}
+        <button class="ghost icon" class:beckon={helpWanted && !showHelp} onclick={openHelp} aria-label={t('title.howTo')}>?</button>
+      </span>
     </div>
     {#if announcing}
       <!-- The Last Hand: its moment, before the antes. -->
@@ -1677,6 +1683,32 @@
     font-size: calc(0.85 * var(--u, 1rem));
     letter-spacing: 0.02em;
     color: var(--grey);
+  }
+  .help-spot {
+    justify-self: end;
+    position: relative;
+    display: inline-flex;
+  }
+  .help-spot > .point {
+    position: absolute;
+    right: calc(100% + 0.25em);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: calc(1.7 * var(--u, 1rem));
+    line-height: 1;
+    color: var(--paper);
+    pointer-events: none;
+    animation: point 1.1s ease-in-out infinite;
+  }
+  @keyframes point {
+    50% {
+      transform: translate(0.3em, -50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .help-spot > .point {
+      animation: none;
+    }
   }
   .icon {
     justify-self: end;
