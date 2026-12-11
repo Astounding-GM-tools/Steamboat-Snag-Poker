@@ -93,14 +93,12 @@ button {
 /* Only where there's a pointer that really hovers: on a touch screen a tapped button stays "hovered", and grew and
    tilted (the long-press alert's twitch, a short tap on a held button). */
 @media (hover: hover) {
-  button:hover:not(:disabled, .shut) {
+  button:hover:not(:disabled) {
     transform: scale(1.04) rotate(-0.6deg);
   }
 }
 
-/* (`shut`: looks disabled, but a tap still says why: tap the cards first.) */
-button:disabled,
-button.shut {
+button:disabled {
   opacity: 0.35;
   cursor: default;
 }
