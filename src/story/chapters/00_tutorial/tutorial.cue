@@ -199,25 +199,25 @@ MORAG [quip, show me: Ah]
 We share these cards in the middle. See your ace?
 + High card
 
-MORAG
+MORAG [quip]
 A high card is worth something, but not much. If you play that Ace and I play my king, you win.
 
-MORAG [show me: 4c]
+MORAG [quip, show me: 4c]
 But I can play my deuce instead, and have a pair. Any pair beats any high card. So what do you do?
 + Pair
 
-MORAG
+MORAG [quip]
 Right, you play the four. Your pair of fours beats my pair of deuces.
 + Ducks!
 
-MORAG
+MORAG [quip]
 Yes. A pair of deuces is called ducks. Well done.
 
-MORAG
+MORAG [quip]
 But I have a four too. And two pair beats one pair. So what do you do?
 + Swap?
 
-MORAG
+MORAG [quip]
 You are correct in the best way. These are all weak hands.
 
 MORAG [aside, move: 7s 4c]
@@ -225,34 +225,34 @@ Let me rifle the deck for something that suits you better. Throw away the seven 
 
 ## On the Turn: the hands
 
-MORAG
+MORAG [quip]
 And for me… a five, a six. That will do nicely.
 
-MORAG
+MORAG [quip]
 Oh, another deuce. With my deuce, I can count three alike.
 
-MORAG
+MORAG [quip]
 We call that three of a kind, or trips, and it beats two pair.
 
-MORAG
+MORAG [quip]
 But I can do better. Now I can count from two to six, do you see it? Two, three, four in the middle, and five and six in my hand.
 
-MORAG
+MORAG [quip]
 When the cards run in a row like that, it’s called a straight.
 + Right.
 
-MORAG [show me: Ah 5h]
+MORAG [quip, show me: Ah 5h]
 And so can you, because an ace can also count as a one and start a run.
 + Straight
 
-MORAG
+MORAG [quip]
 Exactly. That straight is called the wheel, and since its highest card is a five, it doesn’t beat my straight.
 
-MORAG [show me: Ah 5h 6h]
+MORAG [quip, show me: Ah 5h 6h]
 So you must try something else.
 + Flush
 
-MORAG
+MORAG [quip]
 Correct! Five cards of the same suit are called a flush, and a flush beats any straight.
 + I win?
 
@@ -260,14 +260,14 @@ MORAG [quip]
 Not yet. See the pair on the board?
 + Ducks
 
-MORAG
+MORAG [quip]
 With a pair in the middle, someone could easily have a full house. A house is a pair and a three of a kind together.
 
-MORAG
+MORAG [quip]
 A full house beats every hand we have now, pretty as they are.
 + I lose?
 
-MORAG
+MORAG [quip]
 Most likely, unless you give up the hand you’ve got. A flush is a decent hand, but often not good enough with a pair in the middle.
 
 // She deals you the threes without a word: yours to notice.
@@ -284,32 +284,32 @@ MORAG [quip, show me: 3]
 Very good! So everyone at the table has two pair now. Tap one of your threes. What do you have now?
 + Full house!
 
-MORAG
+MORAG [quip]
 Exactly! And so do I: ducks full of crabs. Whose hand is stronger?
 + Yours -> weaker
 + Mine -> stronger
 
 === weaker
-MORAG
+MORAG [quip]
 No. My hand is weaker. Your house has three threes; mine only three deuces. The bigger three wins.
 + I win? -> better
 
 === stronger
-MORAG
+MORAG [quip]
 You are right: your house is stronger.
 + I win? -> better
 
 === better
-MORAG [show me: 3 3]
+MORAG [quip, show me: 3 3]
 You do, but you have an even stronger hand waiting for you. Do you see it?
 + Four of a kind -> quads
 
 === quads
-MORAG
+MORAG [quip]
 Quite so. Four alike, also called quads, is the strongest hand on this board.
 + Strongest?
 
-MORAG
+MORAG [quip]
 Well, there are also straight flushes. That’s all the numbers in a row, and in the same suit. Exceedingly rare, so it does not pay to chase them.
 
 // How it works has them all, best first: she points at the “?”, and the lesson goes on once it’s been opened and closed.
