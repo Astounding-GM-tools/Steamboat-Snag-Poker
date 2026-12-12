@@ -228,16 +228,6 @@ export function friends(session: TableSession): number[] {
   return seats.some((p) => p.ally) ? seats.flatMap((p, k) => (p.obstacle ? [] : [k])) : [];
 }
 
-/**
- * Who takes back their own stake from this hand's pot, at an attrition table: the winners, as ever; and when
- * one of the Captain's side won, the whole side (an ally's stake isn't lost to the river when you win, nor
- * yours when she does). Everyone else's goes down the river.
- */
-export function keepsOwn(session: TableSession): number[] {
-  const winners = session.round?.result?.winners ?? [];
-  const side = friends(session);
-  return winners.some((k) => side.includes(k)) ? [...new Set([...winners, ...side])] : winners;
-}
 
 function settle(session: TableSession) {
   const round = session.round!;
@@ -247,11 +237,18 @@ function settle(session: TableSession) {
   const absorbed: { seat: number; snag: number }[] = [];
   if (session.config.attrition) {
     // An attrition game: the pot goes down the river. A winner takes back only their own stake; the losers' is gone.
-    // (One of the Captain's side won: the whole side takes back its own.)
-    const keep = keepsOwn(session);
+    // With an ally (Callie on the Long Reach, the one such table): when one of the Captain's side wins, the rest of the
+    // side's stake goes to them, not down the river (you win, you take hers as well as yours, folded or beaten; she
+    // wins, she takes yours). The table's own nudge to the rules, for the chapter's finale: she can carry you.
+    const side = friends(session);
+    const sideWon = res.winners.filter((k) => side.includes(k));
+    const handed = sideWon.length ? side.filter((k) => !res.winners.includes(k)).reduce((a, k) => a + round.bets[k], 0) : 0;
     round.seats.forEach((_, k) => {
       const own = round.bets[k];
-      res.share[k] = res.winners.includes(k) ? Math.min(res.share[k], own) : keep.includes(k) ? own : 0;
+      const i = sideWon.indexOf(k);
+      // (Shared among the side's winners, the odd coins to the earliest.)
+      const passed = i < 0 ? 0 : Math.floor(handed / sideWon.length) + (i < handed % sideWon.length ? 1 : 0);
+      res.share[k] = res.winners.includes(k) ? Math.min(res.share[k], own) + passed : 0;
       // (The story's volunteers: a loss in a covered hand is given back.)
       const lost = round.bets[k] - res.share[k];
       if (lost > 0 && at(k).cover?.includes(session.hand)) {

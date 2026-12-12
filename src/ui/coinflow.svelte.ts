@@ -125,8 +125,8 @@ export class CoinFlow {
   /**
    * The verdict: the pot flies to the winners (a winner's own coins back to it, the rest shared out among
    * them in turn). At an attrition table (`washed`), the winners take back only their own: everyone
-   * else's coins go down the river (they drift off the table and are gone); `keep`, whoever else takes back
-   * their own too (the Captain's side, when one of it won).
+   * else's coins go down the river (they drift off the table and are gone); `keep`, the Captain's side when one of it
+   * won: the rest of the side's coins go to its winners, not down the river (Callie's to you, yours to her).
    */
   payOut(winners: number[], washed = false, keep: number[] = []) {
     const pot = this.places.pot();
@@ -137,11 +137,13 @@ export class CoinFlow {
     const first = Math.max(0, coins.length - MAX_FLYERS * 2);
     const moves: Moves = [];
     const gone: HTMLElement[] = [];
+    const sideWon = winners.filter((w) => keep.includes(w));
     coins.forEach((c, i) => {
       const owner = this.#owners[Number(c.dataset.k)];
-      const home = winners.includes(owner) || (washed && keep.includes(owner));
-      if (washed && !home) return void gone.push(c);
-      const to = home ? owner : winners[shared++ % winners.length];
+      const home = winners.includes(owner);
+      const handed = washed && !home && keep.includes(owner) && sideWon.length > 0;
+      if (washed && !home && !handed) return void gone.push(c);
+      const to = home ? owner : handed ? sideWon[shared++ % sideWon.length] : winners[shared++ % winners.length];
       const g = landed.get(to) ?? 0;
       landed.set(to, g + 1);
       const spot = this.places.purse(to)?.querySelector<HTMLElement>(`[data-g="${g}"]`);

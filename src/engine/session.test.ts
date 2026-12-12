@@ -63,11 +63,12 @@ describe('a table session of people and AIs', () => {
 });
 
 describe('an ally at an attrition table', () => {
-  it('when either of the Captain\'s side wins, both take back their own stakes; only the obstacle\'s go down the river', () => {
+  it('when either of the Captain\'s side wins, the winner takes the other\'s stake as well as their own; only the obstacle\'s go down the river', () => {
     const config = { ...DEFAULT_CONFIG, attrition: true };
     let sideWon = 0;
     let chainWon = 0;
-    for (let seed = 1; seed <= 40 && (sideWon < 3 || !chainWon); seed++) {
+    let carried = 0;
+    for (let seed = 1; seed <= 40 && (sideWon < 3 || !chainWon || !carried); seed++) {
       const rng = new Rng(seed);
       let s = newSession(seed, [{ id: 'captain', money: 40 }, { id: 'ellie', ai: 'swashbuckler', money: 40, ally: true }, { id: 'chain', ai: 'griefer', money: 40, obstacle: true }], config);
       for (let hand = 0; hand < 6 && s.phase !== 'over'; hand++) {
@@ -79,8 +80,12 @@ describe('an ally at an attrition table', () => {
         const [captain, ellie, chain] = s.seats.map((p, i) => p.money - before[i]);
         const winners = s.round!.result!.winners.map((k) => s.seats[s.seated[k]].id);
         if (winners.includes('captain') || winners.includes('ellie')) {
-          // (Neither of the side loses a thing; the chain's stake is gone.)
-          expect([captain, ellie]).toEqual([0, 0]);
+          // (The side loses nothing between them, and whoever of it won is the richer by the other's stake; the chain's is gone.)
+          expect(captain + ellie).toBe(0);
+          if (!winners.includes('ellie')) expect(captain).toBeGreaterThanOrEqual(0);
+          // (Won with Callie's stake in the pot: the Captain comes away the richer, as no one could at the river before.)
+          if (!winners.includes('ellie') && captain > 0) carried++;
+          if (!winners.includes('captain')) expect(ellie).toBeGreaterThanOrEqual(0);
           expect(chain).toBeLessThanOrEqual(0);
           sideWon++;
         } else {
@@ -94,6 +99,7 @@ describe('an ally at an attrition table', () => {
     }
     expect(sideWon).toBeGreaterThan(0);
     expect(chainWon).toBeGreaterThan(0);
+    expect(carried).toBeGreaterThan(0);
   });
 });
 
