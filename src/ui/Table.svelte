@@ -1549,6 +1549,8 @@
     --gap: 0.5rem;
     container-type: inline-size;
     position: relative;
+    /* Over the film's vignette (app.css), under its grain: the edges' darkness falls on the scene behind, not the table. */
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);

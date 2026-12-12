@@ -225,9 +225,15 @@ button.ghost {
   inset: -20%;
 }
 
-/* Vignette. (No scratches in chapter one: standing still, they read as a fault on the screen, not the film's. Back for chapter two, if they move.) */
+/*
+ * Vignette. (No scratches in chapter one: standing still, they read as a fault on the screen, not the film's. Back for
+ * chapter two, if they move.) Over the picture behind (the chart, at 0, before it in the page), under a table (at 2,
+ * or in the voyage's layer over the chart, at 1): the edges darken the scene, never the cards, the stacks or the
+ * buttons; the grain still lies over everything.
+ */
 .film::after {
   inset: 0;
+  z-index: 0;
   background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
 }
 
