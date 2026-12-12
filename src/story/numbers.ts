@@ -45,8 +45,12 @@ export const CLIMB_COAL = 6;
 export const CHAIN_STRENGTH = 35;
 /** Campbell and Duckie: deeper than Molly, since two chains at one table wear each other down too. */
 export const CAMPBELL_STRENGTH = 60;
-/** The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a pushover). */
-export const LONG_REACH_STRENGTH = 100;
+/**
+ * The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a
+ * pushover). 80 since the Captain's side shares its pots (2026-12-12): a plain boat clears it about as often as before
+ * (about a third of pushes), a boat set up for Callie about twice as often.
+ */
+export const LONG_REACH_STRENGTH = 80;
 /**
  * Callie (Ellie) at the wheel on the Long Reach (pilotStack), filled again for every push: she comes in with `base` (a
  * stock boat's crew, as she always did), `perTier` more for each tier of helm above stock (the Hydraulic Control
