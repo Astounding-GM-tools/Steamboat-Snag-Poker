@@ -250,6 +250,8 @@ export interface PlayOptions {
   debrisFloor?: number;
   /** Told what the river does, as it does it (debugging the stream). */
   trace?: (line: string) => void;
+  /** Handed the voyage at each move of an encounter, the first as it's sat down (to replay one table on its own). */
+  onArrive?: (id: string, s: JourneyState) => void;
 }
 
 /** The bot's own clock and Willie's typewriter: entries typed one after another, the river quiet meanwhile. */
@@ -762,6 +764,7 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
           } else s = pushAgain(s, story);
           break;
         case 'encounter':
+          opts.onArrive?.(step.encounter.id, s);
           encounter(step);
           break;
         case 'talk': {
