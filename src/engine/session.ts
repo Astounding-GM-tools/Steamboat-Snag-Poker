@@ -191,17 +191,27 @@ function resolve(session: TableSession): TableSession {
   const round = session.round!;
   const moving = movers(round);
   const pot = round.bets.reduce((a, b) => a + b, 0);
+  // The Captain's side, with an ally (Callie on the Long Reach): a raise from your own side says "I've got this", and
+  // an ally takes the hint.
+  const side = friends(session);
+  const raisedBySide = (s: number) => side.some((k) => k !== s && (round.raisers.includes(k) || (session.pending[k]?.type === 'compose' && !!(session.pending[k] as { raise?: boolean }).raise)));
   const actions = round.seats.map((seat, s): Action | null => {
     if (!moving.includes(s)) return null;
     const ai = session.seats[session.seated[s]].ai;
     if (ai === null) return session.pending[s];
+    const ally = !!session.seats[session.seated[s]].ally;
     // At a high rollers' table (`raising`), as at the League's final one: facing a raise, match it or fold; laying a
-    // hand on the River, raise on it or not.
-    if (round.raise && round.street === 3) return wantsMatch(ai, raiseChance(round, s, seat.played, rng), round.raise, pot) ? { type: 'match' } : { type: 'fold' };
+    // hand on the River, raise on it or not. An ally facing her own side's raise leaves the pot to them: she folds (and
+    // her stake isn't lost to the river when they win).
+    if (round.raise && round.street === 3) {
+      if (ally && raisedBySide(s)) return { type: 'fold' };
+      return wantsMatch(ai, raiseChance(round, s, seat.played, rng), round.raise, pot) ? { type: 'match' } : { type: 'fold' };
+    }
     const action = chooseAction(ai, viewFor(round, s, session.config), session.config, rng);
     if (action.type === 'compose' && round.raise) {
       const laid = [...action.cardIds.map((id) => seat.hand.find((c) => c.id === id)!), ...Array.from({ length: action.jokers }, () => null)];
-      return { ...action, raise: canRaise(round, s, action.jokers, session.config) && wantsRaise(ai, raiseChance(round, s, laid, rng), rng) };
+      // (An ally never raises over her own side's raise.)
+      return { ...action, raise: !(ally && raisedBySide(s)) && canRaise(round, s, action.jokers, session.config) && wantsRaise(ai, raiseChance(round, s, laid, rng), rng) };
     }
     return action;
   });

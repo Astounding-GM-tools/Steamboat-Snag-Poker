@@ -13,7 +13,7 @@ import { CUES } from '../../cues';
 /** What's said at noon (noon.cue) and on the climb (climb.cue), at the tables and over the map. */
 const NOON = readPlace(CUES.noon);
 const CLIMB = readPlace(CUES.climb);
-import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CAMPBELL_STRENGTH, CHAIN_STRENGTH, ELLIE_HELM, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
+import { CLIMB_HANDS, GAYLORD_BINGO_DAYS, MORNING_ENTRY, NOON_ENTRY, CAMPBELL_STRENGTH, CHAIN_STRENGTH, ELLIE_PILOT, LONG_REACH_STRENGTH, TOURNAMENT_HANDS } from '../../numbers';
 
 /** Where a day lost at the Games goes on from. */
 const DAY_OVER = 'dayOver';
@@ -110,7 +110,7 @@ const CASTS = {
   longReach: [
     chain('louie', [TROUBLE.bustedBoiler, TROUBLE.fatigue, TROUBLE.brokenPaddle], LONG_REACH_STRENGTH),
     chain('smith', [TROUBLE.twistedCrankshaft, TROUBLE.brokenPole, TROUBLE.brokenHeart], LONG_REACH_STRENGTH),
-    { id: 'ellie', ai: 'swashbuckler', money: 0, pilot: ELLIE_HELM, ally: true },
+    { id: 'ellie', ai: 'swashbuckler', money: 0, pilot: ELLIE_PILOT, ally: true },
   ] as Rival[],
 };
 

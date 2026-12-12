@@ -52,8 +52,8 @@ export interface Rival {
   obstacle?: boolean;
   /** On the Captain's side, against the obstacles (Ellie on the Long Reach): a pot it wins isn't lost to the river. */
   ally?: boolean;
-  /** A pilot at your wheel (Ellie): her stack is the crew's Power, and this much more for each tier of helm above stock (`pilotStack`), not `money`. */
-  pilot?: number;
+  /** A pilot at your wheel (Ellie): her stack is reckoned from the boat's helm and Control (`pilotStack`), not `money`. */
+  pilot?: Pilot;
   /** Snags they hand on to someone else at the table (engine `passes`). */
   passes?: Pass[];
 }
@@ -569,13 +569,24 @@ export function controlToday(state: JourneyState): number {
   return shipControl(state.crew, state.stations, state.parts) + state.comfort + (state.fed ?? 0);
 }
 
+/** How a pilot at the wheel is reckoned (`pilotStack`): what she comes in with, her helm's worth by the tier, and her read of the deck. */
+export interface Pilot {
+  base: number;
+  perTier: number;
+  reads: number;
+}
+
 /**
- * A pilot at the Captain's wheel (Ellie on the Long Reach): she comes in as strong as the crew (the morning's
- * Power: rest and supper count), and a better helm makes her more (`perTier` for each tier above stock: the
- * Hydraulic Control System, and later Cybernetic Fine-Tuning). Never useless; only better at a better wheel.
+ * A pilot at the Captain's wheel (Ellie on the Long Reach): she comes in with her `base`, a better helm makes her more
+ * (`perTier` for each tier above stock: the Hydraulic Control System, and later Cybernetic Fine-Tuning), and she makes
+ * the most of a well-run deck: `reads` for each point the hands on deck give it, and the rest of today's Control (rest,
+ * last night's supper, the buttons won off the crew at the deck game) counted once, as anyone would (tripled, a deck
+ * game cleaned out the night before made her twice the pilot she is). The boiler and the engine are nothing to her.
+ * Never useless; only better on a better-run boat.
  */
-export function pilotStack(state: JourneyState, perTier: number): number {
-  return morningStrength(state) + perTier * Math.max(0, state.parts.rudder - 1);
+export function pilotStack(state: JourneyState, pilot: Pilot): number {
+  const deck = shipControl(state.crew, state.stations, state.parts);
+  return pilot.base + pilot.perTier * Math.max(0, state.parts.rudder - 1) + pilot.reads * deck + (controlToday(state) - deck);
 }
 
 /** Tomorrow morning's Control: who'll stand at the deck, and tonight's supper. */
@@ -1075,7 +1086,13 @@ export function buy(prev: JourneyState, story: StoryDef, itemId: string, choice:
     state.comfort += e.comfort;
     state.strength += e.comfort;
   }
-  if (e.tomorrow) state.tomorrow += e.tomorrow;
+  // A good meal (the author's): the crew are the stronger for it today as well as tomorrow morning, Power and Control
+  // both, as a hire lasts the day they sign on and the next; and at tonight's deck game they sit down the richer.
+  if (e.tomorrow) {
+    state.tomorrow += e.tomorrow;
+    state.strength += e.tomorrow;
+    state.fed = (state.fed ?? 0) + e.tomorrow;
+  }
   // A spare replaces what's broken, if it is already.
   if (e.spare !== undefined) {
     const k = state.snags.findIndex((j) => j.index === e.spare);
@@ -1133,6 +1150,11 @@ export function mended(prev: JourneyState, story: StoryDef): JourneyState {
 /** Sits the encounter down: you, and whoever you're playing. */
 /** What each at the deck game brings, the Captain too (not the day's Power: what's turned in with goes to tomorrow's). */
 const DECK_STACK = 12;
+/**
+ * What each of the crew brings to the deck game: the same as the Captain, and a fed crew more (a meal bought today
+ * is tomorrow's strength too, so what's waiting for tomorrow, before the game's added to it): more to win off them.
+ */
+export const deckStack = (state: JourneyState): number => DECK_STACK + state.tomorrow;
 
 /** The other tables are played out unseen, for real: AIs against AIs, to the last one with money. */
 function drawTables(state: JourneyState, step: Extract<Step, { type: 'draw' }>) {
@@ -1229,7 +1251,7 @@ function seat(state: JourneyState, def: EncounterDef) {
   const taken = new Set(me.jokers.map((j) => j.id));
   const rivals =
     def.rivals === 'crew'
-      ? deckCrew(state).map((id) => ({ id, ai: CREW[id].ai, money: DECK_STACK, fixes: FIXABLE }))
+      ? deckCrew(state).map((id) => ({ id, ai: CREW[id].ai, money: deckStack(state), fixes: FIXABLE }))
       : def.rivals.map((r) => ({
           id: r.id,
           ai: r.ai,

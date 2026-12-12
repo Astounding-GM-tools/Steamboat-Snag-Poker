@@ -47,8 +47,14 @@ export const CHAIN_STRENGTH = 35;
 export const CAMPBELL_STRENGTH = 60;
 /** The Long Reach's two, Louie and Smith: far deeper, all power and fury (with Ellie on your side, 35 each was a pushover). */
 export const LONG_REACH_STRENGTH = 100;
-/** Ellie at the wheel on the Long Reach: as strong as the crew, and this much more with the Hydraulic Control System (pilotStack), filled again for every push. */
-export const ELLIE_HELM = 25;
+/**
+ * Callie (Ellie) at the wheel on the Long Reach (pilotStack), filled again for every push: she comes in with `base` (a
+ * stock boat's crew, as she always did), `perTier` more for each tier of helm above stock (the Hydraulic Control
+ * System), and `reads` for every point the hands on deck give the boat's Control: a pilot reads a well-run deck as no
+ * deckhand can (Willie out of the galley onto the deck); the rest of it (a supper, the deck game's buttons) once.
+ * Nothing done, she's as she was; everything done, she's worth twice that or more. Found out, never told.
+ */
+export const ELLIE_PILOT = { base: 18, perTier: 25, reads: 3 };
 /** A push goes on till one side has nothing left; this is only so it can't go on for ever. (What a failed push wore off the river stays worn off.) */
 export const CLIMB_HANDS = 60;
 /** The strength Gus would call ready. */

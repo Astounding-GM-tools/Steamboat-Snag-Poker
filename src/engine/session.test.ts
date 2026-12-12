@@ -97,6 +97,42 @@ describe('an ally at an attrition table', () => {
   });
 });
 
+describe('an ally at a raising table (Callie on the Long Reach)', () => {
+  it('takes her own side\'s raise as the signal: never raises over it, and folds to it', () => {
+    const config = { ...DEFAULT_CONFIG, attrition: true, raising: true };
+    let raised = 0;
+    for (let seed = 1; seed <= 60 && raised < 5; seed++) {
+      const rng = new Rng(seed);
+      let s = newSession(seed, [{ id: 'captain', money: 60 }, { id: 'ellie', ai: 'swashbuckler', money: 200, ally: true }, { id: 'chain', ai: 'griefer', money: 200, obstacle: true }], config);
+      const ellie = s.seated.indexOf(1);
+      for (let hand = 0; hand < 6 && s.phase !== 'over'; hand++) {
+        let captainRaised = false;
+        while (s.phase === 'hand') {
+          const owed = waitingFor(s);
+          if (!owed.length) {
+            s = playOn(s);
+            continue;
+          }
+          const legal = legalActions(s.round!, owed[0]);
+          // (The Captain raises on the River whenever the rules let them: a hand laid, the raise on it.)
+          const compose = legal.find((a) => a.type === 'compose' && a.jokers === 0 && a.cardIds.length > 0);
+          if (compose && s.round!.street === 2) {
+            captainRaised = true;
+            s = submit(s, owed[0], { ...compose, raise: true } as typeof compose);
+          } else s = submit(s, owed[0], rng.pick(legal));
+        }
+        if (captainRaised && ellie >= 0 && s.round!.raisers.length) {
+          raised++;
+          expect(s.round!.raisers).not.toContain(ellie);
+          expect(s.round!.seats[ellie].folded).toBe(true);
+        }
+        if (s.phase === 'handEnd') s = nextSessionHand(s);
+      }
+    }
+    expect(raised).toBeGreaterThan(0);
+  });
+});
+
 describe('a seat that hands a snag on', () => {
   it('never ends a hand holding both: the one goes to whoever it is meant for, even out of the game', () => {
     for (let seed = 1; seed <= 40; seed++) {

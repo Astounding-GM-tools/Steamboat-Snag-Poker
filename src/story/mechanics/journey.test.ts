@@ -24,6 +24,8 @@ import {
   canCastOff,
   castOff,
   controlToday,
+  pilotStack,
+  deckStack,
   morningControl,
   morningStrength,
   tableSnagsAfter,
@@ -66,6 +68,7 @@ import {
   STORY_CONFIG,
 } from './journey';
 import { BOAT, shipControl, shipStrength } from './boat';
+import { ELLIE_PILOT } from '../numbers';
 import { HOLD_SIZES, buyPrice, forSale, holdSize, holdWorth, sellPrice, stockOf, type Crate } from './cargo';
 import { Rng } from '../../engine/rng';
 import { newSession, nextSessionHand, submit, type TableSession } from '../../engine/session';
@@ -1029,6 +1032,14 @@ describe('a good supper', () => {
     const next = castOff(fed, story);
     expect(controlToday(next)).toBe(before + 4);
   });
+
+  it('makes the crew stronger the same day too, Power and Control, as a hire does; and richer at that evening\'s deck game', () => {
+    const s = newJourney(1, story, { purse: 100, coal: 2 });
+    const fed = buy(s, story, 'food');
+    expect(fed.strength).toBeGreaterThan(s.strength);
+    expect(controlToday(fed)).toBeGreaterThan(controlToday(s));
+    expect(deckStack(fed)).toBeGreaterThan(deckStack(s));
+  });
 });
 
 describe('hired hands', () => {
@@ -1548,5 +1559,30 @@ describe('nobody stays stuck', () => {
       expect(s.encounter?.def.id).toBe('sandbar');
       expect(s.mornings).toBe(k + 1);
     }
+  });
+});
+
+describe('a pilot at the wheel (Callie on the Long Reach)', () => {
+  const plain = (): JourneyState => newJourney(1, RIVER, RIVER_START);
+  const helm = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, rudder: 2 } });
+
+  it('comes in as she always did with nothing done to the boat', () => {
+    expect(controlToday(plain())).toBe(0);
+    expect(pilotStack(plain(), ELLIE_PILOT)).toBe(ELLIE_PILOT.base);
+  });
+
+  it('is worth more at a better helm, more again with a hand on deck and a supper inside them, and nothing to her the boiler or the engine', () => {
+    const helmed = helm(plain());
+    const deck = setStation(helmed, 'willie', 'deck');
+    const supped = { ...deck, fed: 4 };
+    const [a, b, c] = [pilotStack(helmed, ELLIE_PILOT), pilotStack(deck, ELLIE_PILOT), pilotStack(supped, ELLIE_PILOT)];
+    expect(a).toBeGreaterThan(pilotStack(plain(), ELLIE_PILOT));
+    expect(b).toBeGreaterThan(a);
+    expect(c).toBeGreaterThan(b);
+    // (The deck is hers to read: each point of Control worth more to her than to the boat.)
+    expect(b - a).toBeGreaterThan(controlToday(deck) - controlToday(helmed));
+    const fitted = { ...supped, parts: { ...supped.parts, boiler: 2 as const, engine: 2 as const } };
+    expect(pilotStack(fitted, ELLIE_PILOT)).toBe(c);
+    expect(morningStrength(fitted)).toBeGreaterThan(morningStrength(supped));
   });
 });

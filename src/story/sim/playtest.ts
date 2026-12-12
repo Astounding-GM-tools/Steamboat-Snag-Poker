@@ -17,7 +17,8 @@ import { chooseAction, viewFor, type SeatView } from '../../engine/ai';
 import type { AiId } from '../../engine/characters';
 import type { RulesConfig } from '../../engine/config';
 import { Rng } from '../../engine/rng';
-import { legalActions, type Action } from '../../engine/round';
+import { canRaise, legalActions, type Action, type RoundState } from '../../engine/round';
+import { raiseChance, wantsRaise } from '../../engine/raise';
 import { RIVER, RIVER_START } from '../river';
 import {
   ITEMS,
@@ -36,6 +37,9 @@ import {
   meetOnRiver,
   morningStrength,
   setPieceDue,
+  setStation,
+  pilotStack,
+  controlToday,
   laneCrateFlag,
   laneCratesNow,
   myMoveOwed,
@@ -113,7 +117,7 @@ export function typingSeconds(text: string, rng?: Rng): number {
 
 // --- Personas -----------------------------------------------------------------------------------
 
-export type PersonaId = 'careful' | 'loose' | 'novice' | 'reckless' | 'savvy';
+export type PersonaId = 'careful' | 'loose' | 'novice' | 'reckless' | 'savvy' | 'nerd';
 
 export interface Persona {
   id: PersonaId;
@@ -135,6 +139,12 @@ export interface Persona {
   sellsCoal?: boolean;
   /** A hand's seconds on the river (APPROX: a person reading the talk and choosing). */
   handSeconds: (rng: Rng) => number;
+  /**
+   * Has worked out the pilot (the nerd): Willie moved out of the galley onto the deck, the Hydraulic Control System
+   * bought once the boiler and engine are (when there's the money), a supper before the climb, and the signals at
+   * the Long Reach's table (fold to Callie's raise; raise on a good River hand, and she steps aside).
+   */
+  pilotTricks?: boolean;
 }
 
 const normalHands = (rng: Rng) => (rng.int(12) === 0 ? 90 + rng.int(150) : 25 + rng.int(35));
@@ -146,6 +156,8 @@ export const PERSONAS: Record<PersonaId, Persona> = {
   novice: { id: 'novice', table: 'stubborn', standPat: true, dockFee: 'pay', depot: 'play', ready: 0, upgrades: true, saloonAt: Infinity, handSeconds: normalHands },
   savvy: { id: 'savvy', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: Infinity, sellsCoal: true, handSeconds: normalHands },
   reckless: { id: 'reckless', table: 'swashbuckler', dockFee: 'snag', depot: 'play', ready: 0, upgrades: false, saloonAt: 0, handSeconds: quickHands },
+  // The careful captain who's worked the boat out (pilotTricks): the same hands, and the deck set for Callie.
+  nerd: { id: 'nerd', table: 'careful', dockFee: 'snag', depot: 'learn', ready: READY_STRENGTH, upgrades: true, saloonAt: 30, handSeconds: normalHands, pilotTricks: true },
 };
 
 // --- The record ---------------------------------------------------------------------------------
@@ -215,7 +227,7 @@ export interface RunRecord {
   lowestPurse: number;
   /** The Games: days queued, mornings won, noons won; the climb: pushes, and how each stage went. */
   tournaments: number;
-  pushes: { stage: string; strength: number; taken: number; cleared: boolean }[];
+  pushes: { stage: string; strength: number; taken: number; cleared: boolean; pilot?: number; control?: number; willie?: string; rudder?: number }[];
   climbs: number;
   turnedBack: number;
   /** Anything that looked wrong along the way (impossible states). */
@@ -315,6 +327,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     oddities: [],
   };
   let s = newJourney(seed, story, opts.start ?? RIVER_START);
+  // (Willie's galley makes nothing until there's a stove; on deck he's the best hand aboard.)
+  if (persona.pilotTricks) s = setStation(s, 'willie', 'deck');
   let lastMornings = s.mornings;
   let departed = false;
   let depotVisits = 0;
@@ -340,10 +354,20 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
   const troubles = (st: JourneyState) => st.snags.filter((j) => snagDef(j.index).kind === 'trouble').map((j) => j.index);
   const tally = (id: string, k: 'played' | 'solved' | 'failed') => ((rec.encounters[id] ??= { played: 0, solved: 0, failed: 0 })[k] += 1);
 
-  /** The captain's move at a table. */
-  function move(view: SeatView, config: RulesConfig, encId: string): Action {
+  /** The captain's move at a table (`allies`: the seats on the Captain's side, Callie on the Long Reach). */
+  function move(view: SeatView, config: RulesConfig, encId: string, round?: RoundState, seat = 0, allies: number[] = []): Action {
+    // The pilot worked out (the nerd): a raise from Callie says she's got it, so step aside; a raise of your own says
+    // the same to her, so lay a good hand with one on it.
+    const reads = persona.pilotTricks && round && allies.length > 0;
     // (At a high rollers' table, Bettendorf's: facing a raise, match it.)
-    if (view.street === 3) return { type: 'match' };
+    if (view.street === 3) return reads && round!.raisers.some((k) => allies.includes(k)) ? { type: 'fold' } : { type: 'match' };
+    if (reads && view.composing && config.raising) {
+      const action = chooseAction(persona.table, view, config, rng);
+      if (action.type !== 'compose') return action;
+      const hand = round!.seats[seat].hand;
+      const laid = [...action.cardIds.map((id) => hand.find((c) => c.id === id)!), ...Array.from({ length: action.jokers }, () => null)];
+      return { ...action, raise: canRaise(round!, seat, action.jokers, config) && wantsRaise(persona.table, raiseChance(round!, seat, laid, rng), rng) };
+    }
     const throwIt = encId === 'depot' && persona.depot === 'learn' && depotVisits > 1;
     if (throwIt) {
       // Worked out what the foreman wants: stand pat, never fold, play nothing of your own.
@@ -551,6 +575,8 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
     if (persona.upgrades) {
       if (canBuy(s, story, 'boilerOverhaul') && s.purse >= ITEMS.boilerOverhaul.price + MORNING_ENTRY) purchase('boilerOverhaul');
       if (s.upgrades.includes('boilerOverhaul') && canBuy(s, story, 'engineOverhaul') && s.purse >= ITEMS.engineOverhaul.price + MORNING_ENTRY) purchase('engineOverhaul');
+      // (The nerd: the helm too, once the careful captain's shopping is done and there's the money for it.)
+      if (persona.pilotTricks && upgraded() && canBuy(s, story, 'helmOverhaul') && s.purse >= ITEMS.helmOverhaul.price + MORNING_ENTRY) purchase('helmOverhaul');
       const tomorrow = s.time === 'afternoon' && s.coal >= CLIMB_COAL && s.upgrades.includes('boilerOverhaul');
       if (tomorrow && canBuy(s, story, 'fireman') && s.purse >= ITEMS.fireman.price + MORNING_ENTRY) purchase('fireman');
       if (tomorrow && s.tomorrow === 0 && canBuy(s, story, 'food') && s.purse >= ITEMS.food.price + MORNING_ENTRY) purchase('food');
@@ -616,7 +642,15 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
         const piles = e.def.rivals !== 'crew' ? e.def.rivals.filter((r) => r.obstacle) : [];
         const was = piles.reduce((a, r) => a + r.money, 0);
         const left = piles.reduce((a, r) => a + Math.max(0, e.session.seats.find((p) => p.id === r.id)?.money ?? 0), 0);
-        rec.pushes.push({ stage, strength: morningStrength(s), taken: was ? 1 - left / was : 0, cleared: e.outcome === 'solved' });
+        // (A pilot at the wheel: what she sat down with, and what the deck gave her.)
+        const pilot = e.def.rivals !== 'crew' ? e.def.rivals.find((r) => r.pilot) : undefined;
+        rec.pushes.push({
+          stage,
+          strength: morningStrength(s),
+          taken: was ? 1 - left / was : 0,
+          cleared: e.outcome === 'solved',
+          ...(pilot?.pilot ? { pilot: pilotStack(s, pilot.pilot), control: controlToday(s), willie: s.stations.willie, rudder: s.parts.rudder } : {}),
+        });
         if (stage === 'molineChain' && (step.attempt ?? 1) === 1) rec.climbs++;
       }
       // The dock fee played for: whoever holds the bill when the hands are done settles it (the UI marks which).
@@ -645,7 +679,9 @@ export function playVoyage(seed: number, persona: Persona, opts: PlayOptions = {
       }
       const me = mySeatAt(e);
       if (s.river && !step.stuck && !creep) creep = { seconds: 0 };
-      if (myMoveOwed(s)) s = playEncounter(s, move(viewFor(e.session.round!, me, e.session.config), e.session.config, id));
+      // (The Captain's side: an ally at the table, and who sits where.)
+      const allies = e.session.seated.flatMap((i, k) => (e.session.seats[i].ally ? [k] : []));
+      if (myMoveOwed(s)) s = playEncounter(s, move(viewFor(e.session.round!, me, e.session.config), e.session.config, id, e.session.round!, me, allies));
       else s = playEncounter(s, null);
       return;
     }
