@@ -29,7 +29,7 @@ import { isJoker, jokerCard, type JokerCard } from './cards';
 import type { AiId } from './characters';
 import { DEFAULT_CONFIG, type RulesConfig } from './config';
 import { Rng } from './rng';
-import { HIGH_ROLLERS_FEES, createRound, isLegal, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
+import { HIGH_ROLLERS_FEES, canRaise, createRound, isLegal, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
 import { raiseChance, wantsMatch, wantsRaise } from './raise';
 
 export interface SessionSeat {
@@ -167,7 +167,7 @@ export function submit(prev: TableSession, seat: number, action: Action): TableS
     return session;
   }
   if (!waitingFor(prev).includes(seat)) throw new Error(`Seat ${seat} has no move owed`);
-  if (!isLegal(prev.round!, seat, action)) throw new Error(`Illegal move for seat ${seat}: ${JSON.stringify(action)}`);
+  if (!isLegal(prev.round!, seat, action, prev.config)) throw new Error(`Illegal move for seat ${seat}: ${JSON.stringify(action)}`);
   const session = clone(prev);
   session.pending[seat] = action;
   if (waitingFor(session).length) return session;
@@ -201,7 +201,7 @@ function resolve(session: TableSession): TableSession {
     const action = chooseAction(ai, viewFor(round, s, session.config), session.config, rng);
     if (action.type === 'compose' && round.raise) {
       const laid = [...action.cardIds.map((id) => seat.hand.find((c) => c.id === id)!), ...Array.from({ length: action.jokers }, () => null)];
-      return { ...action, raise: wantsRaise(ai, raiseChance(round, s, laid, rng), rng) };
+      return { ...action, raise: canRaise(round, s, action.jokers, session.config) && wantsRaise(ai, raiseChance(round, s, laid, rng), rng) };
     }
     return action;
   });
@@ -240,10 +240,10 @@ function settle(session: TableSession) {
     // (One of the Captain's side won: the whole side takes back its own.)
     const keep = keepsOwn(session);
     round.seats.forEach((_, k) => {
-      const own = round.bets[k] + res.forfeit[k];
+      const own = round.bets[k];
       res.share[k] = res.winners.includes(k) ? Math.min(res.share[k], own) : keep.includes(k) ? own : 0;
       // (The story's volunteers: a loss in a covered hand is given back.)
-      const lost = round.bets[k] + res.forfeit[k] - res.share[k];
+      const lost = round.bets[k] - res.share[k];
       if (lost > 0 && at(k).cover?.includes(session.hand)) {
         res.share[k] += lost;
         covered.push(k);
@@ -252,7 +252,7 @@ function settle(session: TableSession) {
   }
   round.seats.forEach((seat, k) => {
     const p = at(k);
-    p.money += res.share[k] - round.bets[k] - res.forfeit[k];
+    p.money += res.share[k] - round.bets[k];
     // A fixer says so when one of theirs comes to them (new this hand), and holds it like any snag, by the rules.
     const fixes = p.fixes ?? [];
     const had = p.jokers.filter((j) => fixes.includes(j.index)).length;

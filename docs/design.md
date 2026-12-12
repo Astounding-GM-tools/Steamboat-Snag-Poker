@@ -84,9 +84,10 @@ selectable in the balance simulation. The game itself always plays
    cards automatically fill the rest. No pre-selection: choosing is your job.
    Tapping nothing plays the board alone (legal, close to folding).
 4. **Showdown:** the best hand wins. Every snag the winner *chose to play*
-   goes to the loser, along with any community snags. Every snag the
-   *loser* risked costs them a **forfeit** (🔧 default $5 each), paid to the
-   winner: sneaking snags into a weak hand is no longer free. There is no automatic
+   goes to the loser, along with any community snags. Every snag a captain
+   plays is a wager: its **forfeit** (🔧 default $5 each) goes into the pot as
+   the hand is laid, so the winner takes it back with the pot and a loser has lost
+   it: sneaking snags into a weak hand is no longer free. There is no automatic
    shedding — betting hands on snags is how the game is won or lost.
 
 The shape of a hand decides how many snags it can carry:
@@ -133,13 +134,26 @@ felt, and the winner takes it (dead level, it rides: see Hand ranking).
   face the music and take the snags if you've come this far): the
   other captain takes the pot; you keep your snags (including any fished this
   crossing); community snags go back into the deck.
-- **Forfeit:** each snag in a losing hand still costs $5, paid to the winner.
+- **Forfeit:** each snag played is a $5 wager, into the pot as the hand is laid
+  (as far as the purse goes). The bet stands, whatever happens after: a winner takes
+  it back with the pot, a loser has lost it, one who folds to a raise has lost it
+  too, and on a tie it rides with the pot (a decision, 2026-12-12: "the wager was
+  made, then circumstances changed but the bet stands; that is the nature of a bet").
+- **The River raise** (a high rollers' table): one raise, three times the table ante,
+  times the stakes; the rest match it or fold. **No raising on credit:** with nothing
+  of your own left after your snags' stake (all in, or playing on what the house
+  lent you), you may match a raise but not start one. The AI captains too.
 - **All in:** nobody pays more than they have. Short of the price (the
   ante, a fee, a forfeit), you put in everything and play on; the pot holds
   only real money. End a crossing with nothing left and you are busted.
 
-The pot sits left of the board; coins fly in from each side as captains pay,
-and every button shows its price ("Discard 2 · $4").
+The pot sits left of the board; coins fly in from each side as captains pay.
+The buttons say only what they do (Swap, Call, Raise): what your move puts in is
+set out as coins on **your pile**, over your snags, before you make it (the fee,
+your swaps as you tap them, a match, your snags' stake, a raise once you've
+pressed Raise; Raise takes two short presses, Back between them takes the coins
+home). Made, the move's coins fly on from the pile to the pot; the antes go
+straight in at the deal.
 
 **No way out before the Flop (a decision, 2026-12-12).** The ante clinks
 straight to the pot at the deal: the cost of being in the game, asking nothing
@@ -172,8 +186,8 @@ There are no split pots. Dead level, nothing is settled and the same hand goes o
 Two, for the seats that tied, a fresh deck and a fresh deal, the antes in again. Tie
 again and it rides again, as often as it takes (Part Three, then Still Riding).
 
-- **Out of it:** whoever lost the showdown pays their forfeit into the pot, keeps their
-  own snags and sits out the rest. All they put in stays in the pot.
+- **Out of it:** whoever lost the showdown keeps their own snags (their stake on them is
+  in the pot already) and sits out the rest. All they put in stays in the pot.
 - **The snags ride with the pot:** what the tied seats staked, and the board's. At the
   end the loser takes the lot.
 - **Folding is losing:** fold from a riding pot and the snags are yours, as the first

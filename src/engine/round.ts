@@ -56,7 +56,7 @@ export interface RoundResult {
   hands: (HandValue | null)[];
   /** Everything paid in. */
   pot: number;
-  /** What each seat takes from the pot (and the forfeits). */
+  /** What each seat takes from the pot (the snags' forfeits are in it). */
   share: number[];
   /** The seat that takes the snags: the weakest hand still in, or whoever folded first from a riding pot; null on a tie, or when the hand ended in folds. */
   weakest: number | null;
@@ -64,8 +64,6 @@ export interface RoundResult {
   dumped: JokerCard[];
   /** Snags at stake on the board: the weakest hand takes them too. */
   boardTaken: JokerCard[];
-  /** Forfeits paid by each seat (losers who played snags), to the winners. */
-  forfeit: number[];
   /** The hand ended because everyone else folded. */
   byFolds: boolean;
   /** Dead level: nothing is settled, and the winners play on for the pot (`rideOn`). */
@@ -276,9 +274,21 @@ export function roundLeft(round: RoundState, seat: number): number {
   return Math.max(0, (round.purses?.[seat] ?? Infinity) - round.bets[seat]);
 }
 
-/** What a seat forfeits for losing with `snags` snags in its hand: so much a snag, as far as its purse goes (a lesson without a pot, nothing). */
+/**
+ * What a seat stakes on the snags in its hand: so much a snag, as far as its purse goes (a lesson without a pot,
+ * nothing). Staking a snag is a wager: it goes into the pot with the hand, and the bet stands, whatever happens after
+ * (a winner takes it back with the pot; a loser, or one who folds to a raise, has lost it; a tie lets it ride).
+ */
 export function forfeitFor(round: RoundState, seat: number, snags: number, config: RulesConfig): number {
   return round.potMode ? Math.min(snags * (config.jokerForfeit ?? 0), roundLeft(round, seat)) : 0;
+}
+
+/**
+ * A hand laid with this many snags may be raised on: only with money of your own left after the snags' stake (no
+ * raising on credit: all in, or playing on what the house lent you, you may match a raise but not start one).
+ */
+export function canRaise(round: RoundState, seat: number, snags: number, config: RulesConfig): boolean {
+  return round.raise > 0 && roundLeft(round, seat) - forfeitFor(round, seat, snags, config) > 0;
 }
 
 /** The fee to see the next street (1 the Turn, 2 the River), at this table's stakes. */
@@ -319,13 +329,13 @@ export function subsets<T>(items: readonly T[]): T[][] {
   return out.sort((a, b) => a.length - b.length);
 }
 
-export function isLegal(round: RoundState, seat: number, action: Action): boolean {
+export function isLegal(round: RoundState, seat: number, action: Action, config: RulesConfig): boolean {
   const s = round.seats[seat];
   if (s.folded || round.result) return false;
   if (action.type === 'fold') return canFold(round, seat);
   if (round.street === 3) return action.type === 'match' && isAnswering(round, seat);
   if (action.type === 'match') return false;
-  if (action.type === 'compose' && action.raise && !round.raise) return false;
+  if (action.type === 'compose' && action.raise && !canRaise(round, seat, action.jokers, config)) return false;
   if (action.type !== (isComposing(round) ? 'compose' : 'draw')) return false;
   const ids = action.cardIds;
   if (new Set(ids).size !== ids.length || !ids.every((id) => s.hand.some((c) => c.id === id))) return false;
@@ -346,7 +356,7 @@ export function resolveStreet(round: RoundState, actions: (Action | null)[], con
   const moving = movers(round);
   for (const i of moving) {
     const a = actions[i];
-    if (!a || !isLegal(round, i, a)) throw new Error(`Illegal or missing move for seat ${i}: ${JSON.stringify(a)}`);
+    if (!a || !isLegal(round, i, a, config)) throw new Error(`Illegal or missing move for seat ${i}: ${JSON.stringify(a)}`);
   }
   const record = () => round.history.push({ street: round.street, actions: round.seats.map((_, i) => (moving.includes(i) ? actions[i] : null)) });
   const folding = moving.filter((i) => actions[i]!.type === 'fold');
@@ -368,6 +378,8 @@ export function resolveStreet(round: RoundState, actions: (Action | null)[], con
     const a = actions[i];
     const s = round.seats[i];
     if (!a || s.folded || !moving.includes(i)) continue;
+    // A hand laid with snags stakes their forfeit first (then the raise, from what's left).
+    if (a.type === 'compose') round.bets[i] += forfeitFor(round, i, a.jokers, config);
     round.bets[i] += Math.min(actionCost(round, i, a, config), roundLeft(round, i));
     if (a.type === 'compose' && a.raise) round.raisers.push(i);
     if (a.type === 'draw') {
@@ -409,9 +421,9 @@ export function foldedSeat(round: RoundState): number | null {
 
 const potOf = (round: RoundState) => round.bets.reduce((a, b) => a + b, 0);
 
-/** The pot (and the forfeits) split among the winners; the odd coins to the earliest of them in seat order. */
-function shares(round: RoundState, winners: number[], forfeits: number): number[] {
-  const total = potOf(round) + forfeits;
+/** The pot split among the winners; the odd coins to the earliest of them in seat order. */
+function shares(round: RoundState, winners: number[]): number[] {
+  const total = potOf(round);
   const share = round.seats.map(() => 0);
   const each = Math.floor(total / winners.length);
   winners.forEach((i) => (share[i] = each));
@@ -428,11 +440,10 @@ function endByFolds(round: RoundState, winners: number[]) {
     winners,
     hands: round.seats.map(() => null),
     pot: potOf(round),
-    share: shares(round, winners, 0),
+    share: shares(round, winners),
     weakest: taker,
     dumped: taker === null ? [] : staked,
     boardTaken: [],
-    forfeit: round.seats.map(() => 0),
     byFolds: true,
     returnedToPool: [...round.deck.filter(isJoker), ...round.community.filter(isJoker)],
   };
@@ -450,7 +461,7 @@ function showdown(round: RoundState, config: RulesConfig) {
   // Dead level: nothing is settled, and the pot rides.
   if (round.potMode && winners.length > 1) {
     const none = round.seats.map(() => 0);
-    round.result = { winners, hands, pot: potOf(round), share: none, weakest: null, dumped: [], boardTaken: [], forfeit: none, byFolds: false, returnedToPool: [], rides: true };
+    round.result = { winners, hands, pot: potOf(round), share: none, weakest: null, dumped: [], boardTaken: [], byFolds: false, returnedToPool: [], rides: true };
     return;
   }
   // The weakest hand still in (on a tie, the one acting earliest this hand); from a riding pot, whoever folded first: folding is losing.
@@ -458,8 +469,6 @@ function showdown(round: RoundState, config: RulesConfig) {
 
   const played = round.seats.map((s) => s.played.filter(isJoker));
   const boardSnags = round.community.filter(isJoker);
-  // A loser's forfeits, as far as its purse goes (a lesson without a pot has none).
-  const forfeit = round.seats.map((_, i) => (losers.includes(i) ? forfeitFor(round, i, played[i].length, config) : 0));
   // A winner's played snags (and the board's, and any that rode with the pot) go to the weakest hand; a loser keeps its own.
   // If everyone still in tied (only without a pot), there's no weakest: each keeps its own, and the board's go back to the pool.
   const dumped = weakest === null ? [] : [...winners.flatMap((i) => played[i]), ...(round.staked ?? [])];
@@ -473,11 +482,10 @@ function showdown(round: RoundState, config: RulesConfig) {
     winners,
     hands,
     pot: potOf(round),
-    share: shares(round, winners, forfeit.reduce((a, b) => a + b, 0)),
+    share: shares(round, winners),
     weakest,
     dumped,
     boardTaken,
-    forfeit,
     byFolds: false,
     returnedToPool: [...round.deck.filter(isJoker), ...(weakest === null ? boardSnags : [])],
   };
@@ -500,8 +508,8 @@ export function rideOn(round: RoundState, config: RulesConfig) {
     const snags = s.played.filter(isJoker);
     if (res.winners.includes(i)) staked.push(...snags);
     else if (!s.folded) {
+      // (Its snags' stake is in the pot already, and rides with it.)
       s.jokers.push(...snags);
-      round.bets[i] += forfeitFor(round, i, snags.length, config);
       s.folded = true;
     }
     s.hand = [];

@@ -4,7 +4,7 @@ import { chooseAction, viewFor } from './ai';
 import { DEFAULT_CONFIG } from './config';
 import { Rng } from './rng';
 import { baseAnte } from './pot';
-import { RAISE_ANTES, createRound, feeFor, forfeitFor, roundLeft, isAnswering, resolveStreet, rideOn, type Action, type RoundOptions, type RoundPlayer, type RoundState } from './round';
+import { RAISE_ANTES, canRaise, createRound, feeFor, forfeitFor, roundLeft, isAnswering, resolveStreet, rideOn, type Action, type RoundOptions, type RoundPlayer, type RoundState } from './round';
 import { HIGH_ROLLERS_FEES, highRollersResult, mySeat, newHighRollers, nextHighRollersHand, placings, playHighRollers } from './highrollers';
 
 const config = DEFAULT_CONFIG;
@@ -123,6 +123,7 @@ describe('a hand at a table of four', () => {
     const round = table(1, players(4, [0, 1, 0, 1]), 1, unpaired);
     resolveStreet(round, [stand, stand, stand, stand], config);
     resolveStreet(round, [stand, stand, stand, stand], config);
+    const before = [...round.bets];
     // The River: the queens play a snag with their trips; the tens play theirs too; the nines are weakest.
     resolveStreet(
       round,
@@ -140,30 +141,34 @@ describe('a hand at a table of four', () => {
     expect(res.dumped.map((j) => j.id)).toEqual([jokerCard(3).id]); // the winner's snag
     expect(round.seats[0].jokers.map((j) => j.id)).toEqual([jokerCard(3).id]);
     expect(round.seats[3].jokers).toHaveLength(1); // a loser keeps its own…
-    expect(res.forfeit[3]).toBe(config.jokerForfeit); // …and pays for it
-    expect(res.share[1]).toBe(res.pot + config.jokerForfeit);
+    expect(round.bets[3] - before[3]).toBe(config.jokerForfeit); // …and has paid for it, into the pot
+    expect(round.bets[1] - before[1]).toBe(config.jokerForfeit); // (as the winner did, and takes back)
+    expect(res.share[1]).toBe(res.pot);
   });
 });
 
 describe('the forfeit of the snags in a hand', () => {
   const unpaired = [...order.slice(0, 15), '7c', '6d'];
-  const toRiver = (seated: RoundPlayer[], cfg = config) => {
-    const round = createRound(1, seated, [], cfg, new Rng(1), { first: 1, arranged: unpaired, feeDivisors: HIGH_ROLLERS_FEES });
+  const toRiver = (seated: RoundPlayer[], cfg = config, options: RoundOptions = {}) => {
+    const round = createRound(1, seated, [], cfg, new Rng(1), { first: 1, arranged: unpaired, feeDivisors: HIGH_ROLLERS_FEES, ...options });
     resolveStreet(round, [stand, stand, stand, stand], cfg);
     resolveStreet(round, [stand, stand, stand, stand], cfg);
     return round;
   };
-  const river = (snags: number[]) => (['9', 'Q', 'J', 'T'] as const).map((r, seat) => ({ type: 'compose' as const, cardIds: [`${r}h`, `${r}s`, `${r}c`], jokers: snags[seat] }));
+  const river = (snags: number[], raise: boolean[] = []) =>
+    (['9', 'Q', 'J', 'T'] as const).map((r, seat) => ({ type: 'compose' as const, cardIds: [`${r}h`, `${r}s`, `${r}c`], jokers: snags[seat], raise: raise[seat] ?? false }));
 
-  it('staged on the River, it is what a loser pays at the showdown', () => {
+  it('staked with the hand: it goes into the pot as the hand is laid, so much a snag', () => {
     const round = toRiver(players(4, [0, 0, 0, 2]));
     const staged = forfeitFor(round, 3, 2, config);
     expect(staged).toBeGreaterThan(0);
     expect(forfeitFor(round, 3, 1, config)).toBeLessThan(staged); // a snag fewer, less at stake
     expect(forfeitFor(round, 3, 0, config)).toBe(0); // none, nothing
+    const before = [...round.bets];
     resolveStreet(round, river([0, 0, 0, 2]), config);
+    expect(round.bets[3] - before[3]).toBe(staged);
     expect(round.result!.winners).not.toContain(3);
-    expect(round.result!.forfeit[3]).toBe(staged);
+    expect(round.result!.share[3]).toBe(0); // lost
   });
 
   it('a snag that costs nothing stakes nothing', () => {
@@ -178,7 +183,50 @@ describe('the forfeit of the snags in a hand', () => {
     expect(staged).toBe(roundLeft(round, 3));
     expect(staged).toBeLessThan(2 * config.jokerForfeit);
     resolveStreet(round, river([0, 0, 0, 2]), config);
-    expect(round.result!.forfeit[3]).toBe(staged);
+    expect(roundLeft(round, 3)).toBe(0);
+  });
+
+  it('the bet stands: folding to a raise after laying a hand with snags, the stake stays in the pot', () => {
+    const round = toRiver(players(4, [0, 0, 0, 1]), config, { raising: true });
+    const before = [...round.bets];
+    resolveStreet(round, river([0, 0, 0, 1], [true]), config);
+    resolveStreet(round, [null, { type: 'match' }, { type: 'match' }, { type: 'fold' }], config);
+    expect(round.bets[3] - before[3]).toBe(config.jokerForfeit);
+    expect(round.result!.share[3]).toBe(0);
+    expect(round.result!.share.reduce((a, b) => a + b, 0)).toBe(round.result!.pot);
+  });
+
+  it('no raising on credit: with nothing of your own left (all in, or the snags\' stake took the last of it), match a raise but start none', () => {
+    const purses = (left: number) => players(4, [0, 0, 0, 1]).map((p, i) => ({ ...p, money: i === 3 ? left : 100 }));
+    // What seat 3 has put in by the River, so its purse can be cut to just that.
+    const spent = toRiver(purses(100), config, { raising: true }).bets[3];
+    const broke = toRiver(purses(spent), config, { raising: true });
+    expect(roundLeft(broke, 3)).toBe(0);
+    expect(canRaise(broke, 3, 0, config)).toBe(false);
+    expect(() => resolveStreet(broke, river([0, 0, 0, 0], [false, false, false, true]), config)).toThrow();
+    const staked = toRiver(purses(spent + config.jokerForfeit), config, { raising: true });
+    expect(canRaise(staked, 3, 0, config)).toBe(true);
+    expect(canRaise(staked, 3, 1, config)).toBe(false); // the snag's stake takes the last of it
+    // All in, still in: a raise from someone else is matched for nothing more.
+    resolveStreet(broke, river([0, 0, 0, 0], [true]), config);
+    const before = broke.bets[3];
+    resolveStreet(broke, [null, { type: 'match' }, { type: 'match' }, { type: 'match' }], config);
+    expect(broke.bets[3]).toBe(before);
+    expect(broke.seats[3].folded).toBe(false);
+  });
+
+  it('a dead-level showdown: the riders\' stakes ride with the pot', () => {
+    const round = createRound(1, players(2, [1, 1]), [], config, new Rng(1), { arranged: ['As', 'Kd', 'Qc', '2h', '2s', '3h', '3s', '4h', '4s', '8h', '9h'] });
+    const hand = (s: number) => round.seats[s].hand.map((c) => c.id);
+    resolveStreet(round, [stand, stand], config);
+    resolveStreet(round, [stand, stand], config);
+    const before = round.bets[0] + round.bets[1];
+    resolveStreet(round, [{ type: 'compose', cardIds: [hand(0)[0]], jokers: 1 }, { type: 'compose', cardIds: [hand(1)[0]], jokers: 1 }], config);
+    expect(round.result?.rides).toBe(true);
+    expect(round.bets[0] + round.bets[1]).toBe(before + 2 * config.jokerForfeit);
+    const riding = round.bets[0] + round.bets[1];
+    rideOn(round, config);
+    expect(round.bets[0] + round.bets[1]).toBeGreaterThanOrEqual(riding);
   });
 });
 

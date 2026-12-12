@@ -7,6 +7,7 @@
     isAnswering,
     roundLeft,
     forfeitFor,
+    canRaise,
     canFold,
     isComposing,
     feeFor,
@@ -40,7 +41,6 @@
   import { cardPrefs } from './cards.svelte';
   import { CoinFlow, FACE_DOWN_MS, FACE_UP_MS, FLOP_MS, thrownCard } from './coinflow.svelte';
   import { moveLabel, type Currency } from './prices';
-  import CostStack from './CostStack.svelte';
   import { tick, untrack, type Snippet } from 'svelte';
 
   /**
@@ -227,7 +227,7 @@
   );
   /** What you have left to put in this hand: a price beyond it is everything, all in. */
   const left = $derived(me >= 0 ? roundLeft(round, me) : 0);
-  // (Its cost as a stack of coins beside the word, never a figure: CostStack.)
+  // (Its cost is shown on your pile, in coins, never a figure: the buttons say only what they do.)
   const move = $derived(table.proxy ? { label: table.proxy, cost: 0 } : moveLabel({ composing, answering, swaps: tappedCards.length, cost, left, currency: table.currency }));
 
   /** On the River, your hand is laid (Play hand): what's left is to raise, or not (Next). A tap picks it back up. */
@@ -236,6 +236,7 @@
   function tap(card: Card) {
     if (view !== 'choose' || !meIn) return;
     laid = false;
+    raising = false;
     if (isJoker(card) && !composing) return; // Snags can't be thrown away
     if (tapped.includes(card.id)) tapped = tapped.filter((id) => id !== card.id);
     else if (!composing || tapped.length < 5) tapped = [...tapped, card.id]; // A hand is five cards at most
@@ -256,6 +257,7 @@
     if (action?.type === 'draw' && !action.cardIds.length) fire('pat');
     tapped = [];
     laid = false;
+    raising = false;
     // Whoever runs the game has played the street: the table now shows its outcome.
     const r = table.round;
     // Or not yet: other people owe their moves (the phone goes round), and there's nothing to show until they're in.
@@ -299,7 +301,8 @@
     coins.begin();
     try {
       for (let i = 0; i < queue.length; i++) {
-        at = i;
+        // (Never back: a Next tapped meanwhile may have moved it on already, and the money it showed went in once.)
+        at = Math.max(at, i);
         const { seat, action } = queue[i];
         if (action.type === 'draw' && action.cardIds.length) {
           swapping = { seat, drawn: 0 };
@@ -311,7 +314,7 @@
           }
           swapping = null;
         }
-        betsAt = i;
+        betsAt = Math.max(betsAt, i);
         await tick();
         await coins.idle;
         await pause(STEP_MS);
@@ -451,6 +454,8 @@
       handNow = hand;
       tapped = [];
       laid = false;
+      raising = false;
+      pileGone = [];
       before = null;
       queue = [];
       // A hand picked up again after it was over opens at its verdict.
@@ -1014,7 +1019,7 @@
       const payIn = () => {
         for (let j = 0; j < to.length; j++) {
           const s = (round.first + j) % to.length;
-          if (to[s] > from[s]) coins.payIn(s, from[s], to[s]);
+          if (to[s] > from[s]) coins.payIn(s, from[s], to[s], s === me ? pileGone.splice(0) : undefined);
         }
       };
       flown = [...bets];
@@ -1048,8 +1053,8 @@
   });
   /** The table is moving: money in the air, cards being dealt. The buttons wait. */
   const busy = $derived(coins.pending > 0);
-  /** What a seat has paid out this hand (into the pot, and forfeits at the verdict) and won (at the verdict): its purse settles them. */
-  const paidOut = (seat: number) => (settled && round.result ? round.bets[seat] + round.result.forfeit[seat] : antesHeld ? 0 : betOf(seat));
+  /** What a seat has paid into the pot this hand (its snags' stake with it) and won (at the verdict): its purse settles them. */
+  const paidOut = (seat: number) => (settled && round.result ? round.bets[seat] : antesHeld ? 0 : betOf(seat));
   const wonIn = (seat: number) => (settled && round.result ? round.result.share[seat] : 0);
   /** The street the board shows (a new card waits for the replay to end). */
   const streetName = $derived(STREETS[Math.min(boardShown - 3, 2)]);
@@ -1132,50 +1137,72 @@
   const snagsOf = (seat: number) => (view === 'reveal' && before ? before : seen(seat)).seats[seat].jokers;
   const mySnags = $derived(mine ? snagsOf(me) : []);
 
-  // --- Your snags' forfeit, staked ----------------------------------------
+  // --- The pile: what you're putting in -------------------------------------
   /**
-   * The snags in your hand on the River (tapped, then played), until the verdict: what losing with them would
-   * cost you (the engine's rule) is set aside from your purse in a stack over the fan. A snag tapped sends its
-   * coins over, one untapped sends them home; at the verdict they're paid (lost) or home again (won).
+   * What your move would put in, set out over your snags before you make it (the author's "pile"): on the Flop and
+   * the Turn the fee and your swaps, facing a raise the match, on the River your snags' stake (the engine's rule)
+   * and a raise once you've pressed Raise. Each change moves coins between your purse and the pile, coin by coin
+   * (the antes go straight in at the deal: nothing's set out till the cards are dealt). Made, the move's coins wait on the pile until the table has seen it,
+   * then fly on to the pot.
    */
-  const stakedSnags = $derived(!meIn || settled ? 0 : composing && view === 'choose' ? tappedSnags.length : myPlayedSnags.size);
-  const staked = $derived(me >= 0 ? forfeitFor(round, me, stakedSnags, table.config) : 0);
-  let stakeShown = 0;
+  let raising = $state(false);
+  const myStake = $derived(meIn && composing ? forfeitFor(round, me, tappedSnags.length, table.config) : 0);
+  const pending = $derived(
+    !round.potMode || !meIn || table.proxy || view !== 'choose' || !myTurn || dealtHand !== part || antesHeld
+      ? 0
+      : composing
+        ? myStake + (raising ? Math.min(round.raise, left - myStake) : 0)
+        : Math.min(cost, left),
+  );
+  /** Made, but not yet seen by the table (the replay hasn't come to you). */
+  const committed = $derived(me >= 0 && !settled ? Math.max(0, round.bets[me] - betOf(me)) : 0);
+  const pile = $derived(pending + committed);
+  let pileShown = 0;
+  let paidSeen = 0;
+  /** Where the pile's coins stood as they went to the pot: their flights start there (`payIn`). */
+  let pileGone: DOMRect[] = [];
   /** Your purse's coins still on show, in spending order (the next to go first). */
   const purseCoins = () =>
     [...(purseEl(me)?.querySelectorAll<HTMLElement>('.coin[data-d]:not(.spent):not(.held)') ?? [])].sort((a, b) => Number(a.dataset.d) - Number(b.dataset.d));
-  const stakeCoin = (k: number) => rootEl?.querySelector<HTMLElement>(`[data-stake] [data-s="${k}"]`) ?? null;
+  const pileCoin = (k: number) => rootEl?.querySelector<HTMLElement>(`[data-wager] [data-s="${k}"]`) ?? null;
   const coinClass = () => (table.currency === 'buttons' ? 'flying-coin button' : undefined);
   // (Before the screen changes: where the coins that are about to go stood.)
   $effect.pre(() => {
-    const now = staked;
+    const now = pile;
+    const paid = me >= 0 ? betOf(me) : 0;
     untrack(() => {
-      const was = stakeShown;
-      stakeShown = now;
-      if (now === was || coins.still || !round.potMode) return;
+      const was = pileShown;
+      const paying = paid > paidSeen;
+      pileShown = now;
+      paidSeen = paid;
+      if (now === was || !round.potMode) return;
       const gap = 60;
       if (now > was) {
-        // Over to the stack: the purse's next coins, from where they stand, each onto its spot.
+        if (coins.still) return;
+        // Over to the pile: the purse's next coins, from where they stand, each onto its spot.
         const from = purseCoins()
           .slice(0, now - was)
           .map((c) => c.getBoundingClientRect());
         void tick().then(() =>
           from.forEach((rect, i) => {
-            const spot = stakeCoin(was + i);
+            const spot = pileCoin(was + i);
             if (spot) void flyFromRect(rect, spot, i * gap, coinClass());
           }),
         );
-      } else if (!(settled && (round.result?.forfeit[me] ?? 0) > 0)) {
-        // Home again (unless they've just been lost): the top coin first, back onto the purse's next spots.
-        const from = Array.from({ length: was - now }, (_, i) => stakeCoin(now + i)?.getBoundingClientRect() ?? null);
-        void tick().then(() => {
-          const spots = purseCoins().slice(0, was - now);
-          from.forEach((rect, i) => {
-            const spot = spots[i];
-            if (rect && spot) void flyFromRect(rect, spot, (was - now - 1 - i) * gap, coinClass());
-          });
-        });
+        return;
       }
+      const from = Array.from({ length: was - now }, (_, i) => pileCoin(now + i)?.getBoundingClientRect() ?? null);
+      // Paid in: on to the pot, from the pile (the coin flow picks them up, in its turn).
+      if (paying) return void (pileGone = from.filter((r): r is DOMRect => !!r));
+      if (coins.still) return;
+      // Home again: the top coin first, back onto the purse's next spots.
+      void tick().then(() => {
+        const spots = purseCoins().slice(0, was - now);
+        from.forEach((rect, i) => {
+          const spot = spots[i];
+          if (rect && spot) void flyFromRect(rect, spot, (was - now - 1 - i) * gap, coinClass());
+        });
+      });
     });
   });
   const myCall = $derived(preview ? handLabel(preview) : mine && shownTo(me) ? handName(me) : null);
@@ -1393,7 +1420,7 @@
     {/if}
     <div class="my-purse" data-purse={me} bind:this={myPurseEl}>
       {#if mine}
-        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} held={staked} tidy neat={table.neat} />{/if}
+        {#if round.potMode}<Purse amount={purse(me)} start={table.start[me]} showAmount={false} focus={18} label={t('character.captain.you')} keep={table.hand} paid={paidOut(me)} won={wonIn(me)} held={pile} tidy neat={table.neat} />{/if}
         <!-- (Once your cards are coming: before the deal it sat alone, a white dot with nothing beside it.) -->
         {#if dealer === me && holeDealt(me) > 0}<span class="button own" title={t('hr.dealer')}></span>{/if}
         {#if shownTo(me) && myCall}
@@ -1426,7 +1453,7 @@
         discarded={mine.discarded}
         flopDiscards={mine.flopDiscards}
         beckon={beckonCards}
-        {staked}
+        {pile}
       />
     {/if}
   </div>
@@ -1450,12 +1477,18 @@
     {:else if view === 'choose' && myTurn && composing && round.raise && laid}
       <!-- The River, your hand laid: raise on it, or let it stand. Either commits you. -->
       <!-- All in already: nothing left to raise with. -->
-      <button class="ghost" onclick={() => go(true)} data-heavy="true" disabled={left === 0}>{round.raise > left && left > 0 ? t('draw.allIn') : t('hr.raise')}<CostStack amount={round.raise > left && left > 0 ? left : round.raise} currency={table.currency} /></button>
-      <button onclick={() => go()} data-heavy="true">{t('show.next')}</button>
+      <!-- Raise: two short presses, its coins set out on your pile between them (Back takes them home). No raising on credit. -->
+      {#if raising}
+        <button class="ghost" onclick={() => (raising = false)}>{t('draw.back')}</button>
+        <button onclick={() => go(true)}>{round.raise > left - myStake ? t('draw.allIn') : t('hr.raise')}</button>
+      {:else}
+        <button class="ghost" onclick={() => (raising = true)} disabled={!canRaise(round, me, tappedSnags.length, table.config)}>{t('hr.raise')}</button>
+        <button onclick={() => go()} data-heavy="true">{t('show.next')}</button>
+      {/if}
     {:else if view === 'choose' && myTurn && composing && round.raise}
       <!-- The River, first: lay your hand (held: high stakes, heavy decisions; then Raise or Next commits it). -->
       <button class="ghost" disabled>{t('draw.fold')}</button>
-      <button onclick={() => (laid = true)} data-heavy="true">{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
+      <button onclick={() => (laid = true)} data-heavy="true">{move.label}</button>
     {:else if view === 'choose' && myTurn}
       <!-- A line asking for a move: only that move will do (no folding your way out of a lesson). -->
       <button class="ghost" onclick={fold} disabled={!!table.proxy || dealtHand !== part || !canFold(round, me) || (line?.require ? line.require !== 'fold' : !complies)}>{foldLabel}</button>
@@ -1463,7 +1496,7 @@
       {#if asking && dealtHand === part}
         <button onclick={insist}>{t('tutor.what')}</button>
       {:else}
-        <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{move.label}<CostStack amount={move.cost} currency={table.currency} /></button>
+        <button onclick={() => go()} disabled={dealtHand !== part || !complies} data-heavy={composing || answering || tappedCards.length > 0 || Math.min(cost, left) > 0 || justTalked || !!line ? 'true' : undefined}>{move.label}</button>
       {/if}
     {:else if view === 'replay'}
       <!-- The rivals' turns: Next through them, one by one, or Skip to the end. -->

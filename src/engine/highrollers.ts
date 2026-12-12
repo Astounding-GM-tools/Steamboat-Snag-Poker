@@ -10,7 +10,7 @@ import { chooseAction, viewFor } from './ai';
 import { jokerCard, type JokerCard } from './cards';
 import { HUMAN_ID, ROSTER, type AiId } from './characters';
 import { DEFAULT_CONFIG, type RulesConfig } from './config';
-import { HIGH_ROLLERS_FEES, createRound, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
+import { HIGH_ROLLERS_FEES, canRaise, createRound, movers, resolveStreet, rideOn, type Action, type RoundState } from './round';
 import { Rng } from './rng';
 import { raiseChance, wantsMatch, wantsRaise, type Standing } from './raise';
 
@@ -157,7 +157,7 @@ export function playHighRollers(prev: HighRollersState, mine: Action | null): Hi
     const action = chooseAction(ai, viewFor(round, seat, state.config), state.config, rng);
     if (action.type === 'compose' && round.raise) {
       const laid = [...action.cardIds.map((id) => s.hand.find((c) => c.id === id)!), ...Array.from({ length: action.jokers }, () => null)];
-      return { ...action, raise: wantsRaise(ai, raiseChance(round, seat, laid, rng), rng) };
+      return { ...action, raise: canRaise(round, seat, action.jokers, state.config) && wantsRaise(ai, raiseChance(round, seat, laid, rng), rng) };
     }
     return action;
   });
@@ -172,7 +172,7 @@ function settle(state: HighRollersState) {
   const res = round.result!;
   round.seats.forEach((seat, k) => {
     const p = state.players[state.seated[k]];
-    p.money += res.share[k] - round.bets[k] - res.forfeit[k];
+    p.money += res.share[k] - round.bets[k];
     p.jokers = seat.jokers;
   });
   state.pool.push(...res.returnedToPool);

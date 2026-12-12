@@ -8,7 +8,7 @@
  * waits its turn in one queue, which the speech and the buttons wait on; a
  * hurry lands whatever is in the air and lets the rest happen at once.
  */
-import { flyInto, landAll, reducedMotion } from './coins';
+import { flyFromRect, flyInto, landAll, reducedMotion } from './coins';
 import { flight } from './flight.svelte';
 
 /** Only the last few dozen coins of a payment fly (the rest are simply there). */
@@ -17,7 +17,8 @@ const MAX_FLYERS = 40;
 const FLIGHT_MS = 650;
 const POUR_MS = 70;
 
-type Moves = [Element, HTMLElement][];
+/** A coin's start (where it stands, or where it stood: a rect) and the spot it lands on. */
+type Moves = [Element | DOMRect, HTMLElement][];
 
 export interface CoinPlaces {
   /** A seat's purse (its coins carry `data-d`, the spots for winnings `data-g`). */
@@ -85,16 +86,24 @@ export class CoinFlow {
 
   /** Coins moving from one place to another, one after another (or a handful at a time); resolves when the last has landed. */
   pour(moves: Moves, { handful = 1, gap = POUR_MS } = {}): Promise<void> {
-    for (const [src] of moves) src.classList.remove('waiting');
+    for (const [src] of moves) if (src instanceof Element) src.classList.remove('waiting');
     if (this.still) {
       for (const [, spot] of moves) spot.classList.remove('landing');
       return Promise.resolve();
     }
-    return Promise.all(moves.map(([src, spot], i) => flyInto(src, spot, Math.floor(i / handful) * gap, this.places.coinClass?.(), FLIGHT_MS))).then(() => {});
+    return Promise.all(
+      moves.map(([src, spot], i) => {
+        const delay = Math.floor(i / handful) * gap;
+        return src instanceof Element ? flyInto(src, spot, delay, this.places.coinClass?.(), FLIGHT_MS) : flyFromRect(src, spot, delay, this.places.coinClass?.(), FLIGHT_MS);
+      }),
+    ).then(() => {});
   }
 
-  /** A seat paid dollars a..b into the pot: its coins wait in its purse for their turn, then pour onto the pot. */
-  payIn(seat: number, a: number, b: number) {
+  /**
+   * A seat paid dollars a..b into the pot: its coins wait in its purse for their turn, then pour onto the pot. Or
+   * from where they were set out (`from`, your pile: where each stood), the rest from the purse.
+   */
+  payIn(seat: number, a: number, b: number, from: DOMRect[] = []) {
     const purse = this.places.purse(seat);
     const pot = this.places.pot();
     const moves: Moves = [];
@@ -103,10 +112,11 @@ export class CoinFlow {
       // (A coin of a pot gone down the river, its place taken again.)
       spot?.classList.remove('washed');
       this.#owners.push(seat);
-      const src = purse?.querySelector(`[data-d="${k}"]`);
+      const set = from[k - a];
+      const src = set ?? purse?.querySelector(`[data-d="${k}"]`);
       if (!spot || !src || k >= a + MAX_FLYERS) continue;
       spot.classList.add('landing');
-      src.classList.add('waiting');
+      if (src instanceof Element) src.classList.add('waiting');
       moves.push([src, spot]);
     }
     if (moves.length) this.later(() => this.pour(moves));
@@ -153,7 +163,7 @@ export class CoinFlow {
         ),
       );
     // A pot is heavy too, but paid out in handfuls: big pots still look big, without the wait.
-    if (moves.length) this.later(() => this.pour(moves, { handful: 3, gap: 45 }).then(() => moves.forEach(([c]) => c.classList.remove('waiting'))));
+    if (moves.length) this.later(() => this.pour(moves, { handful: 3, gap: 45 }).then(() => moves.forEach(([c]) => c instanceof Element && c.classList.remove('waiting'))));
   }
 }
 

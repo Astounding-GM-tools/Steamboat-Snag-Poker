@@ -59,7 +59,7 @@
     neat?: boolean;
     /** One row's room, the rows behind rising out of the top of it (a rival's: up, behind their name). */
     rise?: boolean;
-    /** Coins set aside, not yet paid (your snags' forfeit, staked on the River): the next to be spent, out of the purse while they're away. */
+    /** Coins set out on your pile, not in the pot yet: the next to be spent, out of the purse while they're away. */
     held?: number;
   } = $props();
 

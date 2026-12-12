@@ -207,7 +207,7 @@ export function submitAction(prev: GameState, action: Action): GameState {
     if (i === 0) return action;
     if (!moving.includes(i)) return null;
     const scripted = (i === 1 ? arranged?.opponent : arranged?.others?.[i - 2])?.[round.history.length];
-    if (scripted && isLegal(round, i, scripted)) return scripted;
+    if (scripted && isLegal(round, i, scripted, state.config)) return scripted;
     return chooseAction(player(state, seat.playerId).ai!, viewFor(round, i, state.config), state.config, rng);
   });
   resolveStreet(round, actions, state.config);
@@ -240,8 +240,8 @@ function finishMonth(state: GameState, rng: Rng) {
       const p = player(state, seat.playerId);
       before[p.id] ??= p.money;
       p.jokers = seat.jokers;
-      // Pay in what you bet, take your share of the pot, pay your forfeits (a lesson without a pot moves no money).
-      if (round.potMode) p.money += res.share[i] - round.bets[i] - res.forfeit[i];
+      // Pay in what you bet (your snags' stake with it), take your share of the pot (a lesson without a pot moves no money).
+      if (round.potMode) p.money += res.share[i] - round.bets[i];
     });
     state.pool.push(...res.returnedToPool);
     return { players: round.seats.map((s) => s.playerId), result: res };

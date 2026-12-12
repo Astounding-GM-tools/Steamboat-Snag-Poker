@@ -1299,7 +1299,7 @@ export function wonWithTrips(result: RoundResult): boolean {
 export function lostAtThisShowdown(round: RoundState, seat: number): number {
   const res = round.result;
   if (!res || seat < 0 || res.byFolds || res.winners.includes(seat)) return 0;
-  return round.bets[seat] + res.forfeit[seat] - res.share[seat];
+  return round.bets[seat] - res.share[seat];
 }
 
 /** After a hand's verdict: the encounter goes on, or it's over (and how). */

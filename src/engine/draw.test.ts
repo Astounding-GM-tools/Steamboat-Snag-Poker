@@ -116,17 +116,20 @@ describe('fishing a Joker', () => {
 });
 
 describe('Joker forfeit', () => {
-  it('the loser pays a forfeit for every Joker they risked; the winner pays none', () => {
+  it('a snag staked is a wager: its forfeit goes into the pot with the hand, and the winner takes it back with the pot', () => {
     const r = composeRound(['2s 3d 5h', 'As Ad 9c'], 'Ah Kc 7d 4s Jc', [2, 1]);
+    const before = [...r.bets];
     resolveStreet(r, [{ type: 'compose', cardIds: ['2s'], jokers: 2 }, { type: 'compose', cardIds: ['As', 'Ad'], jokers: 1 }], config);
     expect(r.result!.winners).toEqual([1]);
-    expect(r.result!.forfeit).toEqual([2 * config.jokerForfeit, 0]);
+    expect(r.bets.map((b, i) => b - before[i])).toEqual([2 * config.jokerForfeit, config.jokerForfeit]);
+    expect(r.result!.share).toEqual([0, r.result!.pot]);
   });
 
-  it('is zero when the loser risked no Jokers', () => {
+  it('is nothing when no Jokers were staked', () => {
     const r = composeRound(['2s 3d 5h', 'As Ad 9c'], 'Ah Kc 7d 4s Jc', [0, 1]);
-    resolveStreet(r, [{ type: 'compose', cardIds: ['2s'], jokers: 0 }, { type: 'compose', cardIds: ['As', 'Ad'], jokers: 1 }], config);
-    expect(r.result!.forfeit).toEqual([0, 0]);
+    const before = [...r.bets];
+    resolveStreet(r, [{ type: 'compose', cardIds: ['2s'], jokers: 0 }, { type: 'compose', cardIds: ['As', 'Ad'], jokers: 0 }], config);
+    expect(r.bets).toEqual(before);
   });
 });
 

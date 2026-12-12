@@ -26,8 +26,9 @@ What you walk away with is your score.
   stays in the pot, you stay at the table watching, and you're out of reach of
   the snags. If everyone else folds, the last captain in takes the pot.
 - **The River raise:** first **Play hand** (held) lays your hand (nothing is
-  committed yet: tap a card to pick it back up); then **Raise** (black) or
-  **Next** (white) commits it. The raise is three times the table ante (times
+  committed yet: tap a card to pick it back up); then **Next** (white, held)
+  commits it, or **Raise** (black, a short press) sets the raise's coins out on
+  your pile and a second short press on Raise commits it (**Back** takes them home). The raise is three times the table ante (times
   the stakes: the ante on the Flop, a double one were there anything on the
   Turn, a triple one on the River). Bettendorf's Highrollers raise too. Raises made at the same moment don't stack: every raiser is in
   once. Then everyone else still in **matches or folds** (black: Fold, white:
@@ -36,10 +37,12 @@ What you walk away with is your score.
 - **All in:** nobody pays more than they have. Short of the price (the ante,
   a fee, a raise), you put in everything and stay in the hand; the pot holds
   only real money. Lose it, and with nothing left, you're out.
+- **No raising on credit:** with nothing of your own left (all in, or the snags'
+  stake took the last of it), you may match a raise but not start one.
 - **The showdown:** the best hand takes the pot (dead level, it rides: see Hand ranking in design.md). **The
   snags go to the weakest hand** still in: every snag the winner played, and
-  any snag at stake on the board. A loser who played a snag keeps it and pays
-  the winner its forfeit.
+  any snag at stake on the board. A loser who played a snag keeps it; its
+  forfeit went into the pot as the hand was laid (see Forfeit in design.md).
 - **The knockout** is named at the verdict ("King is broke. Next: The Last
   Hand."), and the broke captain keeps their chair, greyed out, empty purse,
   watching from the rail.

@@ -4,7 +4,7 @@
   import CardView from './CardView.svelte';
   import DiscardChips from './DiscardChips.svelte';
   import SnagFan from './SnagFan.svelte';
-  import SnagStake from './SnagStake.svelte';
+  import Wager from './Wager.svelte';
 
   /**
    * Your cards, the same at every table, in fixed cells so nothing moves: your discards to the right
@@ -36,10 +36,10 @@
     flopDiscards?: number;
     /** Your cards asking to be tapped (the River, a new player, none tapped yet): a little shudder now and then. */
     beckon?: boolean;
-    /** The forfeit of the snags in your hand on the River (in coins, over the fan). */
-    staked?: number;
+    /** What your move puts in (your pile, in coins, over the fan). */
+    pile?: number;
   }
-  let { played, hand, look, ontap, thrown, snags, snagLook, onsnag, discarded, flopDiscards, beckon = false, staked = 0 }: Props = $props();
+  let { played, hand, look, ontap, thrown, snags, snagLook, onsnag, discarded, flopDiscards, beckon = false, pile = 0 }: Props = $props();
 
   /**
    * Where each card was held, remembered until the hand's played: then the cards played stay in their
@@ -67,7 +67,7 @@
       <span class="held" style="--slot: {slotOf(card, played.length + slot)}" out:thrown={card}><CardView {card} deal="left" selected={l.selected} toss={l.toss} used={l.used} faded={l.faded} onclick={ontap ? () => ontap?.(card) : undefined} /></span>
     {/each}
   </div>
-  <div class="fan-cell"><SnagStake amount={staked} /><SnagFan cards={snags} look={snagLook} ontap={onsnag} /></div>
+  <div class="fan-cell"><Wager amount={pile} /><SnagFan cards={snags} look={snagLook} ontap={onsnag} /></div>
 </div>
 
 <style>
@@ -144,7 +144,7 @@
       animation: none;
     }
   }
-  /* The snags beside the hand, fanned into its last three columns; over them, the coins they'd cost (clear of a lifted snag). */
+  /* The snags beside the hand, fanned into its last three columns; over them, your pile: what your move puts in (clear of a lifted snag). */
   .fan-cell {
     grid-column: 10 / 13;
     display: flex;

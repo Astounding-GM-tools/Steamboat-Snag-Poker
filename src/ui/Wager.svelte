@@ -1,9 +1,8 @@
 <script lang="ts">
   /**
-   * What your snags would cost you on the River: the coins of their forfeit, set aside from your purse in a little
-   * stack over the fan while they're in your hand (lose with them and they're gone; win, and they come home). Coins,
-   * never a figure: a coin a dollar (or a button), in towers of ten, four towers at most. Each coin is a spot
-   * (`data-s`) the table flies a coin onto, or off.
+   * Your pile (the author's word): what your move puts in, set out from your purse over the fan before you make it
+   * (the fee and your swaps, a match, your snags' stake, a raise). Coins, never a figure: a coin a dollar (or a
+   * button), in towers of ten, four towers at most. Each coin is a spot (`data-s`) the table flies a coin onto, or off.
    */
   let { amount }: { amount: number } = $props();
 
@@ -12,7 +11,7 @@
   const towers = $derived(Array.from({ length: Math.ceil(coins / TOWER) }, (_, t) => Math.min(TOWER, coins - t * TOWER)));
 </script>
 
-{#if coins}<span class="stake" data-stake aria-hidden="true">
+{#if coins}<span class="stake" data-wager aria-hidden="true">
   {#each towers as n, t (t)}
     <span class="tower">
       {#each Array.from({ length: n }, (_, i) => i) as i (i)}<span class="coin" data-s={t * TOWER + i} style:--i={i}></span>{/each}
