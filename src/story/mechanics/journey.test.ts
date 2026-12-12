@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { t } from '../../i18n';
 import { QUIPS, SANDY_TALK } from '../characters/sandy';
 import { RIVER, RIVER_START, RIVER_TALK } from '../river';
-import { SCENES } from '../dev';
+import { RAPIDS_STAGES } from '../dev';
 import { inMood, type RoundScript } from './script';
 import { chooseAction, viewFor } from '../../engine/ai';
 import { jokerCard } from '../../engine/cards';
@@ -164,8 +164,8 @@ describe('the voyage', () => {
 
   it('climbs each stage of the rapids, push after push, as a careful captain with a fit boat and coal enough', { timeout: 120000 }, () => {
     const fit = (st: JourneyState): JourneyState => ({ ...st, parts: { ...st.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, coal: 99 });
-    for (const scene of ['The Rapids: Moline Chain', 'The Rapids: Campbell’s Chain', 'The Rapids: the Long Reach']) {
-      let s = fit(SCENES.find((x) => x.label === scene)!.state());
+    for (const scene of Object.values(RAPIDS_STAGES)) {
+      let s = fit(scene());
       const rng = new Rng(1);
       let stage: string | null = null;
       let pushes = 0;

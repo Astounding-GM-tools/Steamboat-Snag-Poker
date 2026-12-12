@@ -58,6 +58,9 @@ const tournament = (skip: number, day = 3, boat: (s: JourneyState) => JourneySta
   return jumpTo(boat(davenport), RIVER, [draw, ...rest.slice(skip)]);
 };
 
+/** A stage of the rapids, as the Pilot Games' steps reach it (the tests climb each, whatever the menu shows). */
+export const RAPIDS_STAGES = { molineChain: () => tournament(2), campbellsChain: () => tournament(4), longReach: () => tournament(6) };
+
 /** The boat as a careful captain brings her to the rapids: both overhauls bought, supper the night before. */
 const fit = (s: JourneyState): JourneyState => ({ ...s, parts: { ...s.parts, boiler: 2, engine: 2 }, upgrades: ['boilerOverhaul', 'engineOverhaul'], tomorrow: 4, strength: 34 });
 
@@ -73,24 +76,27 @@ export const SCENES: { label: string; state: () => JourneyState }[] = [
   // { label: 'Under way', state: () => dayOne('underway', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
   // { label: 'Sandbar', state: () => dayOne('sandbar', { ...start(), river: { leg: 'chapter-1-upbound', t: SANDBAR_AT } }) },
   // The deck game a night aground on The Sandbar (half the bar shifted that day): the questions for the bar.
-  { label: 'The Sandbar, a night aground', state: aground },
+  // { label: 'The Sandbar, a night aground', state: aground },
   // { label: 'Tri-Cities, evening', state: () => hub('evening') },
   // { label: 'Tri-Cities, morning', state: () => hub('morning', [FLAG.heardOfPilot, FLAG.jobFound], 6) },
   // { label: 'Deck game (Willie’s intel)', state: () => { const s = hub('evening'); return jumpTo(s, RIVER, stepsOf('anchor', s).slice(1)); } },
   // { label: 'Bettendorf Saloon', state: () => goTo(hub('evening'), RIVER, 'bettendorf') },
   // { label: 'Coal Depot', state: () => goTo(hub('morning'), RIVER, 'depot') },
-  { label: 'Pilot Games, morning', state: () => tournament(0) },
-  { label: 'Pilot Games, noon: bingo, the first day', state: () => tournament(1) },
-  { label: 'Pilot Games, noon: bingo again', state: () => tournament(1, 5, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo] })) },
-  { label: 'Bettendorf, Gaylord bound to bingo', state: () => goTo(hub('evening', [FLAG.heardOfPilot, FLAG.bingo, 'met:triCities', 'met:gaylord'], 6), RIVER, 'bettendorf') },
-  { label: 'The Derry Belle', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, FLAG.bingo, FLAG.inLawsTip], 6), mornings: 4 }, RIVER, 'derryBelle') },
-  { label: 'Pilot Games, noon: Gaylord freed (Snag)', state: () => tournament(1, 9, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo, FLAG.gaylordFree] })) },
-  // The stages with a crew fit for the rapids: boiler and engine overhauled, a good supper last night (Power 34,
-  // against Molly's 35, Campbell and Duckie's 60 each, Louie and Smith's 100 each), and a full bunker.
-  { label: 'The Rapids: Moline Chain', state: () => tournament(2, 3, fit) },
-  { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4, 3, fit) },
-  { label: 'The Rapids: the Long Reach', state: () => tournament(6, 3, fit) },
-  // As an unfit crew comes to it (Power 18): no overhauls, no supper.
-  { label: 'The Rapids: Moline Chain, unfit', state: () => tournament(2) },
+  // The Pilot Games' first day: the morning's table, and bingo at noon after it.
+  { label: 'Pilot Games, morning (bingo at noon)', state: () => tournament(0) },
+  // { label: 'Pilot Games, noon: bingo, the first day', state: () => tournament(1) },
+  // { label: 'Pilot Games, noon: bingo again', state: () => tournament(1, 5, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo] })) },
+  // The high rollers' tables in bingo mode: Gaylord bound to bingo at Bettendorf, the in-laws' tip at the Derry Belle.
+  { label: 'Bettendorf, bingo mode', state: () => goTo(hub('evening', [FLAG.heardOfPilot, FLAG.bingo, 'met:triCities', 'met:gaylord'], 6), RIVER, 'bettendorf') },
+  { label: 'The Derry Belle, bingo mode', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, FLAG.bingo, FLAG.inLawsTip], 6), mornings: 4 }, RIVER, 'derryBelle') },
+  // { label: 'Pilot Games, noon: Gaylord freed (Snag)', state: () => tournament(1, 9, (s) => ({ ...s, flags: [...s.flags, FLAG.bingo, FLAG.gaylordFree] })) },
+  // The rapids' first stage and last, as a crew fit for them comes (boiler and engine overhauled, a good supper last
+  // night: Power 34, against Molly's 35 and Louie and Smith's 80 each) and as a regular one does (Power 18: no
+  // overhauls, no supper). A full bunker either way.
+  { label: 'Rapids start: Moline Chain, fit', state: () => tournament(2, 3, fit) },
+  { label: 'Rapids start: Moline Chain, regular', state: () => tournament(2) },
+  // { label: 'The Rapids: Campbell’s Chain', state: () => tournament(4, 3, fit) },
+  { label: 'Rapids end: the Long Reach, fit', state: () => tournament(6, 3, fit) },
+  { label: 'Rapids end: the Long Reach, regular', state: () => tournament(6) },
   // { label: 'Bettendorf, after the week', state: () => goTo({ ...hub('evening', [FLAG.heardOfPilot, 'met:triCities'], 6), mornings: 10 }, RIVER, 'bettendorf') },
 ];
